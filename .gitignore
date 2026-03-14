@@ -1,0 +1,20 @@
+# Virtual environments
+# .venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+# *.log
+# logs/
+
+# Local config
+.env
+*__pycache__/
+*.pyc
+
+# cache
+# outputs/
