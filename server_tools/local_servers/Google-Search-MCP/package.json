@@ -1,0 +1,39 @@
+{
+  "name": "google-search-mcp-server",
+  "description": "A comprehensive Model Context Protocol (MCP) server that provides advanced Google Custom Search functionality, web content extraction, search analytics, and specialized research tools.",
+  "version": "1.0.0",
+  "author": "Azzar Budiyanto",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node --esm index.ts",
+    "clean": "rm -rf dist",
+    "lint": "eslint . --ext .ts",
+    "test": "jest --coverage"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0",
+    "axios": "^1.4.0",
+    "axios-retry": "^3.3.1",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.3.1",
+    "sentiment": "^5.0.2",
+    "zod": "^3.21.4"
+  },
+  "devDependencies": {
+    "@types/dotenv": "^8.2.0",
+    "@types/jest": "^29.5.2",
+    "@types/node": "^20.5.1",
+    "@types/sentiment": "^5.0.4",
+    "@typescript-eslint/eslint-plugin": "^5.60.0",
+    "@typescript-eslint/parser": "^5.60.0",
+    "eslint": "^8.41.0",
+    "jest": "^29.6.4",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.3"
+  }
+}

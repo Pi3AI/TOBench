@@ -1,0 +1,12 @@
+# Knowledge Graph Memory
+# Source: https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking
+type: stdio
+name: sequential_thinking
+params:
+  command: npx
+  args:
+    - "-y"
+    - "@modelcontextprotocol/server-sequential-thinking"
+  cwd: "${agent_workspace}"
+client_session_timeout_seconds: 100
+cache_tools_list: true

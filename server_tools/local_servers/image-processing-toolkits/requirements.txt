@@ -1,0 +1,13 @@
+mcp[cli]>=1.21.1
+httpx>=0.28.1
+Pillow>=10.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+psutil>=5.9.0
+pdf2image
+PyMuPDF>=1.23.0
+pptxtoimages
+moviepy
+openpyxl
+psutil
+

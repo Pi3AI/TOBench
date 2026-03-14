@@ -1,0 +1,13 @@
+# Yahoo Finance
+# Source: https://pypi.org/project/yfinance-mcp-server/
+type: stdio
+name: nanobanana
+params:
+  command: npx
+  args:
+    - "nano-banana-mcp"
+  env:
+    GEMINI_API_KEY: "AIzaSyB991LNhM9SNo6kk09GUAP1jtUA9chy3MM"
+  cwd: "${agent_workspace}"
+client_session_timeout_seconds: 300
+cache_tools_list: true

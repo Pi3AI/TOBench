@@ -1,0 +1,13 @@
+[project]
+name = "asr-mcp-server"
+version = "0.1.0"
+description = "ASR MCP Server providing speech-to-text via OpenAI Whisper"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.21.1",
+    "openai-whisper==20231117",
+    "torch==2.2.2",
+    "torchaudio==2.2.2",
+    "numpy<2"
+]

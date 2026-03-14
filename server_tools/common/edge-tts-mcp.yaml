@@ -1,0 +1,14 @@
+# TTS
+# Source: https://github.com/yuiseki/edge_tts_mcp_server
+type: stdio
+name: edge-tts-mcp
+params:
+  command: uv
+  args:
+    - "--directory"
+    - "${local_servers_paths}/edge_tts_mcp_server/src/edge_tts_mcp_server"
+    - "run"
+    - "server.py"
+  cwd: "${agent_workspace}"      
+client_session_timeout_seconds: 300
+cache_tools_list: true

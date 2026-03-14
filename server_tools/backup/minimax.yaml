@@ -1,0 +1,16 @@
+# text-image-video generation model provided by minimax
+# tool install
+type: stdio
+name: minimax
+params:
+  command: uvx
+  args:
+    - "minimax-mcp"
+  env:
+    MINIMAX_API_KEY: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJHcm91cE5hbWUiOiLliJjlv5flvLoiLCJVc2VyTmFtZSI6IuWImOW_l-W8uiIsIkFjY291bnQiOiIiLCJTdWJqZWN0SUQiOiIxOTkwMzEwODE1Mzg2ODMzMDk1IiwiUGhvbmUiOiIxODI3MTI1NzY0OCIsIkdyb3VwSUQiOiIxOTkwMzEwODE1Mzc4NDQ0NDg3IiwiUGFnZU5hbWUiOiIiLCJNYWlsIjoiIiwiQ3JlYXRlVGltZSI6IjIwMjUtMTEtMTcgMTg6MjU6MDAiLCJUb2tlblR5cGUiOjEsImlzcyI6Im1pbmltYXgifQ.CJZnyHqXfZC4ZQMbiLzK5098oBxy43rWrrPU4sKB9FVzOE_9bigY9_fl9YI6f_-k2Vqx6yKQQe7KgFyj9S_rjYQKfyZbbjJvojTTzKg5us-CAvL2I_xHqLqFnSCdTTtC1UJ3XvFkEdSGs1lm-elgKYUtU9WFAEdJmb9Rbd8mQ2444vLNursDvUq6gCHJaLFf1emnC_NAYDf-dHq4M51JxCw-_NPxX_TwLvKYIj7sg6FVwI_aKlzLXv4qUzJk67qhYINZtGJSkF6andJoqPeORBYVpuFU_FsQ7qsjcCtcUWsA2J5vXdXHNE-jgJrqwrvwc1PevpATUgz4y7ofb4K1tQ"
+    MINIMAX_MCP_BASE_PATH: "${agent_workspace}" # generation save path
+    MINIMAX_API_HOST: "https://api.minimaxi.com"
+    MINIMAX_API_RESOURCE_MODE: "local"
+  cwd: "${agent_workspace}"
+client_session_timeout_seconds: 60
+cache_tools_list: true

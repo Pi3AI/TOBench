@@ -1,0 +1,16 @@
+# Image Generation
+# Source: Custom Implementation
+type: stdio
+name: Image_Generation_Server
+params:
+  command: uv
+  args:
+    - "--directory"
+    - "${local_servers_paths}/seedream-image-mcp/src"
+    - "run"
+    - "server.py"
+  cwd: "${local_servers_paths}/../.."
+  env:
+    PYTHONPATH: "${local_servers_paths}/../.."
+client_session_timeout_seconds: 300
+cache_tools_list: true

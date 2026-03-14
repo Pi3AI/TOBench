@@ -1,0 +1,14 @@
+# Google Search
+# Source: https://github.com/1999azzar/google-search-mcp
+type: stdio
+name: google-search
+params:
+  command: node
+  args:
+    - "${local_servers_paths}/Google-Search-MCP/dist/index.js"
+  env:
+    GOOGLE_API_KEY: "${token.google_cloud_console_api_key}"
+    GOOGLE_CSE_ID: "${token.google_search_id}"
+  # cwd: "${agent_workspace}"
+client_session_timeout_seconds: 300
+cache_tools_list: true

@@ -1,0 +1,15 @@
+# paper search,download and read
+# Source: https://github.com/blazickjp/arxiv-mcp-server
+type: stdio
+name: arxiv-mcp-server
+params:
+  command: uv
+  args:
+    - "tool"
+    - "run"
+    - "arxiv-mcp-server"
+    - "--storage-path"
+    - "${agent_workspace}"  # only allow reading and writing files in this directory
+  cwd: "${agent_workspace}"
+client_session_timeout_seconds: 300
+cache_tools_list: true

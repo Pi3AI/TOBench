@@ -1,0 +1,11 @@
+# Yahoo Finance
+# Source: https://pypi.org/project/yfinance-mcp-server/
+type: stdio
+name: yfinance-mcp-server
+params:
+  command: uvx
+  args:
+    - "yfinance-mcp-server"
+  cwd: "${agent_workspace}"
+client_session_timeout_seconds: 300
+cache_tools_list: true

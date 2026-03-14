@@ -1,0 +1,14 @@
+# Google Image Search
+# Source: https://github.com/srigi/mcp-google-images-search
+type: stdio
+name: google-image-search
+params:
+  command: node
+  args:
+    - "${local_servers_paths}/mcp-google-images-search/dist/cli.js"
+  env:
+    API_KEY: "${token.google_cloud_console_api_key}"
+    SEARCH_ENGINE_ID: "e73b38df582f44931"
+  cwd: "${agent_workspace}"      
+client_session_timeout_seconds: 300
+cache_tools_list: true
