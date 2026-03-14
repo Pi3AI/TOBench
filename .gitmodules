@@ -1,0 +1,6 @@
+[submodule "tasks/Customer_Service_LIU/Technical_Support-Git_Issue/initial_workspace/project/Google-Search-MCP"]
+	path = tasks/Customer_Service_LIU/Technical_Support-Git_Issue/initial_workspace/project/Google-Search-MCP
+	url = https://github.com/1999AZZAR/Google-Search-MCP.git
+[submodule "tasks/Customer_Service_LIU/Technical_Support-Git_Submodule/initial_workspace/project/Google-Search-MCP"]
+	path = tasks/Customer_Service_LIU/Technical_Support-Git_Submodule/initial_workspace/project/Google-Search-MCP
+	url = https://github.com/1999AZZAR/Google-Search-MCP.git
