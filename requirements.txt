@@ -1,0 +1,21 @@
+# uv add,加入项目管理中，先uv init生成pyproject.toml文件
+pyyaml
+openai-agents==0.6.4
+pandas
+sympy
+aiohttp
+prompt-toolkit
+beautifulsoup4
+shortuuid
+addict
+termcolor
+tenacity
+setuptools
+pillow
+volcengine-python-sdk[ark]
+python-dotenv
+openpyxl
+pptxtoimages
+python-docx
+python-pptx
+mutagen
