@@ -1,0 +1,129 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Investment Pitch Deck Creation",
+        "description": "A startup founder is preparing an investment pitch deck. They have a business plan in a Word document, financial projections in Excel, a company logo as a PNG, and a short MP4 video demonstrating their product. The agent acts as a business presentation specialist, creating a professional PowerPoint presentation that synthesizes the information, incorporates the branding and video, and generates compelling data visualizations from the Excel file.",
+        "candidate_mcp": [
+            "pptx",
+            "word",
+            "excel",
+            "video_audio_editor_toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_pitch_deck_intro",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a two-slide introductory PowerPoint presentation for a startup, including a title slide with a logo and a financial highlights slide with a bar chart based on Excel data.",
+            "required_mcp": [
+                "pptx",
+                "word",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Junior Presentation Designer",
+                "domain_rules": "1. Use a 'Title and Content' layout (layout index 1) for the financial slide.\n2. The company logo must be placed in the top-right corner of every slide.\n3. All slide titles must use 32pt font size."
+            },
+            "user_request": {
+                "user_intro": "I'm the founder of a new startup called 'InnovateNow'. We're preparing for our first seed funding round and I'm a bit overwhelmed. I've got our business plan, our logo, and some financial data ready.",
+                "instruction": "Hi, I need some help creating a quick intro for our pitch deck. Can you make a PowerPoint presentation for me? I have a business plan in `InnovateNow_Business_Plan.docx` which has our company name and tagline on the first page. I also have our logo in `InnovateNow_Logo.png`. I'd like the first slide to be a title slide with the company name, our tagline, and the logo. For the second slide, please create a bar chart showing our 'Annual Revenue' from the 'Financials' sheet in the `Financial_Projections.xlsx` file and give the slide a title of 'Financial Highlights'. Please save the final presentation as `InnovateNow_Pitch_Intro.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "InnovateNow_Business_Plan.docx",
+                    "description": "A simple one-page Word document. The first line is the company name 'InnovateNow' styled as a title. The second line is the company tagline 'Pioneering Tomorrow's Solutions Today' in a smaller font. The rest of the document contains placeholder text. The agent needs to extract the name and tagline for the title slide."
+                },
+                {
+                    "file_name": "Financial_Projections.xlsx",
+                    "description": "An Excel workbook with one sheet named 'Financials'. The sheet contains a small table. Column A has years (2022, 2023, 2024). Column B is labeled 'Annual Revenue' and has the corresponding values (e.g., 50000, 150000, 400000). The agent needs to read this data to create the bar chart."
+                },
+                {
+                    "file_name": "InnovateNow_Logo.png",
+                    "description": "A PNG image of the 'InnovateNow' company logo with a transparent background. The agent must place this logo on both slides as per the domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "create_pitch_deck_with_edited_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize a business plan, financial data, and company logo into a PowerPoint pitch deck. Also, edit a product demo video by trimming it and adding a logo watermark.",
+            "required_mcp": [
+                "pptx",
+                "word",
+                "excel",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Business Presentation Specialist",
+                "domain_rules": "1. Title Slide: Must contain the company name and the company logo. 2. Financial Chart: Must be a bar chart showing revenue growth over the years. 3. Final Video: Must be trimmed to exactly 15 seconds and include the company logo as a watermark in the top-right corner."
+            },
+            "user_request": {
+                "user_intro": "I'm the founder of a new startup called 'InnovateAI'. I'm preparing for a crucial investor meeting and need to create a compelling pitch deck. I have all the content but I'm not great at design or video editing.",
+                "instruction": "Hello, I need your help. I've gathered all the materials for my investor pitch. I have a business plan in the `InnovateAI_Business_Plan.docx` file. Please create a new PowerPoint presentation from this. The presentation should have a title slide with our company name and our logo, which is in `InnovateAI_Logo.png`. Then, add a slide that summarizes the 'Problem' and 'Solution' sections from the business plan. I also have our financial projections in `financials.xlsx`; please create a bar chart from this data and put it on its own slide. Finally, I have a product demo video, `product_demo.mp4`, but it's a bit long. Can you trim the video to just the first 15 seconds and add our company logo to the top-right corner? Please save the final presentation as `InnovateAI_Pitch.pptx` and the edited video as `final_demo.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "InnovateAI_Business_Plan.docx",
+                    "description": "A Word document containing the business plan for 'InnovateAI'. It includes sections titled 'Executive Summary', 'The Problem', 'Our Solution', and 'Market Analysis'. The text under 'The Problem' describes the inefficiencies in current data analysis workflows. The text under 'Our Solution' details how InnovateAI's platform automates this process."
+                },
+                {
+                    "file_name": "financials.xlsx",
+                    "description": "An Excel spreadsheet. The 'Projections' sheet contains two columns in the range A1:B5. Column A lists the years: '2025', '2026', '2027', '2028'. Column B lists the corresponding projected revenues: '100000', '500000', '2000000', '5000000'."
+                },
+                {
+                    "file_name": "InnovateAI_Logo.png",
+                    "description": "A PNG image of the 'InnovateAI' company logo. It has a transparent background, making it suitable for overlays."
+                },
+                {
+                    "file_name": "product_demo.mp4",
+                    "description": "A 30-second MP4 video demonstrating the InnovateAI product interface. The video shows a user clicking through the software and generating a report."
+                }
+            ]
+        },
+        {
+            "task_name": "create_branded_pitch_deck_with_edited_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize a professional investment pitch deck by extracting and summarizing content from a business plan, creating specific data visualizations from an Excel file, and editing a product demo video before embedding it, all while adhering to strict branding and structural guidelines.",
+            "required_mcp": [
+                "pptx",
+                "word",
+                "excel",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Pitch Deck Specialist",
+                "domain_rules": [
+                    "1. Branding Consistency: The company logo `logo.png` must be placed in the top-right corner of every slide. All slide titles must use the 'Arial Black' font, size 28pt.",
+                    "2. Slide Structure: The presentation must follow this exact slide order: 1. Title, 2. Problem Statement, 3. Solution, 4. Product Demo, 5. Market Analysis, 6. Financial Projections, 7. Team, 8. Call to Action.",
+                    "3. Video Standard: The embedded product demo video must be exactly 15 seconds long. A semi-transparent (50% opacity) version of the company logo must be overlaid as a watermark on the bottom-left of the video for its entire duration."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, the founder of InnovateAI. My company's name is 'InnovateAI' and our slogan is 'AI-Powered Solutions for a Smarter Future'. I have a critical investor meeting tomorrow and need a professional pitch deck created from the raw materials I've gathered.",
+                "instruction": "Hello, I need your help creating a professional pitch deck for an investor meeting. I have provided all the necessary files. First, please create a new presentation. The first slide should be a title slide featuring our company name 'InnovateAI' and our slogan 'AI-Powered Solutions for a Smarter Future'. Next, please consult my business plan document, `InnovateAI_Business_Plan.docx`, to find the content for the 'Problem Statement', 'Solution', 'Team', and 'Call to Action' sections. You will need to summarize the key points from the document and create a separate slide for each of these topics. For the financial part of the presentation, please use the `Financials.xlsx` file to create two data charts: one visual for our Quarterly Revenue Growth and another for the Market Share Breakdown, each on its own slide. I also have a product demo video called `Demo.mp4`. This video is a bit long, so please select the most dynamic segment which starts at the 30-second mark and ends at the 45-second mark, and use only this clip for the presentation. I would also like you to add our company logo as a subtle watermark on this video clip. Finally, please assemble everything into a polished presentation and ensure our branding is consistent throughout. Please name the final file `InnovateAI_Pitch_Deck.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "InnovateAI_Business_Plan.docx",
+                    "description": "A Word document containing the startup's business plan. It includes clearly titled sections: 'Problem Statement', 'Our Solution', 'Meet the Team', and 'Call to Action'. The agent must read and summarize the text from these specific sections to create the content for the corresponding slides."
+                },
+                {
+                    "file_name": "Financials.xlsx",
+                    "description": "An Excel spreadsheet with two sheets. The first sheet, named 'Revenue', contains a table with 'Quarter' and 'Revenue ($M)' columns, showing data for the last four quarters. The second sheet, named 'Market', contains a pie chart data table with 'Company' and 'Market Share (%)' columns, listing InnovateAI and its main competitors. The agent must locate and use this data to generate two distinct charts in the presentation."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The official company logo for 'InnovateAI'. This image needs to be placed on every slide and also used as a watermark on the edited video clip."
+                },
+                {
+                    "file_name": "Demo.mp4",
+                    "description": "A 60-second product demonstration video. The agent must trim this video to a specific 15-second segment (from 00:30 to 00:45) and then overlay the company logo as a watermark before embedding it into the 'Product Demo' slide."
+                }
+            ]
+        }
+    ]
+}

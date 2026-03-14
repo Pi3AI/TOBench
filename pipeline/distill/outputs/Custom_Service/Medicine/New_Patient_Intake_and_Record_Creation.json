@@ -1,0 +1,112 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "New Patient Intake and Record Creation",
+        "description": "A busy medical clinic receptionist has a scanned image of a new patient's handwritten intake form and a photo of their insurance card. They need to quickly create a digital patient record. The agent acts as a medical data entry assistant, responsible for interpreting the form, extracting patient details, and creating a structured summary document.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "word",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_patient_record_from_images",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extracts patient information from a handwritten intake form image and an insurance card image, then creates a structured Word document as a new patient record.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Medical Data Entry Assistant",
+                "domain_rules": "1. The output file must be named in the format 'PatientRecord_[LastName]_[FirstName].docx'. 2. The record must start with a main title 'New Patient Record'. 3. Use 'Heading 2' style for section titles: 'Personal Information', 'Emergency Contact', and 'Insurance Details'."
+            },
+            "user_request": {
+                "user_intro": "I'm a receptionist at a busy downtown medical clinic. We're trying to speed up our new patient registration process by digitizing everything.",
+                "instruction": "Hi, I need some help with data entry. I have a new patient, and I've scanned their intake form and taken a picture of their insurance card. Can you please take all the information from these two images, `new_patient_form.png` and `insurance_card.png`, and create a new digital record for them? The record should be a single document. Please organize the information clearly with sections for their personal details, their emergency contact, and their insurance information. The patient's name is Johnathan Smith. Please make sure the final file is easy to find."
+            },
+            "input_files": [
+                {
+                    "file_name": "new_patient_form.png",
+                    "description": "An image of a standard medical intake form filled out by hand. It contains the following handwritten information: Name: Johnathan Michael Smith, Date of Birth: 1985-05-20, Address: 123 Maple St, Anytown, USA, Phone: 555-123-4567. It also has an 'Emergency Contact' section with: Name: Jane Smith, Relationship: Wife, Phone: 555-987-6543."
+                },
+                {
+                    "file_name": "insurance_card.png",
+                    "description": "A clear photo of a medical insurance card. The card contains printed text: Provider: HealthGuard Insurance, Member Name: Johnathan M. Smith, Member ID: HGZ987654321, Group No: GRP-XYZ-100."
+                }
+            ]
+        },
+        {
+            "task_name": "create_patient_record_from_images",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent needs to act as a medical data entry assistant to extract information from a handwritten patient intake form image and a skewed insurance card photo, then create a structured Word document summarizing the patient's record.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Medical Data Entry Assistant",
+                "domain_rules": [
+                    "1. The final document filename must be `PatientRecord_[PatientLastName]_[PatientFirstName].docx`.",
+                    "2. The document must begin with a main title: 'New Patient Record'.",
+                    "3. All extracted patient and insurance details must be organized into a two-column table for clarity."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a receptionist at a busy medical clinic. We just had a new patient, and I need to get their information into our system quickly. I've scanned their handwritten form and taken a picture of their insurance card.",
+                "instruction": "Hi, I need some help with data entry. I have an image of a new patient's intake form and a photo of their insurance card. Could you please create a new patient record for me? I need you to pull all the details from these two images and put them into a tidy document. The document should be clearly organized so the doctor can read it easily. Please name the final file based on the patient's name so I can find it later."
+            },
+            "input_files": [
+                {
+                    "file_name": "intake_form.png",
+                    "description": "An image of a standard patient intake form, filled out by hand. The handwriting is clear but not print. It contains the following information: First Name: 'Olivia', Last Name: 'Chen', Date of Birth: '1992-08-15', Address: '456 Oak Avenue, Springfield, IL 62704', Phone Number: '555-0123-4567', Emergency Contact Name: 'David Chen', Emergency Contact Phone: '555-9876-5432'. In the medical history section, the field for 'Allergies' has 'None' written. A checkbox for 'History of Surgery' is marked 'No'."
+                },
+                {
+                    "file_name": "insurance_card.png",
+                    "description": "A photograph of a medical insurance card. The card is slightly skewed, rotated about 5 degrees counter-clockwise. The text on the card is clear. It shows: Insurer: 'United Health Plan', Member Name: 'Olivia M. Chen', Member ID: 'UHP987654321', Group #: 'SG-5500'. The name includes a middle initial 'M' which is not on the intake form."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_patient_record_creation_from_images",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process a skewed, handwritten patient intake form and an insurance card photo. It needs to correct the form's image quality, extract all personal, medical, and insurance data from both images, cross-reference the information, and populate a pre-existing Word document template. The task involves conditional logic to add a special medical alert section and a footnote for data discrepancies, and requires saving the final document with a specific naming convention.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Medical Data Entry Assistant",
+                "domain_rules": [
+                    "1. The final document must be named 'Lastname_Firstname_YYYYMMDD.docx', using the patient's date of birth from the intake form.",
+                    "2. If the patient has any allergies or chronic conditions noted on the form, a 'MEDICAL ALERT' section must be added at the very top of the document. This section's title must be bold and red, listing each condition on a new line.",
+                    "3. If the patient's name on the insurance card differs from the intake form, use the name from the intake form for the record, but add a footnote in the insurance section noting the name as it appears on the card."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a receptionist at a busy downtown medical clinic. My name is Alex. We are trying to digitize our new patient onboarding process to be more efficient.",
+                "instruction": "Hello, I need some help with a new patient's file. I have a photo of their handwritten intake form, but the picture is a bit crooked and dark (`intake_form.jpg`). I also have a clear photo of their insurance card (`insurance_card.png`). Could you please take all the information from both of these images and fill it into our standard patient record template, which is `clinic_template.docx`? Please populate all the relevant sections in the template. It is very important that any significant medical history from the form is made highly visible. Once you are finished, please save the completed patient file."
+            },
+            "input_files": [
+                {
+                    "file_name": "intake_form.jpg",
+                    "description": "A slightly dark and skewed photograph of a handwritten new patient intake form. The form contains the following legible information: Name: Johnathan P. Smith, Date of Birth: 1985-04-15, Address: 123 Maple St, Anytown, USA, Phone: 555-123-4567, Emergency Contact: Jane Smith (Wife), Phone: 555-765-4321. In the 'Medical History' section, the 'Diabetes' box is checked, and there is a handwritten note underneath that says 'Allergic to Penicillin'."
+                },
+                {
+                    "file_name": "insurance_card.png",
+                    "description": "A clear, well-lit photograph of a health insurance card. The card displays the following information: Member Name: John P. Smith, Member ID: XYZ123456789, Group No: GRP98765, Plan: PPO Plan B."
+                },
+                {
+                    "file_name": "clinic_template.docx",
+                    "description": "A standard Word document template for new patient records. It contains the following headings: 'Patient Demographics', 'Insurance Information', 'Emergency Contact', and 'Medical History'. Each section has placeholder text like '[Insert Name Here]' or '[Insert Details Here]' that needs to be replaced with the extracted patient data."
+                }
+            ]
+        }
+    ]
+}

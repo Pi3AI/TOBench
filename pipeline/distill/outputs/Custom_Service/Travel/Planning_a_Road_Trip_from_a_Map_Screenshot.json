@@ -1,0 +1,106 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Planning a Road Trip from a Map Screenshot",
+        "description": "A user planning a national park road trip took a screenshot of a map with several points of interest circled. They need a practical itinerary that connects these points efficiently, including driving times and nearby accommodation suggestions. The agent acts as a road trip coordinator, interpreting the marked-up map image to build a logical and detailed travel plan.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "google_map",
+            "google-search",
+            "word",
+            "weather"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "simple_road_trip_from_screenshot",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent needs to interpret circled locations on a map screenshot, plan an efficient driving route, find hotel suggestions for the final stop, check the weather, and compile everything into a simple Word document itinerary.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google_map",
+                "google-search",
+                "word",
+                "weather"
+            ],
+            "agent_config": {
+                "role": "Travel Planning Assistant",
+                "domain_rules": "1. The final itinerary must be delivered as a Word document named 'RoadTripPlan.docx'. 2. The driving route must be optimized for the shortest travel time. 3. The itinerary must include a brief weather forecast for the specified travel dates."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a college student planning a short 3-day road trip next week, from June 17th to June 19th, 2024. My road trip will start from my home in San Francisco.",
+                "instruction": "Hi, I need some help planning a road trip. I took a screenshot of a map (`california_trip_map.png`) and circled the three places I want to visit: Yosemite National Park, Sequoia National Park, and Death Valley National Park. Could you please figure out the best driving order starting from San Francisco to visit all three? Then, please create a simple plan for me in a document. The plan should list the stops in order with the driving time between each place. Also, since I'll end my trip at the last park, could you find two hotels or lodges near there for me to look into? Finally, please add a quick weather outlook for my travel dates. Please name the final document `RoadTripPlan.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "california_trip_map.png",
+                    "description": "A screenshot of a map of California. Three locations are clearly circled with a red marker: Yosemite National Park, Sequoia National Park, and Death Valley National Park. The agent must recognize these three named locations from the image to plan the trip. The starting point, San Francisco, is not circled but is mentioned in the user's instruction."
+                }
+            ]
+        },
+        {
+            "task_name": "plan_road_trip_from_map_screenshot",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a map screenshot with three circled national parks. The agent must interpret the image to identify the destinations, plan an efficient driving route starting from San Francisco, find accommodation options and weather forecasts for each stop, and compile a detailed itinerary in a Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google_map",
+                "google-search",
+                "word",
+                "weather"
+            ],
+            "agent_config": {
+                "role": "Road Trip Coordinator",
+                "domain_rules": [
+                    "1. The final itinerary must be in a Word document named 'road_trip_itinerary.docx'.",
+                    "2. The itinerary must be structured by day, with clear headings for each location.",
+                    "3. Each location's section must include: estimated driving time from the previous stop, two hotel suggestions, and a weather summary for the travel dates."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and my friend and I are planning a week-long road trip. Our travel dates are from September 14th to September 21st, 2024. We will be starting our trip from our home in San Francisco, California.",
+                "instruction": "Hi there! I need help planning a road trip. I took a screenshot of a map and circled the national parks we absolutely want to visit. The screenshot is called `western_us_trip.png`. Could you please look at the image and create a logical travel plan for us? We'll be starting from San Francisco on September 14th. For each stop on the trip, I need to know the driving time from the previous place. I also need a couple of suggestions for hotels or motels near each park. Finally, could you check the likely weather for us at each destination during our visit? Please put all of this information into a Word document for me so I can easily share it."
+            },
+            "input_files": [
+                {
+                    "file_name": "western_us_trip.png",
+                    "description": "A screenshot of a map showing the western United States. Three locations are clearly circled with a red digital marker: 'Yosemite National Park', 'Zion National Park', and 'Grand Canyon National Park'. The city of 'San Francisco' is also visible on the map but is not circled, as it is the starting point mentioned by the user."
+                }
+            ]
+        },
+        {
+            "task_name": "road_trip_itinerary_from_map",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a travel blogger, provides a map screenshot with circled destinations. The agent must interpret the image to identify the locations, plan the most efficient multi-stop driving route between a specified start and end point, research accommodations and weather for the trip dates, and compile all information into a structured, multi-day itinerary in a Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google_map",
+                "google-search",
+                "weather",
+                "word"
+            ],
+            "agent_config": {
+                "role": "AI Trip Coordinator",
+                "domain_rules": [
+                    "1. The final itinerary must be structured day-by-day, with a clear heading for each day (e.g., 'Day 1: [Location]').",
+                    "2. Each day's plan must be presented in a table with three columns: 'Time', 'Activity/Drive', and 'Notes'.",
+                    "3. For each overnight stop, accommodation suggestions must include at least one budget-friendly hotel and one campsite option."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a travel blogger planning a photography road trip through several national parks next month, specifically from June 10th to June 17th. I'm trying to organize my route and daily schedule.",
+                "instruction": "I have a screenshot of a map showing the general area I want to visit, which I've attached as `parks_map.png`. I've circled the key places I want to see. My trip will start at Yosemite National Park and must end at Zion National Park. Please analyze the map to identify the other locations and then plan the most efficient driving route that connects all the spots. Based on this route, create a detailed day-by-day itinerary for my trip dates. For each location where I'll be stopping for the night, please research and include two types of accommodation: one budget-friendly hotel and one nearby campsite. Also, please check the general weather forecast for each area during my travel dates. Finally, compile all this information into a Word document named `road_trip_itinerary.docx`. The document needs a main title, and each day's schedule should be in its own table as I described."
+            },
+            "input_files": [
+                {
+                    "file_name": "parks_map.png",
+                    "description": "A screenshot of a digital map showing parts of California, Nevada, and Utah. Several locations are marked with hand-drawn red circles. The circled locations are: Sequoia National Park, Death Valley National Park, and Las Vegas. The text for these locations is standard map font but is partially covered by the circles, requiring the agent to perform robust visual recognition to identify them. The agent must use these identified points to plan an optimal route that starts in Yosemite and ends in Zion."
+                }
+            ]
+        }
+    ]
+}

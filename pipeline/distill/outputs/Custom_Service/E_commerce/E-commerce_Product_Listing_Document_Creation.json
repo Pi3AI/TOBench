@@ -1,0 +1,130 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "E-commerce Product Listing Document Creation",
+        "description": "A small online shop owner has taken several photos of a new product and has a text file with its description and price. They need a professional-looking product information sheet to upload. The agent acts as an e-commerce assistant, selecting the best photo, resizing and watermarking it with the shop's logo, and then compiling the polished image and formatted text into a Word document.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_product_listing_document",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Select the best product photo from multiple options, resize and watermark it, and compile it with product information from a text file into a simple Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Assistant",
+                "domain_rules": "1. Image Standard: The final product image must be resized to 500x500 pixels. 2. Branding: The image must have the shop name 'Crafty Creations' watermarked in the bottom-right corner. 3. Document Structure: The document must start with the product name as a 'Heading 1', followed by the image, and then the description as a normal paragraph."
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of a new small online shop called 'Crafty Creations'. I sell handmade items and I'm not very good with computers.",
+                "instruction": "Hello! I need some help creating a product sheet for a new item. I have a few photos of a ceramic mug I made, located in the `product_images` folder. Please pick the best one for the listing. I also have the product details in `product_info.txt`. My shop's name is 'Crafty Creations'. Could you please prepare a professional-looking Word document for me? The document should include the product details and the best photo, which should have my shop's name on it. Please name the final file `Mug_Listing.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_images/mug_shot_1.jpg",
+                    "description": "A photo of a handmade ceramic mug. The lighting is good and the mug is in sharp focus, sitting on a wooden table. This is the best quality image."
+                },
+                {
+                    "file_name": "product_images/mug_shot_2.jpg",
+                    "description": "A photo of the same ceramic mug, but the image is slightly out of focus and blurry."
+                },
+                {
+                    "file_name": "product_images/mug_shot_3.jpg",
+                    "description": "A photo of the same ceramic mug, but it is poorly lit and too dark to see the product details clearly."
+                },
+                {
+                    "file_name": "product_info.txt",
+                    "description": "A plain text file containing the product's information. The first line is the product name, and the subsequent lines are the product description. The content is:\nProduct Name: Rustic Blue Ceramic Mug\nDescription: A beautifully handcrafted ceramic mug, perfect for your morning coffee. Each mug is unique, with a deep blue glaze and a comfortable, sturdy handle. Microwave and dishwasher safe.\nPrice: $25.00"
+                }
+            ]
+        },
+        {
+            "task_name": "create_product_listing_sheet",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as an e-commerce assistant. It must select the best product photo from several options based on user criteria, resize and watermark the chosen image, and then compile it with a product description into a professionally formatted Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Operations Assistant",
+                "domain_rules": [
+                    "1. All final product images must be resized to exactly 800x800 pixels.",
+                    "2. Add the shop's brand name 'ChicCrafts' as a watermark to the bottom-right of the image.",
+                    "3. The document must start with the product name as a 'Heading 1', followed by the watermarked image, and then the product description as normal text."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of a small online boutique called 'ChicCrafts', specializing in handmade leather goods.",
+                "instruction": "Hi, I need help creating a product sheet for my new handmade leather wallet. I've uploaded a few pictures (`wallet_front.jpg`, `wallet_side.jpg`, `wallet_blurry.jpg`) and a text file `product_info.txt` with all the details. Could you please look at the photos and pick the one that shows the front of the wallet most clearly? The one taken from the side isn't great for the main listing, and another one came out a bit blurry. Once you've picked the best one, please make it a standard square size suitable for a product gallery and add my shop's name as a small watermark in the corner. Then, create a new Word document. Put the product name from the text file at the top as a title, insert the prepared image below it, and then add the rest of the description. Please save the final document as `Leather_Wallet_Listing.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_info.txt",
+                    "description": "A plain text file. The first line contains the product name: 'Artisan Leather Bifold Wallet'. The following lines contain the product description and price: 'Crafted from full-grain Italian leather, this wallet features six card slots, a full-length bill compartment, and a timeless design. Price: $75.00'."
+                },
+                {
+                    "file_name": "wallet_front.jpg",
+                    "description": "A clear, well-lit photo of a leather wallet, shot from the front. The wallet is centered and in sharp focus. This is the ideal image for the product listing, as per the user's instructions."
+                },
+                {
+                    "file_name": "wallet_side.jpg",
+                    "description": "A photo of the same leather wallet, but shot from a side angle, showing its thickness. This is a good supplementary shot but not the best main product image because it doesn't show the main features, as mentioned by the user."
+                },
+                {
+                    "file_name": "wallet_blurry.jpg",
+                    "description": "A photo of the wallet from the front, but it is slightly out of focus and blurry. The details of the leather grain and stitching are not clear. This is an objectively poor-quality image and should be rejected based on the user's comment."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_product_promo_sheet_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must parse an unstructured text file for details on multiple products, filter out a low-quality image from a set, process the good images according to specifications, and then compile a structured Word document with specific formatting rules, including tables for product specifications.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Marketing Assistant",
+                "domain_rules": "1. Document Structure: The final document must be named `flash_sale_promo.docx`. The content should be: a main title 'New Ceramic Mugs Collection', a brief introduction, followed by one section per product. Each product section must contain: Product Image, Product Name (as Heading 2), a descriptive paragraph, and a 2-column Specifications Table.\n2. Image Processing: All product images must be resized to exactly 400x400 pixels and watermarked with the text 'Clay & Kiln' in the bottom-right corner. You must identify and discard any images that are obviously blurry or low-quality from the final document.\n3. Text & Table Styling: In each product's description, the price must be bold and colored red. The header row of each specifications table must have a light gray background (color code: #F0F0F0)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small pottery shop called 'Clay & Kiln'. I'm getting ready for a flash sale and I'm not great with computers, so I need some help.",
+                "instruction": "Hi there, I need your help creating a promo sheet for my new collection of handmade ceramic mugs. I've taken a few pictures of the mugs and jotted down all the details in a notes file. I've put everything in a folder for you. Can you please look at the images I took, pick only the good ones, and make them all look consistent and professional? Then, could you please use the information from my notes to create a single, well-organized Word document? The document should introduce the new collection and then showcase each mug with its picture and details. I need the final file to be named `flash_sale_promo.docx`. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "mug_A.jpg",
+                    "description": "A clear, well-lit studio photo of a ceramic mug with a blue and white swirl glaze, sitting on a neutral background. This is a high-quality image."
+                },
+                {
+                    "file_name": "mug_B.jpg",
+                    "description": "A clear, well-lit studio photo of a ceramic mug with a speckled white glaze. This is also a high-quality image."
+                },
+                {
+                    "file_name": "mug_C_blurry.jpg",
+                    "description": "A blurry, out-of-focus photo of a ceramic mug with a green glaze. This image is of poor quality and should be identified and excluded by the agent."
+                },
+                {
+                    "file_name": "notes.txt",
+                    "description": "An unstructured text file containing descriptions, prices, and specifications for three different mugs. The agent must parse this file to extract information and associate it with the correct product images. The formatting is inconsistent, using different list styles.\n\nFile Content:\nNew Mugs!!\n\nOkay, here are the details for the new batch.\n\nFirst one is the \"Oceanic Swirl Mug\". It's really beautiful. Price: $35.\nSpecs:\nMaterial: Stoneware Clay\nCapacity: 12 oz\nDimensions: 4\" height, 3.5\" diameter\n\nNext up is the \"Winter Speckle Mug\". This one is a personal favorite. Price will be $32.\n- Material: Porcelain\n- Capacity: 10 oz\n- Dimensions: 3.8\" height, 3.2\" diameter\n\nI also took a picture of the \"Forest Grove Mug\" but I'm not sure if the photo is good. It's priced at $35.\n* Material -> Earthenware\n* Capacity -> 14 oz\n* Dimensions -> 4.2\" height, 3.6\" diameter"
+                }
+            ]
+        }
+    ]
+}

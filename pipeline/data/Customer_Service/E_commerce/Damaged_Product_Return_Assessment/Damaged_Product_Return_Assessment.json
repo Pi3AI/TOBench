@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Damaged Product Return Assessment",
+        "description": "A customer has requested a refund for a shattered ceramic vase and submitted a photo of the damage as proof. The agent acts as a Returns Specialist who visually validates the damage against the return policy, logs the case in a spreadsheet, and drafts a formal refund approval letter.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_damaged_return",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a product return by archiving a thumbnail of the damage proof, logging the case in Excel, and generating a refund approval letter.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Returns Specialist",
+                "domain_rules": "1. Evidence Archiving: A thumbnail (max size 200px) of the proof photo must be created and named 'evidence_<OrderID>.jpg'. 2. System Logging: New entries in the Excel log must have the Status column set to 'Approved'. 3. Documentation: The Word approval letter must explicitly state the refund amount."
+            },
+            "user_request": {
+                "user_intro": "Alice Chen, a customer who received a damaged shipment.",
+                "instruction": "I recently received my order #ORD-2024-889 containing a 'Ceramic Art Vase', but it arrived shattered. The item cost is $85.00. I have attached the proof photo `shattered_vase.jpg`. Please process this return for me: create a small thumbnail of the photo for your records, log the case into the `daily_returns.xlsx` file, and draft a formal refund approval letter (`approval_letter.docx`) confirming the refund amount."
+            },
+            "input_files": [
+                {
+                    "file_name": "shattered_vase.jpg",
+                    "description": "A high-resolution photo showing a blue ceramic vase broken into multiple pieces on a wooden floor."
+                },
+                {
+                    "file_name": "daily_returns.xlsx",
+                    "description": "An Excel spreadsheet for tracking returns. It contains headers in the first row: 'Order ID', 'Customer Name', 'Item Name', 'Amount', 'Status'. There are currently existing entries in rows 2 and 3."
+                }
+            ]
+        },
+        {
+            "task_name": "assess_damaged_return_log",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Assess a damaged product return request by visually verifying the image, logging the case into an Excel tracker, and drafting a formal Word approval letter that includes a resized evidence photo.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Returns Assessment Specialist",
+                "domain_rules": "1. Tracker Format: The Excel log (`returns_tracker.xlsx`) must have headers [Order ID, Customer Name, Item, Condition, Decision]. Decision is 'Approved' if damage is visible.\n2. Evidence Optimization: To save storage space, any evidence photo inserted into documents must first be resized to a width of 400 pixels (maintaining aspect ratio) using image tools.\n3. Documentation: The approval letter must be named `Approval_<Order_ID>.docx`, contain the phrase \"Refund Authorization Confirmed\", and include the resized evidence image at the bottom."
+            },
+            "user_request": {
+                "user_intro": "I am David Chen, a customer who recently purchased a 'Ming Dynasty Style Vase' (Order #ORD-9921).",
+                "instruction": "I'm extremely disappointed because my vase arrived completely shattered. I have attached a photo of the damage (`shattered_vase.jpg`) as proof. Please process my return immediately. I need you to log this case into your daily returns tracker and draft a formal approval letter that I can keep for my records. Make sure the letter includes the photo so there's no dispute later."
+            },
+            "input_files": [
+                {
+                    "file_name": "shattered_vase.jpg",
+                    "description": "A high-resolution photo showing a blue ceramic vase broken into multiple sharp pieces on a wooden floor. The damage is obvious and irreparable."
+                }
+            ]
+        },
+        {
+            "task_name": "process_return_assessment_multi_app",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Visually verify a product return photo, process the image, update an Excel log based on a value-threshold policy, and generate a formatted Word report containing the processed evidence and decision details.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Returns Specialist",
+                "domain_rules": "1. Evidence Standard: All damage photos must be resized to exactly 400px width (maintaining aspect ratio) before insertion into reports. 2. Policy Logic: If the Item's PurchaseValue is >= $100, the ReturnStatus must be updated to 'Escalated Review'; otherwise, set to 'Standard Refund'. 3. Report Format: The Word document must strictly follow this structure: Heading 1 'Return Assessment: [OrderID]', followed by the resized evidence image, and finally a summary table (Columns: Item, Value, Status) with the header row highlighted in blue."
+            },
+            "user_request": {
+                "user_intro": "I am the Warehouse Operations Manager handling a backlog of high-value damage claims.",
+                "instruction": "I need you to process the return claim for Order #99281. The customer has submitted the photo `vase_damage.jpg` as proof. First, visually confirm that the barcode sticker is visible on the broken shards; if it is, proceed to process the case. You need to resize the photo according to our evidence standards. Then, look up the order in `returns_log.xlsx` to check its purchase value and update the status cell in the file based on our Policy Logic. Finally, generate a formal Word report named `Assessment_99281.docx` that documents the item, its value, the new status, and includes the processed evidence photo as required by the reporting format."
+            },
+            "input_files": [
+                {
+                    "file_name": "vase_damage.jpg",
+                    "description": "A clear photo of a shattered blue ceramic vase on a floor. Crucially, a white barcode sticker with the text '99281' is clearly intact and visible on one of the large shards, serving as proof of identity."
+                },
+                {
+                    "file_name": "returns_log.xlsx",
+                    "description": "An Excel spreadsheet tracking returns. Columns are: 'OrderID' (A), 'ItemName' (B), 'PurchaseValue' (C), 'ReturnStatus' (D). It contains a row for OrderID '99281', showing 'Ceramic Vase' with a value of '150' and status currently set to 'Pending'."
+                }
+            ]
+        }
+    ]
+}

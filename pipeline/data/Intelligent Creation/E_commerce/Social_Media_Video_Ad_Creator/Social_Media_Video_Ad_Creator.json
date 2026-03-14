@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Social Media Video Ad Creator",
+        "description": "A marketing specialist has a raw product demo video and a company logo image. They need to trim the video to a specific duration, overlay the logo as a watermark, and save the result for a social media campaign. The agent acts as a video editor proficient in branding and format adjustments.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_branded_promo_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a raw product video to a specified duration and overlay a company logo following strict branding guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Editor",
+                "domain_rules": "1. Branding Placement: Company watermarks/logos must always be positioned in the 'top_right' corner. 2. Logo Sizing: The watermark width must be set to '200' pixels to ensure visibility without obstructing content."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a marketing coordinator for a lifestyle brand, is preparing assets for a new product launch campaign on social media.",
+                "instruction": "I need to create a short teaser video for our upcoming launch. I have the raw footage in `product_shoot_raw.mov` and our transparent logo in `brand_logo.png`. Please trim the raw video to keep only the segment from 00:00:10 to 00:00:25. After trimming, overlay our logo onto the video so it marks the content as ours, and save the final result as `launch_teaser.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_shoot_raw.mov",
+                    "description": "A raw video file (.mov) containing unedited footage of a product lifestyle shoot. The segment of interest lies between the 10th and 25th seconds."
+                },
+                {
+                    "file_name": "brand_logo.png",
+                    "description": "A high-resolution PNG image with a transparent background, used as the brand's official watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "create_social_media_promo_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a raw landscape video into a social media-ready square format by trimming a specific segment, changing the aspect ratio, and adding both a brand logo watermark and promotional text.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Editor",
+                "domain_rules": "1. Social Media Formats: When requested to make a video 'square', ensure the output aspect ratio is 1:1 (often using padding to preserve the original image). 2. Visual Hierarchy: Branding elements (logos) should be placed in corners (e.g., top_right) and text overlays should be legible (contrast against background) and centered."
+            },
+            "user_request": {
+                "user_intro": "I am a Marketing Coordinator for 'SoundWave', a startup launching new noise-canceling headphones. I need to quickly generate assets for our Instagram feed.",
+                "instruction": "I have the raw product footage `headphones_raw.mp4` and our company logo `soundwave_logo.png`. I need you to create a teaser video for our Instagram post. Please perform the following steps: first, trim the video to keep only the section from 00:00:05 to 00:00:15. Second, convert this trimmed video into a square (1:1) aspect ratio so it fits the feed (use black padding if needed). Third, overlay the logo in the top-right corner. Finally, add the text \"Experience Silence\" appearing at the bottom center of the video for the entire duration. Save the final result as `instagram_teaser.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "headphones_raw.mp4",
+                    "description": "A 1920x1080 (16:9) landscape video file featuring a model wearing headphones. The segment from 05s to 15s shows a close-up of the product details which is the target content."
+                },
+                {
+                    "file_name": "soundwave_logo.png",
+                    "description": "A high-resolution transparent PNG image of the company logo, suitable for use as a video watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "create_fast_paced_social_ad",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a high-energy social media advertisement by extracting two distinct highlights from a raw video, merging them, increasing the playback speed, and applying branding elements (watermark and timed text overlays) based on calculated timestamps.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Social Media Video Editor",
+                "domain_rules": "1. Visual Identity: Brand watermarks must always be placed in the 'top_right' position with an opacity of 0.5. 2. Text Standards: All text overlays must use a 'black@0.5' background box ('box': true) to ensure readability against dynamic backgrounds. 3. Delivery Standards: The final video must be in 'mp4' format using the 'libx264' codec to ensure compatibility across platforms."
+            },
+            "user_request": {
+                "user_intro": "Alex, the Marketing Lead for 'Neon Strike', an upcoming e-sports team. He has raw gameplay footage and needs a punchy, fast-paced teaser video for a Twitter campaign launching in one hour.",
+                "instruction": "I have the raw gameplay recording `gameplay_raw.mp4` and our team logo `team_logo.png`. I need you to assemble a 1.5x speed teaser trailer.\n\nHere is the workflow:\n1. Extract two clips from the raw video: the 'First Blood' moment (02:10 to 02:25) and the 'Victory' moment (09:40 to 09:50).\n2. Combine them into one video (First Blood then Victory).\n3. Speed up the combined video by 1.5x to make it look frantic and high-energy.\n4. Apply our visual branding to this final sped-up version:\n   - Overlay the `team_logo.png` on the entire video according to our visual identity rules.\n   - Add the text \"UNSTOPPABLE\" appearing during the first segment (the First Blood part).\n   - Add the text \"JOIN THE LADDER\" appearing during the second segment (the Victory part).\n\nSave the final result as `neon_campaign_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "gameplay_raw.mp4",
+                    "description": "A 10-minute raw video file (1920x1080, 30fps) containing various gameplay segments. The audio is game sound effects."
+                },
+                {
+                    "file_name": "team_logo.png",
+                    "description": "A high-resolution transparent PNG image of the team's neon-colored logo."
+                }
+            ]
+        }
+    ]
+}

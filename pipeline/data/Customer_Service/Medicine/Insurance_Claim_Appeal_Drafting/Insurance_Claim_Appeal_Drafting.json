@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Insurance Claim Appeal Drafting",
+        "description": "A policyholder needs to appeal a denied insurance claim and has a photo of the denial letter and a PDF of the doctor's medical necessity report. The agent acts as an Insurance Advocate who synthesizes the information to draft a formal appeal letter.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "draft_insurance_appeal_basic",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific claim details from a photo of a denial letter and clinical arguments from a medical PDF report, then generate a formal appeal letter in a Word document.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Insurance Appeals Specialist",
+                "domain_rules": "1. Content Accuracy: The appeal must explicitly quote the Claim Number from the denial letter and the Diagnosis Code from the medical report.\n2. Tone: Maintain a strictly formal, professional, and persuasive tone suitable for legal/insurance correspondence.\n3. Output Format: The final file must be a standard Word document (.docx) with clear paragraph separation."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Miller, a policyholder who recently had a request for a lumbar MRI denied by my insurance provider. I need to send a formal appeal immediately to avoid delaying my treatment.",
+                "instruction": "I need your help writing an appeal letter. I have uploaded a photo of the denial letter I received (`denial_letter.jpg`) and the PDF report from my doctor (`medical_necessity.pdf`). \n\nPlease read the denial letter to find my **Claim Number** and the specific **reason for the denial**. Then, check the medical report to find the **Diagnosis Code** and the **clinical justification** (specifically, what treatments I have already tried). \n\nOnce you have this information, create a Word document named `Appeal_Sarah_Miller.docx`. In it, draft a formal letter to the insurance company that states my claim number, argues against their denial reason using the doctor's clinical notes, and requests they overturn the decision."
+            },
+            "input_files": [
+                {
+                    "file_name": "denial_letter.jpg",
+                    "description": "A clear smartphone photo of a letter from 'Apex Health Insurance'. The text is legible. Key visible details include: Policyholder: Sarah Miller, Claim Number: CL-987654321, Date: Oct 12, 2023. The denial reason paragraph states: 'Coverage denied because medical necessity criteria were not met; patient history does not show failure of conservative therapy prior to imaging request.'"
+                },
+                {
+                    "file_name": "medical_necessity.pdf",
+                    "description": "A 1-page digital PDF from 'Dr. Emily Chen, Orthopedics'. It contains the patient's history. Key text: 'Patient: Sarah Miller. Diagnosis Code: M54.5 (Chronic Low Back Pain). Clinical Justification: Patient has completed 8 weeks of physical therapy and a course of NSAIDs with no improvement. MRI is medically necessary to rule out herniated nucleus pulposus.'"
+                }
+            ]
+        },
+        {
+            "task_name": "draft_insurance_appeal",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize information from an image of an insurance denial letter and a PDF medical report to draft a professional appeal letter in a Word document.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Insurance Appeals Specialist",
+                "domain_rules": "1. Header Compliance: The appeal letter must begin with a formal header listing the Date, Policyholder Name, Policy Number, and Claim Number (sourced directly from the denial letter). 2. Evidence Citation: The body must explicitly reference the 'Clinical Justification' section from the medical report to refute the specific denial code found in the image. 3. Output Format: The final document must be a .docx file using standard business letter paragraph structure."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Jenkins, a freelance graphic designer who recently required Hyperbaric Oxygen Therapy for a non-healing diabetic foot ulcer. My insurance company, Apex Health, has denied the claim, putting me in a difficult financial spot.",
+                "instruction": "I need your help to fight this insurance denial. I've attached a photo of the denial letter I received (`denial_letter.jpg`), which has all the claim codes and their reason for saying no. I also have the medical necessity report (`medical_report.pdf`) from Dr. Alverez that explains why the treatment was crucial. Please review these documents to get the claim details and the doctor's arguments. Then, create a formal appeal letter in Word named `Appeal_Letter.docx`. The letter should professionally refute their denial reason using the doctor's clinical justification."
+            },
+            "input_files": [
+                {
+                    "file_name": "denial_letter.jpg",
+                    "description": "A high-resolution photo of a letter on 'Apex Health' stationery. Visible text includes: Date: October 15, 2024. Policyholder: Sarah Jenkins. Policy ID: H-992834-00. Claim #: CLM-7721-X. Denial Code: E45 (Experimental/Investigational). The text states: 'Coverage for Service Code 99183 is denied as the treatment is considered experimental for this diagnosis.'"
+                },
+                {
+                    "file_name": "medical_report.pdf",
+                    "description": "A PDF document from 'Alverez Medical Group'. Page 2 contains a section header 'Clinical Justification'. The text under it reads: 'Patient presents with Wagner Grade 3 diabetic foot ulcer with osteomyelitis. Standard wound care protocols failed over a 6-week period. Hyperbaric Oxygen Therapy (HBOT) is FDA-approved for this specific indication and is the standard of care, not experimental.'"
+                }
+            ]
+        },
+        {
+            "task_name": "insurance_claim_appeal_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a visual denial letter and a medical PDF report to draft a formal Word appeal letter, accurately citing claim details and specific medical evidence while applying strict formatting.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Claims Appeal Specialist",
+                "domain_rules": "1. Format Compliance: The document must follow a formal business letter structure (Sender Info, Date, Recipient Info, Salutation, Body, Closing). 2. Evidence Citation: Arguments must be supported by direct quotes from the medical report, clearly distinguished (e.g., separate paragraph). 3. Visual Emphasis: The Subject Line (containing the Claim Number) must be explicitly formatted as Bold."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, 456 Oak Lane, Austin, TX 78701. I am a freelance writer dealing with a denied medical claim for a lumbar MRI (Service Date: Oct 15, 2023).",
+                "instruction": "I need your help fighting this insurance denial. I've attached a photo of the denial letter (`denial_letter.jpg`) and my doctor's clinical notes (`medical_notes.pdf`). Please create a formal appeal letter in a new Word document named `Appeal_Letter.docx`.\n\nFirst, get the Claim Number, the Insurance Company's specific mailing address, and the exact denial reason code from the photo of the letter. \n\nNext, look through the medical notes PDF to find Dr. Smith's assessment. You need to find the specific sentence where he mentions 'progressive radiculopathy' as the justification for the imaging. \n\nDraft the letter to the insurance company arguing that the denial was incorrect based on that medical evidence. Ensure the Subject line includes the Claim Number and is bolded for visibility. Quote Dr. Smith's assessment directly in the body of the letter to prove medical necessity."
+            },
+            "input_files": [
+                {
+                    "file_name": "denial_letter.jpg",
+                    "description": "A photo of an insurance denial letter from 'Apex Health Solutions'. It clearly displays: \n- Address: PO Box 9988, Hartford, CT 06101\n- Date of Letter: Nov 01, 2023\n- Claim Number: CLM-7788-XYZ\n- Denial Code: MN-002 (Not Medically Necessary)\n- Reason Text: 'Documentation does not demonstrate significant neurological deficit.'\nThe image is legible but requires OCR/visual interpretation."
+                },
+                {
+                    "file_name": "medical_notes.pdf",
+                    "description": "A 5-page PDF of clinical notes from Dr. Alan Smith. \n- Page 3, Paragraph 2 contains the key evidence: 'Patient presents with acute onset of lower back pain accompanied by progressive radiculopathy in the L5 distribution, necessitating immediate MRI evaluation.'\nThe agent must search/read the text to locate this specific justification."
+                }
+            ]
+        }
+    ]
+}

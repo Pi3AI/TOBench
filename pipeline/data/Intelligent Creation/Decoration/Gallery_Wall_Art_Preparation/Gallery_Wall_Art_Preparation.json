@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Gallery Wall Art Preparation",
+        "description": "A tenant has a high-resolution photo of a family portrait and wants to crop it into specific aspect ratios (e.g., 5x7, 8x10) to fit a gallery wall arrangement, saving the resized versions for printing. The agent acts as a digital photo editor who prepares images for physical decoration.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_gallery_wall_prints",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw family portrait into two specific print sizes (5x7 and 8x10 inches) by calculating crop dimensions based on a standard 300 DPI, performing center crops, resizing, and applying a black-and-white effect to one version.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Photo Lab Technician",
+                "domain_rules": "1. Print Resolution: Calculate target pixel dimensions using 300 DPI (Pixels Per Inch). e.g., 5 inches = 1500 pixels. 2. Cropping Logic: When changing aspect ratios, always crop from the exact center of the image to preserve the main subject. 3. File Naming: Append the size and style to filenames (e.g., '_5x7.jpg', '_8x10_bw.jpg')."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner setting up a gallery wall in my living room and need to prepare my digital photos for physical printing.",
+                "instruction": "I have a high-resolution photo named `family_portrait.jpg`. I need to order two prints for my frames:\n1. A 5x7 inch print.\n2. An 8x10 inch print, which I want in black and white.\n\nPlease process the image for me. Use the standard 300 DPI to calculate the required pixels. For both versions, crop the image from the center to fit the aspect ratio, then resize it to the exact print dimensions."
+            },
+            "input_files": [
+                {
+                    "file_name": "family_portrait.jpg",
+                    "description": "A high-resolution color JPEG (3000x4500 pixels) of a family standing in a garden. The subjects are positioned in the horizontal center of the frame."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_gallery_wall_prints",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Calculate pixel dimensions from physical print sizes (inches) and DPI, perform center crops to match target aspect ratios, and resize images for a gallery wall project.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Imaging Specialist",
+                "domain_rules": "1. Print Resolution Standard: All 'print-ready' requests imply 300 DPI (dots per inch). You must calculate target pixel dimensions based on the physical size (e.g., 5 inches = 1500 pixels). 2. Cropping Strategy: When changing aspect ratios (e.g., from Portrait to Landscape), always perform a center crop to preserve the subject composition. 3. File Integrity: Never stretch an image; always crop to the correct aspect ratio first, then resize to the target dimensions."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a homeowner finalizing a DIY gallery wall project for her hallway.",
+                "instruction": "I have a high-resolution photo, `family_portrait.jpg`, that I need to print for two specific frames I bought. \n\n1. The first frame is a standard 5x7 inch Portrait (vertical).\n2. The second frame is an 8x10 inch Landscape (horizontal).\n\nPlease prepare two separate print-ready files for me. They need to be cropped to fill these frames exactly without distortion and saved at high quality (standard print resolution). Name them `5x7_print.jpg` and `8x10_print.jpg`. \n\nFinally, generate a small thumbnail named `preview_thumb.jpg` (max 200px on the longest side) so I can email a preview to my husband."
+            },
+            "input_files": [
+                {
+                    "file_name": "family_portrait.jpg",
+                    "description": "A high-resolution (3600x5400 pixels) vertical photo of a family standing in a park. The subjects are centered. The file is large and suitable for high-quality printing."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_gallery_triptych",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a layout sketch to calculate precise crop coordinates relative to a raw image's dimensions, apply specific image processing (cropping, saturation, watermarking), and organize the output files into a specific directory.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Imaging Specialist",
+                "domain_rules": "1. Dimension Verification: Always use `get_image_info` to retrieve exact source image dimensions before calculating crop coordinates. 2. Monochrome Standard: Perform Black & White conversions using `adjust_saturation` with a factor of 0. 3. Project Isolation: All processed output files must be saved into the project-specific subdirectory defined in the user's plan."
+            },
+            "user_request": {
+                "user_intro": "I am an interior decorator preparing a 'triptych' (3-panel) gallery wall arrangement for a client's living room using a single high-resolution landscape photograph.",
+                "instruction": "I have uploaded the source photo `mountain_raw.jpg` and a handwritten planning sketch `layout_plan.png`. Please process the photo exactly as described in the sketch notes. You will need to interpret the layout requirements (geometry, effects, and file naming) from the sketch and generate the three final ready-to-print image files in the specified folder."
+            },
+            "input_files": [
+                {
+                    "file_name": "mountain_raw.jpg",
+                    "description": "A high-resolution landscape image (4800x3600 pixels). This is the source for all crops."
+                },
+                {
+                    "file_name": "layout_plan.png",
+                    "description": "A diagram/sketch containing the following handwritten instructions:\n1. Create a folder named `living_room_triptych` for the outputs.\n2. **Center Panel**: Crop a vertical 4:5 aspect ratio image using the *full height* of the source photo, centered horizontally. Add a watermark text 'Nature2024' (opacity 0.5) to the bottom-right. Save as `01_center.jpg`.\n3. **Side Panels**: Create two square crops (1200x1200 px). One anchored to the absolute Top-Left corner, and one anchored to the absolute Bottom-Right corner. Convert both side panels to Black & White. Save as `02_left_bw.jpg` and `03_right_bw.jpg`."
+                }
+            ]
+        }
+    ]
+}

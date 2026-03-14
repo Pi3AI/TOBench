@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Mobile Game Tutorial Video Production",
+        "description": "A small game studio has a 1-minute screen recording of their new puzzle game's first level. They need to turn this raw footage into a guided tutorial video for the app store. The agent acts as a video editor, capable of trimming the footage, adding explanatory text overlays, and generating a clear voiceover from a script.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_game_tutorial_with_subtitles",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will process a raw gameplay video to create a tutorial. This involves trimming the video, writing a simple script, generating both a voiceover audio file and an SRT subtitle file from the script, and then burning the subtitles into the trimmed video.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Video Editor",
+                "domain_rules": "1. The final video output must be named `tutorial_video.mp4`.\n2. The generated voiceover audio must be named `tutorial_audio.mp3`.\n3. All generated temporary files, like subtitle files, should be placed in a new directory named `temp`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a developer at a small indie game studio called 'Pixel Puzzles'. We've just finished our first game and need some marketing materials.",
+                "instruction": "Hi, I'm working on a tutorial for our new game. I have a screen recording called `gem_match.mp4`. The recording is a bit long, so first, please trim the video to only show the gameplay between the 5-second and 25-second marks. Next, I need you to create simple instructions explaining the two main steps shown in that trimmed segment: first, how to swap two gems to make a match, and second, how a special 'bomb' gem clears a whole row. From those instructions, please generate a voiceover audio file. Also, please add the same instructions as text overlays on the video so people can read along. I need the final trimmed video with the text on it, and the separate voiceover file. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "gem_match.mp4",
+                    "description": "A 30-second silent screen recording of a simple mobile puzzle game. The first 5 seconds show the game's title screen. From the 5s to 15s mark, a cursor demonstrates swapping two adjacent gems, which causes a three-in-a-row match to disappear. From the 15s to 25s mark, the cursor taps on a special 'bomb' gem, which then explodes and clears an entire horizontal row of gems. The final 5 seconds of the video are idle."
+                }
+            ]
+        },
+        {
+            "task_name": "create_game_tutorial_with_voiceover",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Edit a raw gameplay video by trimming it, adding timed text overlays based on a script, and generating a separate voiceover audio file from the same script.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Production Assistant",
+                "domain_rules": [
+                    "1. All generated voiceover files must be in MP3 format.",
+                    "2. Text overlays must use a white font inside a semi-transparent black box with a 2px border for readability.",
+                    "3. The final video must be named `tutorial_video.mp4` and the audio `tutorial_voiceover.mp3`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the lead developer at a small indie game studio called 'Pixel Puzzles'. We've just finished our first mobile game, 'Gem Swap Saga', and we need a short tutorial video for our app store page.",
+                "instruction": "Hello, I need your help creating a tutorial video. I have a raw screen recording named `raw_gameplay.mp4`, which is about a minute long. The actual content we need is from the 5-second mark to the 45-second mark, so please use only that segment for the final video. I have also prepared a file named `script.txt` which contains the text and timing for the tutorial steps. Please add the text from the script as overlays on the video at the times specified in that file. Additionally, please use the text from the script to generate a voiceover audio file with a clear, female, American English voice. I understand the audio and video will be separate files, which is fine. Please deliver the final edited video and the voiceover audio file."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_gameplay.mp4",
+                    "description": "A 60-second screen recording of the mobile game 'Gem Swap Saga'. The first 5 seconds show a title screen. The main gameplay, involving swapping gems and using power-ups, occurs between 5s and 45s. The last 15 seconds show the 'Level Complete' screen. The agent must trim the video to the 5s-45s segment."
+                },
+                {
+                    "file_name": "script.txt",
+                    "description": "A plain text file containing the script for the tutorial overlays and voiceover. Each line is formatted as `[start_time-end_time] Text content`. The timestamps (e.g., `[00:00-00:05]`) are relative to the start of the trimmed 40-second video, not the original 60-second video. The agent must parse these lines to extract the timing and text for both the text overlays and the speech generation. Example lines: `[00:00-00:08] Welcome to Gem Swap Saga! Swap gems to match three or more.`, `[00:10-00:18] Tap special gems like the bomb for a big explosion!`"
+                }
+            ]
+        },
+        {
+            "task_name": "complex_game_tutorial_assembly",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Edit a raw gameplay video based on complex, event-cued instructions, involving trimming, speed changes, a logo overlay, and creating timed text overlays from a scripted file. Also, generate a separate, stylized voiceover audio file from the same script.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Video Editor",
+                "domain_rules": [
+                    "1. All final video output files must be named `final_tutorial.mp4` and audio files `final_voiceover.mp3`.",
+                    "2. Text overlays must use a semi-transparent black background box (`box: True`, `box_color: 'black@0.5'`) for readability.",
+                    "3. The company logo overlay must have 80% opacity (`opacity: 0.8`)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a game designer at a small indie studio called 'PixelPuzzles'. We've just finished recording some footage for our new game and need help turning it into a polished tutorial for our app store page.",
+                "instruction": "Hi there, I've got a screen recording of our new game, `raw_gameplay.mp4`. I need you to edit this into a short tutorial. First, please trim the video to start exactly when the player character collects the green key. Next, there's a slow section where the player moves a box. I want you to speed up only that part, from when the player first touches the box until the box is on the red button, by 1.5x. Also, please add our studio's logo, which is in `studio_logo.png`, to the bottom-right corner of the video for its entire length. Finally, I've written a script in `voiceover_script.txt`. I will record the audio myself later, but for now, please use the text from the script to create timed text overlays on the video, following the timing notes in the file. And could you also generate a reference voiceover audio file from the full script text? For the voice, please use a male US-English voice, for example 'en-US-ChristopherNeural', and make it sound a bit energetic by increasing the speed by 10%. Please save the final edited video and the voiceover audio file in the current folder."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_gameplay.mp4",
+                    "description": "A 60-second screen recording of a 2D puzzle game. Key visual events are: at 5 seconds, the player character collects a green key. From 20 to 35 seconds, the player character pushes a brown box onto a large red button. The video has some light background music and sound effects that should be preserved in the final edit."
+                },
+                {
+                    "file_name": "studio_logo.png",
+                    "description": "A 200x50 pixel logo for the 'PixelPuzzles' studio. It has a transparent background."
+                },
+                {
+                    "file_name": "voiceover_script.txt",
+                    "description": "A text file containing the script for the voiceover and text overlays. Each line is prefixed with a timestamp range (e.g., `[start_time-end_time]`) indicating when the text should be displayed. The agent must parse these timestamps and the corresponding text to use in the video editing process and concatenate the text for the TTS generation. The content is: `[00:00-00:04] Welcome! Let's solve the first puzzle.\n[00:08-00:12] The goal is to reach the exit on the right.\n[00:15-00:19] First, grab the key to unlock the door.\n[00:25-00:30] Now, push the box onto the red button to open the final gate.\n[00:38-00:42] Great job! You've completed the level.`"
+                }
+            ]
+        }
+    ]
+}

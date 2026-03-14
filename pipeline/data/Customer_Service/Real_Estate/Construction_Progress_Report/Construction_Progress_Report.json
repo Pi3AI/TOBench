@@ -1,0 +1,109 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Construction Progress Report",
+        "description": "A project manager for a new development needs to send a weekly update to investors. They have photos of the construction site that need to be text-watermarked with the current date and then inserted into a Word document report.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_dated_construction_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Retrieve the current date, watermark a construction site photo with it, and insert the watermarked image into a new Word document titled 'Weekly Construction Update'.",
+            "required_mcp": [
+                "time",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Construction Project Assistant",
+                "domain_rules": "1. Watermark Content: Must use the current date in 'YYYY-MM-DD' format.\n2. Document Structure: The Word file must start with the title 'Weekly Construction Update' (Heading 1), followed immediately by the watermarked image."
+            },
+            "user_request": {
+                "user_intro": "I am a Site Manager who needs to send a quick visual proof of progress to the head office today.",
+                "instruction": "I've uploaded the latest site photo as `site_progress.jpg`. Please watermark it with today's date (bottom-right corner) so they know it's current. Then, create a Word document named `Weekly_Report.docx`, put the title 'Weekly Construction Update' at the top, and insert the stamped photo right below it."
+            },
+            "input_files": [
+                {
+                    "file_name": "site_progress.jpg",
+                    "description": "A clear photograph showing a partially completed building framework with a crane in the background. The bottom-right area consists of dark concrete flooring, providing good contrast for a white text watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "create_watermarked_site_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Retrieve the current date, apply a formatted text watermark to provided construction site images, and compile them into a formatted Word report.",
+            "required_mcp": [
+                "time",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Project Compliance Coordinator",
+                "domain_rules": "1. Watermark Standard: All site photos must be watermarked at the 'bottom-right' with the text format 'YYYY-MM-DD | SITE INSPECTION' (using the current date). 2. Report Formatting: The Word document must begin with a 'Heading 1' title: 'Weekly Progress Update'. 3. Image Layout: When inserting images into the document, the width must be set to 400 units."
+            },
+            "user_request": {
+                "user_intro": "John, the Site Supervisor for the Skyline structural project, tasked with documenting daily progress for remote investors.",
+                "instruction": "I've uploaded the photos from today's walkthrough (`site_north.jpg` and `site_south.jpg`). Please generate the report file named `Weekly_Report.docx`. I need these photos watermarked with today's date and the inspection tag to verify the timeline for the investors. Once processed, insert them into the document under the standard title."
+            },
+            "input_files": [
+                {
+                    "file_name": "site_north.jpg",
+                    "description": "A high-angle photo of the north wing construction site showing steel framing work."
+                },
+                {
+                    "file_name": "site_south.jpg",
+                    "description": "A photo of the south wing showing concrete pouring in progress."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_verified_weekly_construction_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Filter a directory of construction photos to include only those taken in the last 7 days (based on EXIF metadata), apply a dynamic date-based watermark to each, and organize them into a structured Word report grouped by construction zone.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Construction Compliance Officer & Documentation Specialist",
+                "domain_rules": "1. Date Validity: Strictly filter images based on their EXIF 'Capture Time' metadata; only process images captured within the last 7 days (168 hours) relative to the current system time. \n2. Watermark Standard: Every valid image must be processed with a watermark text 'VERIFIED <YYYY-MM-DD>' (using that specific image's capture date), positioned at 'bottom-right' with 0.8 opacity. \n3. Report Structure: The Word document must start with a Title (Heading 1) 'Weekly Progress - <Current Date>'; images must be grouped under Heading 2 sections corresponding to their filename prefixes (e.g., 'Zone A', 'Zone B')."
+            },
+            "user_request": {
+                "user_intro": "Mike, a Site Manager at a busy development project who dumps all camera photos—old and new—into a shared folder and needs automated reporting.",
+                "instruction": "I've uploaded the latest batch of site photos to the `site_photos` folder. It's a mix of new progress shots and some older reference pictures I didn't clear off the SD card. Please generate the `Weekly_Update.docx` for me. \n\nFirst, check the metadata of the photos and ignore anything older than 7 days from right now—investors strictly want this week's progress. \n\nFor the valid recent photos, I need to prove they are current: watermark each one with 'VERIFIED' followed by the date the photo was actually taken (e.g., VERIFIED 2024-05-20). \n\nFinally, arrange them in the Word doc. Group the photos by their Zone (the filenames start with ZoneA, ZoneB, etc.) so it's easy to read. Don't forget to put today's date in the main report title."
+            },
+            "input_files": [
+                {
+                    "file_name": "site_photos/ZoneA_Foundation_Ref.jpg",
+                    "description": "An image file with embedded EXIF metadata indicating a capture time of 20 days ago. This file serves as a negative sample for the date filtering logic and should be excluded."
+                },
+                {
+                    "file_name": "site_photos/ZoneA_Walls_Progress.jpg",
+                    "description": "An image file with embedded EXIF metadata indicating a capture time of 2 days ago. This file must be included, watermarked with its specific capture date, and placed under a 'Zone A' section in the report."
+                },
+                {
+                    "file_name": "site_photos/ZoneB_Roofing.jpg",
+                    "description": "An image file with embedded EXIF metadata indicating a capture time of 1 day ago. This file must be included, watermarked with its specific capture date, and placed under a 'Zone B' section in the report."
+                },
+                {
+                    "file_name": "site_photos/ZoneC_Electrical.jpg",
+                    "description": "An image file with embedded EXIF metadata indicating a capture time of 5 days ago. This file must be included, watermarked with its specific capture date, and placed under a 'Zone C' section in the report."
+                }
+            ]
+        }
+    ]
+}

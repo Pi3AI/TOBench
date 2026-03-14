@@ -1,0 +1,89 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Missing Item Claim Documentation",
+        "description": "A customer claims a drink is missing from their combo meal. They provide a photo showing all the food items they received laid out on their table. The agent's role is an Order Verification Specialist, tasked with identifying the items in the photo and comparing them against the order list to confirm the missing drink.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "google-search",
+            "notion"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "verify_missing_item_claim",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An Order Verification Specialist agent must analyze a customer's photo of a received meal, cross-reference it with the order details in a Notion database, and update the order's status to confirm a missing item.",
+            "required_mcp": [
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Order Verification Specialist",
+                "domain_rules": "1. All order claims must be verified against the official 'Orders' database in Notion. 2. Update the 'Claim Status' of the corresponding Notion page to 'Verified - Item Missing' or 'Claim Invalid' after verification."
+            },
+            "user_request": {
+                "user_intro": "I'm a customer, my name is John Doe, and my order number is #1025.",
+                "instruction": "Hello, I just received my food delivery for order #1025. I ordered the 'Super Value Combo', but it seems the drink is missing. I've laid out everything I received and taken a picture for you to check. The photo is `my_order.jpg`. Can you please confirm if the drink was supposed to be in my order and that it's missing?"
+            },
+            "input_files": [
+                {
+                    "file_name": "my_order.jpg",
+                    "description": "A clear, top-down photo showing food items from a fast-food order laid out on a table. The items are a hamburger in its wrapper, a red carton of french fries, and an apple pie in a small box. There are no drinks or beverage containers visible in the photo."
+                }
+            ]
+        },
+        {
+            "task_name": "document_missing_item_claim",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as an Order Verification Specialist, must process a customer's claim about a missing drink. The agent needs to analyze a photo of the received items, verify the order details in a Notion database, log a new claim ticket in a separate database, and update the status of the original order.",
+            "required_mcp": [
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Order Verification Specialist",
+                "domain_rules": "1. When creating a claim in the 'Missing Item Claims' database, the claim's 'Title' must be formatted as 'Claim for Order #[Order ID]'. 2. The new claim ticket's 'Status' must be set to 'Pending Review'. 3. After creating the claim, the original order's 'Status' in the 'Customer Orders' database must be updated to 'Claim Filed'."
+            },
+            "user_request": {
+                "user_intro": "I'm a customer named Alex Johnson. I just received my delivery from a food service.",
+                "instruction": "Hello, I seem to be missing an item from my delivery. My order number is OE-8675309. I ordered a combo meal, but the drink wasn't included. I have attached a photo of everything I received, which is named `order_photo.jpg`. Could you please look into this and file an official claim for me? I need this documented so the system can process my refund."
+            },
+            "input_files": [
+                {
+                    "file_name": "order_photo.jpg",
+                    "description": "A top-down photo showing the contents of a food delivery spread out on a table. Clearly visible are one hamburger in its wrapper and one carton of french fries. There are no other food items or any beverages in the picture. This is evidence for the missing item claim for order OE-8675309, which should contain a burger, fries, and a cola."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_and_document_missing_item_claim",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An Order Integrity Analyst processes a customer claim by cross-referencing order and menu databases in Notion, analyzing a customer's photo to verify a missing drink, creating a formal claim record, and watermarking the photo as evidence.",
+            "required_mcp": [
+                "notion",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Order Integrity Analyst",
+                "domain_rules": "1. All new claims must be filed in the 'Customer Claims' database. 2. The claim summary must list missing items and any incorrect items received separately. 3. The evidence photo must be watermarked in the bottom-right corner with the text 'Order #<ID> - Verified' before being referenced in the claim record."
+            },
+            "user_request": {
+                "user_intro": "I'm a shift manager at a fast-food restaurant. I handle initial customer complaints and escalate them for official processing and documentation.",
+                "instruction": "Hi, I've got a customer complaint for order number ORD-98765. The customer claims the Large Cola from their Super Burger Combo was missing. I have attached the photo they sent us, named `customer_delivery.jpg`. Please verify this claim by checking the order details against the photo. If the claim is valid, please open a new case file for it in our claims system and document your findings. Make sure to prepare the customer's photo as official evidence according to our standard procedure."
+            },
+            "input_files": [
+                {
+                    "file_name": "customer_delivery.jpg",
+                    "description": "A photo taken by a customer showing their meal laid out on a table. The photo clearly shows a hamburger in a wrapper, a carton of french fries, and a bottle of still water. A Large Cola cup is conspicuously absent. This visual information is crucial for the agent to compare against the expected items in the 'Super Burger Combo'."
+                }
+            ]
+        }
+    ]
+}

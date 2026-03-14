@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Rental Vehicle Pre-inspection Documentation",
+        "description": "A traveler picks up a rental car and records a walk-around video to document existing scratches. The agent acts as a rental inspection agent, extracting frames of the damage from the video and creating a timestamped condition report to prevent liability disputes.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "time",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "rental_car_damage_annotation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Add text overlays to a rental car inspection video to highlight specific damages and create a simple Word report containing the inspection timestamp.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Rental Inspection Documentation Specialist",
+                "domain_rules": "1. Video Annotation: Text overlays for damage must be 'red' and font size '40' to ensure high visibility.\n2. Report Timestamp: The inspection report must include the current time formatted exactly as 'YYYY-MM-DD HH:mm'."
+            },
+            "user_request": {
+                "user_intro": "A cautious traveler picking up a rental car at the airport who wants to document pre-existing damage to avoid liability fees upon return.",
+                "instruction": "I recorded a walk-around of the car in `walkaround.mp4`. I noticed a 'Bumper Scratch' at the 5-second mark and a 'Side Door Dent' at the 12-second mark. Please help me document this.\n\nFirst, edit the video to add text labels for these damages starting at those specific times; let each label display for 3 seconds. Save the annotated video as `marked_inspection.mp4`.\n\nSecond, create a Word document named `condition_report.docx` with the title 'Vehicle Condition Report'. List the two damages I found and include the current date and time to prove when I performed this check."
+            },
+            "input_files": [
+                {
+                    "file_name": "walkaround.mp4",
+                    "description": "A 30-second MP4 video file recording a walk-around of a silver rental sedan. The video is clear but shows minor cosmetic damages at 00:00:05 and 00:00:12."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_vehicle_damage_evidence_clip",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify specific damage in a vehicle walk-around video, trim a short evidence clip centered on the damage, apply a timestamp overlay for legal admissibility, and log the evidence in a Word report.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Rental Fleet Inspection Specialist",
+                "domain_rules": "1. Evidence Clips: Must be exactly 5 seconds in duration, centered on the timestamp where damage is most visible. 2. Legal Overlay: All evidence videos must have the text 'INSPECTED: <YYYY-MM-DD>' overlayed in the bottom-left corner (white text). 3. Documentation: The final report must use 'Heading 1' for the Agreement Number."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, the Senior Fleet Manager at Apex Rentals. I am processing a vehicle return for a luxury sedan (Agreement #RA-54221) that appears to have new damage.",
+                "instruction": "I have uploaded the intake video `sedan_walkaround.mp4`. There is a visible scratch on the passenger side door that appears clearly around the 12-second mark. I need you to create an admissible evidence package for our insurance claim. Please isolate that specific moment into a short video clip according to our standard evidence duration rules. To ensure the footage is valid, stamp today's inspection date on the video clip. Finally, create a formal Word report named `Inspection_Report_RA-54221.docx` that lists the agreement number and references the filename of the evidence video you created."
+            },
+            "input_files": [
+                {
+                    "file_name": "sedan_walkaround.mp4",
+                    "description": "A 30-second MP4 video file of a black sedan walk-around inspection. The camera pans smoothly around the car. At timestamp 00:12, the camera pauses and focuses on a deep white scratch on the passenger-side door panel for about 2 seconds before continuing the inspection."
+                }
+            ]
+        },
+        {
+            "task_name": "rental_video_evidence_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw vehicle inspection video by trimming and text-overlaying specific damage segments, converting the local inspection time to UTC, and generating a structured Word report with a video evidence summary.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Forensics & Claims Documentation Specialist",
+                "domain_rules": "1. Video Evidence Standards: The final evidence video must consist strictly of the specified damage segments concatenated in chronological order, with the Case ID visually overlaid on each segment. 2. Time Standardization: All temporal references in the report must be converted to UTC to ensure international consistency. 3. Documentation Structure: The report must include a formal title and a structured table detailing the damage incidents."
+            },
+            "user_request": {
+                "user_intro": "Kenji Sato, Station Manager at the Narita Airport Rental Branch. He is preparing a formal dispute file for a vehicle returned with multiple unreported damages.",
+                "instruction": "I need to file a damage claim (Case ID: CLM-7782) for a vehicle returned this morning. I have uploaded the raw walkaround video `walkaround.mp4`. Please prepare the official evidence package by following these steps:\n\nFirst, process the video to isolate these three specific damage incidents:\n1. 00:12 to 00:17: Scrape on the front-left bumper.\n2. 00:48 to 00:54: Dent on the driver's door panel.\n3. 01:10 to 01:15: Chip on the windscreen.\n\nCreate a single video file named `CLM-7782_Evidence.mp4` that combines ONLY these three clips. To ensure the footage is admissible, you must overlay the text \"Case: CLM-7782\" on the bottom-left corner of each clip.\n\nSecond, generate a Word document named `CLM-7782_Report.docx`. It should have the title \"Vehicle Damage Report\". In the introduction, state that the inspection occurred on October 24, 2023, at 09:15 AM (Tokyo Standard Time), but please convert this time to UTC and record only the UTC time in the document. Follow this with a table listing the three damages, including their description, the original timestamp intervals, and the duration of each clip."
+            },
+            "input_files": [
+                {
+                    "file_name": "walkaround.mp4",
+                    "description": "A 2-minute raw video file (1080p, 30fps) showing a 360-degree walk-around inspection of a silver sedan. The environment is an outdoor parking lot with ambient airport noise."
+                }
+            ]
+        }
+    ]
+}

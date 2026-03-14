@@ -1,0 +1,86 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Spreadsheet Data Restoration from Screenshot",
+        "description": "A user accidentally deleted a spreadsheet but has a clear screenshot of the data table. The agent acts as a Data Recovery Specialist who interprets the visual table data and reconstructs it into a functional Excel file with correct rows and columns.",
+        "candidate_mcp": [
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "recover_simple_budget_from_image",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe data from a clear screenshot of a budget table into a new Excel workbook and apply bold formatting to the header row.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Recovery Specialist",
+                "domain_rules": "1. Data Accuracy: Transcribed text and numbers must match the screenshot exactly (case-sensitive). 2. Formatting: The first row (headers) must be formatted as Bold."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance event planner who accidentally deleted the original spreadsheet for an upcoming small event's budget. I only have a screenshot left.",
+                "instruction": "I need help recovering my data. I have a screenshot of the budget table named `budget_table.png`. Please recreate this exactly as an Excel file named `event_budget.xlsx`. Since this is a formal document, ensure the top row looks like a proper header."
+            },
+            "input_files": [
+                {
+                    "file_name": "budget_table.png",
+                    "description": "A clear, high-contrast screenshot of a spreadsheet. It contains a table with 3 columns: 'Item', 'Unit Cost', 'Quantity'. There are 5 rows of data (e.g., 'Venue Deposit', 'Catering', 'Decorations', 'Sound Equipment', 'Invitations') with corresponding numerical values. No merged cells or complex styling."
+                }
+            ]
+        },
+        {
+            "task_name": "recover_sales_data_from_image",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Reconstruct a functional Excel sales report from a screenshot, ensuring calculated columns use actual Excel formulas and applying specific formatting to match professional standards.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Recovery Specialist",
+                "domain_rules": "1. Formula Restoration: If a column's data is mathematically derived from other columns (e.g., Total = Qty * Price), you must implement it using Excel formulas, not static values. 2. Visual Fidelity: Headers must be bolded and centered; numerical columns representing money must be formatted as Currency."
+            },
+            "user_request": {
+                "user_intro": "I am a regional sales manager. I was just about to send the Q1 sales report to headquarters when my laptop crashed and corrupted the file. I only have a screenshot of the table I took earlier to show a colleague.",
+                "instruction": "I need this sales report reconstructed immediately. I've attached the screenshot `sales_snapshot_Q1.png`. Please recreate the Excel file and name it `Q1_Sales_Recovered.xlsx`. It is crucial that the 'Total' column is dynamic—meaning you must use formulas to calculate it based on Quantity and Unit Price, so I can adjust the numbers if needed. Please also make sure the headers are bold and the money columns are formatted correctly."
+            },
+            "input_files": [
+                {
+                    "file_name": "sales_snapshot_Q1.png",
+                    "description": "A high-resolution screenshot of a spreadsheet table. The table has headers: 'Date', 'Product Name', 'Quantity', 'Unit Price', and 'Total Revenue'. It contains about 8 rows of data. The 'Total Revenue' values in the image match the product of 'Quantity' and 'Unit Price' for each row."
+                }
+            ]
+        },
+        {
+            "task_name": "restore_financial_dashboard_with_chart",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Reconstruct a complex Excel financial dashboard from a screenshot, including restoring the data table with inferred formulas, applying specific styling (merged cells, colors), and regenerating a data visualization chart.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Forensic Data Recovery Specialist",
+                "domain_rules": "1. Active Formulas: Identify relationships between numbers (e.g., sums, margins, differences) and reconstruct them as dynamic Excel formulas, not static values. 2. Visual Fidelity: Strictly replicate the layout (merged headers), cell styling (background colors, fonts, borders), and number formats (Currency, Percentage). 3. Chart Restoration: If a chart is visible, generate a native Excel chart using the correct data range and type."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Senior Financial Analyst who is panicked because a corrupted drive destroyed the Q3 report just before a board meeting.",
+                "instruction": "I'm in a huge jam. My `Q3_Performance.xlsx` file is gone, and I only have a screenshot of the dashboard layout, `dashboard_capture.png`. I need you to rebuild this Excel file exactly as it looks in the image so I can present it.\n\nPlease recreate the file as `Q3_Performance_Recovered.xlsx` with the following requirements:\n1. Rebuild the data table with the exact formatting shown (colors, borders, and that merged title at the top).\n2. Don't just type in the numbers for 'Net Income' or the 'Total' row—those need to be working formulas (Income = Revenue - Expenses) so I can update them if needed.\n3. Recreate the chart shown at the bottom that compares Revenue and Expenses.\n\nEverything needs to look professional and identical to the screenshot."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashboard_capture.png",
+                    "description": "A high-resolution screenshot of an Excel spreadsheet. \n1. **Table Section**: \n   - **Row 1**: Title \"Q3 2024 Financial Summary\" merged across columns A to D, centered, bold font.\n   - **Row 2 (Headers)**: \"Month\", \"Revenue\", \"Expenses\", \"Net Income\". Background is Dark Blue, Text is White and Bold.\n   - **Rows 3-5 (Data)**: \n     - July: Revenue $12,000, Expenses $8,500, Net Income $3,500.\n     - August: Revenue $15,000, Expenses $9,200, Net Income $5,800.\n     - September: Revenue $11,000, Expenses $8,800, Net Income $2,200.\n     - 'Net Income' cells have a Light Green background.\n   - **Row 6 (Totals)**: Bold text. Sums of Revenue ($38,000), Expenses ($26,500), and Net Income ($11,500).\n   - **Formatting**: All money values are formatted as Currency ($). All cells have thin borders.\n2. **Chart Section**: \n   - Located below the table (approx. row 8).\n   - A Clustered Column Chart titled \"Monthly Revenue vs Expenses\".\n   - The chart visualizes the data from the 'Month', 'Revenue', and 'Expenses' columns."
+                }
+            ]
+        }
+    ]
+}

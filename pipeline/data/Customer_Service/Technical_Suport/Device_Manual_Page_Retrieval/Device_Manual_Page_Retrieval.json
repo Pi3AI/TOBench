@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Device Manual Page Retrieval",
+        "description": "A field technician sends a photo of a server's model number label and asks for the wiring diagram. The agent acts as a Product Support Specialist who reads the model number, locates the PDF manual online, and extracts only the specific pages containing the wiring diagrams to send back.",
+        "candidate_mcp": [
+            "google-search",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "extract_wiring_diagram_from_manual",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a device model from a label photo, locate its manual online, and extract specifically the wiring diagram pages into a new PDF file.",
+            "required_mcp": [
+                "google-search",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Specialist",
+                "domain_rules": "1. Model Verification: Ensure the PDF manual retrieved matches the exact model number visible in the provided image.\n2. Content Extraction: The final output file must contain ONLY the pages displaying wiring diagrams or schematics, excluding other sections."
+            },
+            "user_request": {
+                "user_intro": "Alex, a field technician attempting to install a smart thermostat for a client but missing the printed installation guide.",
+                "instruction": "I'm on-site trying to wire up this thermostat, but I don't have the manual. I've attached a photo of the device label (`device_label.jpg`). Please identify the specific model, find its installation manual online, and extract just the pages containing the wiring diagrams. Save these pages as a new file named `wiring_diagram.pdf` so I can reference them quickly on my phone."
+            },
+            "input_files": [
+                {
+                    "file_name": "device_label.jpg",
+                    "description": "A clear, close-up photo of the back label of a thermostat. The text 'Honeywell Home T6 Pro' and model number 'TH6210U2001' are clearly visible and legible."
+                }
+            ]
+        },
+        {
+            "task_name": "retrieve_device_wiring_diagram",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a device model from a label photo, locate its installation manual online, and extract specifically the wiring diagram pages into a new PDF file.",
+            "required_mcp": [
+                "google-search",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Document Specialist",
+                "domain_rules": "1. Model Verification: The searched manual must match the exact alphanumeric model number found in the input image. 2. Content Relevance: Only extract pages that visually depict wiring diagrams, schematics, or terminal designations; exclude general setup or warranty pages. 3. File Naming: The final output file must be named strictly as `<Model_Number>_Wiring.pdf`."
+            },
+            "user_request": {
+                "user_intro": "I am a field technician currently at a client's site installing a smart thermostat. The physical manual is missing from the box, and the mobile reception here is too poor to download large files.",
+                "instruction": "I've taken a picture of the label on the back of this thermostat. Please read the model number and find the official installation manual PDF online. I only need the wiring schematics to finish the hookup, so please don't just give me the whole file. Search through the PDF to find the specific pages with the wiring diagrams or terminal designations, extract just those pages, and save them to a local file named with the model number followed by `_Wiring.pdf`."
+            },
+            "input_files": [
+                {
+                    "file_name": "thermostat_label.jpg",
+                    "description": "A close-up photograph of the product label on the back of a Honeywell Home T6 Pro Wi-Fi Thermostat. The text is sharp and legible, clearly showing 'Model: TH6220WF2006' alongside the serial number and voltage ratings."
+                }
+            ]
+        },
+        {
+            "task_name": "extract_vfd_technical_pages",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific Variable Frequency Drive (VFD) model from a label photo, locate its user manual online, and create a condensed PDF containing only the control wiring diagram and the NPN/PNP switch location page.",
+            "required_mcp": [
+                "google-search",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Industrial Automation Support Specialist",
+                "domain_rules": "1. **Verification**: Verify that the retrieved manual specifically covers the model series identified in the image (e.g., voltage class, series name) before processing.\n2. **Precision**: Extract *strictly* the pages containing the relevant wiring diagram and switch location; do not include full chapters or the table of contents.\n3. **Delivery**: The final output must be a single PDF file named `[Model_Number]_Technical_Extract.pdf`."
+            },
+            "user_request": {
+                "user_intro": "I am a field technician at a water treatment plant with limited cellular data. I'm installing a replacement drive and need specific technical details without downloading the full 200MB manual.",
+                "instruction": "I'm installing this Delta VFD to replace a broken unit. I need to wire the control terminals for 3-wire operation and verify the NPN/PNP dip switch position. Please identify the exact model from the photo I uploaded (`vfd_label.jpg`), find the official user manual PDF, and create a single, small PDF for me that contains ONLY the page with the **Control Circuit Wiring Diagram** and the page showing the **location of the NPN/PNP selection switch** (often labeled J1 or SW1). Save it to my current directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "vfd_label.jpg",
+                    "description": "A clear, close-up photo of a product label on the side of a Variable Frequency Drive. The text 'Model: VFD007EL21A' is prominently visible. Other visible details include 'Input: 1PH 200-240V' and 'Output: 3PH 0-240V'."
+                }
+            ]
+        }
+    ]
+}

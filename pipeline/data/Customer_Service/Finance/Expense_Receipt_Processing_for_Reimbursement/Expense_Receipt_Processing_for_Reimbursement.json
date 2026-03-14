@@ -1,0 +1,110 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Expense Receipt Processing for Reimbursement",
+        "description": "A corporate employee submits scattered photos of dinner and travel receipts after a business trip for reimbursement. The agent acts as a finance assistant to resize and format these images for attachment and logs the details into a standard Excel expense report.",
+        "candidate_mcp": [
+            "excel",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "receipt_logging_and_archiving",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract transaction details from receipt photos into an Excel expense report and resize the original images for storage optimization.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Finance Assistant",
+                "domain_rules": "1. Image Archiving: All receipt images must be resized to a width of 1024 pixels (preserving aspect ratio) to save storage space. 2. Report Standard: The expense report must serve as a log and include headers: 'Date', 'Category', 'Merchant', 'Amount'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a sales representative organizing expenses after a business trip.",
+                "instruction": "I'm finalizing my reimbursement request. I have photos of the receipts for the client dinner and the taxi ride back to the hotel. Please read the details from these images and log them into a new Excel file named `expenses.xlsx` with the appropriate columns. Also, to comply with the company's storage policy, please resize these two images to the standard archiving width."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_dinner.jpg",
+                    "description": "A photo of a restaurant receipt. The text is legible and shows: Merchant 'The Golden Grid', Date 'Oct 15, 2023', and Total Amount '$85.50'."
+                },
+                {
+                    "file_name": "receipt_taxi.jpg",
+                    "description": "A photo of a yellow taxi paper receipt. The text shows: Merchant 'Yellow Cab Service', Date 'Oct 15, 2023', and Total Amount '$24.00'."
+                }
+            ]
+        },
+        {
+            "task_name": "expense_receipt_processing_and_logging",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a set of raw receipt photos by resizing them to a company-standard width and extracting their key details (Date, Vendor, Amount) into a structured Excel report, organizing all outputs into a designated directory.",
+            "required_mcp": [
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Expense Compliance Officer",
+                "domain_rules": "1. Image Compliance: All receipt images must be resized to a width of 1024px (maintaining aspect ratio). 2. Organization: Create a directory named 'Reimbursement_Package' for all outputs. 3. Reporting: The Excel file must be named 'Expense_Report.xlsx' and include headers [Date, Vendor, Amount] with accurate data extracted from the receipts."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Sales Manager who has just returned from a hectic business trip and needs to submit a reimbursement claim before the weekly deadline.",
+                "instruction": "I'm uploading the raw photos of my trip receipts (`taxi.jpg`, `lunch.jpg`, `hotel.jpg`). Please process these images to the standard compliance width required by HR and organize them into the correct package folder. Additionally, read the details from the receipts and generate the Excel expense report in that same folder so I can simply zip it and submit it."
+            },
+            "input_files": [
+                {
+                    "file_name": "taxi.jpg",
+                    "description": "A photo of a crumpled yellow taxi receipt. The text is legible and reads: 'City Cab Co.', Date: '2023-11-10', Total: '$32.50'."
+                },
+                {
+                    "file_name": "lunch.jpg",
+                    "description": "A smartphone photo of a restaurant bill on a table. It clearly displays 'The Burger Joint', Date: '2023-11-11', and a Total Amount of '$45.00'."
+                },
+                {
+                    "file_name": "hotel.jpg",
+                    "description": "A scanned image of a hotel invoice. The header displays 'Grand Oak Hotel', Date: '2023-11-12', and the Total Balance Due is '$210.00'."
+                }
+            ]
+        },
+        {
+            "task_name": "process_expenses_and_pivot_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw receipt images (correcting orientation, brightness, and adding watermarks), standardize them to grayscale/fixed-width, and generate a comprehensive Excel expense report containing calculated formulas, a formatted table, and a summary pivot table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Expense Compliance Officer",
+                "domain_rules": "1. Visual Standardization: All final processed images must be grayscale (saturation: 0) and resized to a width of 800px to meet storage quotas. 2. Data Integrity: Expense totals must be calculated using Excel formulas (Amount + Tax), never hardcoded. 3. Analytics Requirement: The workbook must include a 'Summary' sheet containing a Pivot Table that aggregates the 'Total' costs by 'Category'."
+            },
+            "user_request": {
+                "user_intro": "Alex Mercer, a Regional Sales Director who has just returned from a chaotic business trip. He is excellent at sales but terrible at administrative paperwork and needs his messy receipts cleaned up and logged for the finance department.",
+                "instruction": "I need help submitting my expenses for the Tokyo trip. I've uploaded three receipt photos to the `raw_receipts` folder, but they need fixing before I can submit them. \n\nFirst, please process the images:\n1. `taxi.jpg` is sideways; please rotate it 90 degrees clockwise.\n2. `dinner.jpg` is way too dark; increase the brightness by 50% so it's readable.\n3. `hotel.jpg` needs a watermark text 'PAID' in the bottom-right corner to prevent double-billing.\n\nAfter fixing those individual issues, convert ALL three images to grayscale and resize them to a standard width of 800px (keep the aspect ratio). Save these final versions in a new folder called `processed_claims`.\n\nNext, create an Excel report named `Expense_Report_May.xlsx`. In the first sheet, log the following transaction details (use headers: Date, Description, Category, Amount, Tax, Total):\n- 2024-05-01, City Taxi, Transport, 45.00, 4.50\n- 2024-05-01, Client Dinner, Meals, 120.00, 12.00\n- 2024-05-02, Grand Hotel, Lodging, 350.00, 35.00\n\nFor the 'Total' column, use an Excel formula to sum Amount and Tax. Format the entire data range as a formal Excel Table (use 'TableStyleMedium9'). Finally, create a Pivot Table on a new sheet named 'Summary' that shows the sum of 'Total' for each 'Category'."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_receipts/taxi.jpg",
+                    "description": "A photo of a taxi receipt that is rotated 90 degrees counter-clockwise relative to the viewer (needs clockwise rotation to be upright). It contains the text 'City Taxi - $45.00'."
+                },
+                {
+                    "file_name": "raw_receipts/dinner.jpg",
+                    "description": "A very dark, low-contrast photo of a restaurant bill. The text 'Client Dinner - $120.00' is barely visible without brightness correction."
+                },
+                {
+                    "file_name": "raw_receipts/hotel.jpg",
+                    "description": "A clear, color photo of a hotel folio showing 'Grand Hotel - $350.00'. It requires a watermark and grayscale conversion."
+                }
+            ]
+        }
+    ]
+}

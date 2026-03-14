@@ -1,0 +1,89 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Secure Vital Record Delivery",
+        "description": "A citizen requests a digital copy of a birth certificate stored as an image in the database. The agent acts as a Vital Records Clerk, converting the image into a PDF format and encrypting it with a secure password for safe email delivery.",
+        "candidate_mcp": [
+            "word",
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "secure_vital_record_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a password-protected Word document containing a birth certificate image, with the filename derived from the text visible in the image.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Vital Records Digital Clerk",
+                "domain_rules": "1. Filename Accuracy: The output filename must be formatted as `Firstname_Lastname.docx` based on the name visible on the birth certificate. 2. Security Compliance: The final document must be encrypted with the password specified by the user."
+            },
+            "user_request": {
+                "user_intro": "A citizen needing to digitize personal records for a background check.",
+                "instruction": "I have uploaded an image of a birth certificate (`birth_certificate.jpg`). Please create a new Word document containing this image. Add a header at the top that says 'Official Certified Copy'. You must name the file using the person's name visible on the certificate (format: `Firstname_Lastname.docx`) and protect the document with the password 'Vital#2024' so it can be safely emailed."
+            },
+            "input_files": [
+                {
+                    "file_name": "birth_certificate.jpg",
+                    "description": "A scanned image of a birth certificate. The name 'James_Harrison' is clearly printed in the center under the 'Name of Child' section."
+                }
+            ]
+        },
+        {
+            "task_name": "process_and_secure_vital_record",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a citizen's raw scanned birth certificate by adding an official watermark and encrypting the file, then generate a formal receipt document using the provided Case ID.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Vital Records Processing Clerk",
+                "domain_rules": "1. Watermark Standard: All official copies must be watermarked with the text \"OFFICIAL COPY\" in pure Red (R=1.0, G=0.0, B=0.0) at the center of the page. 2. Security Protocol: The final PDF must be encrypted using the citizen's Case ID as the user password. 3. Documentation: A receipt must be created in Word format named \"Receipt_<CaseID>.docx\" that explicitly lists the processed filename."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Jenkins, a citizen preparing documents for a visa application. I have scanned my original birth certificate but need it validated for digital submission. My application Case ID is \"VISA-8821\".",
+                "instruction": "I need you to process my scanned birth certificate file `raw_birth_cert.pdf`. Please apply the official red watermark to it and secure the file with a password (use my Case ID). Save the final secured PDF as `certified_birth_cert.pdf`. Additionally, I need a confirmation receipt: please create a Word document named with my Case ID containing a brief note confirming that you processed this specific file."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_birth_cert.pdf",
+                    "description": "A PDF file containing a high-quality scan of a birth certificate. It is currently unencrypted and lacks any official validation stamps or watermarks."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_vital_record_extraction",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify and extract a specific birth certificate from a multi-page PDF scan, secure it with a watermark and content-derived password, and generate a companion Word cover letter.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Certified Vital Records Clerk",
+                "domain_rules": "1. Security Protocol: Any isolated vital record PDF must be watermarked in Red (#FF0000) and encrypted with a password derived from the subject's personal data. 2. File Naming: The final certified PDF must follow the pattern `[FirstName]_[LastName]_Certified.pdf`. 3. Companion Doc: A formal cover letter (Word) must be generated referencing the specific filename of the certified copy."
+            },
+            "user_request": {
+                "user_intro": "I am preparing a visa application for my daughter, Emily Doe. The embassy has strict digital submission requirements and I am not very technical.",
+                "instruction": "I scanned all our family documents into a single file `family_scans.pdf`, but I only need to submit Emily's Birth Certificate. Please extract just that page for me. The embassy requires the document to be marked as an 'OFFICIAL VISA COPY' in red text (tiled across the page) and password-protected. The password must be her initials followed by her birth year and an exclamation mark (e.g., if she was born in 2020, it would be ED2020!). You'll need to read the year from the certificate itself. Finally, create a formal Word document cover letter (`cover_letter.docx`) addressed to the 'Visa Consulate' that mentions the attached file by name."
+            },
+            "input_files": [
+                {
+                    "file_name": "family_scans.pdf",
+                    "description": "A 4-page PDF document. Page 1: Father's Driver's License. Page 2: Mother's Passport. Page 3: Birth Certificate of Emily Doe (Displays 'Date of Birth: October 12, 2015'). Page 4: Utility Bill. The agent must convert pages to images to visually identify the correct page and read the birth year."
+                }
+            ]
+        }
+    ]
+}

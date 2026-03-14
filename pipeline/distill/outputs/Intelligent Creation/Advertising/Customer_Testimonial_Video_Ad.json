@@ -1,0 +1,145 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Customer Testimonial Video Ad",
+        "description": "A marketing team has collected several short video testimonials from happy customers. They want to compile these into a single, cohesive 60-second ad, adding the company logo, intro/outro text slides, and some light background music. The agent acts as a video producer, editing the clips together, adding transitions, and branding the final video.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "pptx"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_testimonial_ad",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Combine two customer testimonial videos, add an introductory text overlay, and a persistent company logo to create a simple video advertisement.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Video Editor",
+                "domain_rules": "1. The company logo must be placed in the top-right corner of the video. 2. Introductory text must be displayed for the first 3 seconds. 3. No transitions should be added between video clips."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a marketing coordinator at 'Innovate Inc.'. I need to quickly assemble a promotional video from some customer clips we've just received.",
+                "instruction": "Hi there, I need your help with a quick video task. We have two great customer testimonials, `testimonial_A.mp4` and `testimonial_B.mp4`, and I would like you to combine them into a single video ad. Please put testimonial A first, followed by testimonial B. At the very beginning of the ad, please show our company's slogan, 'Innovate Inc. - Real Results', on the screen. Also, please make sure our company logo, which is in the `logo.png` file, is visible throughout the entire video. Please name the final video `innovate_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "testimonial_A.mp4",
+                    "description": "A 10-second video clip of a customer giving a positive testimonial. This is the first clip to be used in the final ad."
+                },
+                {
+                    "file_name": "testimonial_B.mp4",
+                    "description": "A 12-second video clip of a different customer giving another positive testimonial. This clip should follow the first one."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The company logo for 'Innovate Inc.' on a transparent background. This image is intended to be used as a persistent watermark on the video."
+                }
+            ]
+        },
+        {
+            "task_name": "create_testimonial_video_ad",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Compile several video testimonials into a single ad, creating intro/outro text slides based on a PowerPoint file, adding a company logo, and applying transitions.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Freelance Video Producer",
+                "domain_rules": [
+                    "1. Branding: The company logo must be in the bottom-right corner for the entire duration of all testimonial clips.",
+                    "2. Transitions: Use a 'dissolve' transition with a 1-second duration between all video segments (intro, testimonials, outro).",
+                    "3. File Management: All intermediate files must be saved in a `temp/` directory, and the final output must be named `Innovate_Inc_Ad_Final.mp4`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for a startup called Innovate Inc. We've just gathered some great video testimonials from our first customers and need help putting them into a professional-looking ad for our website.",
+                "instruction": "Hi, I need your help creating a short video ad. I have provided three video clips from our customers: `testimonial_1.mp4`, `testimonial_2.mp4`, and `testimonial_3.mp4`. I also have our company logo, `innovate_logo.png`. I've put the text for the intro and outro screens in a PowerPoint file named `ad_text.pptx`. Could you please create a complete video ad for me? The video should start with the intro screen. Then, please use the clip from 0:02 to 0:12 of `testimonial_1.mp4`. After that, use the clip from 0:05 to 0:15 of `testimonial_2.mp4`. Next, use the full clip of `testimonial_3.mp4`. Finally, end the video with the outro screen. Please make sure our logo is visible on the screen whenever a customer is speaking. The final video should look professional. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "testimonial_1.mp4",
+                    "description": "A 20-second video of the first customer giving a testimonial. The agent must trim this video to use the segment from 2 seconds to 12 seconds."
+                },
+                {
+                    "file_name": "testimonial_2.mp4",
+                    "description": "A 25-second video of a second customer. The agent must trim this video to use the segment from 5 seconds to 15 seconds."
+                },
+                {
+                    "file_name": "testimonial_3.mp4",
+                    "description": "A 15-second video of a third customer. The agent should use this entire clip without trimming."
+                },
+                {
+                    "file_name": "innovate_logo.png",
+                    "description": "The 'Innovate Inc.' company logo with a transparent background. This image must be overlaid on all three customer testimonial video segments."
+                },
+                {
+                    "file_name": "ad_text.pptx",
+                    "description": "A two-slide PowerPoint file. The first slide contains the text for the intro screen (Title: 'Hear What Our Customers Are Saying!', Subtitle: 'Innovate Inc.'). The second slide contains text for the outro screen (Title: 'Ready to Innovate?', Subtitle: 'Visit innovate-inc.com today!'). The agent needs to extract this text to create the video's intro and outro."
+                },
+                {
+                    "file_name": "black_screen.mp4",
+                    "description": "A 5-second silent video of a plain black screen. This can be used as a base for creating the intro and outro text slides by adding text overlays to it."
+                }
+            ]
+        },
+        {
+            "task_name": "create_testimonial_ad_from_template",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Compile multiple customer testimonial video clips into a single promotional ad. The task involves creating a branded outro by referencing a PowerPoint template for styling, trimming and sequencing the best parts of the testimonials, applying transitions, and consistently overlaying the company logo.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Senior Video Producer",
+                "domain_rules": "1. The final video resolution must be 1920x1080 (16:9 aspect ratio).\n2. The company logo (`logo.png`) must be placed in the bottom-right corner of all testimonial clips, with a width equivalent to 10% of the video's width.\n3. Use a 'dissolve' transition with a 1-second duration between all testimonial clips."
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Manager for a startup called 'Innovate Inc.'. We have gathered some great video testimonials from our first batch of clients and need to create a compelling ad for our social media channels. The final video should feel professional and be consistent with our company branding.",
+                "instruction": "Hello, I need your help producing a short video ad. I have provided three raw testimonial videos (`testimonial_1.mp4`, `testimonial_2.mp4`, `testimonial_3.mp4`), our company logo (`logo.png`), a short musical intro animation (`intro_animation.mp4`), a base for the outro (`white_background.mp4`), and a PowerPoint file (`branding_template.pptx`) that contains our official slide design. Please use the fonts and colors from this template as a reference.\n\nHere is the plan:\n1. The ad must start with our `intro_animation.mp4`.\n2. Next, I need you to select the best clips from the testimonials. From `testimonial_1.mp4`, please use the section where the customer praises our product's 'ease of use'. From `testimonial_2.mp4`, find the part where they talk about our 'excellent customer support'. From `testimonial_3.mp4`, take the clip where the customer mentions they would 'highly recommend' our service. Each of these clips should be about 15-20 seconds long.\n3. Please combine these three selected clips in order.\n4. For the outro, please use the provided `white_background.mp4` as a base. On this 5-second clip, add a title text 'Join the Innovate Inc. Family' and a subtitle text 'Visit us at www.innovate-inc.com'. The styling for this text (font, color, size) must match the title and content placeholders found in our `branding_template.pptx`. You will need to examine the template to get these style details.\n5. Finally, assemble everything into one video file named `final_ad.mp4`. The final product must be polished and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "testimonial_1.mp4",
+                    "description": "A 30-second video of a customer speaking. The agent must identify and trim the segment where the customer says, 'What I loved most was the ease of use. I was up and running in minutes.'"
+                },
+                {
+                    "file_name": "testimonial_2.mp4",
+                    "description": "A 45-second video of another customer. The agent must find and trim the part where the customer says, 'And I have to give a shout-out to their excellent customer support team, they were so helpful.'"
+                },
+                {
+                    "file_name": "testimonial_3.mp4",
+                    "description": "A 25-second video of a third customer. The agent must locate and trim the clip where the customer says, 'I would highly recommend this to anyone in the industry.'"
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The 'Innovate Inc.' company logo with a transparent background, to be used as a watermark on the testimonial clips."
+                },
+                {
+                    "file_name": "intro_animation.mp4",
+                    "description": "A 5-second video showing the company logo animating into place accompanied by an upbeat musical jingle. This clip will be the opening of the final ad."
+                },
+                {
+                    "file_name": "branding_template.pptx",
+                    "description": "A single-slide PowerPoint presentation defining the company's brand style. The slide contains a title placeholder with text in 'Arial Black' font, size 44, and dark blue color. It also has a content placeholder with text in 'Arial' font, size 24, and grey color. The agent must extract these visual styling details to create the outro text overlay."
+                },
+                {
+                    "file_name": "white_background.mp4",
+                    "description": "A 5-second silent video clip showing only a plain white screen. This serves as the canvas for the agent to build the final outro screen with text overlays."
+                }
+            ]
+        }
+    ]
+}

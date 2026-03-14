@@ -1,0 +1,126 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "E-commerce Product Listing Creation",
+        "description": "A small business owner has just received a new product and has taken several raw photos of it on their phone. They need to create a compelling product listing for their online store. The agent acts as an e-commerce content specialist, tasked with processing the raw photos (cropping, resizing, background enhancement) and incorporating them into a well-formatted product description document based on the owner's notes.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_product_listing",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent processes a raw product photo by cropping it into a square and then creates a simple Word document for an e-commerce listing, including a title, the processed image, and a description.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Content Specialist",
+                "domain_rules": [
+                    "1. All product images must be cropped to a square (1:1 aspect ratio) for storefront consistency.",
+                    "2. The final document must be named 'product_listing_<product_name>.docx', using the product name from the user's text.",
+                    "3. Product titles must be formatted using the 'Heading 1' style in the document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, and I run a small online shop where I sell my handmade pottery. I'm not very good with computers, so I need help making my product pages look professional.",
+                "instruction": "Hi there! I just finished a new piece, the 'Oceanic Swirl Mug', and I need your help creating a product listing for it. I've taken a photo of the mug, which I've uploaded as `handmade_mug.jpg`. Could you please prepare this photo for my store? I need the main photo to be a nice square shape focusing on the mug. After that, please create a Word document for me. The document should start with the title 'Oceanic Swirl Mug'. Right below the title, please insert the square photo you made. Finally, add the following description paragraph underneath the photo: 'Experience your morning coffee in this unique, handcrafted ceramic mug. Each piece is thrown on the wheel and features a unique blue and white glaze, reminiscent of ocean waves. Dishwasher and microwave safe. Holds approximately 12oz.'"
+            },
+            "input_files": [
+                {
+                    "file_name": "handmade_mug.jpg",
+                    "description": "A raw, rectangular photo of a single handmade ceramic mug. The mug is the central subject but is not perfectly centered in the frame, leaving extra space on the sides. The background is a simple wooden table. The agent needs to identify the mug and crop the image into a square frame that centers the mug attractively."
+                }
+            ]
+        },
+        {
+            "task_name": "create_ecommerce_product_listing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An e-commerce specialist agent is tasked with processing several raw product photos and using a notes file to create a structured product listing document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Content Specialist",
+                "domain_rules": [
+                    "1. All product images must be resized to a standard 800x800 pixels for web display.",
+                    "2. The final listing document must have a Level 1 Heading for the product name, followed by the main product image, a 'Product Details' section, and a 'Specifications' section.",
+                    "3. All processed images must be saved with new filenames in the format 'product_name_view_N.jpg', where N is a sequential number."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, and I run a small online shop called 'Artisan Wares' where I sell handmade crafts. I'm not very tech-savvy and need help creating product pages for my online store.",
+                "instruction": "Hello! I need your help listing a new product. I have a new handmade ceramic mug and I've taken three photos of it: `mug_front.png`, `mug_side.png`, and `mug_top.png`. I've also put all the product information into a file named `product_notes.txt`. Could you please prepare the photos so they look professional and are all the same square size for my website? After that, please create a new product description document for me using the information from my notes. I'd like the front-view photo to be placed right after the product title, with the other two images inserted after the main description. Please name the final document `CeramicMug_Listing.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "mug_front.png",
+                    "description": "A clear, front-facing photo of a rustic blue ceramic mug against a plain background. The image has a non-square aspect ratio (e.g., 1024x768 pixels) and is the primary image for the listing."
+                },
+                {
+                    "file_name": "mug_side.png",
+                    "description": "A side-profile photo of the same ceramic mug, clearly showing the handle and the texture of the glaze. This image also has a non-square aspect ratio."
+                },
+                {
+                    "file_name": "mug_top.png",
+                    "description": "A top-down view of the ceramic mug, showing the interior and the rim. This is the third image and also has a non-square aspect ratio."
+                },
+                {
+                    "file_name": "product_notes.txt",
+                    "description": "A plain text file containing the details for the product listing. It includes a 'Product Name', a 'Description' paragraph, and a 'Specifications' list that the agent must parse and place into the correct sections of the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "create-premium-product-listing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a small business owner, needs to create a comprehensive and professionally formatted product listing document. This involves processing multiple raw product photos (cropping, resizing, watermarking) and then compiling information from unstructured notes into a structured Word document with headings, paragraphs, a numbered list, and a formatted data table.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Content Specialist",
+                "domain_rules": [
+                    "1. All product titles must use 'Heading 1' style. Section headers ('Description', 'Features', 'Specifications') must use 'Heading 2'.",
+                    "2. Final product images for the web must be square (1080x1080 pixels) and watermarked with 'Artisan Leathers' in the bottom-right corner.",
+                    "3. Final processed image files must be saved as JPGs and named using the format '<original_name>_final.jpg'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am the owner of a small business called 'Artisan Leathers', and I sell handcrafted leather goods. I am not very good with computers, but I need a high-quality product description for my new wallet to post on my website.",
+                "instruction": "Hello, I need your help creating a product listing for my new 'Heritage Bifold' wallet. I have uploaded three photos I took: `wallet_front.jpg`, `wallet_inside.jpg`, and a close-up of the stitching, `wallet_detail.jpg`. My unorganized notes about the product are in the `product_notes.txt` file. First, please prepare the photos for my website. I need all three images to be made into 1080 by 1080 pixel squares. Please also add my brand name, 'Artisan Leathers', as a small watermark to the bottom right of each one, and save the finished versions with a `_final` suffix. After the photos are ready, please create a new Word document named `Heritage_Bifold_Listing.docx`. The document should start with the product name as the main title. Directly below the title, please insert the main front-view photo. Then, using my notes, please create sections for 'Description', 'Features', and 'Specifications'. For the 'Features' section, please present the key points as a numbered list. For the 'Specifications' section, I need a clean table with two columns for the attribute and its value, and please make the table's header row stand out. Finally, at the end of the document, please add the other two processed images, the inside view and the detail shot."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_notes.txt",
+                    "description": "A plain text file containing unstructured information about the 'Heritage Bifold' wallet. It includes a general description, key features suitable for a list, and specific attributes (Material, Dimensions, Color, Stitching) that must be extracted and organized into a table."
+                },
+                {
+                    "file_name": "wallet_front.jpg",
+                    "description": "A high-resolution, rectangular (non-square) photo of a leather wallet's exterior, placed on a wooden surface. This is the primary product image."
+                },
+                {
+                    "file_name": "wallet_inside.jpg",
+                    "description": "A high-resolution, rectangular photo showing the wallet opened up, displaying its interior card slots and cash compartment."
+                },
+                {
+                    "file_name": "wallet_detail.jpg",
+                    "description": "A high-resolution, rectangular macro photo focusing on the hand-stitched corner of the wallet, highlighting the craftsmanship."
+                }
+            ]
+        }
+    ]
+}

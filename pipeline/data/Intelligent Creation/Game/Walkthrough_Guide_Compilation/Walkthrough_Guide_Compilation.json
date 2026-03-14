@@ -1,0 +1,118 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Walkthrough Guide Compilation",
+        "description": "A game guide writer has a collection of annotated map screenshots and level notes and needs to compile them into a formatted Word document walkthrough. The agent acts as a Technical Writer who structures the text and embeds the images appropriately.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_game_walkthrough_doc",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read a text draft containing game walkthrough steps and image references, optimize the referenced screenshots using image tools, and compile everything into a structured Word document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Guide Technical Editor",
+                "domain_rules": "1. Image Optimization: Before insertion, all images must be processed into thumbnails with a max size of 600 pixels to ensure the document remains lightweight.\n2. Document Structure: Use 'Heading 1' for the main title and 'Heading 2' for each step's section title."
+            },
+            "user_request": {
+                "user_intro": "Alex, an indie game developer creating a tutorial for a new RPG titled 'Crystal Quest'.",
+                "instruction": "I've drafted the guide for the first level in `walkthrough_draft.txt` and saved the raw screenshots in the current directory. Please create a Word document named `Crystal_Quest_Guide.docx` for me. You need to read my draft, and for each step listed, add the section title, the description text, and insert the corresponding image below the text. Since these are raw 4K screenshots, please downscale them to a standard web-friendly size (around 600px) before putting them in the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "walkthrough_draft.txt",
+                    "description": "A structured text file. Content example:\nTitle: Level 1 - The Whispering Woods\n\nStep 1: The Entrance\nImage: woods_entry.png\nText: The player begins at the edge of the forest. Pick up the torch on the left before proceeding.\n\nStep 2: The Hidden Path\nImage: hidden_path.png\nText: Look for a break in the bushes behind the waterfall to find the secret route."
+                },
+                {
+                    "file_name": "woods_entry.png",
+                    "description": "A high-resolution screenshot (e.g., 3840x2160) showing the game's starting area. Must be processed by the agent before insertion."
+                },
+                {
+                    "file_name": "hidden_path.png",
+                    "description": "A high-resolution screenshot showing a waterfall and a hidden path. Must be processed by the agent before insertion."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_game_walkthrough_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Compile a game guide Word document from a text draft and screenshots. The agent must read the content structure from a text file, process images (watermark and resize) according to domain rules, and insert them into the document with correct headings and formatting.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Game Guide Editor",
+                "domain_rules": "1. Structure & Hierarchy: The main document title must be formatted as 'Heading 1', and individual game item/section names must be 'Heading 2'.\n2. Image Standardization: To ensure a clean layout, every image inserted into the document must be resized to a width of exactly 400 pixels (maintaining aspect ratio).\n3. Content Protection: Before insertion, every image must be processed to include a semi-transparent 'GUIDE' watermark in the bottom-right corner."
+            },
+            "user_request": {
+                "user_intro": "Alex, a freelance game guide writer who has just finished exploring the 'Crystal Caverns' level. He has written a rough text draft and gathered the necessary screenshots but lacks the time to format the final document.",
+                "instruction": "I have finished the write-up for the 'Crystal Caverns' level. The text draft is in `level_notes.txt`, which tells you the title, the intro text, and where each screenshot belongs. Please compile this into a professional Word document named `Crystal_Caverns_Guide.docx`. \n\nI need the document to follow the structure in my notes exactly. Also, since I'm sending this out as a draft preview, please prevent image theft by adding a 'GUIDE' watermark to every screenshot before putting it in the doc. Make sure the images are sized consistently so they don't take up the whole page."
+            },
+            "input_files": [
+                {
+                    "file_name": "level_notes.txt",
+                    "description": "A text file containing the guide structure. Content example:\nTitle: Crystal Caverns Walkthrough\nIntro: The caverns are dark and treacherous. Watch out for falling stalactites.\n\n[Section: World Map]\nDescription: This is the overview of the entire level layout.\nImage: map_overview.png\n\n[Section: Ruby of Fire]\nDescription: Located behind the lava fall on the east side.\nImage: ruby_screenshot.png\n\n[Section: Sapphire of Ice]\nDescription: Hidden inside the frozen chest near the entrance.\nImage: sapphire_screenshot.png"
+                },
+                {
+                    "file_name": "map_overview.png",
+                    "description": "A high-resolution screenshot (e.g., 1920x1080) of the game map. Needs watermarking and resizing before insertion."
+                },
+                {
+                    "file_name": "ruby_screenshot.png",
+                    "description": "A screenshot showing the location of the Ruby item. Needs watermarking and resizing."
+                },
+                {
+                    "file_name": "sapphire_screenshot.png",
+                    "description": "A screenshot showing the location of the Sapphire item. Needs watermarking and resizing."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_standardized_game_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transform raw level design notes and screenshots into a standardized Word walkthrough by processing images (resize/watermark) and converting unstructured text data into formatted tables according to strict editorial rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Technical Editor (Game Guides)",
+                "domain_rules": "1. Image Compliance: All inserted screenshots must first be resized to 480px width (maintaining aspect ratio) and watermarked with the text 'INTERNAL_ONLY' (bottom-right position) to prevent leaks. 2. Data Presentation: Any loot or item statistics appearing in the text must be converted into a formal Word table. The table's header row must be shaded Blue (Hex: 4472C4) with White text for readability. 3. Document Structure: The file title must be the Level Name. Main sections (e.g., Walkthrough, Loot) must use 'Heading 1' style."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Lead Level Designer who creates content quickly during playtests but relies on the editorial team to format the final internal documentation.",
+                "instruction": "I just finished the playtest for the 'Shadow Vault' level and wrote down the walkthrough notes in `raw_notes.txt`. I also captured the map and the boss fight screenshots. Please generate the official guide document named `Shadow_Vault_Walkthrough.docx` for me. You know the drill—adhere strictly to our editorial standards for image processing and data formatting. I want the loot stats to look professional, not just a list of text. Get this ready for the team review."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_notes.txt",
+                    "description": "A text file containing the level name 'Shadow Vault', a rough introductory paragraph, a walkthrough section with placeholders like '[INSERT MAP HERE]' and '[INSERT BOSS IMAGE]', and a 'Loot Drops' section listing items with their stats in a messy format (e.g., 'Shadow Blade - Drop Rate: 5% - Rarity: Epic')."
+                },
+                {
+                    "file_name": "vault_map.png",
+                    "description": "A high-resolution (1920x1080) PNG screenshot of the level map. It is clean but too large for the document and lacks the required security watermark."
+                },
+                {
+                    "file_name": "boss_fight.jpg",
+                    "description": "A high-resolution (1920x1080) JPG screenshot showing the level boss. Needs to be processed identically to the map before insertion."
+                }
+            ]
+        }
+    ]
+}

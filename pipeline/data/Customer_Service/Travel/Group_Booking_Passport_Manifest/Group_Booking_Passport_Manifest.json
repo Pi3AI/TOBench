@@ -1,0 +1,115 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Group Booking Passport Manifest",
+        "description": "A tour leader has collected scanned images of passports for a large group and needs to create a standardized Excel passenger manifest for airline submission. The agent acts as a group travel coordinator who digitizes and organizes identity document data.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "filesystem",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "passport_manifest_generation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate standardized thumbnails for passport images and extract passenger identity details into a structured Excel manifest.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Group Travel Coordinator",
+                "domain_rules": "1. Manifest Columns: The Excel sheet must strictly use these headers in order: 'Surname', 'Given Name', 'Passport Number', 'Nationality', 'Date of Birth'.\n2. Image Naming: All processed image files must be saved with a 'web_' prefix (e.g., 'web_filename.jpg')."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a tour guide finalizing the documentation for the Smith family's trip to Japan.",
+                "instruction": "I have uploaded scans of the three family passports to the current directory. I need you to prepare these files for the airline's system. First, generate a thumbnail for each passport image with a maximum size of 800 pixels; ensure these new files are named correctly according to the standard web format constraints. Second, create a new Excel workbook named `Smith_Family_Manifest.xlsx`. Read the text from the passport images and populate the first sheet with a table containing the passengers' details, ensuring all columns match the required standard."
+            },
+            "input_files": [
+                {
+                    "file_name": "passport_james.jpg",
+                    "description": "A clear, high-resolution scan of a passport. Text details: Surname: SMITH, Given Name: JAMES, Passport Number: A12345678, Nationality: USA, Date of Birth: 12 JUL 1980."
+                },
+                {
+                    "file_name": "passport_mary.jpg",
+                    "description": "A clear, high-resolution scan of a passport. Text details: Surname: SMITH, Given Name: MARY, Passport Number: B87654321, Nationality: USA, Date of Birth: 05 MAY 1982."
+                },
+                {
+                    "file_name": "passport_robert.jpg",
+                    "description": "A clear, high-resolution scan of a passport. Text details: Surname: SMITH, Given Name: ROBERT, Passport Number: C11223344, Nationality: USA, Date of Birth: 20 SEP 2010."
+                }
+            ]
+        },
+        {
+            "task_name": "tour_group_passport_manifest_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw passport images to create a structured Excel passenger manifest and generate a standardized archive of the image files.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Travel Data Coordinator",
+                "domain_rules": "1. Manifest Formatting: The Excel header row must be bold and have a light gray background color (hex code #D3D3D3). 2. Date Standardization: All extracted dates (e.g., Date of Birth) must be formatted strictly as YYYY-MM-DD. 3. Image Standards: Archived images must be visually upright (0 degrees rotation) and resized to a width of 800px."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a tour leader for Global Wanderers who organizes group trips. She has collected raw scans of traveler passports but they are messy (mixed orientations, different sizes) and she needs them organized for airline submission.",
+                "instruction": "I have uploaded the passport scans for my group in the current directory. I need two things done. First, please create an Excel file named `manifest.xlsx` that lists each passenger's Surname, Given Names, Passport Number, Nationality, and Date of Birth. Second, I need clean copies of these images for our records: please check each image, rotate it if it's sideways so it's upright, resize it to a width of 800px, and save these fixed files into a new folder named `processed_scans`."
+            },
+            "input_files": [
+                {
+                    "file_name": "passport_scan_01.jpg",
+                    "description": "A high-resolution scan of a US passport (John Doe). The image is oriented correctly (landscape). Contains clearly visible fields: Surname, Given Names, Passport No, Nationality, DOB."
+                },
+                {
+                    "file_name": "passport_scan_02.jpg",
+                    "description": "A scan of a UK passport (Jane Smith) that is rotated 90 degrees clockwise (vertical). The agent must detect this rotation visually to correct it and extract the text."
+                },
+                {
+                    "file_name": "passport_scan_03.jpg",
+                    "description": "A scan of a French passport (Pierre Dubois) that is rotated 90 degrees counter-clockwise. The text is legible but oriented sideways."
+                }
+            ]
+        },
+        {
+            "task_name": "process_group_passport_manifest",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a directory of raw passport images, extract identity data into a formatted Excel manifest, and simultaneously standardize the image files by renaming and correcting their orientation.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Travel Operations Specialist & Data Entry Coordinator",
+                "domain_rules": "1. Excel Formatting: The manifest must have headers [Surname, Given Name, Passport Number, Nationality, DOB, Expiry Date]. The header row must be Bold with a Light Gray background (Hex: #D3D3D3). All dates must be strictly formatted as 'DD-MMM-YYYY' (e.g., 15-MAR-1985). 2. File Standardization: Every passport image must be renamed to `Surname_GivenName.jpg`. If an image is visually rotated (sideways/upside down), it must be corrected to the upright orientation."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a tour leader organizing a group trip to Japan. She has collected passport photos from her clients via various messaging apps, resulting in a disorganized folder of files with random names and orientations.",
+                "instruction": "I've dumped all the passport photos I received into the `raw_uploads` folder. I need you to clean this up for the airline submission. First, go through the images and create an Excel file named `Japan_Group_Manifest.xlsx` containing everyone's details. Make sure the headers stand out professionally. Second, I need the image files themselves organized for my archives: please rename each file to the passenger's name so I can find them easily, and fix any images that are sideways or upside down so they look proper when opened."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_uploads/img_8823.jpg",
+                    "description": "A clear, upright passport scan for 'ANDERSON, THOMAS', USA, Passport #A12345678, DOB: 12 Mar 1980, Expiry: 12 Mar 2030."
+                },
+                {
+                    "file_name": "raw_uploads/whatsapp_image_22.jpg",
+                    "description": "A passport photo for 'YAMAMOTO, YUKI', Japan, Passport #TJ9876543, DOB: 05 May 1995, Expiry: 05 May 2029. The image is rotated 90 degrees Clockwise (client took it vertically), so the text runs vertically downwards. The agent must rotate it -90 degrees (or 270) to make it upright."
+                },
+                {
+                    "file_name": "raw_uploads/scan_temp_004.jpg",
+                    "description": "A passport scan for 'MULLER, HANS', Germany, Passport #C55667788, DOB: 20 Nov 1975, Expiry: 20 Nov 2027. Image is upright."
+                }
+            ]
+        }
+    ]
+}

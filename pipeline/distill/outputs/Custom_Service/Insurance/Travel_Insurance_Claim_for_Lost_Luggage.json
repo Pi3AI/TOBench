@@ -1,0 +1,117 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Travel Insurance Claim for Lost Luggage",
+        "description": "A traveler's luggage was lost by an airline, and they need to file a claim with their travel insurance. They have photos of the valuable items that were in the bag and a photo of the baggage claim receipt. The agent acts as a travel claims handler, helping the user create an itemized list of lost items with their corresponding photos and drafting a formal claim letter.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "file_lost_luggage_claim",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent assists a user in creating a travel insurance claim document for lost luggage by identifying items from photos and extracting details from a baggage receipt, then compiling them into a formatted Word document.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Travel Insurance Claims Handler",
+                "domain_rules": "1. The final claim document must be named `Claim_[Claimant's Last Name]_[YYYY-MM-DD].docx`. 2. The document must begin with a 'Claim Details' heading, followed by a table listing the lost items. 3. All images inserted into the document must be set to a width of 150 pixels."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. My flight was UA456 on December 10, 2024. My bag, with tag number UA123456, was lost by the airline.",
+                "instruction": "Hello, my name is Alex Chen and my luggage was lost on a recent trip. I need to file an insurance claim and must prepare a formal document. I have a photo of my baggage claim receipt and photos of the two most valuable items that were in the bag. Can you please help me create a Word document for this? The document should list the lost items and include their pictures as proof. I have uploaded the necessary files."
+            },
+            "input_files": [
+                {
+                    "file_name": "baggage_receipt.png",
+                    "description": "An image of an airline baggage claim receipt. The receipt clearly shows the passenger's name as 'Alex Chen' and the baggage tag number as 'UA123456'. This information is required for the claim letter."
+                },
+                {
+                    "file_name": "camera.jpg",
+                    "description": "A clear, well-lit photograph of a black digital camera on a neutral background. The agent must visually identify this object as a 'Digital Camera' to list it in the claim."
+                },
+                {
+                    "file_name": "headphones.jpg",
+                    "description": "A clear photograph of a pair of silver wireless over-ear headphones. The agent must visually identify this object as 'Wireless Headphones' for the itemized list in the claim."
+                }
+            ]
+        },
+        {
+            "task_name": "travel_insurance_claim_from_images",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a claims handler, processing a user's lost luggage claim by extracting details from a baggage receipt image, identifying lost items from photos, and compiling a formal claim document with an itemized, illustrated list.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Travel Insurance Claims Handler",
+                "domain_rules": "1. The final claim document must be named 'Claim_[ClaimID]_[UserLastName].docx', using information from the receipt and user intro. 2. The document must begin with a formal letter that includes the claimant's full name, policy number, and the baggage claim ID. 3. The itemized list of lost goods must be a table with three columns: 'Item Name', 'Description', and 'Photograph'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Miller, and my travel insurance policy number is GHI-7891011. I live at 123 Maple Street, Anytown, USA. I just returned from a trip on Lufthansa flight LH456 on October 26, 2023, but the airline lost my checked bag.",
+                "instruction": "Hello, I need help filing a travel insurance claim for my lost luggage. The airline gave me a claim receipt, which I've attached as an image. I also have photos of the most valuable items that were in the bag. Could you please prepare a formal claim document for me in Word format? The document should include a letter with all my details and the information from the receipt, followed by a list of the lost items with their corresponding pictures."
+            },
+            "input_files": [
+                {
+                    "file_name": "baggage_claim_receipt.png",
+                    "description": "An image of an airline baggage claim receipt. The agent must visually extract key text information to use in the claim letter. The receipt clearly shows: 'Passenger Name: Alex Miller', 'Airline: Lufthansa', 'Date: 2023-10-26', and 'Baggage Claim ID: LH123456'."
+                },
+                {
+                    "file_name": "camera.jpg",
+                    "description": "A clear, well-lit photograph of a black Sony mirrorless digital camera with a lens attached, sitting on a wooden table. The agent should identify this as a camera."
+                },
+                {
+                    "file_name": "laptop.jpg",
+                    "description": "A clear photograph of a silver laptop, open to show the screen and keyboard. The brand logo (an apple) is visible on the lid. The agent should identify this as a laptop, likely a MacBook."
+                },
+                {
+                    "file_name": "headphones.jpg",
+                    "description": "A photograph of a pair of black over-ear, noise-cancelling headphones resting on a desk. The brand 'Bose' is legible on the side of the earcups. The agent should identify these as headphones."
+                }
+            ]
+        },
+        {
+            "task_name": "lost_luggage_claim_with_redaction_and_cropping",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must assist a user in filing a travel insurance claim for lost luggage. This involves creating a formal claim letter in Word, identifying and cropping individual items from a composite photo, redacting personal information from a baggage receipt image, and assembling an itemized table with descriptions, values, and corresponding image thumbnails.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Claims Adjudicator",
+                "domain_rules": [
+                    "1. The final claim document must be named `Claim_FirstName_LastName.docx` and start with the claimant's full name and policy number, followed by a formal letter body.",
+                    "2. The itemized list must be a 3-column table with headers: 'Item Description', 'Estimated Value', and 'Item Photo'. Photos within the table must be inserted with a uniform width of 100 pixels.",
+                    "3. All claimant's personally identifiable information (e.g., full name, address) on supporting documents like receipts must be pixelated before being included in the final report."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my travel insurance policy number is TKI-8854-2024. My mailing address is 123 Maple Street, Anytown, USA 12345. My luggage, with baggage tag UA602210, was lost by the airline on flight UA589 from SFO to JFK on December 10, 2024.",
+                "instruction": "Hi, I'm Alex Chen and I need to file an insurance claim for my lost luggage. I have provided my personal and flight details. I've attached a photo of my baggage claim receipt, `receipt.png`. Please be careful with my personal info on the receipt; maybe you can obscure it before including it as evidence. I also have one picture, `lost_items.jpg`, that shows the most valuable things that were in the bag: my camera (worth about $1200), my watch (around $800), and a pair of headphones ($350). Could you please prepare a formal claim letter for me in a Word document? The letter should explain the situation and include a detailed, itemized list of the lost items in a table. For the table, please include a description of each item, its value, and a small picture of it that you can get from the `lost_items.jpg` photo. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt.png",
+                    "description": "An image of a standard airline baggage claim receipt. The receipt clearly displays the passenger's name 'Alex Chen', their address '123 Maple Street...', the flight number 'UA589', and the baggage tag number 'UA602210'. The agent must identify and pixelate the name and address for privacy before including this image in the claim document."
+                },
+                {
+                    "file_name": "lost_items.jpg",
+                    "description": "A single photograph showing three distinct items—a black DSLR camera, a silver wristwatch, and white over-ear headphones—placed together on a wooden table. The items are not perfectly separated and are part of a single composition. The agent must visually identify each item, determine its coordinates, and use an image cropping tool to create three separate image files, one for each item, to be used in the final document."
+                }
+            ]
+        }
+    ]
+}

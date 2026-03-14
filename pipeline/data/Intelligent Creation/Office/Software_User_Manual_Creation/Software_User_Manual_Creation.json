@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Software User Manual Creation",
+        "description": "A developer provides raw screenshots of a new software interface. The agent acts as a Technical Writer who crops the images to focus on specific UI elements and inserts them into a Word-based user manual with appropriate context.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_beta_interface_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a Word document guide by generating a thumbnail from a high-resolution screenshot and inserting it with a title and caption.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Documentation Specialist",
+                "domain_rules": "1. Document Structure: The main title of the document must always be formatted as 'Heading 1'.\n2. Asset Optimization: Never insert raw high-resolution screenshots; always generate and use a thumbnail version (max 500px) to keep the document file size manageable."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Product Manager preparing a quick reference guide for a beta software launch.",
+                "instruction": "I need a quick user guide for our new application. Please create a Word document named `Beta_Guide.docx`. First, add the main title 'Beta Interface' to the document. I have a raw screenshot named `interface.png`, but it's too large to put directly into the Word file. Please generate a thumbnail of it with a maximum size of 500 pixels and save it as `interface_thumb.png`. Then, insert this new thumbnail image into the document, followed by a paragraph with the caption 'Figure 1: Main Dashboard Overview'."
+            },
+            "input_files": [
+                {
+                    "file_name": "interface.png",
+                    "description": "A high-resolution (1920x1080) PNG screenshot of a software dashboard featuring a dark sidebar, a central data visualization chart, and a user profile icon in the top right corner."
+                }
+            ]
+        },
+        {
+            "task_name": "create_software_login_manual",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw software screenshot by cropping the relevant UI component and resizing it, then compile a Word document manual with a heading, the processed image, and instructional steps.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Technical Writer",
+                "domain_rules": "1. Image Formatting: Images must be cropped to strictly display the relevant UI modal/panel (removing desktop backgrounds) and must be resized to a width of 500 pixels. 2. Document Structure: The document must start with a 'Heading 1' title, followed by a brief text description, then the processed image, and finally a numbered list of operational steps."
+            },
+            "user_request": {
+                "user_intro": "I am a Product Manager at 'CloudFlow', a SaaS startup. We are rushing to finalize our end-user documentation before the launch next week.",
+                "instruction": "I have uploaded a raw screenshot (`raw_login_screen.png`) of our new application interface. I need you to create a clean, professional manual page for the 'Login Process'. First, please crop the image to show *only* the central login card (exclude the browser frame and the grey background) and resize the result to 500 pixels wide to fit our layout guidelines. Then, generate a Word document named `CloudFlow_Login_Manual.docx`. The document should include a proper title, a short introductory sentence, the processed screenshot, and a numbered list of steps guiding the user to enter their credentials and click the login button."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_login_screen.png",
+                    "description": "A 1920x1080 full-desktop screenshot. The background is a solid grey color. In the exact center of the screen, there is a white 'Login' modal window (approximate dimensions 400x500 pixels) containing 'Username' and 'Password' input fields and a blue 'Sign In' button. The agent must visually identify the coordinates of this central modal to crop it correctly."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_manual_from_unlabeled_assets",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a structured Word user manual by parsing a raw text draft, identifying and mapping unnamed screenshots to sections based on visual content, resizing images for consistency, and formatting specific data as a styled table.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Technical Documentation Specialist",
+                "domain_rules": "1. Layout Consistency: All inserted images must be resized to exactly 600px width to maintain a uniform page layout. 2. Data Formatting: Any 'Key-Value' list in the source text must be converted into a table, and the table's header row must be styled with a blue background (#4472C4) and white text. 3. Typography: Main section titles must be formatted as Heading Level 1."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Product Lead who has just finished a feature sprint and dumped raw assets for documentation.",
+                "instruction": "I need you to compile the user manual for our new application, 'TaskFlow'. I've written the raw content in `draft_content.txt`, which indicates where screenshots should go. However, the screenshots in the `assets` folder are just raw, timestamped files (e.g., `scr_01.png`), so you'll need to look at them to figure out which one corresponds to the 'Login' section and which one is the 'Dashboard'. Also, these are raw 4K screenshots, so please resize them to 600px width before putting them into the Word doc to keep the file size down. Finally, ensure the 'System Requirements' section is formatted as a professional table rather than a plain list. Save the final file as `TaskFlow_Manual.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "draft_content.txt",
+                    "description": "A text file containing the manual's text. It includes section headers (e.g., '1. Login', '2. Dashboard', '3. System Requirements'), placeholders like '[INSERT LOGIN SCREENSHOT HERE]', and a list of key-value pairs for system specs (e.g., 'CPU: 4 Cores', 'RAM: 16GB')."
+                },
+                {
+                    "file_name": "assets/scr_20241005_A.png",
+                    "description": "A high-resolution screenshot visually depicting a Login Screen with 'Username' and 'Password' fields and a 'Sign In' button. The agent must recognize this as the login image."
+                },
+                {
+                    "file_name": "assets/scr_20241005_B.png",
+                    "description": "A high-resolution screenshot visually depicting a complex Dashboard with data charts, a sidebar menu, and user statistics. The agent must recognize this as the dashboard image."
+                }
+            ]
+        }
+    ]
+}

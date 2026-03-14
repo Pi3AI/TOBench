@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Press Kit Image Preparation",
+        "description": "A community manager needs to prepare a batch of in-game screenshots for a press release, requiring them to be resized and watermarked with the studio's logo. The agent acts as a PR Manager who ensures all visual assets are branded and formatted correctly.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_press_kit_images",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw game screenshots for a press kit by resizing them to a standard resolution, adding a text watermark, and organizing them into a designated output folder.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "PR Asset Specialist",
+                "domain_rules": "1. Resolution Standard: All press kit images must be resized to exactly 1920x1080 pixels. 2. Branding: Apply a text watermark 'Alpha Games' to the bottom-right corner of every image. 3. Organization: All processed images must be saved in a new directory named 'final_assets'."
+            },
+            "user_request": {
+                "user_intro": "I am the Community Manager for Alpha Games, currently preparing the media package for our upcoming game launch.",
+                "instruction": "I have uploaded two raw in-game screenshots (`screenshot_forest.jpg` and `screenshot_city.jpg`) to the current directory. I need you to prepare them for our website's press kit. Please resize both images to standard 1080p resolution (1920x1080). Additionally, to protect our IP, add the text watermark 'Alpha Games' to the bottom-right corner of each image. Once done, please save the final versions into a new folder named `final_assets` so I can zip them up easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "screenshot_forest.jpg",
+                    "description": "A high-resolution (3840x2160) raw screenshot of a game environment featuring a dense forest. The file is large and needs resizing for web use."
+                },
+                {
+                    "file_name": "screenshot_city.jpg",
+                    "description": "A high-resolution (3840x2160) raw screenshot of a futuristic city skyline. Needs to be processed identically to the forest screenshot."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_game_press_kit",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw gameplay screenshots by resizing them to a standard resolution, adding a text watermark, and organizing them into a specific directory for a press release.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "PR & Brand Manager",
+                "domain_rules": "1. Standard Resolution: All press images must be resized to exactly 1920x1080 pixels. 2. Branding: All images must carry a text watermark with the studio name, positioned at the bottom-right with 0.5 opacity. 3. Format & Organization: Final assets must be saved as JPEG files in a 'press_kit' folder."
+            },
+            "user_request": {
+                "user_intro": "Alex, an indie game developer preparing to launch a new sci-fi game called 'Nebula Drifter'.",
+                "instruction": "I have a few high-res raw screenshots in the `raw_screenshots` folder that I need to send out to gaming news sites. Please prepare them for the press kit. They need to be standard HD size (1080p) for the web. Also, to protect our IP, please add our studio name 'Starlight Games' as a watermark on every image—keep it visible but not distracting. Once they're done, save the final versions in a new folder named `press_kit`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_screenshots/screenshot_01.png",
+                    "description": "A high-resolution (3840x2160) PNG screenshot of a space battle scene. The file size is large (approx 8MB). The agent needs to downscale this to 1920x1080 and convert it to JPEG."
+                },
+                {
+                    "file_name": "raw_screenshots/screenshot_02.png",
+                    "description": "A high-resolution (3840x2160) PNG screenshot showing the game's inventory UI. Needs the same resizing, watermarking, and format conversion treatment."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_game_press_kit",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw game screenshots by visually categorizing them, performing geometric edits (crop/rotate) based on content, enforcing branding rules (watermarks/formatting), and organizing them into a structured directory.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lead Assets Coordinator",
+                "domain_rules": "1. Format Standardization: All final distributed assets must be saved in **JPEG** format to ensure compatibility. 2. Content Security: Any image depicting active gameplay must have a 'CONFIDENTIAL' watermark (bottom-right, opacity 0.5). 3. Naming Convention: Final filenames must be descriptive (e.g., 'title_screen.jpg', 'combat.jpg') rather than generic numbering."
+            },
+            "user_request": {
+                "user_intro": "I'm the producer for an indie game studio. We're preparing our press kit for an announcement tomorrow, and I've just dumped the raw capture files from the latest build into the `raw_captures` folder.",
+                "instruction": "I need you to clean up these three images for the press kit. First, identify the main Title Screen. The capture tool bugged out and saved it sideways, so please rotate it 90 degrees clockwise to fix it. This one goes into a `Press_Kit/Branding` folder. \n\nThe other two are gameplay shots. They have a debug bar at the very top that we need to remove. Please crop the top 100 pixels off both of them. After cropping, resize them to 1280px wide (maintain aspect ratio) and apply our security watermark. These belong in `Press_Kit/Gameplay`. \n\nMake sure everything is formatted and named correctly according to our studio standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_captures/capture_042.png",
+                    "description": "A 1920x1080 image of the game's Title Screen displaying the logo 'Cyber Dawn', but the image is rotated 90 degrees counter-clockwise (so it currently appears vertical, 1080x1920). The agent must visually identify this as the title screen and realize it needs rotation."
+                },
+                {
+                    "file_name": "raw_captures/capture_043.png",
+                    "description": "A 1920x1080 gameplay screenshot showing a character walking in a neon city. The top 100 pixels contain technical debug text (FPS, coordinates) which must be cropped out."
+                },
+                {
+                    "file_name": "raw_captures/capture_044.png",
+                    "description": "A 1920x1080 gameplay screenshot showing a combat scene with particle effects. The top 100 pixels contain technical debug text which must be cropped out."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Social Media Video Teaser Creation",
+        "description": "A social media manager has a long 10-minute property tour video. They need to create a short, engaging teaser clip by trimming the video to the first 30 seconds and removing any silent segments to keep the pace energetic for Instagram Stories.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_vlog_teaser",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a snappy teaser from a long vlog video by trimming the first 30 seconds and removing silent segments.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": "1. Processing Order: To save processing time, always trim the required segment first before performing content analysis like silence removal. 2. Output Format: The final video must be saved as 'teaser_final.mp4'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a travel vlogger who just finished recording a 10-minute room tour and wants to post a preview on Instagram Stories.",
+                "instruction": "I have my raw footage in `room_tour_raw.mp4`. I need a quick teaser clip to post right now. Please grab the first 30 seconds of the video. Then, to keep the energy high, remove any silent pauses from that 30-second clip. Save the final result as `teaser_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "room_tour_raw.mp4",
+                    "description": "A 10-minute raw video file (1920x1080, 30fps) featuring a vlogger talking to the camera. It contains a standard spoken intro followed by walking shots with occasional pauses/silence."
+                }
+            ]
+        },
+        {
+            "task_name": "create_real_estate_insta_teaser",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a landscape real estate tour video into a vertical, fast-paced Instagram Story teaser by trimming, changing aspect ratio, removing silence, and adding a logo.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Editor",
+                "domain_rules": "1. Platform Compliance: Instagram Stories require a vertical 9:16 aspect ratio; converting landscape video must use this ratio (either via cropping or padding). 2. Branding: Corporate logos must be placed in the top-right corner to maintain visibility without obstructing the main content. 3. Pacing: 'Energetic' or 'snappy' requests require removing silent segments to eliminate dead air."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a high-end Real Estate Agent who shoots property walkthroughs on her phone (landscape mode) but needs professional clips for social media marketing.",
+                "instruction": "I have the raw footage of the new downtown penthouse listed as `luxury_penthouse_tour.mp4`, which is about 10 minutes long. I need a quick teaser for my Instagram Stories today. Please process the video as follows: take just the first 30 seconds of the clip, convert it to the correct vertical format for Stories, and remove any silent pauses to keep the energy high. Also, make sure to overlay our agency logo (`agency_logo.png`) in the top right corner. Save the final file as `story_teaser.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "luxury_penthouse_tour.mp4",
+                    "description": "A 10-minute raw video file (1920x1080 landscape, 16:9) of a property tour. The first 30 seconds contain the intro and main living area but include several pauses where the agent is walking silently."
+                },
+                {
+                    "file_name": "agency_logo.png",
+                    "description": "A transparent PNG image of the real estate agency's logo, suitable for watermarking video content."
+                }
+            ]
+        },
+        {
+            "task_name": "create_viral_real_estate_reel",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a segment of a raw landscape video into a vertical, fast-paced social media reel by trimming, removing silence, speeding up footage, cropping to vertical aspect ratio, and applying branding overlays (logo and text) according to strict platform specifications.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Editor",
+                "domain_rules": "1. Format & Codecs: Final output must be 1080x1920 (9:16 Vertical), using H.264 video codec and AAC audio codec. 2. Pacing & Layout: Footage must be speed-adjusted to 1.25x and have silent segments removed; video must be cropped (not padded) to fill the vertical frame. 3. Branding Elements: The agency logo must be placed Top-Right with 0.8 opacity; a text overlay \"New Listing!\" must appear at the bottom center with a black background box."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a real estate agent who just filmed a 10-minute property tour. She wants to post a quick teaser on Instagram Reels to generate hype before the open house.",
+                "instruction": "I've uploaded the raw footage of the property (`raw_tour.mp4`) and our agency logo (`agency_logo.png`). I need you to create a high-energy Reel for me. Please take just the 'Living Room' segment, which is from 00:05 to 00:35. \n\nProcess the video to match our strict branding and platform requirements: cut out any dead air where I stopped talking, make the video play slightly faster so it feels energetic, and crop it to fill a vertical phone screen (don't leave black bars). Add my logo and the text 'New Listing!' overlaid on the video as per our usual style guidelines. Finally, ensure the file format is compatible with Instagram."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_tour.mp4",
+                    "description": "A 1920x1080 (16:9 Landscape) video file containing a long tour of a house. The segment from 00:05 to 00:35 features the living room but includes natural pauses in speech."
+                },
+                {
+                    "file_name": "agency_logo.png",
+                    "description": "A transparent PNG image file of the real estate agency's logo, to be used as a watermark."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,95 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Graduate Research Paper Summary Presentation",
+        "description": "A graduate student needs to present a summary of a dense academic paper they found on ArXiv, which is a PDF full of complex charts. The agent acts as a research assistant, extracting the key text and charts from the PDF, simplifying the charts for clarity, and assembling a concise PowerPoint presentation that explains the paper's main contributions.",
+        "candidate_mcp": [
+            "pptx",
+            "arxiv-mcp-server",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_paper_summary_presentation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a research assistant to create a simple 3-slide PowerPoint presentation summarizing an ArXiv paper. The task involves finding the paper, extracting its title and abstract for content, enhancing a provided chart image for clarity, and assembling the final presentation.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Research Assistant",
+                "domain_rules": "1. All slides must use the 'Title and Content' layout (layout_index=1). 2. The summary slide must contain between 3 and 5 bullet points. 3. The final file must be named using the paper's ArXiv ID, like '1706.03762_summary.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a first-year graduate student in computer science. I'm preparing for my weekly lab meeting and need to quickly present a paper I found.",
+                "instruction": "Hi, I'm a grad student named Alex. I need your help making a short presentation for my lab meeting. The paper I need to present is on ArXiv, and its ID is '1706.03762'. Please create a simple PowerPoint for me. First, make a title slide with the paper's full title and authors. Second, create a summary slide with a few bullet points from the paper's abstract. I have also pulled out the main diagram from the paper as `transformer_architecture.png`. The image is a bit fuzzy, so please sharpen it before you use it. Then, put the sharpened image on a third slide with the title 'Core Architecture'. Finally, please save the complete presentation."
+            },
+            "input_files": [
+                {
+                    "file_name": "transformer_architecture.png",
+                    "description": "An image showing the architecture diagram of the Transformer model from the paper 'Attention Is All You Need'. The image contains text labels, boxes, and arrows. The overall quality is slightly soft, requiring a sharpening filter to improve its clarity for a presentation slide."
+                }
+            ]
+        },
+        {
+            "task_name": "summarize_arxiv_paper_to_ppt",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will find a specified ArXiv paper, summarize its key contributions, extract and crop a key architectural diagram from a provided image, recreate a results chart from a data table image, and compile everything into a professional PowerPoint presentation.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Graduate Research Assistant",
+                "domain_rules": "1. Presentation Structure: The first slide must be a title slide. Subsequent slides should cover Introduction, Key Contributions, and a Results summary. 2. Figure Style: All figures and charts included in the presentation must have a clear, descriptive title. 3. Slide Content: Each content slide (non-title, non-figure) must contain 3-5 concise bullet points."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a computer science graduate student. I am preparing for my weekly lab meeting presentation and I need your help.",
+                "instruction": "I need to create a short PowerPoint presentation summarizing a research paper for my lab meeting. The paper is 'Generative Adversarial Nets' by Ian Goodfellow. First, please find and download the paper from ArXiv. Then, please create a presentation that has a title slide with the paper's title and authors. After the title, please add a slide summarizing the paper's introduction and another summarizing its key contributions. Next, I need you to include the main architectural diagram from the paper. I've attached a screenshot of the page where the diagram is, called `gan_figure_page.png`. Please grab just the diagram itself, not the whole page, and put it on its own slide. The paper also has a table with results. I've included a picture of that table as `gan_results_table.png`. Instead of just putting the table in, could you create a simple bar chart from that data? The chart should show the log-likelihood for the MNIST and TFD datasets for the GAN model and the other models listed. Please put this new chart on a final 'Results' slide. Finally, please save the complete presentation as `GAN_Summary.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "gan_figure_page.png",
+                    "description": "A screenshot of a page from an academic paper. The page contains text and a diagram labeled 'Figure 1'. The diagram illustrates the generative adversarial model framework, showing two networks (Generative and Discriminative) competing against each other. The agent must crop only this diagram for the presentation."
+                },
+                {
+                    "file_name": "gan_results_table.png",
+                    "description": "A screenshot of a table labeled 'Table 1' from an academic paper. The table shows Parzen window log-likelihood estimates. It has rows for datasets (MNIST, TFD) and columns for different models (GANs, Deep GSN, etc.) with corresponding numerical values. The agent must extract the values for MNIST and TFD to create a bar chart."
+                }
+            ]
+        },
+        {
+            "task_name": "summarize_and_recreate_chart_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must find a specific academic paper on ArXiv, summarize its key sections, extract specific tabular data from the PDF, use that data to create a new, simplified bar chart in an Excel file, and then assemble a 5-slide PowerPoint presentation incorporating the summaries and the newly created chart.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "pdf-tools",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Graduate Research Assistant",
+                "domain_rules": "1. Presentation Structure: Must contain exactly 5 slides in this order: Title, Introduction, Methodology, Key Result, Conclusion. 2. Slide Content: Use bullet points for text summaries; each slide (except the Title slide) must have a clear title. 3. Chart Formatting: All created charts must include a title, labeled X and Y axes, and a legend if applicable."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a PhD student in AI. I have a lab meeting tomorrow and I am swamped with work. I need to present a summary of the Llama 2 paper but I don't have time to make the slides myself.",
+                "instruction": "Hi, I need your help preparing for my lab meeting. Could you please find the paper titled 'Llama 2: Open Foundation and Fine-Tuned Chat Models' on ArXiv? I need you to create a five-slide presentation that summarizes the paper for me. The first slide should be a title slide with the paper's full title and its authors. The second, third, and fifth slides should summarize the paper's introduction, methodology, and conclusion, respectively. For the fourth slide, I want to highlight a key result about safety. Please find the table in the paper that shows the 'Human Evaluation of Safety' results. From that table, I need you to extract the violation percentages for 'Llama 2-Chat (70B)' and 'Other Closed-Source Models', but only for the 'All Prompts' category. Please put this data into a new spreadsheet, and then create a simple bar chart from it. This new chart should be the centerpiece of the fourth slide, along with a brief explanation. When you're done, please save the final presentation as `Llama2_Summary.pptx`."
+            },
+            "input_files": []
+        }
+    ]
+}

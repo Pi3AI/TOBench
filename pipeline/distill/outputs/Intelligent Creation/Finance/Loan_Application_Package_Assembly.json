@@ -1,0 +1,124 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Loan Application Package Assembly",
+        "description": "A small business owner is applying for a loan and needs to assemble a complete application package. They have their business registration as a PDF, bank statements as PDFs, and a photo of their government-issued ID. The agent acts as a loan application assistant, helping to draft a cover letter and merging all the required documents and the ID photo into a single, organized PDF package for submission.",
+        "candidate_mcp": [
+            "word",
+            "pdf-mcp-server",
+            "filesystem",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "assemble_loan_application_files",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A small business owner needs help preparing documents for a loan. The agent must draft a cover letter, merge two financial PDFs, and place an ID photo into a separate document, organizing all outputs into a new folder.",
+            "required_mcp": [
+                "word",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Loan Application Assistant",
+                "domain_rules": "1. The cover letter must start with the applicant's full name and business name. 2. All final output files must be placed in a new directory named 'Loan_Package'. 3. The merged PDF file must be named 'Loan_Documents_Combined.pdf'."
+            },
+            "user_request": {
+                "user_intro": "My name is Sarah Chen, and I own a small bakery called 'The Rolling Pin'. I am applying for a $25,000 business expansion loan from City Central Bank.",
+                "instruction": "Hello, I need help preparing some documents for a business loan. I have my business registration and bank statements ready as PDF files, and a photo of my ID. Could you please draft a simple cover letter for me in a Word document using my information? Then, please combine my two PDF documents into a single file. Also, could you place my ID photo into its own separate document for submission? Finally, please create a new folder called 'Loan_Package' and put all the completed files inside it for me. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "business_registration.pdf",
+                    "description": "A standard, single-page business registration PDF for 'The Rolling Pin', listing Sarah Chen as the owner. The agent only needs to use this file for merging, not for content extraction."
+                },
+                {
+                    "file_name": "bank_statements.pdf",
+                    "description": "A two-page PDF containing fictional bank statements. The agent's task is to merge this file with the other PDF, not to analyze its contents."
+                },
+                {
+                    "file_name": "id_photo.jpg",
+                    "description": "A clear, front-facing color photo of a driver's license belonging to Sarah Chen. This image needs to be placed into a Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_loan_application_word_package",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Assist a small business owner by drafting a loan cover letter, extracting key information from provided PDF documents (business registration, bank statements), and embedding an ID photo to create a single, organized Word document package.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Loan Application Assistant",
+                "domain_rules": [
+                    "1. Document Structure: The final document must be ordered: Cover Letter, Business Registration, Bank Statements, and then the ID Photo.",
+                    "2. Section Formatting: Each section must begin with a 'Heading 1' style title (e.g., 'Cover Letter', 'Business Registration').",
+                    "3. File Naming: The final assembled document must be named 'LoanPackage_Garcia_Maria.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Maria Garcia, and I am the owner of 'Garcia's Fine Pastries'. I need to apply for a business loan of $25,000 to purchase a new commercial oven for my bakery. My contact information is maria.garcia@email.com and 555-123-4567.",
+                "instruction": "Hi, I'm applying for a business loan and I have all my documents ready, but I need help putting them together into a professional package. I've uploaded my business registration as `business_reg.pdf`, my last three months of bank statements as `bank_statements.pdf`, and a photo of my driver's license, `id_photo.jpg`. Could you please write a brief cover letter for me that explains my loan request? After writing the letter, please combine its text with the contents of the two PDF documents and my ID photo into a single, organized Word document. The final file should be named appropriately for submission."
+            },
+            "input_files": [
+                {
+                    "file_name": "business_reg.pdf",
+                    "description": "A one-page PDF document for 'Garcia's Fine Pastries'. It contains the official business name, a registration number 'CA-9876543', and a date of incorporation 'June 15, 2021'. The agent needs to extract the full text from this document and place it under the correct section in the final Word file."
+                },
+                {
+                    "file_name": "bank_statements.pdf",
+                    "description": "A three-page PDF containing the business's bank statements for the last three months. The agent does not need to analyze the financial data but must extract the complete text from all three pages and append it under the 'Bank Statements' section of the Word document."
+                },
+                {
+                    "file_name": "id_photo.jpg",
+                    "description": "A clear, front-facing color photograph of Maria Garcia's driver's license. The agent must embed this image into the final Word document under the 'ID Photo' section."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_loan_package_assembly_with_watermarking",
+            "task_difficulty": "hard",
+            "turn_mode": "multi_turn",
+            "task_description": "Draft a loan application cover letter by extracting information from user instructions and a business registration PDF, embed an ID photo into the letter, select the most recent bank statement from multiple options, apply specific watermarks to all PDF documents, and finally merge them into a single, correctly named PDF package in a prescribed order. The task requires a multi-turn interaction to handle a necessary file format conversion that the agent's tools cannot perform.",
+            "required_mcp": [
+                "word",
+                "pdf-mcp-server",
+                "filesystem",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Senior Loan Packaging Specialist",
+                "domain_rules": "1. The final package filename must follow the format: LoanApp_[BusinessName]_[Date_YYYYMMDD].pdf. 2. Watermarks must be the text 'CONFIDENTIAL', gray, diagonal, and have an opacity of 0.1. 3. The cover letter must conclude with the standard sign-off: 'Sincerely, Sarah Chen, Owner, Artisan Bakeshop'."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah Chen, the owner of a small bakery called 'Artisan Bakeshop'. I'm applying for a business loan to upgrade my equipment and I need help putting together the application package. My business registration number is CA-12345678 and I'm applying for a $25,000 loan. My contact info is sarah.chen@artisanbakes.com.",
+                "instruction": "Hi, I need your help. I have all my documents here: my business registration, two recent bank statements, and a photo of my driver's license. Can you please draft a professional cover letter for me addressed to 'City Commercial Bank'? Please include my business name, the loan amount, and my registration number. At the end of the letter, please add a separate page with my ID photo on it. After that, I need you to assemble the final package as a single PDF file for submission. The bank is very strict about the order: it must be the cover letter with my ID first, then the business registration, and finally only my most recent bank statement. Also, they require every page of the final document to have a 'CONFIDENTIAL' watermark. Please assemble everything and let me know the final filename.\n<Second Turn>\nOkay, I have saved the cover letter with the ID as `cover_letter.pdf`. Please proceed with the final assembly."
+            },
+            "input_files": [
+                {
+                    "file_name": "business_registration.pdf",
+                    "description": "A 1-page PDF document for 'Artisan Bakeshop'. It contains the business name and address, but the agent must use the registration number 'CA-12345678' provided in the user's intro text for the cover letter."
+                },
+                {
+                    "file_name": "bank_statement_2024_03.pdf",
+                    "description": "A 2-page PDF bank statement for the period ending March 31, 2024. The agent must recognize this is not the most recent statement."
+                },
+                {
+                    "file_name": "bank_statement_2024_06.pdf",
+                    "description": "A 2-page PDF bank statement for the period ending June 30, 2024. The agent must correctly identify this as the most recent statement to be included in the final package."
+                },
+                {
+                    "file_name": "drivers_license.jpg",
+                    "description": "A clear, standard color photograph of Sarah Chen's driver's license. The agent needs to treat this image as a visual element to be embedded into a document."
+                }
+            ]
+        }
+    ]
+}

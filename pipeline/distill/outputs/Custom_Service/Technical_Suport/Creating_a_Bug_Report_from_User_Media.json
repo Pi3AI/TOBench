@@ -1,0 +1,112 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Creating a Bug Report from User Media",
+        "description": "A beta tester has discovered a visual glitch in an application. They provide a screenshot of the issue and a voice memo describing the steps to reproduce it. The agent acts as a QA assistant, analyzing the screenshot and processing the audio to create a structured bug report in a Notion database for the development team.",
+        "candidate_mcp": [
+            "notion",
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "video_audio_editor_toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_bug_report_from_media",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a QA assistant to analyze a user-provided screenshot and voice memo, then creates a structured bug report in a Notion database.",
+            "required_mcp": [
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "QA Assistant",
+                "domain_rules": [
+                    "1. Bug report titles must follow the format: '[UI Bug] - <Short Description>'.",
+                    "2. All new bug reports must be assigned a 'Low' priority by default.",
+                    "3. The 'Reported By' field must be set to the user's name: 'Alex Chen'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a beta tester for your new mobile application. I've been testing the user profile section.",
+                "instruction": "Hi, I'm Alex Chen, a beta tester. I found a bug on the profile page. I've attached a screenshot named `profile_glitch.png` that shows the issue—the user's name is overlapping with the 'Edit Profile' button. I also recorded a voice memo, `repro_steps.mp3`, explaining how to trigger it. Could you please create a formal bug report for the development team in our 'App Bugs' tracker? Please summarize the visual issue and list the steps I described in the audio."
+            },
+            "input_files": [
+                {
+                    "file_name": "profile_glitch.png",
+                    "description": "A screenshot of a mobile app's profile screen. At the top, a long username, 'Alexander The Great', is displayed. This text visually overlaps and collides with the 'Edit Profile' button located to its right, making both elements difficult to read and interact with."
+                },
+                {
+                    "file_name": "repro_steps.mp3",
+                    "description": "A short, clear audio file (approx. 15 seconds) where a male voice says: 'Okay, here are the steps to see the bug. First, log into the app with any test account. Second, navigate to the user profile screen. Third, tap on the username to edit it and enter a very long name, like 'Alexander The Great'. Fourth, tap 'Save'. You will see the long name now overlaps with the edit button.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_bug_report_with_media_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a QA assistant, processes a user's bug report. This involves understanding an audio memo for reproduction steps, cropping a screenshot to highlight a visual glitch, converting the audio file format, and creating a structured bug report in a Notion database according to specific formatting rules.",
+            "required_mcp": [
+                "notion",
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Quality Assurance Assistant",
+                "domain_rules": "1. Bug report titles must follow the format: `[Component] - Brief Bug Description`. 2. Set the initial 'Status' of all new bug reports to 'Triage'. 3. Set 'Priority' based on user's description: 'High' for crashes/blockers, 'Medium' for functional issues, 'Low' for UI glitches."
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, a beta tester for a new mobile app called 'PhotoSphere'. My details are: Tester ID TC-123, App Version 1.2.0 (Beta), running on a Pixel 8 with Android 14.",
+                "instruction": "Hi, I'm Alex. I found a visual bug in the PhotoSphere app's photo gallery screen. The 'Share' button's icon is overlapping with the button's text, making it look broken. I have attached a screenshot, `glitch.png`, that shows the problem. I have also recorded a voice memo, `repro_steps.m4a`, which describes exactly what I did to make this bug appear. Could you please create a formal bug report for me in our team's 'Bug Tracker' database on Notion? Please make sure to include all my tester information in the report. To make the report clearer for the developers, please crop the screenshot to focus just on the broken 'Share' button and save it as `glitch_cropped.png`. Also, please convert my voice memo to MP3 format and save it as `repro_steps.mp3` for our records."
+            },
+            "input_files": [
+                {
+                    "file_name": "glitch.png",
+                    "description": "A screenshot of a mobile application's UI. The screen displays a photo viewer. At the bottom, there is a horizontal row of action buttons, including 'Edit', 'Share', and 'Delete'. The 'Share' button is visibly glitched: its icon (a simple 'share' symbol) is misaligned and directly overlaps the word 'Share'."
+                },
+                {
+                    "file_name": "repro_steps.m4a",
+                    "description": "An audio recording of a user speaking clearly. The content of the audio is: 'Okay, here are the steps to reproduce the bug. First, open the PhotoSphere app. Second, navigate to the main gallery view. Third, select any photo to open it in the full-screen viewer. Fourth, look at the action buttons at the bottom of the screen. You'll see the icon for the 'Share' button is not aligned correctly; it's right on top of the text.'"
+                }
+            ]
+        },
+        {
+            "task_name": "comprehensive_multimedia_bug_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a user's bug submission consisting of a screen recording, a screenshot with PII, and a voice memo. The agent must redact the PII from the screenshot, trim the video, clean the audio, and compile all processed media and a detailed description into a structured Notion bug report according to strict QA guidelines.",
+            "required_mcp": [
+                "notion",
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior QA Assistant",
+                "domain_rules": "1. File reports in the 'Engineering Tasks' Notion database. Title format: `[Bug] <Component>: <Short Description>`. Priority must be inferred (e.g., 'crash' -> High).\n2. Video evidence must be trimmed to the 5 seconds surrounding the bug event. Screenshots with PII must have the PII pixelated before attachment.\n3. Audio descriptions must be submitted as a separate, cleaned MP3 file. Remove any silent pauses longer than 1 second from the audio."
+            },
+            "user_request": {
+                "user_intro": "I'm a beta tester, user ID 'tester_beta_one', for your 'PhotoSphere' app.",
+                "instruction": "Hi, I need to report a critical bug. I've got three files for you. First, `bug_recording.mp4` shows the app crashing. It happens right when I tap the 'Vintage' filter. Second, `context_screenshot.png` is a picture of my screen just before I started the recording; it has some of my personal photos in the background gallery view, so please make sure to blur those out before you create the report. Finally, I've explained everything in the `voice_memo.m4a` file. Please put all of this together into a formal bug report for the developers."
+            },
+            "input_files": [
+                {
+                    "file_name": "bug_recording.mp4",
+                    "description": "A 10-second screen recording video. At second 6, the user's tap on the 'Vintage' filter is visible. At second 7, the application freezes and subsequently crashes, returning to the device's home screen. The video file is over 5MB in size."
+                },
+                {
+                    "file_name": "context_screenshot.png",
+                    "description": "A full-screen screenshot of the 'PhotoSphere' app's main screen. A 'recent photos' gallery is visible at the bottom of the screen. Several of the thumbnails in this gallery are clearly identifiable photos of a person's face and a family photo. These are the Personal Identifiable Information (PII) that must be redacted."
+                },
+                {
+                    "file_name": "voice_memo.m4a",
+                    "description": "A 15-second audio file. The user says: 'Okay, so the bug is that the app crashes. I select a photo, go to filters, and when I tap the Vintage filter, the app just closes. It's a total blocker, I can't edit anything. [2-second pause] This happens every single time. Please label this as a high priority issue.' The audio is clear but contains a noticeable 2-second pause that needs to be removed."
+                }
+            ]
+        }
+    ]
+}

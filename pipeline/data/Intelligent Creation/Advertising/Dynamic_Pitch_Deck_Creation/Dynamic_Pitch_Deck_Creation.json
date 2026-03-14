@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Dynamic Pitch Deck Creation",
+        "description": "An account executive has a text outline for a new advertising campaign pitch. They need a professional PowerPoint presentation that includes AI-generated mood board images relevant to each slide's topic. The agent acts as a presentation designer.",
+        "candidate_mcp": [
+            "pptx",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_visual_pitch_deck",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 3-slide PowerPoint presentation based on a text outline, generating and inserting contextually relevant images for each slide.",
+            "required_mcp": [
+                "filesystem",
+                "pptx",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Presentation Designer",
+                "domain_rules": "1. Visual Consistency: Use the 'modern_blue' color scheme for all slides. 2. Imagery: Every slide must include one AI-generated image that visually represents the slide's text content. 3. Structure: The presentation must strictly follow the 3-section structure provided in the text file."
+            },
+            "user_request": {
+                "user_intro": "I'm the founder of 'VitalFizz', a new organic energy drink brand. I have a meeting with investors tomorrow and need a visual aid, but I'm terrible at design.",
+                "instruction": "Please turn the attached `pitch_outline.txt` into a professional PowerPoint presentation named `VitalFizz_Pitch.pptx`. I need exactly 3 slides matching the sections in the file. For each slide, put the text information on the left side and generate a relevant, high-quality image to place on the right side (e.g., if the slide is about ingredients, generate an image of fresh fruits). Ensure the design looks clean and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "pitch_outline.txt",
+                    "description": "A plain text file containing content for 3 slides.\n\nSlide 1 (Title): Title 'VitalFizz', Subtitle 'Nature's Energy Boost'.\nSlide 2 (The Problem): Title 'Why Change?', Points 'Artificial energy crashes', 'Excessive sugar intake', 'Unknown chemical additives'.\nSlide 3 (The Solution): Title 'Our Formula', Points '100% Organic Fruit Extracts', 'Green Tea Caffeine', 'Sustained focus all day'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_illustrated_pitch_deck",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read a text-based pitch outline, generate specific photorealistic images for each section using AI, and assemble a PowerPoint presentation that combines the text and visuals.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Creative Presentation Specialist",
+                "domain_rules": "1. Visual Consistency: For every slide, generate a unique image using the 'photorealistic' style with a '16:9' aspect ratio. 2. Content Integrity: The final presentation must contain exactly one slide per section defined in the outline, including all listed bullet points."
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Lead for 'ZenSip', a new organic beverage brand launching a line of calming herbal teas. I have prepared the narrative structure but lack the design skills to visualize it.",
+                "instruction": "I have an outline for our investor pitch stored in `pitch_outline.txt`. Please turn this into a professional PowerPoint presentation named `ZenSip_Pitch.pptx`. For each of the three sections in the outline, I need you to do two things: first, generate a high-quality, photorealistic image that visually represents the specific concept of that slide (e.g., stress for the problem, calmness for the solution); second, create a slide that includes both the text from the outline and your generated image. The layout should look clean and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "pitch_outline.txt",
+                    "description": "A text file containing the content for 3 slides. \nContent:\n---\nSection 1: Title\nTitle: ZenSip - Nature's Calm\nSubtitle: The future of organic stress-relief beverages.\n\nSection 2: The Problem\nTitle: The Modern Anxiety Epidemic\n- 78% of professionals report burnout.\n- Lack of healthy, non-alcoholic relaxation options.\n- Existing energy drinks increase jitters.\n\nSection 3: The Solution\nTitle: A Sip of Serenity\n- Proprietary blend of Chamomile and Ashwagandha.\n- Zero sugar, zero caffeine, 100% organic.\n- Clinically proven to lower cortisol within 20 minutes.\n---"
+                }
+            ]
+        },
+        {
+            "task_name": "strategic_pitch_deck_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Parse a disorganized executive narrative to structure a pitch deck, identifying opportunities to visualize data as charts and concepts as AI-generated images, while strictly adhering to corporate branding guidelines.",
+            "required_mcp": [
+                "filesystem",
+                "pptx",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Senior Creative Presentation Specialist",
+                "domain_rules": "1. Data Visualization Mandate: Any time-series data or numerical comparisons found in the source text must be rendered as a PowerPoint Chart (e.g., Column or Line chart) rather than text bullets.\n2. Visual Consistency: All AI-generated images must include the keywords 'photorealistic, minimalist, bright natural lighting' in the prompt to maintain the corporate aesthetic.\n3. Brand Compliance: All slide titles must be formatted in Bold and use the corporate color RGB [34, 139, 34] (Forest Green)."
+            },
+            "user_request": {
+                "user_intro": "Sarah Chen, Founder of 'EcoScape', a smart-gardening startup. She is rushing to prepare for a VC meeting and has dumped her thoughts into a text file.",
+                "instruction": "I have a big investor meeting tomorrow and need a professional pitch deck created from my brain dump in `strategy_dump.txt`. I've also uploaded our logo as `ecoscape_logo.png`.\n\nPlease read through my notes to figure out the slide structure. You'll need to create the presentation file `EcoScape_Pitch.pptx`. \n\nI want you to be smart about how you present this:\n- Use the logo on the title slide.\n- In the section where I talk about our user growth, please visualize that data properly so the investors can see the trend immediately (don't just list the numbers).\n- For the 'Future Vision' slide, I described a concept for a futuristic garden interface in the notes—since I don't have a photo for that, please generate a high-quality image based on my description and place it on the slide.\n- Ensure all slide titles match our brand color rules."
+            },
+            "input_files": [
+                {
+                    "file_name": "strategy_dump.txt",
+                    "description": "A text file containing a stream-of-consciousness narrative. \nKey content segments:\n1. Intro: Title 'EcoScape: Gardening Solved'.\n2. Market Traction: Mentions 'We started small but grew fast. In Q1 we had 500 active users, Q2 jumped to 1,200, Q3 hit 3,500, and we are projecting 8,000 for Q4.' (Agent must extract these values for the chart).\n3. Product Vision: 'Imagine a slide showing a sleek, glass-walled living room with an automated vertical garden wall controlled by a hologram interface.' (Agent must use this for image generation prompts).\n4. Team: Mentions Sarah (CEO) and Mike (CTO)."
+                },
+                {
+                    "file_name": "ecoscape_logo.png",
+                    "description": "A transparent PNG of the company logo (green leaf icon). Used for the title slide."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Batch Product Image Watermarking",
+        "description": "An e-commerce photographer has a batch of high-resolution product photos. They need to resize them for web use and apply a 'Copyright' text watermark to protect the assets before uploading. The agent acts as a photo editor handling bulk processing efficiently.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "batch_resize_watermark_product_photos",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize two product images to fit specific web dimensions and add a brand watermark according to strict visibility rules, saving them to a dedicated folder.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Digital Asset Specialist",
+                "domain_rules": "1. Watermark Visibility: Always set watermark opacity to 0.8 to ensure the text is clearly legible against product backgrounds.\n2. Asset Organization: Never overwrite original files; always save processed versions in a designated output directory."
+            },
+            "user_request": {
+                "user_intro": "I own 'Urban Kicks', a small online sneaker store, and I need to update my product catalog today.",
+                "instruction": "I have two high-res photos, `shoe_front.jpg` and `shoe_side.jpg`, in the current folder. Please process them for the website. First, create a new folder named `web_ready`. Next, resize both images so they fit within an 800x800 pixel box (keeping their original aspect ratio). Finally, add the text 'Urban Kicks' as a watermark in the bottom-right corner. Make sure to follow our standard opacity rule so the brand name stands out."
+            },
+            "input_files": [
+                {
+                    "file_name": "shoe_front.jpg",
+                    "description": "A high-resolution product photo (2000x3000px) showing the front view of a sneaker against a plain background."
+                },
+                {
+                    "file_name": "shoe_side.jpg",
+                    "description": "A high-resolution product photo (3000x2000px) showing the side profile of the same sneaker."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_process_images_from_visual_specs",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read processing requirements (dimensions and watermark text) from an image of a handwritten note, then batch resize and watermark a set of product photos accordingly.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Digital Asset Manager",
+                "domain_rules": "1. Asset Protection: All web-published images must carry a copyright watermark to prevent unauthorized use. 2. File Organization: Processed images must never overwrite originals; they must be saved in a dedicated output folder (e.g., 'processed' or 'web_ready'). 3. Visual Consistency: Apply the same resize dimensions and watermark settings to every image in the batch."
+            },
+            "user_request": {
+                "user_intro": "Sarah, an online boutique owner who just received a batch of high-resolution product photos from her photographer but lacks the technical skills to edit them for her website.",
+                "instruction": "I have a folder named `raw_photos` containing the new product images. I need to get them ready for the website, but I can't remember the exact settings my web developer told me to use. I took a picture of the sticky note he wrote for me, which is saved as `requirements.jpg`. Please read the note to get the target width and watermark details, then process all the images in the `raw_photos` folder exactly as described. Save the final versions in a new folder called `web_ready` so I can upload them easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "requirements.jpg",
+                    "description": "A photo of a handwritten sticky note. The text on the note reads: \"Web Specs: Resize width to 800px (keep aspect ratio). Watermark text: '© Sarah's Boutique 2024'. Position: Bottom-Right.\""
+                },
+                {
+                    "file_name": "raw_photos/product_shoot_01.jpg",
+                    "description": "A high-resolution (4000x3000px) product photo of a dress. Represents one of multiple files in the 'raw_photos' directory that needs to be resized to 800px width and watermarked."
+                }
+            ]
+        },
+        {
+            "task_name": "smart_batch_image_processing_and_sorting",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a mixed batch of raw photos for a web portfolio by filtering non-image files, applying conditional resizing based on image orientation (landscape vs. portrait), adding a watermark, converting to a web-optimized format, and sorting the results into structured directories.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Manager & Post-Production Specialist",
+                "domain_rules": "1. Web Optimization: All final images must be converted to WEBP format with 85% quality to ensure fast loading. 2. Orientation Logic: Landscape images (width > height) must be resized to width=1600px (maintaining aspect); Portrait/Square images must be resized to height=1200px (maintaining aspect). 3. Branding: Apply text watermark '© 2025 LuxeStudio' to the bottom-right corner (opacity 0.6, font size 36)."
+            },
+            "user_request": {
+                "user_intro": "I am a fashion photographer who just finished a high-volume shoot. I have a folder full of raw assets, but I'm running late for a client meeting and need the files prepped for the web developer immediately.",
+                "instruction": "I've dumped all the files from my SD card into the `raw_shoot` folder. Please process the images for the website according to our internal domain rules. Specifically, I need you to filter out any non-image files, resize the photos based on their orientation standards, add our copyright watermark, and convert them to the web-efficient format we use. Finally, organize the output by creating a `web_ready` folder with two subfolders: `landscape` and `portrait`, placing the processed files into their respective categories."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_shoot/model_pose_1.jpg",
+                    "description": "High-resolution landscape orientation photo (6000x4000px). Requires resizing to 1600px width, watermarking, and conversion to WEBP."
+                },
+                {
+                    "file_name": "raw_shoot/model_pose_2.png",
+                    "description": "High-resolution portrait orientation photo (4000x6000px). Requires resizing to 1200px height, watermarking, and conversion to WEBP."
+                },
+                {
+                    "file_name": "raw_shoot/studio_setup.jpg",
+                    "description": "High-resolution square orientation photo (4000x4000px). Treated as 'Portrait/Square' category -> resize to 1200px height, watermark, convert to WEBP."
+                },
+                {
+                    "file_name": "raw_shoot/shoot_notes.txt",
+                    "description": "A text file containing lighting setup notes. This file should be identified as non-image and ignored/excluded from the processing pipeline."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,140 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Vehicle Trade-In Value Appraisal",
+        "description": "A user wants to get a preliminary appraisal for their car before trading it in. They provide a set of photos showing the car's exterior, interior, a close-up of the odometer, and the VIN. The agent acts as a used car appraiser, evaluating the vehicle's condition from the images, reading the mileage, and generating a valuation report.",
+        "candidate_mcp": [
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "excel",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_vehicle_appraisal_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a used car appraiser to evaluate a vehicle's trade-in value based on provided images, search for its market price, and generate a simple appraisal report in Excel.",
+            "required_mcp": [
+                "filesystem",
+                "google-search",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Used Car Appraisal Assistant",
+                "domain_rules": [
+                    "1. The final report must be an Excel file named `appraisal_report.xlsx`.",
+                    "2. The report must contain the following headers in the first row: 'Vehicle', 'VIN', 'Mileage', 'Condition', 'Estimated Value'.",
+                    "3. The 'Condition' should be assessed from the images as 'Excellent', 'Good', 'Fair', or 'Poor'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex. I'm thinking about trading in my car soon and I'd like to get a rough idea of what it's worth before I go to a dealership.",
+                "instruction": "Hello, I'm Alex. I'm preparing to trade in my car and need some help getting a preliminary valuation. I have uploaded a folder named `car_photos` which contains several pictures of my vehicle. Inside, you will find photos of the exterior, the interior, a close-up of the odometer showing the current mileage, and another close-up of the VIN sticker. Could you please review these images, gather all the necessary details, and search online for a typical trade-in value? Once you have all the information, please create a simple spreadsheet report summarizing your findings for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_photos/exterior.jpg",
+                    "description": "A clear, well-lit photo showing the front-three-quarters view of a silver 2018 Honda Civic sedan. The paint is shiny and there are no visible scratches, dents, or rust on the body panels. The tires appear to have good tread."
+                },
+                {
+                    "file_name": "car_photos/interior.jpg",
+                    "description": "A photo of the car's front interior. The black cloth seats are clean and show no tears or stains. The dashboard and center console are also clean and undamaged."
+                },
+                {
+                    "file_name": "car_photos/odometer.jpg",
+                    "description": "A close-up, in-focus shot of the car's digital odometer. The display clearly reads '45,120 miles'."
+                },
+                {
+                    "file_name": "car_photos/vin.jpg",
+                    "description": "A sharp, close-up photo of the Vehicle Identification Number (VIN) sticker located on the driver's side door jamb. The 17-character VIN '1HGFK7F53JA123456' is fully legible."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_vehicle_trade_in_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides several photos of their car. The agent must analyze these images to extract the VIN, mileage, and assess the vehicle's condition. It then researches the car's market value online and compiles all findings into a structured Excel report.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Certified Vehicle Appraiser",
+                "domain_rules": [
+                    "1. The final report must be an Excel file named `appraisal_report.xlsx`, with a primary sheet named 'Valuation Summary'.",
+                    "2. The trade-in value must be estimated by consulting at least two reputable online sources (e.g., Kelley Blue Book, Edmunds).",
+                    "3. The report must include a 'Condition Assessment' section detailing at least one observation from the exterior photo and one from the interior photo."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I'm a software engineer preparing to trade in my car for a newer electric vehicle. My car is a 2018 Honda Accord Touring.",
+                "instruction": "Hello, I need help preparing a preliminary trade-in appraisal for my car. I have uploaded all the necessary photos into the `/workspace/car_photos` directory. Please examine the photos to find the car's exact mileage and its VIN. I also need you to assess the car's general condition from the exterior and interior shots. After gathering this information, please research the current market trade-in value for my specific vehicle. Finally, please create a well-organized spreadsheet that summarizes all of your findings for my records."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_photos/exterior.jpg",
+                    "description": "A clear, side-profile photo of a silver 2018 Honda Accord. The paint is in good condition, but there is a noticeable 3-inch scratch on the rear passenger door."
+                },
+                {
+                    "file_name": "car_photos/interior.jpg",
+                    "description": "A photo of the car's front cabin, showing the dashboard and leather seats. The interior is very clean, with no visible stains or tears on the seats. A phone holder is attached to the central air vent."
+                },
+                {
+                    "file_name": "car_photos/odometer.png",
+                    "description": "A close-up, high-contrast image of the car's digital odometer display. The reading clearly shows '54,872 miles'."
+                },
+                {
+                    "file_name": "car_photos/vin.png",
+                    "description": "A well-lit, focused photograph of the vehicle's VIN plate located on the driver-side dashboard. The 17-character VIN '1HGCM8274JA123456' is fully legible."
+                }
+            ]
+        },
+        {
+            "task_name": "comprehensive_vehicle_appraisal_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a digital appraiser. It must analyze a set of vehicle photos, correct an inverted VIN image, extract vehicle details (VIN, mileage, condition), research trade-in values from multiple online sources, and compile a comprehensive, professionally formatted appraisal report in an Excel file.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Digital Vehicle Appraiser",
+                "domain_rules": "1. The final Excel report must contain four sections: Vehicle Details, Condition Assessment, Market Valuation, and Final Appraisal. 2. The Market Valuation section must cite at least two different online sources (e.g., KBB, Edmunds). 3. All monetary values in the report must be formatted as US currency with two decimal places (e.g., $15,500.00)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a software engineer looking to trade in my 2018 Honda Accord. Before I go to the dealership, I want to get a clear idea of what my car is worth. I've taken a bunch of pictures to show its current state.",
+                "instruction": "Hi, I'm Alex. I need your help getting a trade-in value for my car. I've uploaded several photos of my 2018 Honda Accord in a folder named `car_photos`. The folder includes pictures of the outside, the inside, a close-up of the dashboard showing the mileage, and the identification number plate. Please look through all the images to understand the car's condition. Then, can you do some research to find out its market value from a couple of reliable places? I'd like you to put everything together in a detailed report for me. The report should be an Excel file named `appraisal_report.xlsx`. Please make the report look professional and include the car's key information, your notes on its condition, the prices you found online, and a final estimated trade-in value. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "car_photos/exterior_front.png",
+                    "description": "Clear photo of the front of a silver 2018 Honda Accord. The paint is in good condition, with no visible dents or major scratches on the bumper or hood."
+                },
+                {
+                    "file_name": "car_photos/exterior_rear.png",
+                    "description": "Photo of the rear of the car. There is a noticeable 3-inch scratch on the left side of the rear bumper, which should be noted in the condition assessment."
+                },
+                {
+                    "file_name": "car_photos/interior.png",
+                    "description": "Photo of the front seats and dashboard. The leather seats are clean with no tears. The dashboard is also clean. The floor mats are slightly worn."
+                },
+                {
+                    "file_name": "car_photos/odometer.jpg",
+                    "description": "A clear, close-up shot of the car's digital dashboard. The odometer display clearly reads '95,480 miles'."
+                },
+                {
+                    "file_name": "car_photos/vin_plate_upsidedown.jpg",
+                    "description": "A close-up photo of the vehicle's VIN plate, located on the driver's side door jamb. The photo is intentionally oriented upside-down. The VIN, '1HGCR2F57JAXXXXXX', is clearly legible only if the image is rotated 180 degrees first."
+                }
+            ]
+        }
+    ]
+}

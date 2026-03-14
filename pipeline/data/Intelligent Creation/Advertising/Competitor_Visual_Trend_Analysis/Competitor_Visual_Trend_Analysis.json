@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Competitor Visual Trend Analysis",
+        "description": "A brand strategist wants to analyze the visual style of competitors' recent video campaigns and display ads. The agent acts as a market researcher, searching for relevant YouTube videos and web images, and compiling the findings into a PowerPoint trend report.",
+        "candidate_mcp": [
+            "youtube",
+            "google-image-search",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_coffee_trend_moodboard",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 3-slide PowerPoint mood board using a local cover image, a YouTube video reference found via search, and a downloaded image from a web search, ensuring a specific color scheme is applied.",
+            "required_mcp": [
+                "filesystem",
+                "youtube",
+                "google-image-search",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Visual Brand Strategist",
+                "domain_rules": "1. Visual Theme: Always use the 'modern_blue' color scheme for presentation slides. 2. Layout Constraint: Images added to content slides (non-title slides) must be positioned at least 2.0 inches from the top to ensure they do not overlap with the header. 3. Sourcing: When including external media (like YouTube videos), explicit text citations (e.g., 'Source: YouTube') must be included."
+            },
+            "user_request": {
+                "user_intro": "A marketing coordinator at a creative agency preparing a pitch deck for a new client, 'Urban Brew', who desires a minimalist aesthetic.",
+                "instruction": "I need a quick mood board presentation saved as `coffee_trends.pptx`. Please create it with three slides following our usual visual standards.\n\n1.  **Slide 1 (Title)**: Use the title 'Urban Brew Concept' and insert the local file `cafe_cover.jpg`.\n2.  **Slide 2 (Video)**: Give it the title 'Market Inspiration'. Search YouTube for a popular 'minimalist coffee shop tour' video, and list its Title and Video ID in the content area.\n3.  **Slide 3 (Imagery)**: Give it the title 'Ceramic Style'. Search online for a 'minimalist ceramic latte cup' image, download the best one to the current folder, and add it to the slide."
+            },
+            "input_files": [
+                {
+                    "file_name": "cafe_cover.jpg",
+                    "description": "A high-resolution JPEG photo of a concrete wall with a wooden bench and soft lighting, representing the 'Urban Minimalist' aesthetic needed for the title slide."
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_visual_trend_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a product brief, search for a relevant competitor video on YouTube and a visual ad via Google Images, and compile the findings (including downloaded visuals) into a styled PowerPoint presentation.",
+            "required_mcp": [
+                "filesystem",
+                "youtube",
+                "google-image-search",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Visual Brand Strategist",
+                "domain_rules": "1. Report Standards: The final file must be named 'competitor_trends.pptx' and use the 'modern_blue' color scheme. 2. Slide Structure: The presentation must contain exactly 3 slides: a Title slide, a 'Video Analysis' slide, and an 'Ad Visuals' slide. 3. Visual Assets: Both the Video and Ad slides must include an image (video thumbnail or ad image) extracted from the research."
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Director for 'Verde', a new sustainable outdoor gear brand. We are about to launch our eco-friendly daypack.",
+                "instruction": "I've attached a product brief (`product_brief.txt`) outlining our core keywords and aesthetic. I need you to create a visual trend report to help us benchmark against competitors. \n\nFirst, read the brief to understand our niche. Then, find one popular YouTube video reviewing a competitor's product mentioned in the brief (or similar), and one high-quality display ad image from the web that matches our target aesthetic. \n\nSave the video thumbnail and the ad image locally so you can embed them. Finally, generate a presentation named `competitor_trends.pptx`. It should have a title slide, followed by a slide showing the video's thumbnail and title, and a final slide displaying the ad image you found. Ensure the presentation looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_brief.txt",
+                    "description": "A text file containing product details. Content: 'Product: Verde Daypack. Category: Sustainable Urban Travel. Competitor Keywords: Patagonia Black Hole, Osprey Arcane. Aesthetic: Minimalist, Earthy tones, Matte finish. Target Audience: Digital Nomads.'"
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_campaign_trend_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Research a competitor's video campaign and display ads, download visual assets, and compile a PowerPoint trend report that includes a summary, image gallery, and a data visualization chart based on provided raw metrics.",
+            "required_mcp": [
+                "youtube",
+                "google-image-search",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Brand Strategist & Visual Researcher",
+                "domain_rules": "1. Data Visualization: Any numerical datasets provided must be converted into a PowerPoint Chart (Column or Pie) rather than being displayed as text lists or tables.\n2. Visual Evidence: Slides analyzing visual style must include at least one relevant image downloaded from search results to support the analysis.\n3. Formatting: The final presentation must use the 'modern_blue' color scheme, and all slide titles must be clear and concise."
+            },
+            "user_request": {
+                "user_intro": "I am the Creative Director at 'PureBev', a startup beverage company. We are currently benchmarking our launch against our main competitor, 'NeonSoda', and their aggressive new 'CyberGlow' marketing campaign.",
+                "instruction": "I need a professional competitor analysis deck for our upcoming board meeting. I've provided the raw engagement numbers for the campaign in `stats.txt`. \n\nPlease start by researching NeonSoda's 'CyberGlow' campaign: find their main commercial on YouTube to understand the narrative, and search for 2-3 display ads online to capture their visual aesthetic. \n\nOnce you have the materials, create a PowerPoint presentation named `Competitor_Analysis.pptx`. The deck should summarize the campaign's theme (citing the video), display the visual ads you found, and visually represent the engagement statistics I gave you. Ensure the report is visually engaging and data-driven."
+            },
+            "input_files": [
+                {
+                    "file_name": "stats.txt",
+                    "description": "A text file containing raw key performance metrics for the competitor's campaign. Example content:\nPlatform, Engagement_Count\nYouTube Views, 2500000\nInstagram Likes, 1200000\nTikTok Shares, 850000\nTwitter Mentions, 450000\n\nThe agent must parse this structured text to populate the PowerPoint chart."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Branded Video Tour Production",
+        "description": "A marketing assistant has a raw video walkthrough of a luxury condo. Before uploading it to social media channels, they need to overlay the real estate agency's logo as a watermark in the top-right corner to ensure brand visibility.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "real_estate_video_branding",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Overlay a corporate logo watermark onto a real estate tour video, adhering to specific branding guidelines for opacity and position.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Marketing Specialist",
+                "domain_rules": "1. Watermark Position: The logo must be placed in the top-right corner. 2. Transparency: The logo opacity must be set to 0.7 to maintain content visibility."
+            },
+            "user_request": {
+                "user_intro": "I'm a junior agent at Prime Properties needing to post a new listing video to social media immediately.",
+                "instruction": "Here is the raw footage of the downtown penthouse (`penthouse_tour.mp4`) and our company logo (`prime_logo.png`). Please add the logo as a watermark to the video. Make sure to strictly follow our marketing team's rules regarding the logo's position and transparency level. Save the final file as `penthouse_tour_branded.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "penthouse_tour.mp4",
+                    "description": "A 1080p video file (MP4) containing a 45-second walkthrough of a luxury apartment."
+                },
+                {
+                    "file_name": "prime_logo.png",
+                    "description": "A transparent PNG image file containing the 'Prime Properties' logo."
+                }
+            ]
+        },
+        {
+            "task_name": "produce_branded_real_estate_clip",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw real estate tour video by trimming it according to notes, adding a logo watermark and introductory text overlay based on specific branding rules, and converting it to a standardized web format.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Video Specialist",
+                "domain_rules": "1. Branding Watermark: The agency logo must be placed in the 'top_right' corner with '0.8' opacity to ensure visibility without obstructing the view. 2. Text Style: Introductory text must use 'white' font color and include a background box ('box=True') for readability. 3. Output Standard: The final delivery must be in 'mp4' format with a resolution of '1920x1080'."
+            },
+            "user_request": {
+                "user_intro": "I am a realtor at Prestige Living. I just filmed a walkthrough for a new listing, but the raw footage is messy and needs to be polished before I post it to social media.",
+                "instruction": "I've uploaded the raw footage `walkthrough_raw.mov`, our agency logo `logo.png`, and a text file `edit_notes.txt` containing the trim times and property details. Please edit the video by trimming it to the useful segment mentioned in the notes. Then, apply the logo as a watermark for the entire video and add the property details text as an overlay for the first 5 seconds. Make sure to follow our standard branding style (logo opacity, text readability) and ensure the final file is 1080p MP4 named `final_tour.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "walkthrough_raw.mov",
+                    "description": "A raw, high-resolution video file (MOV format) of a condo interior. The beginning and end contain shaky camera movements that need to be trimmed out."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A transparent PNG image file of the 'Prestige Living' real estate agency logo."
+                },
+                {
+                    "file_name": "edit_notes.txt",
+                    "description": "A plain text file containing specific editing parameters. Content: 'Keep footage from 00:00:04 to 00:00:34. Overlay Text: \"Luxury Penthouse - $4.5M\"'."
+                }
+            ]
+        },
+        {
+            "task_name": "produce_vertical_social_reel",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Convert multiple landscape video clips into a vertical social media reel by adjusting aspect ratios, concatenating them, and applying specific branding elements (watermark and text overlays) based on strict style guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Editor for Luxury Real Estate",
+                "domain_rules": "1. Vertical Standard: All social media exports must be converted to '9:16' aspect ratio using padding (black background) BEFORE any concatenation to ensure format consistency. 2. Watermark Specs: The agency logo must overlay the entire video in the 'top_right' corner with '0.8' opacity and a fixed width of '200'. 3. Text Styling: All text overlays must utilize a background box ('box=True', 'box_color=black@0.5') with 'font_color=white' and 'font_size=40' for maximum readability."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a real estate agent who just filmed a new property listing but only has landscape raw footage and needs a vertical video for TikTok/Reels.",
+                "instruction": "I need to post a reel for the new 'Oceanview' listing immediately. I have the raw walkthrough (`walkthrough.mp4`) and our standard agency intro (`intro.mp4`).\n\nPlease process the final video named `final_tour.mp4` following this workflow:\n1. First, read the `features.txt` file to see which selling points I want to highlight.\n2. Prepare both video clips for vertical viewing (9:16) so they don't look stretched or cropped—just add black bars.\n3. Combine them into one continuous video: put the Intro first, followed by the Walkthrough.\n4. Apply our standard logo watermark to the *entire* duration of the final video.\n5. Overlay the text from the text file: show the first feature (line 1) from 00:06 to 00:09, and the second feature (line 2) from 00:12 to 00:15.\n\nMake sure to strictly follow our visual guidelines for the aspect ratio, logo, and text styles."
+            },
+            "input_files": [
+                {
+                    "file_name": "intro.mp4",
+                    "description": "A 5-second landscape (1920x1080) video clip containing the agency's animated logo introduction."
+                },
+                {
+                    "file_name": "walkthrough.mp4",
+                    "description": "A 15-second landscape (1920x1080) raw video showing the interior of a luxury apartment."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A transparent PNG image of the real estate agency's logo, to be used as a watermark."
+                },
+                {
+                    "file_name": "features.txt",
+                    "description": "A plain text file containing two lines:\nLine 1: Infinity Pool\nLine 2: Master Suite\nThese text strings must be extracted and used for the video overlays."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,104 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Dietary Requirement Menu Analysis",
+        "description": "A guest sends a voice note detailing severe nut allergies and a PDF of the room service menu. The agent acts as a Dietary Specialist who transcribes the audio requirements, searches the menu for safe options, and creates a filtered list of recommended dishes.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "pdf-tools",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_allergy_safe_menu",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Listen to a guest's allergy constraints from an audio file, verify items against a PDF menu, and generate a safe-to-eat list in a Word document.",
+            "required_mcp": [
+                "pdf-tools",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Hotel Dietary Specialist",
+                "domain_rules": "1. Zero Tolerance: Exclude any menu item that explicitly mentions the allergen (identified from the audio) in its name or description. 2. Formatting: The output file must be named 'Safe_Options.docx' and must start with a Heading 1 titled 'Safe Dining Recommendations'."
+            },
+            "user_request": {
+                "user_intro": "I am a guest in Room 304 with a life-threatening allergy, and I need to order room service without risking my health.",
+                "instruction": "I've sent a voice recording detailing my specific allergy and the hotel's room service menu PDF. Please listen to the audio to understand my restriction, then check the menu items. Create a Word document for me that lists ONLY the dishes that are safe for me to eat."
+            },
+            "input_files": [
+                {
+                    "file_name": "allergy_info.mp3",
+                    "description": "A clear voice note from the guest stating: 'I have a severe allergy to peanuts and tree nuts. I cannot have anything with nuts, peanut oil, or pesto.'"
+                },
+                {
+                    "file_name": "room_service_menu.pdf",
+                    "description": "A standard text-based PDF menu. It contains items like 'Thai Peanut Chicken Satay' (unsafe), 'Pesto Pasta' (unsafe), 'Classic Burger' (safe), 'Garden Salad' (safe), and 'Fruit Platter' (safe). The agent must read the text to identify ingredients."
+                }
+            ]
+        },
+        {
+            "task_name": "dietary_safe_menu_and_audio_clip",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a guest's video message to identify allergies, create a filtered safe menu in Word, and extract a specific audio segment for kitchen staff.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Dietary Compliance Specialist",
+                "domain_rules": "1. The Safe Menu document must present the allowed dishes in a table format with columns for 'Dish Name' and 'Description'. 2. The kitchen alert audio must be an MP3 file containing ONLY the guest's spoken allergy instructions, trimmed from the main video."
+            },
+            "user_request": {
+                "user_intro": "I am the Concierge Manager at the Grand Horizon Hotel, currently preparing for the arrival of a VIP guest, Mr. Sterling.",
+                "instruction": "Mr. Sterling sent a video message regarding his upcoming stay preferences. Somewhere in the video, he mentions having severe food allergies. I need your help to prepare materials for our team.\n\nFirst, please review `guest_video.mp4` to identify his specific allergies. Then, check the `room_service_menu.pdf` and select only the dishes that are safe for him to eat. Create a Word document named `Safe_Menu.docx` listing these safe options in a clear table.\n\nSecondly, the Executive Chef needs to hear the allergy instruction directly. Please trim the video to isolate just the segment where Mr. Sterling states his allergies, and then extract that segment as an audio file named `chef_alert.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "guest_video.mp4",
+                    "description": "A 45-second video file (MP4). The guest discusses room temperature and pillow types for the first 15 seconds. From 00:00:18 to 00:00:28, he clearly states: 'Also, I must emphasize that I have a severe allergy to Shellfish and Peanuts. Please ensure my food is completely free of these.' He then concludes with spa booking details."
+                },
+                {
+                    "file_name": "room_service_menu.pdf",
+                    "description": "A 2-page PDF menu. It lists various appetizers and mains, including 'Lobster Bisque (Contains Shellfish)', 'Grilled Salmon (GF)', 'Peanut Satay Skewers', 'Roasted Chicken', 'Garden Salad', and 'Shrimp Cocktail'. Descriptions include ingredients."
+                }
+            ]
+        },
+        {
+            "task_name": "vip_dietary_audio_extraction_and_menu_filtering",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a guest's video request ensuring specific bitrate parameters for kitchen staff, then analyze the audio's content to filter a PDF menu and generate a Word document with a formatted table of safe dining options.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "VIP Guest Experience Manager & Dietary Specialist",
+                "domain_rules": "1. Audio Archive Standards: Extracted audio records for the kitchen must be saved as MP3 files with a strictly set bitrate of 192k. 2. Menu Document Structure: The output Word document must list options in a table with exactly three columns: 'Menu Section', 'Dish Name', and 'Notes'. The first row (header) must be visually highlighted. 3. Filtration Logic: Dishes containing stated allergens must be excluded entirely; dishes containing disliked ingredients (preferences) must be included but with a modification instruction in the 'Notes' column."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, the Executive Assistant for Mr. Sterling, a high-profile guest with severe dietary restrictions who has just checked into the Presidential Suite.",
+                "instruction": "Mr. Sterling has recorded a video message explaining his specific allergies and food preferences. I need you to process this for our kitchen and service team immediately. First, extract the audio from his video and save it as 'Chef_Instructions.mp3'. It is crucial that this audio file has a bitrate of 192k so it is crystal clear for the chef in the noisy kitchen. Second, review the attached 'Room_Service_Menu.pdf'. Based on the allergies and dislikes Mr. Sterling mentions in the video, create a Word document named 'Sterling_Safe_Menu.docx'. This document should contain a table that clearly lists only the safe dishes from the menu. Be careful to distinguish between his allergies (exclude these dishes) and his dislikes (include these but note the modification needed)."
+            },
+            "input_files": [
+                {
+                    "file_name": "dietary_restrictions_video.mp4",
+                    "description": "A 1-minute video file of the guest speaking. In the video, he clearly states: 'I have a life-threatening allergy to **tree nuts** (walnuts, almonds, cashews) and **shellfish**. I also have Celiac disease, so no **gluten**. I strictly dislike **bell peppers** and **cilantro**—they ruin the meal for me—so please remove them. I love red meat and fresh fish.'"
+                },
+                {
+                    "file_name": "Room_Service_Menu.pdf",
+                    "description": "A comprehensive 4-page hotel menu containing sections for Starters, Mains, Grill, and Desserts. Key items include: 'Lobster Bisque' (Shellfish), 'Walnut & Pear Salad' (Nuts), 'Grilled Salmon' (Safe if GF), 'Pasta Carbonara' (Gluten), 'Filet Mignon with Peppercorn Sauce' (Meat is safe, sauce might need checking or pepper removal if bell peppers involved), 'Thai Green Curry' (Contains shrimp paste/shellfish), 'Garden Salad' (Safe)."
+                }
+            ]
+        }
+    ]
+}

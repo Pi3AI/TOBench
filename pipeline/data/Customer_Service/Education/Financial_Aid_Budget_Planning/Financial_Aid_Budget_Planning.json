@@ -1,0 +1,87 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Financial Aid Budget Planning",
+        "description": "A parent uploads an image of the semester's tuition fee schedule. The agent acts as a Financial Aid Advisor who sets up an Excel spreadsheet, populating it with the fee data to calculate monthly payment plans and forecast total costs.",
+        "candidate_mcp": [
+            "excel",
+            "calculator",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "tuition_fee_budget_planning",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a tuition fee schedule image into an Excel spreadsheet, calculating the total cost and a 4-month installment plan using formulas.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Financial Aid Advisor",
+                "domain_rules": "1. Financial Formatting: All monetary values must be explicitly formatted as currency (e.g., $#,##0.00). 2. Formula Integrity: Totals and payment plans must be calculated using Excel formulas (SUM, division), not hardcoded values."
+            },
+            "user_request": {
+                "user_intro": "Sarah Miller, a parent preparing for her daughter's first semester of college.",
+                "instruction": "I need to get my finances in order for my daughter's upcoming semester. I've uploaded a photo of the official tuition and fee schedule (`tuition_fees.jpg`). Please create an Excel workbook named `Fall_Budget.xlsx` for me. In the first sheet, list all the fee items and their amounts exactly as they appear in the image. Below the list, please add a row to calculate the 'Grand Total' and another row for a 'Monthly Payment' plan, assuming I will pay it off over 4 months. Ensure all the money figures look like currency so it's easy to read."
+            },
+            "input_files": [
+                {
+                    "file_name": "tuition_fees.jpg",
+                    "description": "A clear, high-contrast photo of a printed fee schedule table. The table lists 5 items: 'Tuition' ($4,500), 'On-Campus Housing' ($2,200), 'Meal Plan' ($850), 'Technology Fee' ($150), and 'Books & Supplies Estimate' ($500)."
+                }
+            ]
+        },
+        {
+            "task_name": "tuition_budget_spreadsheet_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract financial data from a tuition fee schedule image to create an Excel spreadsheet, incorporating user-defined estimated costs, applying dynamic formulas for totals and installment plans, and ensuring professional formatting.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University Financial Aid Consultant",
+                "domain_rules": "1. Dynamic Calculation: Use Excel formulas (e.g., `=SUM(...)`, `=B10/5`) for all derived figures such as Totals and Monthly Payments; never hardcode calculated results. 2. Professional Formatting: The header row must be Bold with a light grey background color (e.g., `#D3D3D3`), and all monetary data cells must have Currency formatting applied."
+            },
+            "user_request": {
+                "user_intro": "Sarah is a parent organizing household finances for her daughter's upcoming first semester at college. She prefers clear, digital records to discuss with her partner.",
+                "instruction": "I've uploaded a photo of the semester fee schedule, `tuition_fees.png`. Please create an Excel spreadsheet named `Semester_Budget.xlsx` for me. First, read the image and list all the specific fee items and their amounts in the spreadsheet. In addition to what's on the image, please add a row for 'Travel Allowance' with a budget of $800. Use a formula to calculate the Grand Total of all these costs. Finally, I want to see what my monthly outlay would be if I use the school's installment plan, so please calculate the monthly payment assuming the Grand Total is split into 5 equal months. Make sure the table looks professional and easy to read."
+            },
+            "input_files": [
+                {
+                    "file_name": "tuition_fees.png",
+                    "description": "A high-quality image of a university 'Fall Semester Fee Schedule'. It lists items clearly: 'Tuition: $14,500', 'Dormitory Housing: $4,200', 'Meal Plan A: $2,800', 'Student Union Fee: $350', and 'Technology Fee: $150'. The layout is a simple vertical list with labels on the left and amounts on the right."
+                }
+            ]
+        },
+        {
+            "task_name": "create_tuition_installment_plan",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a visual fee schedule to filter applicable fees based on student status, then generate a multi-sheet Excel workbook containing an itemized breakdown, a cost distribution chart, and a calculated monthly installment plan with specific formatting.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Financial Aid Officer",
+                "domain_rules": "1. Inclusion Logic: Only list fees strictly applicable to the student's stated major and housing status (e.g., exclude dorm fees if off-campus); exclude explicitly waived items. 2. Excel Professionalism: All headers must be bold with a light gray background (e.g., #D9D9D9); all monetary values must use Currency format. 3. Workbook Structure: The file must contain exactly two sheets named 'Breakdown' (for itemized list and Pie Chart) and 'Installment_Plan' (for the 5-month calculation)."
+            },
+            "user_request": {
+                "user_intro": "I am a sophomore majoring in Biology. I live in an off-campus apartment and have successfully waived the university health insurance plan.",
+                "instruction": "I need to figure out my finances for the upcoming semester. Attached is the fee schedule `fee_schedule.png`. Please analyze it and create an Excel workbook named `tuition_plan.xlsx` for me. \n\nFirst, on a sheet named 'Breakdown', list only the fees I actually need to pay based on my major and living situation. Sum them up to show the total principal, and insert a Pie Chart next to the data showing the cost distribution.\n\nSecond, on a sheet named 'Installment_Plan', calculate a payment schedule. The school offers a 5-month plan but charges a 2.5% administrative fee on the total principal before dividing it. Use Excel formulas to calculate the final monthly payment amount.\n\nMake sure the spreadsheet looks professional (proper headers, currency formatting) so I can present it to my parents."
+            },
+            "input_files": [
+                {
+                    "file_name": "fee_schedule.png",
+                    "description": "A digital image of a university semester fee table. It lists the following line items with 'Amount' and 'Applicability/Notes': \n1. Tuition: $8,500 (All Students)\n2. Student Activity Fee: $200 (All Students)\n3. Science Lab Fee: $450 (Science Majors Only)\n4. Fine Arts Studio Fee: $300 (Arts Majors Only)\n5. Technology Fee: $150 (All Students)\n6. On-Campus Housing: $5,200 (Dormitory Residents Only)\n7. Meal Plan: $2,800 (Required for On-Campus Residents)\n8. Health Insurance: $1,500 (Waivable with proof of external coverage)\nThe agent must visually read these conditions to filter the data correctly."
+                }
+            ]
+        }
+    ]
+}

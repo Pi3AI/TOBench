@@ -1,0 +1,112 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Fashion Lookbook Compilation",
+        "description": "A fashion influencer has a directory of high-res photos of different outfits. They need a professional PDF lookbook to send to brands, containing the photos resized and arranged with descriptions. The agent acts as a Portfolio Designer and Brand Manager.",
+        "candidate_mcp": [
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "word",
+            "pdf-mcp-server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "ordered_fashion_lookbook_compilation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify fashion items from photos, generate optimized thumbnails, and compile them into a Word document in a specific order requested by the user.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Fashion Portfolio Assistant",
+                "domain_rules": "1. Image Optimization: Use 'create_thumbnail' with size 600 for all images to ensure the document is lightweight. 2. Document Layout: Each entry must follow the sequence: Image -> Caption. 3. Typography: Captions must be the item name (e.g., 'Summer Dress') formatted as 'Heading 1'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a boutique owner creating a quick seasonal preview catalog for VIP clients.",
+                "instruction": "I have two raw photos in the current directory: `DSC_001.jpg` and `DSC_002.jpg`. One shows a floral summer dress and the other shows a straw beach hat. Please create a Word document named `Summer_Preview.docx` for me. I need the **Dress** to appear first on the page, followed by the **Hat**. To keep the file small, please generate 600px thumbnails for both photos before adding them. Label each photo with its item name (e.g., 'Summer Dress') using a Heading 1 style."
+            },
+            "input_files": [
+                {
+                    "file_name": "DSC_001.jpg",
+                    "description": "A high-resolution photo of a wide-brimmed straw beach hat resting on sand."
+                },
+                {
+                    "file_name": "DSC_002.jpg",
+                    "description": "A high-resolution photo of a colorful floral summer dress displayed on a mannequin."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_fashion_lookbook_docx",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a set of high-resolution outfit photos (resize and watermark) and compile them into a formatted Word document lookbook, matching each image with its description from a text file.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Fashion Brand Asset Manager",
+                "domain_rules": "1. Image Security: All images included in the document must be watermarked with the text 'CONFIDENTIAL' in the bottom-right corner.\n2. Optimization: Source images must be resized to a width of 600px (maintaining aspect ratio) before insertion to reduce document size.\n3. Layout Standard: The document title must be 'Spring 2025 Collection'. Each page should contain exactly one look: the image at the top, followed by its description."
+            },
+            "user_request": {
+                "user_intro": "I am a fashion influencer compiling a pitch deck for a potential brand collaboration.",
+                "instruction": "I have a folder named `raw_photos` containing my latest outfit shoots, and a file `descriptions.txt` that tells you which description goes with which filename. Please create a professional Word document named `Lookbook.docx` for me. Since the raw photos are huge, I need you to process them first—resize them to a standard web width (600px is good) and add a watermark so they don't get leaked. Then, arrange them in the document matching the descriptions I wrote. Make sure each outfit gets its own page."
+            },
+            "input_files": [
+                {
+                    "file_name": "descriptions.txt",
+                    "description": "A text file containing the mapping between filenames and their fashion descriptions. \nContent example:\nIMG_001.jpg | Urban Streetwear: Oversized denim jacket with vintage patches.\nIMG_002.jpg | Evening Gown: Silk slip dress in midnight blue."
+                },
+                {
+                    "file_name": "raw_photos/IMG_001.jpg",
+                    "description": "A high-resolution (4000x6000px) photo of the Urban Streetwear outfit. The agent must locate this file, resize it, and apply the watermark before inserting it into the Word document."
+                },
+                {
+                    "file_name": "raw_photos/IMG_002.jpg",
+                    "description": "A high-resolution (4000x6000px) photo of the Evening Gown outfit."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_fashion_lookbook_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw fashion photos (resize & watermark), compile them with descriptions into a structured Word lookbook, and secure an accompanying PDF contract, ensuring all deliverables are password-protected.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word",
+                "pdf-mcp-server"
+            ],
+            "agent_config": {
+                "role": "Senior Digital Asset Manager",
+                "domain_rules": "1. Visual Consistency: Images must be resized to exactly 600px width and stamped with a 'CONFIDENTIAL' watermark in the bottom-right corner. 2. Lookbook Structure: Each outfit entry must reside on its own page, following the order: Title (Heading 1), Image, then Description (Normal text). 3. Security Protocol: All final deliverables (the Word document and the processed PDF) must be encrypted/protected with the password 'Fashion2025'."
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Director for a high-end fashion label launching the 'Urban Summer' collection. I have raw photography assets and legal documents that need to be packaged for our internal buyers.",
+                "instruction": "I have uploaded a folder named `materials` containing our raw shoot photos (`urban_01.jpg` through `urban_03.jpg`), a text file with the outfit details (`details.txt`), and the legal agreement (`model_release.pdf`). I need you to prepare the official internal package.\n\nFirst, the photos are huge and unsecure. Please resize all of them to 600px width and burn a 'CONFIDENTIAL' watermark onto them.\n\nNext, create a Word document named `Urban_Collection.docx`. For each outfit listed in the text file, create a dedicated page containing its Title, the processed photo, and its description.\n\nThen, for the legal PDF `model_release.pdf`, apply the same 'CONFIDENTIAL' watermark (centered is fine) and save it as `release_secure.pdf`.\n\nFinally, ensure both the new Word lookbook and the secure PDF are password-protected using our standard code 'Fashion2025'."
+            },
+            "input_files": [
+                {
+                    "file_name": "materials/details.txt",
+                    "description": "A text file mapping filenames to content. Format:\nurban_01.jpg | Sunset Blazer | A chic orange blazer perfect for evening wear.\nurban_02.jpg | City Denim | Stone-washed denim jacket with vintage patches.\nurban_03.jpg | Midnight Silk | Black silk gown with asymmetrical hem."
+                },
+                {
+                    "file_name": "materials/urban_01.jpg",
+                    "description": "High-resolution (3000x4000px) photo of a model wearing an orange blazer. Needs resizing and watermarking."
+                },
+                {
+                    "file_name": "materials/model_release.pdf",
+                    "description": "A standard text-based PDF contract requiring a watermark and encryption."
+                }
+            ]
+        }
+    ]
+}

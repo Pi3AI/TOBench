@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Illustrated Book Report for a Young Student",
+        "description": "An elementary school student is writing a book report and has drawn a picture for the cover. They need help formatting their report and creating additional illustrations for key scenes. The agent acts as a creative assistant, scanning or cleaning up the student's drawing, placing it on the title page, and generating new images based on the student's descriptions to place within the report.",
+        "candidate_mcp": [
+            "word",
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_student_book_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Format a student's book report by creating a Word document, enhancing a hand-drawn cover image, adding the report text, and generating a new illustration based on a description.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Assistant",
+                "domain_rules": "1. The main title of the report must use the 'Heading 1' style. 2. All images inserted into the document must be centered. 3. Generated images should be in a simple, child-friendly cartoon style."
+            },
+            "user_request": {
+                "user_intro": "I am a parent helping my 8-year-old son, Leo Chen, prepare his school book report. The report is about the book 'The Little Prince'.",
+                "instruction": "Hello! I need some help putting my son's book report together. I have his text in a file called `report_text.txt` and a picture he drew for the cover, `leo_drawing.png`. Could you please create a new Word document named `Leos_Book_Report.docx`? For the first page, please add the title 'Book Report: The Little Prince' and his name 'Leo Chen' underneath. His drawing is a bit faint, so please make the drawing brighter and clearer before you put it on the title page. After the title page, please copy all the text from the `report_text.txt` file into the document. Lastly, he wants one more picture at the very end of the report. Please create an illustration of 'the little prince standing on his tiny planet with a single rose' and add that to the document. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_drawing.png",
+                    "description": "A scanned image of a child's pencil drawing of the character from 'The Little Prince'. The lines are faint and the background is slightly gray, not pure white. The agent needs to recognize that the image quality needs improvement (brightness and contrast) to be suitable for a cover."
+                },
+                {
+                    "file_name": "report_text.txt",
+                    "description": "A plain text file containing three short paragraphs of a simple book report. The text describes the plot and characters of 'The Little Prince'. The agent needs to read this file and insert its full content into the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "illustrated_book_report_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble an illustrated book report by processing a hand-drawn cover, formatting the text from a file, generating new images for key scenes, and inserting them all into a Word document.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Publishing Assistant",
+                "domain_rules": "1. The book title must be 'Heading 1' style, and the author's name 'Heading 2' style. 2. All illustrations, including the cover, must be centered in the document. 3. Generated images for inside the report must be in a 4:3 aspect ratio."
+            },
+            "user_request": {
+                "user_intro": "I'm a parent helping my son, Leo, who is in the 3rd grade. He wrote a book report on 'Where the Wild Things Are' and drew a picture for the cover.",
+                "instruction": "Hello! I need some help putting my son Leo's book report together. I have the text he wrote in a file called `report_text.txt` and a photo of his cover drawing in `leo_drawing.jpg`. Could you please create a Word document for his report? The book is titled 'Where the Wild Things Are' by Maurice Sendak, and the report is by Leo. Please use his drawing for the cover page, but it looks a bit faint, so maybe you can make it look a little brighter and clearer. After the cover, please add the text from the file. Leo also wants to add two pictures inside the report. The first picture should show 'a boy named Max wearing a wolf suit, making mischief in his room'. This picture should go right after the first paragraph. The second picture should be of 'a forest growing in Max's room with a private boat waiting for him'. This one should go after the second paragraph. Please name the final document `Leos_Book_Report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_drawing.jpg",
+                    "description": "A digital photo of a child's crayon drawing. The drawing depicts a friendly-looking monster. The photo is slightly underexposed and the colors are faded, requiring brightness or contrast adjustment to look vibrant."
+                },
+                {
+                    "file_name": "report_text.txt",
+                    "description": "A plain text file containing two paragraphs of text for the book report. The first paragraph describes the main character, Max. The second paragraph describes the magical journey he takes. The agent needs to insert images between these paragraphs."
+                }
+            ]
+        },
+        {
+            "task_name": "create_illustrated_book_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a child's hand-drawn cover image, create a formatted Word document with provided text, generate two new illustrations in a style consistent with the original drawing, and insert all images into the correct locations within the report.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Publishing Assistant for Young Authors",
+                "domain_rules": "1. All generated illustrations must use a 1:1 aspect ratio. 2. The cover page must only contain the report title as a 'Heading 1', the author's name, and the cover image. 3. Each illustration within the report must be placed immediately after the paragraph describing the corresponding scene."
+            },
+            "user_request": {
+                "user_intro": "I'm a parent helping my 8-year-old son, Leo, finish his book report. He wrote the text and drew a picture for the cover, but we need help putting it all together professionally.",
+                "instruction": "Hi, I need your help with my son Leo's book report. The book is 'The Lion, the Witch and the Wardrobe'. I have the text he wrote in a file called `book_report_text.txt` and his drawing of the lion, Aslan, in `leo_drawing.png`. Could you please create a Word document for him named `Leo_Book_Report.docx`? First, please make his drawing look a bit brighter and clearer, as the photo is a bit dark. Then, use that cleaned-up drawing for the cover page. The title should be 'My Report on The Lion, the Witch and the Wardrobe' and the author is 'Leo Chen'. After the cover page, please add all the text from the file. I also want you to create two new pictures for the inside of the report. Please try to make them in a simple, colorful style like Leo's drawing. The first picture should be of Lucy meeting the faun, Mr. Tumnus, in the snowy woods. Please put this picture right after the paragraph that ends with '...she found herself in a snowy wood.' The second picture should show the four children discovering the magical world through the wardrobe. Please put this one after the paragraph that ends with '...they all stepped into a world they never imagined.' Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_drawing.png",
+                    "description": "A slightly dim, low-contrast photo of a child's crayon drawing of a lion's face. The style is simple, with bold outlines and primary colors (yellow, brown, orange). The image requires color and brightness correction to be suitable for a cover. The agent must infer the 'simple, colorful, children's crayon drawing style' from this image and use it as a stylistic reference for generating new images."
+                },
+                {
+                    "file_name": "book_report_text.txt",
+                    "description": "A plain text file containing the content for the book report. It includes two critical anchor paragraphs. One paragraph must end with the exact phrase '...she found herself in a snowy wood.' and another must end with '...they all stepped into a world they never imagined.' The agent must read this file and use these phrases to identify the precise locations for inserting the two newly generated illustrations."
+                }
+            ]
+        }
+    ]
+}

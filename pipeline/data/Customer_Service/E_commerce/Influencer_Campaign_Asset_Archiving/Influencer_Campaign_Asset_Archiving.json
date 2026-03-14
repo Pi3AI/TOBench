@@ -1,0 +1,95 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Influencer Campaign Asset Archiving",
+        "description": "A brand has received raw video files from an influencer's product review campaign. The agent acts as a Digital Asset Manager who extracts the audio track for sentiment analysis, converts the video to a standardized web format, and updates the campaign database with the asset details.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "notion",
+            "filesystem",
+            "playwright_with_chunk"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "archive_influencer_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a raw video file, convert the video to MP4, and log the asset creation in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Archivist",
+                "domain_rules": "1. File Naming: Extracted audio must end in `_audio.mp3` and converted video must end in `_web.mp4`. 2. Database Logging: When creating the Notion page, the page title must be the influencer's name."
+            },
+            "user_request": {
+                "user_intro": "I am a marketing coordinator handling assets for our latest influencer campaign. We just received a raw video review from the influencer 'AlexTech'.",
+                "instruction": "I have the file `alex_review_raw.mov` waiting to be processed. Please perform the following archiving steps: First, extract the audio from the video file so we can transcribe it later. Second, convert the video file into a standard MP4 format suitable for our website. Finally, find the 'Campaign Assets' database in Notion and create a new entry (page) for 'AlexTech' to confirm these files have been generated."
+            },
+            "input_files": [
+                {
+                    "file_name": "alex_review_raw.mov",
+                    "description": "A high-quality raw video file (MOV format) containing a tech product review. It includes both visual video tracks and an audio commentary track."
+                }
+            ]
+        },
+        {
+            "task_name": "archive_influencer_review_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a raw influencer video, convert the video to a standardized web format based on strict domain rules, and log both assets into a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Manager",
+                "domain_rules": "1. Web Optimization Standards: Web-ready videos must be converted to 'mp4' format using the 'libx264' video codec and resized to a vertical resolution of '720'. 2. File Naming: Extracted audio must use the '.mp3' extension; the web video must append '_web' to the original filename. 3. Notion Schema: Log assets in the 'Campaign Assets' database with properties: 'Name' (Influencer handle), 'Campaign', 'Type' (Video/Audio), and 'File Path'."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the Marketing Lead for the 'Summer Glow' campaign.",
+                "instruction": "We just received a raw review video, `jessica_review_raw.mov`, from the influencer @BeautyByJessica. Please process this for our archives. First, extract the audio track so we can run sentiment analysis on it later. Then, create a web-ready version of the video following our usual publishing standards. Once the files are ready, log both the new video and the audio file into our 'Campaign Assets' Notion database under the 'Summer Glow' campaign."
+            },
+            "input_files": [
+                {
+                    "file_name": "jessica_review_raw.mov",
+                    "description": "A high-bitrate raw MOV video file (1080p, ProRes) featuring influencer @BeautyByJessica reviewing a product. This is the source file for both the audio extraction and the web-optimized video conversion."
+                }
+            ]
+        },
+        {
+            "task_name": "influencer_asset_processing_and_archiving",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw video file to generate a silence-removed audio track and a branded web-ready video based on strict SOPs, then log the new asset paths into a specific Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Manager",
+                "domain_rules": "1. Audio Delivery: The final audio track must be extracted from the video, have silence removed, and be saved as a 192k bitrate MP3. 2. Video Delivery: The web video must be converted to MP4 format with the 'brand_logo.png' overlay located at 'top_right' with 0.5 opacity. 3. Archiving: Create a new page in the 'Campaign Assets' Notion database named after the original filename, listing the absolute paths of the two generated files in the page content."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Marketing Coordinator for a lifestyle brand, managing a high volume of incoming influencer content.",
+                "instruction": "I've received the raw footage `review_raw.mov` from our latest influencer collaboration, along with our watermark `brand_logo.png`. I need you to generate the standard delivery assets following our strict Digital Asset Management protocols. Specifically, we need a clean audio cut for the podcast team (make sure to strip out the dead air silence) and a branded video file for the website. Once the files are generated, please register them in the Notion system so I can grab the paths."
+            },
+            "input_files": [
+                {
+                    "file_name": "review_raw.mov",
+                    "description": "A raw, high-resolution video file (MOV format) containing an influencer's product review. It contains natural pauses/silence in the speech that need to be removed for the audio-only version."
+                },
+                {
+                    "file_name": "brand_logo.png",
+                    "description": "A transparent PNG image of the company logo used for watermarking video assets."
+                }
+            ]
+        }
+    ]
+}

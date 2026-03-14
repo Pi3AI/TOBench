@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Campaign Visual Remixing",
+        "description": "A copywriter has a standard product photo and wants to explore different thematic backgrounds (e.g., 'summer beach', 'cozy winter') to inspire ad copy. The agent acts as a creative assistant, generating image variations using image-to-image techniques and saving them for review.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "product_background_remix_basic",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a thematic background variation for a product image using image-to-image generation, adhering to strict aspect ratio and naming conventions.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visual Campaign Assistant",
+                "domain_rules": "1. Aspect Ratio: All social media concepts must be generated with a '1:1' aspect ratio. 2. Quality Control: You must append the keywords ', professional product photography, 4k, photorealistic' to any user-provided prompt. 3. File Naming: Save the resulting image as 'concept_draft_v1.png'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a junior social media manager for 'FreshSqueeze', an organic juice brand launching a new summer line.",
+                "instruction": "I have our standard product shot, `juice_bottle.png`, and I need to see how it looks in a summer setting for our Instagram feed. Please generate a new version of this image where the bottle is placed on a 'sunny tropical beach with blurred palm trees in the background'. I need the final file saved so I can review it immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "juice_bottle.png",
+                    "description": "A high-quality product photo of a glass orange juice bottle with a vibrant label, isolated on a plain white background. The bottle is upright and centered."
+                }
+            ]
+        },
+        {
+            "task_name": "product_thematic_remixing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Take a standard product photo and generate three distinct thematic variations (Morning, Coding, Camping) using image-to-image generation, organizing the results into a specific directory.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Visual Assistant",
+                "domain_rules": "1. Prompt Engineering: Prompts for image generation must explicitly describe lighting conditions (e.g., 'warm morning light', 'cool monitor glow') and style (e.g., 'photorealistic', 'cinematic') to ensure high quality. 2. File Organization: Ensure the target directory exists before saving generated images."
+            },
+            "user_request": {
+                "user_intro": "I am a marketing specialist for 'JavaJolt', a new coffee brand targeting young professionals and outdoor enthusiasts.",
+                "instruction": "I have a plain studio shot of our packaging, `coffee_bag.jpg`. I need to create some mood boards for our upcoming ad campaign. Please generate three visual concepts using this image as a base: \n1. 'Morning Sunrise' (peaceful, kitchen setting)\n2. 'Late Night Coding' (dark room, desk setup)\n3. 'Camping in the Woods' (nature, outdoors)\n\nCreate a new folder named `concept_visuals` to store these. Save the generated images inside that folder as `sunrise.png`, `coding.png`, and `camping.png`. Make sure the atmosphere in each matches the theme."
+            },
+            "input_files": [
+                {
+                    "file_name": "coffee_bag.jpg",
+                    "description": "A high-resolution, neutral-background studio photograph of a coffee bag labeled 'JavaJolt'. The product is centered and clearly lit, suitable for use as a reference image in image-to-image generation tasks."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_themed_product_campaign",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Read a style guide file, create a directory structure for each theme, generate product image variations using image-to-image synthesis, and compile a production log.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Manager & Creative AI Specialist",
+                "domain_rules": "1. Directory Structure: Output must be strictly organized as `campaign/<theme_name>/<filename>.png`. 2. Asset Tracking: A summary file `production_log.md` is mandatory, recording the Theme, File Path, and the specific Prompt used for generation. 3. Visual Consistency: Generated images must retain the product's form (using image-to-image) while strictly adhering to the visual themes described in the input text."
+            },
+            "user_request": {
+                "user_intro": "I am the marketing lead for the 'Velos' running shoe launch. We have a clean product shot, but we need to visualize the shoe in specific environments for our upcoming website launch.",
+                "instruction": "I have the shoe product shot (`velos_shoe.png`) and a text file (`themes.txt`) listing the required environment themes and their visual descriptions. Please read the theme list, and for each theme, generate a new image using the shoe as the base. \n\nYou must create a dedicated folder for each theme to store its image. Once finished, create a Markdown log file (`production_log.md`) in the root directory that lists each theme, the location of the generated file, and the full prompt you used. I need this organized perfectly for the web team to pick up immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "velos_shoe.png",
+                    "description": "A high-quality product photo of a running shoe on a plain background. This image must be used as the input reference for generation to maintain product identity."
+                },
+                {
+                    "file_name": "themes.txt",
+                    "description": "A text file containing three distinct themes: 'Urban_Night' (neon lights, wet pavement), 'Trail_Run' (dusty mountain path, sunrise), and 'Gym_Tech' (clean rubber floor, geometric lighting). The agent must parse these names and descriptions to construct prompts and directory names."
+                }
+            ]
+        }
+    ]
+}

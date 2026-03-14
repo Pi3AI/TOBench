@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Student Project Video Optimization",
+        "description": "A student attempts to upload a final project video that exceeds the platform's upload size limit. The agent acts as a Technical Support Guide who accepts the video file, compresses it by adjusting the bitrate and resolution, and returns a compliant version.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "optimize_student_submission_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a large MOV video file to MP4 format and compress it to meet a strict file size limit (<50MB) for a university submission portal.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University IT Support Specialist",
+                "domain_rules": "1. Submission Compliance: The final video must be in '.mp4' format and strictly under 50MB in file size. 2. Naming Convention: The optimized output file must be named 'final_submission_optimized.mp4'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a history major scrambling to submit a final presentation video before the online portal closes.",
+                "instruction": "I am trying to upload my final presentation video, `history_presentation_raw.mov`, to the course portal, but the system keeps rejecting it. The error message states that the file must be an MP4 and cannot exceed 50MB in size. My current file is well over 200MB. Please convert and compress the video so it meets these requirements, and save the ready-to-upload version as `final_submission_optimized.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "history_presentation_raw.mov",
+                    "description": "A 3-minute video recording (1920x1080 resolution) of a student presentation. The file size is approximately 250MB, which exceeds the target portal limit."
+                }
+            ]
+        },
+        {
+            "task_name": "optimize_student_submission_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Compress a large student video file to meet portal size limits and overlay a mandatory university watermark image.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University IT Support Specialist",
+                "domain_rules": "1. Submission Standard: All uploaded videos must be converted to MP4 format using the H.264 video codec and AAC audio codec.\n2. Size Limit Enforcer: To guarantee successful upload, the video resolution must be downscaled to 1280x720 and the video bitrate restricted to 2500k.\n3. Watermark Policy: The university logo must be overlaid in the top-right corner with an opacity of 0.5."
+            },
+            "user_request": {
+                "user_intro": "Alex, a final-year film student stressing about an upcoming deadline.",
+                "instruction": "I need help ASAP! I'm trying to upload my final project `raw_project.mov` to the assignment portal, but it keeps rejecting it because the file size is way too large. I need you to process it so it's small enough to upload successfully. Also, I completely forgot to add the required school watermark! I have the image `school_crest.png`. Please add it to the video and give me a final file named `final_submission.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_project.mov",
+                    "description": "A high-resolution (4K), high-bitrate video file that is currently too large for the university's upload system."
+                },
+                {
+                    "file_name": "school_crest.png",
+                    "description": "A transparent PNG image of the university's crest, required to be overlaid as a watermark on student projects."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_festival_submission_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw student film by trimming unwanted footage, adding text and image overlays, and compressing the video to meet strict file size and format constraints based on calculated bitrate parameters.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Film Festival Technical Compliance Officer",
+                "domain_rules": "1. Size Constraints: Ensure strict adherence to file size limits by explicitly calculating and setting the target video bitrate (aim for ~90% of the limit to be safe). 2. Format Standards: Enforce 720p resolution, H.264 video codec, and MP4 container for all final outputs. 3. Workflow Order: Any 'lead-in' or 'slate' described by the user must be trimmed *before* adding timestamps/overlays to ensure the final runtime is clean."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a film student submitting my documentary 'Urban Rhythms' to the City Shorts Festival. The deadline is in 1 hour and I'm struggling with the technical requirements.",
+                "instruction": "I have uploaded the master file `urban_rhythms_master.mov`. The total file duration is exactly 4 minutes and 10 seconds. However, the first 10 seconds are just a technical countdown slate which needs to be removed so the video starts right at the action.\n\nThe festival portal is extremely strict:\n1. The file size MUST be under 60MB, or it gets rejected.\n2. The video must be 1280x720 resolution in MP4 format.\n3. I need to display the festival logo `fest_logo.png` in the top-right corner throughout the entire video.\n4. Please also add a text overlay 'Dir: Alex' in the bottom-left corner for the first 5 seconds of the film (after the trim).\n\nPlease handle all the editing and compression to create a compliant file named `final_submission.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "urban_rhythms_master.mov",
+                    "description": "A high-quality, high-bitrate 4K MOV video file. Total Duration: 04:10 (250 seconds). The first 10 seconds contain a countdown slate; the actual content is 04:00 (240 seconds)."
+                },
+                {
+                    "file_name": "fest_logo.png",
+                    "description": "A transparent PNG image file of the City Shorts Festival logo, to be used as a watermark."
+                }
+            ]
+        }
+    ]
+}

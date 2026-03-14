@@ -1,0 +1,99 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Creating a Custom Walking Tour Guide",
+        "description": "A tourist staying at the hotel sends a picture of a historic building they are interested in and asks for a simple walking tour guide starting from there. The agent, in the role of a virtual concierge, creates a two-page PDF guide featuring a map, turn-by-turn directions, and photos of nearby points of interest.",
+        "candidate_mcp": [
+            "google_map",
+            "word",
+            "pdf-tools",
+            "google-image-search",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_walking_tour",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Acting as a virtual concierge, the agent will identify a landmark from a user-provided photo, find two nearby points of interest, get walking directions, and compile this information into a simple, formatted Word document with images.",
+            "required_mcp": [
+                "google_map",
+                "word",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Virtual Hotel Concierge",
+                "domain_rules": "1. The guide's title must be a 'Heading 1' style. 2. Walking directions must be presented in a numbered list. 3. Each point of interest must have exactly one image and a one-sentence description."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a tourist visiting Paris for the first time. I'm exploring the city on foot and want some quick recommendations.",
+                "instruction": "Hi there! I'm standing in front of this famous tower and I've attached a picture I just took, `landmark_photo.jpg`. Could you please create a short walking tour guide for me starting from here? I'd like to visit two other interesting spots that are close by. Please create a simple Word document that includes the walking directions and a picture of each place you recommend. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "landmark_photo.jpg",
+                    "description": "A clear, day-time photograph of the Eiffel Tower in Paris, France. The tower is the central and unmistakable subject of the image, making it easy for the agent to identify the user's starting location."
+                }
+            ]
+        },
+        {
+            "task_name": "create_walking_tour_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a virtual concierge, must identify a landmark from a user's photo, plan a walking tour with 2-3 nearby points of interest, find directions and images for each, and compile everything into a formatted Word document guide.",
+            "required_mcp": [
+                "google_map",
+                "word",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Virtual Hotel Concierge",
+                "domain_rules": "1. The guide's title must be 'Your Personal Walking Tour of [Area Name]'. 2. Each point of interest must include one high-quality image, resized to a width of 300 pixels. 3. The guide must feature 2 to 3 additional points of interest, excluding the starting building."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a tourist on vacation. I'm exploring the city today and I'm not great with maps and planning things on the fly.",
+                "instruction": "Hi, I just took this photo (`start_building.jpg`) of a cool-looking building and I'd love to do a short walking tour starting from there. Could you create a simple tour guide for me in a Word document? I would like the guide to include a map of the route, step-by-step walking directions to a couple of other interesting places nearby, and a picture for each place so I know what to look for. Please name the final file `MyWalkingTour.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "start_building.jpg",
+                    "description": "A clear, front-facing photograph of a well-known historical landmark (e.g., the Flatiron Building in NYC). The building's name is not explicitly written in the image. The agent must visually identify the building's architecture and location to determine the tour's starting point."
+                }
+            ]
+        },
+        {
+            "task_name": "themed_architectural_walking_tour",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must identify an unknown historic building from a photo, research its architectural style, then plan a themed walking tour of about 90 minutes to other similar-style landmarks, ending at a coffee shop. The final deliverable is a formatted two-page Word document guide including a map, directions, and photos.",
+            "required_mcp": [
+                "google-image-search",
+                "google_map",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Virtual Hotel Concierge & Tour Designer",
+                "domain_rules": [
+                    "1. Guide Structure: The final document must not exceed two pages.",
+                    "2. POI Formatting: Each Point of Interest (POI) must have a title (Heading 2), a 2-3 sentence description, and one accompanying image resized to a width of 4 inches.",
+                    "3. Final Delivery: The final guide must be named 'Walking_Tour_[Primary_Landmark_Name].docx', replacing the placeholder with the name of the starting building."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a graduate student in architecture, staying at your hotel for a few days. I'm fascinated by the local history and building styles.",
+                "instruction": "Hi there, I'm Alex, an architecture student. I was walking around today and saw this really interesting building. I took a photo of it, which I've attached as `unknown_building.jpg`. Could you please help me create a custom walking tour starting from that building? First, I need you to figure out what that building is and what its architectural style is. Then, please find two or three other nearby landmarks that share a similar architectural style. I'd like the whole walking tour to take about 90 minutes. The tour should end at a highly-rated coffee shop where I can relax. Please find a suitable one near the last landmark. Finally, can you put all this together into a guide for me? The guide should have a title, a map of the route, turn-by-turn directions, and for each stop (including the starting building and the coffee shop), a short description and a picture. Please make the final file a Word document."
+            },
+            "input_files": [
+                {
+                    "file_name": "unknown_building.jpg",
+                    "description": "A clear, well-lit photo of the Manchester Town Hall in the UK. The building's distinctive neo-Gothic architecture, including its clock tower, spires, and ornate carvings, is clearly visible. The agent must use visual information to identify the building as 'Manchester Town Hall' and its style as 'Gothic Revival' or 'neo-Gothic' in order to find other similar landmarks for the themed tour."
+                }
+            ]
+        }
+    ]
+}

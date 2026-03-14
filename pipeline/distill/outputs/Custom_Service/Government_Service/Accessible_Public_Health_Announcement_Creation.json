@@ -1,0 +1,110 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Accessible Public Health Announcement Creation",
+        "description": "A public health department needs to create a simple, accessible video announcement about a new vaccination clinic. They provide an informational graphic (image) and a text script. The agent acts as a communications assistant, converting the script to a voiceover, adding the graphic as a visual, and overlaying key text for accessibility.",
+        "candidate_mcp": [
+            "edge-tts-mcp",
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_accessible_video_announcement",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent is tasked with making a public health video announcement more accessible by adding text overlays. The agent must extract key information (clinic name, date, location) from a provided informational graphic and add it as timed text onto a pre-existing silent video.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Communications Assistant",
+                "domain_rules": "1. All final videos must be in MP4 format. 2. Text overlays should use a clear, white font. 3. Name the final output file 'accessible_announcement.mp4'."
+            },
+            "user_request": {
+                "user_intro": "I am a staff member at the city's public health department, responsible for creating informational materials for the public.",
+                "instruction": "Hello, I need your help creating a simple video announcement for our new vaccination clinic. I have the informational flyer as an image file named `clinic_flyer.png` and the announcement script in a text file named `announcement_script.txt`. Could you please create a short video for me? The video should just show the flyer image for the entire duration while a voiceover reads the script. The voiceover should be generated from the script using a standard female voice. Please make the video last exactly as long as the voiceover."
+            },
+            "input_files": [
+                {
+                    "file_name": "clinic_flyer.png",
+                    "description": "An informational graphic image for a vaccination clinic. It has a simple, clean layout and contains the following text: 'Community Flu Shot Clinic', 'Location: City Hall, 123 Main St.', 'Dates: October 26-28', 'Hours: 10 AM - 4 PM'. The agent needs to use this image as the sole visual for the entire video."
+                },
+                {
+                    "file_name": "announcement_script.txt",
+                    "description": "A plain text file containing the script for the voiceover. The text is: 'Attention residents. A community flu shot clinic will be held at City Hall, located at 123 Main Street. The clinic will be open from October 26th to the 28th, between 10 AM and 4 PM. We encourage everyone to attend.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_accessible_health_announcement_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Enhance a draft public health video by cleaning its audio, resizing it to a standard format, and overlaying an informational graphic and key text extracted from that graphic for accessibility.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Public Health Communications Assistant",
+                "domain_rules": "1. The final video resolution must be 1920x1080. 2. All informational text overlays must be positioned at the bottom-center. 3. The primary informational graphic must be overlaid with 90% opacity."
+            },
+            "user_request": {
+                "user_intro": "I am a communications officer at the City Health Department. I need help finalizing a video announcement for our new clinic.",
+                "instruction": "Hello, I have a draft announcement video named `draft_announcement.mp4`. The audio has some awkward pauses that I'd like you to remove to make the announcement sound smoother. I also need you to make the video look more professional. Please take our official informational graphic, `clinic_info.png`, and display it over the video for its entire duration. Please make sure the final video is in a standard high-definition format; you can add black bars if needed to adjust the video's shape. For accessibility, please extract the clinic's location and its operating hours from the graphic and display this information as text at the bottom of the screen throughout the video. Please save the final result as `final_announcement.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "draft_announcement.mp4",
+                    "description": "A 25-second, vertically-shot phone video (1080x1920 resolution) of a person speaking. The audio track contains several unnatural pauses between sentences that need to be removed. The spoken content announces a new flu clinic and mentions its location and hours, corresponding to the information in `clinic_info.png`."
+                },
+                {
+                    "file_name": "clinic_info.png",
+                    "description": "A standard 16:9 aspect ratio informational graphic. The image contains the title 'City Health Flu Shot Clinic', the location 'City Hall, 123 Main St.', and the hours 'Mon-Fri, 9 AM - 5 PM'. The agent must extract the location and hours from this image to use as a text overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "create_branded_accessible_health_videos",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "From a base video announcement and an info-graphic, create two distinct, branded versions of the video. This involves adding department logos, converting the aspect ratio with padding, and overlaying key information extracted from the graphic for accessibility, while adhering to strict formatting and transition rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Media and Accessibility Specialist",
+                "domain_rules": "1. All final videos must have a 1-second fade-in at the start and a 1-second fade-out at the end.\n2. Accessibility text overlays must use font size 30 and have a black background with 50% opacity.\n3. Output files must be named using the full department name followed by '_announcement.mp4' (e.g., 'City Health Department_announcement.mp4')."
+            },
+            "user_request": {
+                "user_intro": "I'm a communications coordinator for the County Public Health Office. We're working on a joint vaccination campaign with the State Wellness Initiative and need to prepare our video announcement for distribution.",
+                "instruction": "Hello, I have our final video announcement about the new vaccination clinic, which is 22 seconds long. The file is `clinic_announcement_4x3.mp4`. All the specific information about the clinic is in the attached graphic, `clinic_details.png`. We need your help creating two versions. First, the video is currently in a 4:3 format, but it needs to be 16:9 for our displays; please add black bars to the sides to make it fit without stretching the video. Second, for accessibility, please take the location, date, and time information from the `clinic_details.png` graphic and display it clearly as text at the bottom of the video for its entire duration. Finally, we need two branded versions of this updated video. One for the 'City Health Department' using their logo `city_logo.png` in the top-left corner, and another for the 'State Wellness Initiative' using their logo `state_logo.png` in the top-right corner. Please deliver the two final videos."
+            },
+            "input_files": [
+                {
+                    "file_name": "clinic_announcement_4x3.mp4",
+                    "description": "A 22-second video in 4:3 aspect ratio. It features a simple, static visual and has a complete voiceover. The agent needs to modify this video without altering the audio."
+                },
+                {
+                    "file_name": "clinic_details.png",
+                    "description": "An informational graphic image. It contains the following text clearly displayed: 'Free Flu & COVID-19 Shots', 'Location: Northwood Community Center, 123 Wellness Ave.', 'Dates: October 26th - October 28th', 'Hours: 9:00 AM - 4:00 PM'. The agent must extract the location, dates, and hours from this image."
+                },
+                {
+                    "file_name": "city_logo.png",
+                    "description": "A square logo for the 'City Health Department'. It has a transparent background and should be placed in the top-left of the video."
+                },
+                {
+                    "file_name": "state_logo.png",
+                    "description": "A wide, rectangular logo for the 'State Wellness Initiative'. It has a transparent background and should be placed in the top-right of the video."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Adding Watermarks to a Photography Portfolio",
+        "description": "A photographer needs to protect a portfolio of their images before uploading them online. They have their signature as a transparent PNG file. The agent acts as a photo editing assistant, batch-applying the signature as a semi-transparent watermark to each photo in the portfolio folder.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "add_text_watermark_to_photo_portfolio",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a photographer, wants to add a text-based copyright watermark to all images in a specified folder and save the results in a new folder.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Digital Photo Assistant",
+                "domain_rules": "1. Create a new directory named 'watermarked_portfolio' for the output files. 2. Watermarks must be positioned in the bottom-right corner with 50% opacity unless the user specifies otherwise. 3. Do not modify the original image files."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a freelance photographer preparing to upload my latest work online.",
+                "instruction": "Hello, I need some help with my photos. I have a folder named `mountain_portfolio` containing a few pictures from my recent trip. Before I post them online, I need to add my copyright notice to each one. Please add the text '© Alex Photo 2024' as a watermark to every photo in that folder. The watermark should be placed in the bottom right corner and should be semi-transparent. Please put all the final, watermarked images into a new folder called `watermarked_portfolio` so my original files are not changed."
+            },
+            "input_files": [
+                {
+                    "file_name": "mountain_portfolio/landscape_1.jpg",
+                    "description": "A scenic landscape photograph of mountains at sunrise. The agent must identify this file as part of the portfolio to be processed and apply the specified text watermark."
+                },
+                {
+                    "file_name": "mountain_portfolio/forest_stream.jpg",
+                    "description": "A photograph of a stream flowing through a lush forest. This is the second image in the portfolio that requires the same watermark application."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_watermark_portfolio_with_orientation_logic",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a photo editing assistant to apply copyright watermarks to a photographer's portfolio. It must handle batch processing, create a new output directory, and apply different watermark positions based on whether each image is landscape or portrait.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Professional Photo Editing Assistant",
+                "domain_rules": "1. Copyright text must be formatted as '© [Photographer's Name] 2024'.\n2. Watermark opacity must be set to a subtle 0.4.\n3. Processed images must be saved in a new directory named `watermarked_portfolio`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Dawson, a landscape photographer. I am preparing a set of photos from my recent trip for a client preview.",
+                "instruction": "Hello, I need your help preparing a gallery. I have all my final photos in a folder called `yosemite_gallery`. I need to add my copyright notice to all of them before I send them out. My name is Alex Dawson. For all the wide, horizontal photos, please place the notice in the bottom-right corner. For the tall, vertical photos, please put the notice in the bottom-left corner. I want the text to be visible but not too distracting. Could you please process all the images and put the finished ones in a new folder for me?"
+            },
+            "input_files": [
+                {
+                    "file_name": "yosemite_gallery/el_capitan_winter.jpg",
+                    "description": "A wide, landscape-orientation photograph of El Capitan in winter. Its width is significantly greater than its height. This image should trigger the 'bottom-right' watermark placement rule."
+                },
+                {
+                    "file_name": "yosemite_gallery/vernal_fall_mist.jpg",
+                    "description": "A tall, portrait-orientation photograph of Vernal Fall. Its height is greater than its width. This image should trigger the 'bottom-left' watermark placement rule."
+                },
+                {
+                    "file_name": "yosemite_gallery/half_dome_sunset.jpg",
+                    "description": "Another landscape-orientation photograph showing Half Dome at sunset, ensuring the agent can process multiple files in a batch. The agent must correctly identify its orientation and apply the watermark to the bottom-right."
+                }
+            ]
+        },
+        {
+            "task_name": "orientation_based_portfolio_watermarking",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An agent must process a portfolio of images, first reading complex watermarking rules from a text file. It must then apply different text watermarks with unique positions and opacity settings based on each image's orientation (portrait or landscape), which it must determine by analyzing image dimensions. The final output must be organized into a new directory.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Professional Photo Editing Assistant",
+                "domain_rules": "1. Output Directory: All processed images must be saved in a new top-level directory named 'processed_portfolio'. 2. Filename Integrity: Output filenames must be identical to the original filenames. 3. Default Font Size: Unless specified otherwise in the user's rules, all text watermarks must use a font size of 24."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Sterling, a professional photographer. I'm getting a batch of photos ready for my online gallery and need to add my copyright notice to them. The photos are a mix of different orientations.",
+                "instruction": "Hello, I need your help watermarking my latest photo collection, which is in the `photo_collection` folder. I have written down the exact rules for how the watermarks should be applied in the `watermarking_instructions.txt` file. The rules depend on whether a photo is a landscape or a portrait, so you will need to check each one. Please follow those instructions for every photo in the collection. Once you're finished, please put all the final watermarked images into a new folder called `processed_portfolio`."
+            },
+            "input_files": [
+                {
+                    "file_name": "photo_collection/golden_gate_sunset.jpg",
+                    "description": "A landscape-oriented photograph (e.g., 1920x1080) of the Golden Gate Bridge at sunset. The agent must identify this as a landscape image based on its dimensions."
+                },
+                {
+                    "file_name": "photo_collection/eiffel_tower_portrait.jpg",
+                    "description": "A portrait-oriented photograph (e.g., 1080x1920) of the Eiffel Tower from below. The agent must identify this as a portrait image based on its dimensions."
+                },
+                {
+                    "file_name": "photo_collection/mountain_vista.png",
+                    "description": "A landscape-oriented photograph of a mountain range, saved in PNG format. This tests the agent's ability to handle different file types."
+                },
+                {
+                    "file_name": "watermarking_instructions.txt",
+                    "description": "A plain text file containing the specific rules the agent must parse and follow. Content: \n\nMy Watermarking Guidelines:\n\nFor landscape images (wider than they are tall):\n- Watermark Text: © Alex Sterling Photography\n- Position: bottom-right\n- Opacity: 0.6\n\nFor portrait images (taller than they are wide):\n- Watermark Text: ASP\n- Position: top-left\n- Opacity: 0.4\n- Font Size: 36\n"
+                }
+            ]
+        }
+    ]
+}

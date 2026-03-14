@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Foreign Menu Budget Planner",
+        "description": "A budget traveler uploads photos of restaurant menus from a destination guide and wants an estimated daily food budget calculation in their home currency. The agent acts as a travel budget analyst who extracts pricing from visual menus and performs currency conversion.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "calculator",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "menu_pricing_excel_export",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract prices for selected menu items from an image, calculate the total cost in USD using a fixed exchange rate, and export the itemized list to an Excel file.",
+            "required_mcp": [
+                "excel",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Travel Expense Analyst",
+                "domain_rules": "1. Exchange Rate: Always use 1 USD = 150 JPY for conversions.\n2. Data Accuracy: Extracted prices must match the visual menu exactly.\n3. File Structure: The Excel file must contain headers 'Item' and 'Price (JPY)'."
+            },
+            "user_request": {
+                "user_intro": "I am a college student traveling in Tokyo on a tight budget. I need to keep a precise record of my planned meals to ensure I don't run out of cash.",
+                "instruction": "I'm planning to eat at this ramen shop shown in `tokyo_ramen_menu.jpg`. I want to order the 'Chashu Ramen' and a 'Draft Beer'. Please look at the menu to find the prices for these two items in JPY. Then, calculate the total cost in USD (assuming 1 USD equals 150 JPY) to see if it fits my $15 budget. Finally, create an Excel file named `meal_plan.xlsx` that lists these items with their JPY prices and includes a row at the bottom showing the converted Total USD cost."
+            },
+            "input_files": [
+                {
+                    "file_name": "tokyo_ramen_menu.jpg",
+                    "description": "A clear, well-lit photo of a Japanese ramen restaurant menu. Key items listed include 'Chashu Ramen' priced at 1200 JPY and 'Draft Beer' priced at 600 JPY. The text is horizontal and easy to read."
+                }
+            ]
+        },
+        {
+            "task_name": "menu_budget_excel_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Correct the orientation of a rotated menu photo, extract specific item prices, find the current exchange rate, and generate a formatted Excel budget planner with dynamic formulas.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Travel Expense Analyst",
+                "domain_rules": "1. Excel Formulas: Currency conversions must be calculated using dynamic Excel formulas referencing a dedicated Exchange Rate cell (e.g., E1), not hardcoded values. 2. Formatting: The header row of the budget table must be styled with Bold text and a Yellow background color for readability. 3. Visual Archive: The menu image must be rotated to the correct upright orientation before data extraction."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a budget backpacker currently exploring Tokyo. I try to plan my daily food expenses in USD to stick to my budget.",
+                "instruction": "I found a great cafe for my meals tomorrow, but the picture I took of the menu, `tokyo_cafe_menu.jpg`, is sideways (rotated 90 degrees clockwise). First, please fix the image so it's upright and save it as `upright_menu.jpg`. \n\nThen, based on the menu prices, I want to budget for three specific meals:\n1. Breakfast: \"Morning Toast Set\"\n2. Lunch: \"Beef Curry Rice\"\n3. Dinner: \"Chef's Special Pasta\"\n\nPlease search for the current JPY to USD exchange rate. Then, create an Excel file named `daily_meal_plan.xlsx`. \n- Place the exchange rate in cell E1.\n- Create a table with headers: 'Meal', 'Item', 'Price (JPY)', and 'Price (USD)'.\n- Fill in the items and their JPY prices.\n- Use Excel formulas to calculate the 'Price (USD)' column by referencing the rate in E1.\n- Finally, ensure the table headers are bold and have a yellow background so they stand out."
+            },
+            "input_files": [
+                {
+                    "file_name": "tokyo_cafe_menu.jpg",
+                    "description": "A high-quality photo of a cafe menu with English and Japanese text, currently rotated 90 degrees clockwise (needs -90 or 270 degree rotation to be upright). Visible items include: 'Morning Toast Set' (650 JPY), 'Beef Curry Rice' (1100 JPY), and 'Chef's Special Pasta' (1450 JPY), along with other items."
+                }
+            ]
+        },
+        {
+            "task_name": "foreign_menu_budget_redaction",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Plan a 3-course meal for two distinct dietary profiles from a foreign menu, calculate the budget in USD using real-time exchange rates in an Excel sheet, and visually redact prices from the menu image for client sharing.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Corporate Event Planner & Expense Analyst",
+                "domain_rules": "1. Data Integrity: Prices in the Excel budget must match the visual menu exactly; currency conversion must use a documented, real-time exchange rate found via search. 2. Visual Privacy: The redacted menu image must completely obscure the price values using the mosaic tool while keeping dish names legible. 3. Professional Formatting: Excel deliverables must use formulas for calculations and include formatted headers (e.g., bold) for readability."
+            },
+            "user_request": {
+                "user_intro": "I am an Executive Assistant at a multinational firm, organizing a business dinner in Tokyo for two VIP clients. I have the restaurant's menu but need to prepare a budget and a client-safe version of the menu.",
+                "instruction": "I've uploaded the restaurant's menu as `izakaya_menu.jpg`. Please handle the following preparation tasks:\n\nFirst, select a 3-course meal (Appetizer, Main Dish, Drink) for each of my two clients based on their preferences:\n- Client A is a strict Pescatarian (seafood/vegetables only).\n- Client B specifically wants to try premium Wagyu beef.\n\nSecond, search for the current JPY to USD exchange rate. Create an Excel file named `dinner_budget.xlsx` that lists the selected items for both clients. The sheet should include columns for Guest Name, Course Type, Item Name, Price (JPY), and Price (USD). Use an Excel formula to calculate the USD amounts based on the rate you found, and calculate the total expected cost. Ensure the header row is bold for readability.\n\nFinally, I need to share the menu image with the clients so they can see the options, but I must hide the prices to be polite. Please identify the region where prices are listed on the image and apply a mosaic effect to obscure that specific area. Save the redacted image as `menu_client_view.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "izakaya_menu.jpg",
+                    "description": "A high-resolution image of a Japanese Izakaya menu. The layout is vertical text. The right-most column of the menu consistently lists the prices in Yen (e.g., 800円, 2500円). The menu includes sections for 'Appetizers' (Edamame, Gyoza), 'Sashimi/Seafood' (Assorted Sashimi Platter, Grilled Mackerel), 'Meat Dishes' (A5 Wagyu Steak, Yakitori), and 'Drinks' (Sake, Beer). The dimensions are approximately 1200x1600 pixels."
+                }
+            ]
+        }
+    ]
+}

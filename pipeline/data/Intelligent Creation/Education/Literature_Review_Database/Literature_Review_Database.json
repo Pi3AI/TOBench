@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Literature Review Database",
+        "description": "A researcher has a folder of PDF academic papers. They need to extract the abstract and the main methodology diagram/figure from each paper and organize them into a Notion database for a literature review. The agent acts as a research assistant.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "notion",
+            "filesystem",
+            "pdf-mcp-server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "archive_paper_to_notion",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read a PDF paper, extract its abstract to a Notion database property, and save a preview image of the first page locally, logging the filename in Notion.",
+            "required_mcp": [
+                "pdf-tools",
+                "pdf-mcp-server",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Research Archivist",
+                "domain_rules": "1. Database Integrity: The Notion page title must match the PDF filename exactly. 2. Content Mapping: The extracted abstract text must be stored in the 'Abstract' text property of the database item. 3. Asset Organization: All generated preview images must be saved in the 'previews' directory."
+            },
+            "user_request": {
+                "user_intro": "I am a busy researcher trying to digitize and organize my collection of PDF reading materials.",
+                "instruction": "I have a paper named `neuro_symbolic_review.pdf` in the current directory. I need you to archive it into my Notion database named 'Reading List'. Please create a new page in that database with the title set to the filename. Read the PDF to find the abstract, and put that text into the 'Abstract' property of the new page. Finally, convert just the first page of the PDF into an image, save it into a folder named `previews` (create it if it doesn't exist), and write the name of the saved image file into the content body of the new Notion page."
+            },
+            "input_files": [
+                {
+                    "file_name": "neuro_symbolic_review.pdf",
+                    "description": "A standard academic PDF paper. The first page contains the title, author list, and a clearly labeled 'Abstract' section with a paragraph of text summarizing the paper."
+                }
+            ]
+        },
+        {
+            "task_name": "literature_extraction_to_notion",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process an academic PDF to extract its abstract into a Notion database and save its main methodology diagram as a local image file, verifying the link between the two.",
+            "required_mcp": [
+                "pdf-tools",
+                "pdf-mcp-server",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Research Data Assistant",
+                "domain_rules": "1. Database Integrity: When creating the Notion page, map the paper's title to the 'Name' property and the extracted text to the 'Abstract' text property. 2. Asset Management: The extracted methodology figure must be saved locally in a 'figures/' folder (create if missing) and named using the format '{Paper_Title_Snake_Case}_arch.png'. 3. Cross-Referencing: The body of the created Notion page must contain a specific note: 'Local Reference: [exact_filename_of_image]'."
+            },
+            "user_request": {
+                "user_intro": "I am a PhD student organizing my reading list. I have a 'Literature Review' database in Notion where I track papers.",
+                "instruction": "I've saved a new paper `efficient_attention.pdf` in the current directory. Please process it for me. First, read the paper to get the Title and the Abstract text. Second, locate the main model architecture diagram (it's the large figure showing the data flow, usually labeled as Figure 1 or 2) and extract that specific page as an image file. Save this image into a `figures` folder. Finally, add a new entry to my 'Literature Review' Notion database with the Title and Abstract, and in the page content, simply write down the filename of the saved image so I know where to look for it."
+            },
+            "input_files": [
+                {
+                    "file_name": "efficient_attention.pdf",
+                    "description": "A standard 2-column academic PDF. Page 1 contains the title 'Efficient Attention Mechanisms for Vision Transformers' and a text abstract. Page 3 contains a large, detailed schematic diagram labeled 'Figure 1: Overview of the proposed Efficient Attention Architecture'. The agent must identify Page 3 as the target for image extraction based on the user's description."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_paper_cataloging_workflow",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of academic PDFs by extracting abstract text for Notion, extracting and watermarking a specific figure page as a local image asset, and archiving the original files.",
+            "required_mcp": [
+                "pdf-tools",
+                "pdf-mcp-server",
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Lab Data Archivist",
+                "domain_rules": "1. Watermark Compliance: All extracted figures must be watermarked with text 'LAB_CONFIDENTIAL', strictly using Red color (R=1.0, G=0, B=0), Opacity 0.2, and Font Size 50 to ensure visibility without obscuring content.\n2. Database Integrity: Entries must be created in the 'Lab Library' database. The page title must be the exact filename (excluding extension), and the abstract must be stored in the 'Summary' text property.\n3. File Organization: Ensure target directories ('figure_assets', 'archived') exist before writing. Image assets must be saved as high-quality PNGs."
+            },
+            "user_request": {
+                "user_intro": "Dr. Aris, the manager of a Deep Learning Research Lab, who needs to automate the ingestion of new literature submissions into the lab's knowledge base.",
+                "instruction": "I have a batch of new research papers in the `incoming_papers` folder that need to be processed for our internal records. Please handle every PDF file in that folder as follows:\n\nFirst, extract the abstract text from the first page.\nSecond, we treat Page 2 as the 'methodology highlight'. Extract just Page 2, apply a red 'LAB_CONFIDENTIAL' watermark to it (make sure it's transparent enough, around 20% opacity), and then convert that watermarked page into a PNG image. Save these images into a folder named `figure_assets` using the paper's name as a prefix.\nThird, create an entry in my Notion database named 'Lab Library'. Use the paper's filename as the page title and paste the extracted abstract into the 'Summary' property.\nFinally, move the original PDF file into the `archived` folder.\n\nPlease process all files currently in the inbox."
+            },
+            "input_files": [
+                {
+                    "file_name": "incoming_papers/deep_learning_survey.pdf",
+                    "description": "A standard 2-column academic PDF. Page 1 contains the Title and Abstract. Page 2 contains a large system architecture diagram required for the 'methodology highlight' extraction."
+                },
+                {
+                    "file_name": "incoming_papers/transformer_opt.pdf",
+                    "description": "Another academic PDF. Page 1 has the abstract. Page 2 has performance graphs. The agent must process this file identically to the first one."
+                }
+            ]
+        }
+    ]
+}

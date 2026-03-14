@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Recipe Standardization from Video",
+        "description": "A head chef records a video demonstrating the preparation of a new dish for franchise consistency. The agent acts as an Operations Manager who processes the video to extract audio instructions and drafts a standardized recipe SOP document.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "recipe_video_to_sop",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a chef's demonstration video for archiving, and transact the visual/audio instructions into a written Standard Operating Procedure (SOP) Word document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Kitchen Operations Manager",
+                "domain_rules": "1. Audio Archive: The extracted audio file must be saved in MP3 format.\n2. Document Header: The Word document must begin with a Heading 1 titled 'Standard Operating Procedure'.\n3. Content Accuracy: The recipe ingredients and quantities written in the document must match the video audio exactly."
+            },
+            "user_request": {
+                "user_intro": "I am the franchise owner of a fast-casual restaurant chain. We are standardizing our kitchen prep, and the head chef just sent me a raw video of how to make our signature sauce.",
+                "instruction": "I have the raw footage `spicy_mayo_demo.mp4`. First, please extract the audio from this video and save it as `spicy_mayo_audio.mp3` so we can upload it to our training portal. Next, watch the video to identify the ingredients and steps, and create a Word document named `Spicy_Mayo_SOP.docx`. Inside the document, list the exact ingredients and the preparation method shown by the chef."
+            },
+            "input_files": [
+                {
+                    "file_name": "spicy_mayo_demo.mp4",
+                    "description": "A 30-second video of a chef at a stainless steel counter. The chef speaks clearly: 'Welcome team. To make the Spicy Mayo, start with 1 cup of heavy mayonnaise in a mixing bowl. Add exactly 2 tablespoons of Sriracha sauce. Finish with 1 teaspoon of fresh lime juice. Whisk vigorously for 30 seconds until the color is a uniform light orange.' Visually, the chef performs these actions as they are described."
+                }
+            ]
+        },
+        {
+            "task_name": "video_recipe_to_secured_sop",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a cooking demonstration video and create a password-protected Word SOP containing the recipe (ingredients in a table, steps in a list) derived from the video content.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Culinary Operations Manager",
+                "domain_rules": "1. SOP Formatting: The document Title must use Heading 1. Ingredients must be formatted as a Table (columns: 'Ingredient', 'Quantity'). Cooking instructions must be a Numbered List.\n2. Security Protocol: All finalized SOP documents must be password protected with the code 'Chef2024'."
+            },
+            "user_request": {
+                "user_intro": "Marcus, a Franchise Coordinator for 'Taste of Italy', tasked with standardizing new menu items for branch locations.",
+                "instruction": "I have the raw footage `risotto_demo.mp4` where Chef Giovanni demonstrates the new 'Mushroom Risotto'. I need you to process this for our records. First, please extract the audio track from the video and save it as `risotto_audio.mp3` for the transcription team. Next, watch the video to identify the ingredients and cooking procedure, and draft a formal Word SOP named `mushroom_risotto_sop.docx`. Please ensure the ingredients and steps are formatted strictly according to our operations manual, and apply the standard security password to the document so unauthorized staff cannot edit it."
+            },
+            "input_files": [
+                {
+                    "file_name": "risotto_demo.mp4",
+                    "description": "A 3-minute video of a chef in a kitchen. The chef speaks clearly: 'To start this Mushroom Risotto, you will need 2 cups of Arborio rice, 1 liter of vegetable broth, 200g of porcini mushrooms, and 1 diced onion.' He then demonstrates the steps visually and verbally: 'First, sauté the onion until translucent. Second, toast the rice for 2 minutes. Third, add broth one ladle at a time while stirring constantly. Finally, stir in the mushrooms and serve.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_recipe_sop_and_audio_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract recipe details from a raw cooking demo video to create a formatted Word SOP and process the video (remove silence, increase speed) to generate an optimized audio training guide.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Culinary Operations Specialist",
+                "domain_rules": "1. SOP Structure: The Word file must be named `[Dish Name]_SOP.docx` and include a Title (Heading 1), an Ingredients Table (headers: 'Ingredient', 'Quantity'), and a Preparation Method (Numbered List). 2. Audio Optimization: The training audio must be derived from the video by removing silence (< -30dB) and increasing playback speed to 1.25x before extraction. 3. Accuracy: All ingredients and quantities in the SOP must match the video's audio instructions exactly."
+            },
+            "user_request": {
+                "user_intro": "Chef Gordon, the impatient Executive Chef at 'The Savory Spoon', who needs training materials created immediately for the new franchise rollout.",
+                "instruction": "I've uploaded the raw footage of the new 'Truffle Mushroom Risotto' demo (`raw_risotto_demo.mp4`). I need you to standardize this for the franchise manual. \n\nFirst, watch the video to identify the dish name, exact ingredients, and cooking steps, then draft a Word SOP following our standard format (Title, Ingredients Table, Numbered Steps). \n\nSecond, I need an audio guide for the line cooks' headsets. Process the video to strip out the dead air (the long silent stirring parts) and speed the whole thing up by 25% (1.25x speed) so it flows quickly, then extract the final audio track as an MP3 named `training_guide.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_risotto_demo.mp4",
+                    "description": "A 15-minute video file. Audio Content: The chef verbally lists ingredients: '300g Arborio Rice, 1L Chicken Stock, 150ml White Wine, 2 diced Shallots, 50g Cold Butter, 50g Parmesan, 10ml Truffle Oil.' Visual Content: Chef demonstrates the cooking method (Sauté shallots, toast rice, deglaze with wine, gradual stock addition, 'mantecatura' finish with butter/cheese). Constraint: The video contains significant periods of silence during the stirring phases that must be removed via tools."
+                }
+            ]
+        }
+    ]
+}

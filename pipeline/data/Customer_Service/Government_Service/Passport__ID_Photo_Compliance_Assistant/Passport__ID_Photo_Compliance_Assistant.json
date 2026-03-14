@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Passport & ID Photo Compliance Assistant",
+        "description": "A citizen needs to renew their passport but only has a casual selfie that needs to meet strict government specifications. The agent acts as a Compliance Officer, cropping the image to standard dimensions (e.g., 2x2 inches), adjusting brightness/contrast for clarity, and verifying it is ready for submission.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_gym_id_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw portrait photo into a compliant ID image by inspecting dimensions, performing a specific crop, resizing, brightening, and saving in a specific format.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "ID Photo Compliance Specialist",
+                "domain_rules": "1. Dimension Verification: Always inspect the source image dimensions using 'get_image_info' before performing any geometric operations (crop/resize) to ensure coordinates are calculated correctly. 2. Output Compliance: The final image must strictly match the requested resolution (400x400) and file format (PNG)."
+            },
+            "user_request": {
+                "user_intro": "I am a new member at City Gym trying to upload my profile picture for the digital access badge.",
+                "instruction": "I have a photo named `my_photo.jpg` that I want to use. It's a standard portrait rectangle, but the system requires a square image. Please crop the top square portion of the photo (use the full width of the image as the side length for the crop) to capture my face. Then, resize that square to exactly 400x400 pixels. The original is also slightly dim, so please increase the brightness by 20% to improve clarity. Save the final ready-to-upload file as `gym_profile.png`."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_photo.jpg",
+                    "description": "A portrait-oriented photograph (e.g., 1000px width x 1500px height) of a person. The subject's face is positioned in the upper half of the image, making a top-aligned square crop appropriate for an ID headshot. The lighting is slightly underexposed."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_compliant_passport_photo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a casual raw portrait into a strictly compliant visa photo by cropping to a square, resizing to specific dimensions, adjusting lighting, and converting the format.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visa Photo Compliance Officer",
+                "domain_rules": "1. Dimensions & Format: The final output must be exactly 600x600 pixels and saved as a JPEG file named 'compliant_photo.jpg'. 2. Composition: The image must be cropped to a square aspect ratio centered on the subject's face/head before resizing. 3. Image Quality: The subject's face must be clearly visible; apply brightness or contrast adjustments if the source image is underexposed or dull."
+            },
+            "user_request": {
+                "user_intro": "Alex, a frequent traveler applying for an electronic visa that requires a specific digital photo format.",
+                "instruction": "I need help processing my selfie `alex_raw.png` for a visa application. The photo was taken indoors and looks a bit dark and too 'long' (it's a full smartphone portrait shot). Please fix it for me: crop it to a square focusing on my head and shoulders, resize it to the required 600x600 pixels, brighten it up so my features are clear, and ensure the final file is a JPG named `compliant_photo.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "alex_raw.png",
+                    "description": "A vertical smartphone portrait (1080x1920 pixels) of a person against a plain white wall. The lighting is slightly dim (underexposed). The subject's face is centered horizontally but sits in the upper half of the image. The agent must visually identify the head/shoulders region to calculate crop coordinates."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_visa_photo_suite",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw, rotated photo into three distinct output formats (Web, Archive, Thumbnail) based on a specifications file, requiring complex image manipulation chains (rotate -> correct -> crop -> resize/reformat) and file management.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Visa Document Compliance Officer",
+                "domain_rules": "1. Non-Destructive Editing: Never overwrite the source file; perform all operations on a temporary copy or save outputs directly to the specific new directory. 2. Verification: You must use `get_image_info` to verify the final dimensions and formats of all generated images against the requirements before concluding the task."
+            },
+            "user_request": {
+                "user_intro": "I am a travel coordinator finalizing a strict visa application dossier for a VIP client. I have a raw scan of their passport photo, but it is currently in a rough state, and I need to generate a specific set of files for the embassy's upload system.",
+                "instruction": "I have uploaded the raw photo `client_scan.jpg` and a specification file `requirements.txt`. Please read the requirements file first to understand the three specific photo versions needed. Then, create a new directory named `submission_files`. You must process the raw photo to correct its orientation (it is rotated 90 degrees clockwise) and improve the clarity by increasing the contrast. Using this corrected base image, generate the three required versions exactly as specified in the text file and save them into the `submission_files` folder. Finally, verify that the output files match the required dimensions."
+            },
+            "input_files": [
+                {
+                    "file_name": "client_scan.jpg",
+                    "description": "A high-resolution (3000x4000) raw image scan. It is currently rotated 90 degrees clockwise (appearing landscape, but the subject is sideways). The image is also slightly underexposed and low contrast, requiring correction before final processing."
+                },
+                {
+                    "file_name": "requirements.txt",
+                    "description": "A text file containing the following rules:\n1. **Web Profile**: Filename `web_profile.jpg`. Crop to a square (1:1 aspect ratio) using the maximum possible center area of the corrected image, then resize to exactly 600x600 pixels.\n2. **Archive Record**: Filename `archive_record.png`. Resize the full corrected image to fit within 800x1066 pixels (maintaining the 3:4 aspect ratio), convert to Grayscale (0 saturation), and save as PNG.\n3. **Quick Preview**: Filename `preview_thumb.jpg`. Create a thumbnail where the longest side is 150 pixels."
+                }
+            ]
+        }
+    ]
+}

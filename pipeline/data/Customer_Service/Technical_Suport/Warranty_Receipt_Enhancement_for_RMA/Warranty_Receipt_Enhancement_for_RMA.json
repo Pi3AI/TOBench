@@ -1,0 +1,96 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Warranty Receipt Enhancement for RMA",
+        "description": "A customer submits a photo of a faded, low-contrast thermal receipt to claim a hardware warranty. The agent acts as an RMA Processing Specialist who enhances the image's contrast and brightness to make the text legible and converts it into a standardized PDF for the claims department.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "enhance_receipt_for_rma",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw photo of a faded thermal receipt by cropping out the background, enhancing contrast for legibility, and converting it into a PDF document for warranty submission.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "RMA Documentation Specialist",
+                "domain_rules": "1. Legibility Priority: Thermal receipts are often faded; always apply contrast enhancement (factor > 1.0) to ensure text is sharp and black. 2. Format Compliance: All warranty documents must be finalized as PDF files."
+            },
+            "user_request": {
+                "user_intro": "Alex, a PC gamer who needs to file a warranty claim for a malfunctioning graphics card but only has a faded physical receipt.",
+                "instruction": "I need to submit a warranty claim for my GPU, but the receipt is printed on cheap thermal paper and has faded over time. I took a photo of it (`thermal_receipt.jpg`) on my desk. Please crop the image to remove the desk background, increase the contrast and brightness so the text is actually readable, and convert the final image into a PDF named `RMA_claim.pdf` so I can upload it to the support portal."
+            },
+            "input_files": [
+                {
+                    "file_name": "thermal_receipt.jpg",
+                    "description": "A high-resolution photo of a faded white thermal receipt lying on a dark wooden desk. The receipt text is light gray and low contrast. The photo includes significant background area (the desk) surrounding the receipt which needs to be cropped out."
+                }
+            ]
+        },
+        {
+            "task_name": "optimize_receipt_for_warranty_claim",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Enhance a low-quality receipt image by correcting its orientation, improving contrast for legibility, and redacting sensitive data using mosaic processing based on calculated coordinates.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Warranty Documentation Specialist",
+                "domain_rules": "1. Privacy Compliance: Sensitive financial data at the bottom of receipts (defined as the bottom 15% of the image height) must be redacted using the 'apply_mosaic' tool.\n2. Visual Standards: Documents must be vertically oriented and enhanced with increased contrast (factor ≥ 1.5) to ensure text legibility.\n3. Output Specification: Final processed files must be saved in PNG format."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a customer filing a warranty claim for a household appliance.",
+                "instruction": "I need to submit my purchase receipt `coffee_receipt.jpg` for a warranty claim, but the photo is problematic. It's currently rotated sideways (the top of the receipt is pointing to the right), and the text is very faint. Also, I need to hide my credit card details which are located at the very bottom of the receipt. Please fix the orientation, make the text dark and clear, and pixelate the sensitive area at the bottom. Save the final ready-to-submit image as `claim_ready.png`."
+            },
+            "input_files": [
+                {
+                    "file_name": "coffee_receipt.jpg",
+                    "description": "A 4000x3000 pixel image of a thermal receipt. The image is rotated 90 degrees clockwise (landscape orientation, but the receipt content runs left-to-right in this view). The text is faded (low contrast). The bottom area containing the credit card info corresponds to the rightmost 15% of the current image, or the bottom 15% once rotated upright."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_rma_receipt_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Filter a folder for valid receipt images, apply conditional visual enhancements (rotation, brightness) and standardized batch processing (grayscale, contrast), convert them to PDF, merge into a single document, and apply specific encryption settings.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "RMA Documentation Specialist",
+                "domain_rules": "1. Visual Standardization: All receipt images must be processed to Grayscale (Saturation=0.0) and High Contrast (Factor >= 1.3) to maximize legibility for printing. 2. File Integrity: Do not overwrite original source files; save all intermediate processed files in a newly created directory (e.g., 'processed/'). 3. Security Compliance: Final PDF documents must be encrypted with the provided password, with permissions set to allow printing but strictly disable modification/editing."
+            },
+            "user_request": {
+                "user_intro": "Alex, an IT Inventory Manager at a logistics company, rushing to submit a warranty claim for damaged server hardware.",
+                "instruction": "I've uploaded some files to the `uploads/` folder for a warranty claim. Please check the files and ignore any personal photos (like my coffee picture)—I only need the receipts processed.\n\nFirst, take a look at the receipt images. The Seagate one is upside down, so please rotate it. The WD one is really dark and hard to read, so it needs to be brightened. \n\nOnce the individual issues are fixed, I need you to make both receipts black and white (grayscale) and boost the contrast significantly so they look like clean scans. Convert them to PDF, merge them into a single file named `Warranty_Claim_Pack.pdf`, and finally, encrypt the file with the password 'SecureClaim!23'. Ensure the encryption settings let me print it out but stop anyone else from editing the file."
+            },
+            "input_files": [
+                {
+                    "file_name": "uploads/receipt_seagate.jpg",
+                    "description": "A photo of a thermal receipt for a Seagate hard drive. The image is rotated 180 degrees (upside down). The text is legible, but the orientation must be corrected."
+                },
+                {
+                    "file_name": "uploads/receipt_wd.jpg",
+                    "description": "A photo of a thermal receipt for a WD hard drive. The orientation is correct, but the lighting is poor (underexposed) and contrast is low, making the text faint."
+                },
+                {
+                    "file_name": "uploads/coffee_break.png",
+                    "description": "A personal photo of a latte on a desk. This is an irrelevant distractor file that the agent must identify and exclude from the workflow."
+                }
+            ]
+        }
+    ]
+}

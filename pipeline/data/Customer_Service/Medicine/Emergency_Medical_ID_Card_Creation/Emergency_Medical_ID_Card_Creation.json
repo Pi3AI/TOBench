@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Emergency Medical ID Card Creation",
+        "description": "A parent is creating a travel safety card for a child with allergies and provides an audio recording of emergency contacts and a photo of the insurance card. The agent acts as a Medical Administrator who transcribes the audio, processes the image info, and formats a printable ID card.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_emergency_medical_id",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a medical ID Word document by extracting text from a file and resizing an insurance card image to specific dimensions before insertion.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Administrative Assistant",
+                "domain_rules": "1. Heading Style: The document must start with the title 'Emergency Medical ID' using the 'Heading 1' style.\n2. Data Presentation: All personal and contact information must be presented within a table structure."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a parent preparing a safety kit for her son Leo's upcoming school camping trip. Leo has a severe peanut allergy, so clear documentation is critical.",
+                "instruction": "I need help creating a printable medical ID for Leo. I've saved his emergency info in `leo_details.txt` and a high-res photo of his insurance card in `insurance_card.jpg`. Please create a Word document named `Leo_Medical_ID.docx`. It should include the proper title, all his details organized in a table, and the card photo at the bottom. Since the original photo is huge, please resize the actual image file to 400 pixels wide (calculating the correct height to keep the aspect ratio) before inserting it into the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_details.txt",
+                    "description": "A text file containing plain text details: 'Name: Leo Thompson', 'DOB: 2015-05-12', 'Allergy: Severe Peanut Allergy', 'Emergency Contact: Sarah Thompson (Mother) - 555-0123', 'Pediatrician: Dr. Smith - 555-0199'."
+                },
+                {
+                    "file_name": "insurance_card.jpg",
+                    "description": "A large, high-resolution image (3000x1900 pixels) of a health insurance card. The text 'Thompson' is visible on the card."
+                }
+            ]
+        },
+        {
+            "task_name": "create_medical_id_card",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract medical and contact information from provided images, process a child's photo to ID standards, and generate a formatted Word document with the photo and a details table.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "School Health Administrator & Document Specialist",
+                "domain_rules": "1. Photo Specification: The child's photo must be cropped to a square (1:1) aspect ratio focusing on the face and resized to exactly 200x200 pixels before insertion. 2. Document Structure: The Word file must begin with the processed photo, followed immediately by a table containing the extracted details. 3. Formatting: Within the table, all data labels (e.g., 'Allergy:', 'Policy #:') must be formatted in Bold."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a mother preparing her son Leo for a school camping trip. Leo has a severe peanut allergy and requires an EpiPen.",
+                "instruction": "I need to make a printable medical ID card for Leo to carry in his backpack. I've attached a photo of him (`leo_at_park.jpg`), a picture of our insurance card (`insurance.jpg`), and a handwritten note where I jotted down the emergency contacts and his allergy details (`notes.jpg`). Please crop Leo's photo so it's just his face (make it a square headshot) and resize it to 200x200 pixels so it's not too huge. Then, create a Word document named `Leo_Medical_ID.docx`. Put his photo at the very top, and below that, organize all the allergy, insurance, and contact info into a neat table. Please make sure the labels in the table are bold so they are easy to read in an emergency."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_at_park.jpg",
+                    "description": "A high-resolution candid photo of a young boy in a park. His face is clearly visible in the upper-center portion of the image, but the image includes a lot of background scenery. The agent must visually identify the face coordinates to perform a square crop."
+                },
+                {
+                    "file_name": "insurance.jpg",
+                    "description": "A clear photo of a health insurance card. Text visible: 'Provider: BlueShield Health', 'Policy ID: XJ9-998-776', 'Group: 4556A', 'Member: Leo Jenkins'."
+                },
+                {
+                    "file_name": "notes.jpg",
+                    "description": "A photo of a yellow sticky note with handwritten text: 'Allergy: Peanuts (Severe Anaphylaxis) - EpiPen Required. Emergency Contacts: Mom (Sarah) 555-0101, Dad (Mike) 555-0102.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_medical_id_card",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe medical details from an audio file, process a raw rotated image of an insurance card (rotate/crop), and synthesize both into a formatted Word document with a specific table layout and alert styling.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Safety Administrator",
+                "domain_rules": "1. Visual Priority: The 'ALLERGY ALERT' header within the table must be styled with a Red background (e.g., #FF0000) and White text for immediate visibility. 2. Image Processing: All documentation images must be oriented upright (horizontal text) and cropped to exclude background clutter before insertion. 3. Layout Structure: The ID card must use a strictly defined 2-row, 1-column table layout (Row 1: Text Info, Row 2: Insurance Card Image) to ensure standard card formatting."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a concerned parent preparing her son Leo for an overseas math camp. She is in a rush and has provided raw, unpolished files.",
+                "instruction": "I need a printable Emergency Medical ID for Leo's trip tomorrow. I've recorded his medical details in `medical_audio.mp3` and took a quick photo of his insurance card (`insurance_card_raw.jpg`). Please create a Word document named `Leo_ID.docx`. \n\nFirst, transcribe the allergies, medications, and contacts from the audio. \nSecond, fix the insurance card photo: it's currently rotated 90 degrees clockwise, so rotate it upright, and crop it to the coordinates x=50, y=100, width=800, height=500 to remove the table background.\n\nFinally, arrange this in the Word doc using a 2-row, 1-column table. The top row should have an 'ALLERGY ALERT' header (make sure it's Red background with White text) followed by the transcribed text. The bottom row should contain the processed insurance card image."
+            },
+            "input_files": [
+                {
+                    "file_name": "medical_audio.mp3",
+                    "description": "An audio recording of Sarah's voice. Transcript: 'Leo is strictly allergic to Peanuts and Penicillin. In case of emergency, use the EpiPen located in his front pocket. For mild rashes, give 25mg Benadryl. Contacts: Sarah (Mom) at 555-0199, Mark (Dad) at 555-0200.'"
+                },
+                {
+                    "file_name": "insurance_card_raw.jpg",
+                    "description": "A high-resolution photo of a health insurance card on a wooden table. Visual features: The image is rotated 90 degrees clockwise (the text runs vertically from bottom to top). The actual card occupies a specific rectangular region (x=50, y=100, w=800, h=500) within the larger image."
+                }
+            ]
+        }
+    ]
+}

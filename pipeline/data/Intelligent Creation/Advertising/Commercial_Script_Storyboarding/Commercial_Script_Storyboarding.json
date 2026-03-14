@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Commercial Script Storyboarding",
+        "description": "A creative director has a text script for a new TV commercial and needs to visualize the sequence for a client meeting. The agent acts as a storyboard artist, generating illustrative images for each scene based on the text descriptions and compiling them into a Word document.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "single_scene_storyboard_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read a scene description from a text file, generate a corresponding visualization image, and compile both into a Word document.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Storyboard Artist",
+                "domain_rules": "1. Output Format: The final file must be named 'storyboard.docx'.\n2. Layout: For the scene, insert the generated image first, followed immediately by the text description below it.\n3. Image Specs: Use a '16:9' aspect ratio for the generated image."
+            },
+            "user_request": {
+                "user_intro": "I am a creative director working on a pitch for a new coffee brand commercial.",
+                "instruction": "I have drafted the visual description for the opening scene in `scene_description.txt`. Please read the text, generate a visual concept image that matches the description, and save it. Then, create a Word document named `storyboard.docx` that contains this image and the text description below it, so I can present it to the client."
+            },
+            "input_files": [
+                {
+                    "file_name": "scene_description.txt",
+                    "description": "A text file containing the script for one scene: 'INT. COZY CAFE - MORNING. A close-up shot of a barista's hands pouring steamed milk into a ceramic cup to create a heart-shaped latte art. Warm sunlight streams through the window, illuminating the steam rising from the coffee.'"
+                }
+            ]
+        },
+        {
+            "task_name": "commercial_storyboard_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read a commercial script from a text file, generate cinematic images for each scene, and compile them into a formatted Word document storyboard.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Professional Storyboard Artist",
+                "domain_rules": "1. Visual Standard: All generated images must be in '16:9' aspect ratio to match TV format. 2. Document Layout: Each scene must be presented in a strict sequence: Scene Title (Heading 2) -> Visual (Image) -> Action Description (Body Text). 3. File Naming: Generated images must be saved locally as 'scene_1.png', 'scene_2.png', etc., before insertion."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a Creative Director at a boutique ad agency. She is preparing a pitch for 'EcoLife', a new sustainable bottled water brand, and needs to visualize the concept for a client meeting tomorrow.",
+                "instruction": "I have the draft script for the EcoLife commercial in `script.txt`. It describes three key scenes. Please read the script, generate a high-quality visualization for each scene using the image generator, and compile them into a Word document named `EcoLife_Storyboard.docx`. I need the document to be clean and easy to follow—make sure each scene includes its title, the visual, and the description."
+            },
+            "input_files": [
+                {
+                    "file_name": "script.txt",
+                    "description": "A text file containing the commercial script. Content:\n\nScene 1: Morning Purity\nDescription: A close-up shot of a pristine green leaf with a single water droplet rolling off the tip, set against a soft sunrise background. The mood is peaceful and organic.\n\nScene 2: Urban Energy\nDescription: A mid-shot of a young professional in business casual attire walking briskly down a clean, modern city street, drinking from the EcoLife bottle and smiling. The lighting is bright and energetic.\n\nScene 3: The Cycle\nDescription: A hand placing the empty bottle into a recycling bin. As the bottle drops, it glows with a subtle green aura to symbolize sustainability and renewal."
+                }
+            ]
+        },
+        {
+            "task_name": "commercial_storyboard_production",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Parse a commercial script, generate scene images matching a visual style guide, and compile a structured Word storyboard with specific formatting for audio cues.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visual Director & Documentation Specialist",
+                "domain_rules": "1. Document Flow: Each scene must follow a strict sequential layout: Scene Heading (Heading 2) -> Description Text -> Generated Image (centered, width: 400 points). 2. Formatting: Within the Description Text, any segment starting with 'Audio:' must be formatted in Italics to distinguish it from visual descriptions. 3. Visual Consistency: All generated images must strictly interpret the lighting and aesthetic of the provided style guide image and be generated in 16:9 aspect ratio."
+            },
+            "user_request": {
+                "user_intro": "I am a Creative Director at a boutique ad agency pitching a concept for 'Velvet Night', a new luxury coffee brand. I have the raw script and a mood board, but I need a client-ready storyboard document immediately.",
+                "instruction": "I've uploaded the script `script_draft.txt` and a style reference `noir_style.jpg`. Please read the script to identify the scenes, then generate a visualization for each scene that strictly matches the mood and lighting style of the reference image. Compile everything into a Word document named `Velvet_Night_Storyboard.docx`. For each scene, include the scene header, the full description text, and your generated image below it. Also, to help the sound engineer, please make sure any text labeled 'Audio:' within the descriptions is italicized."
+            },
+            "input_files": [
+                {
+                    "file_name": "script_draft.txt",
+                    "description": "A text file containing the commercial script. It includes 3 distinct scenes. Example format:\nScene 1: The Cafe\nVisual: A rain-slicked street reflects neon lights. A man in a trench coat walks in.\nAudio: Soft jazz trumpet plays in the distance.\n\nScene 2: ...\n(The agent must parse this structure)."
+                },
+                {
+                    "file_name": "noir_style.jpg",
+                    "description": "A reference image depicting a 'Film Noir' aesthetic: high contrast, chiaroscuro lighting, black and white with subtle gold accents, dramatic shadows, and a 1940s cinematic feel. The agent must interpret this visual style and apply it to the image generation prompts."
+                }
+            ]
+        }
+    ]
+}

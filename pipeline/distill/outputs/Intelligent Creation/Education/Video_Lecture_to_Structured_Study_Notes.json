@@ -1,0 +1,113 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Video Lecture to Structured Study Notes",
+        "description": "A college student has a recorded video of a long lecture. They need to create a structured summary in a Word document. The agent acts as a diligent notetaker, transcribing the lecture's audio, capturing key diagrams from the video as screenshots, and organizing the text and images into a coherent study guide.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "video_lecture_to_notes_easy",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Organize a provided lecture transcript and two diagram images into a structured Word document study guide based on user instructions.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Assistant",
+                "domain_rules": "1. The document's main title must be 'Biology Lecture Notes' using Heading 1 style. 2. All section titles must use Heading 2 style. 3. Images must be inserted directly after their corresponding section title."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a first-year biology student. I'm trying to keep up with my classes and need some help organizing my study materials.",
+                "instruction": "Hi, I need help creating a study guide. I have the transcript from my biology lecture in the `Lecture_Transcript.txt` file and two important diagrams that the professor showed, which I've saved as `Neuron_Diagram.png` and `Synapse_Diagram.png`. Could you please create a Word document for me? Please start the document with the main title 'Biology Lecture Notes'. Then, create a section called 'Lecture Introduction' and put the full text from the transcript file there. After that, please create a section titled 'Key Diagram 1: The Neuron' and place the neuron image in that section. Finally, add one more section called 'Key Diagram 2: The Synapse' and put the synapse image there. Please name the final document `Biology_Notes.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "Lecture_Transcript.txt",
+                    "description": "A plain text file containing the full transcribed audio from a biology lecture on neuroscience. The text begins with 'Good morning everyone. Today we're diving into the fundamental unit of the nervous system...' and covers the basic structure of a neuron and the process of synaptic transmission."
+                },
+                {
+                    "file_name": "Neuron_Diagram.png",
+                    "description": "A clear, labeled diagram showing the structure of a neuron. Key labels visible on the image include 'Dendrite', 'Soma (Cell Body)', 'Nucleus', 'Axon', and 'Axon Terminal'."
+                },
+                {
+                    "file_name": "Synapse_Diagram.png",
+                    "description": "A clear, labeled diagram illustrating a chemical synapse. Key labels visible on the image include 'Presynaptic Terminal', 'Synaptic Cleft', 'Postsynaptic Terminal', 'Neurotransmitter', and 'Receptor'."
+                }
+            ]
+        },
+        {
+            "task_name": "lecture_video_to_study_notes",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a video lecture, identify key concepts, and insert user-provided diagrams at relevant points in a structured Word document.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Assistant",
+                "domain_rules": "1. The document title must be 'Lecture Notes: Quantum Computing'. 2. Use 'Heading 2' for the main topics discussed in the lecture. 3. Each inserted diagram must have a descriptive caption written in a new paragraph directly below it."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I am a computer science student. I am currently taking an introductory course on Quantum Computing, and I recorded the latest lecture to help me study for the upcoming exam.",
+                "instruction": "Hello, I need some help creating study notes from a lecture I recorded. The video file is named `quantum_lecture.mp4`. Could you please create a Word document that summarizes the key points from the lecture? I need the main spoken content transcribed and organized with headings for the different topics. I also have two images of important diagrams that were shown on the slides. The first image, `superposition_diagram.png`, explains the concept of quantum superposition, which the professor talked about in the first half of the lecture. The second image, `entanglement_diagram.png`, illustrates quantum entanglement, which was the main topic of the second half. Please insert these two diagrams into the notes in the sections where they are being discussed. The final file should be named `Quantum_Computing_Notes.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "quantum_lecture.mp4",
+                    "description": "A short 2-minute video of a university lecture. The audio is clear. From 0:15 to 0:55, the professor discusses 'Quantum Superposition' and how a qubit can exist in multiple states at once. From 1:05 to 1:45, the professor explains 'Quantum Entanglement', describing how two particles can be linked. The agent must process the audio to identify these two distinct sections."
+                },
+                {
+                    "file_name": "superposition_diagram.png",
+                    "description": "A clear diagram titled 'Qubit Superposition'. It visually represents a Bloch sphere with an arrow pointing to a position between the |0> and |1> states, illustrating the core concept. The agent needs to recognize this diagram's content to place it correctly within the notes."
+                },
+                {
+                    "file_name": "entanglement_diagram.png",
+                    "description": "A simple diagram titled 'Quantum Entanglement'. It shows two interconnected particles labeled 'Particle A' and 'Particle B' with linked spin arrows, visually explaining the concept of entanglement. The agent must use this visual information to place it in the correct section of the generated document."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_lecture_to_structured_notes",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process a video lecture on a technical topic, transcribe the audio, identify key concepts, create a comparative table, and insert provided diagrams at contextually appropriate locations, all while adhering to strict formatting and naming rules for the final Word document.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Assistant and Technical Notetaker",
+                "domain_rules": "1. All key technical terms (e.g., 'Transformer', 'Attention Mechanism', 'Positional Encoding') must be bolded in the final document. 2. Inserted diagrams must be followed by a caption formatted as 'Figure X: [A concise description of the diagram]'. 3. The final Word document must be named `CS7641_Attention_Mechanisms_Notes.docx`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a graduate student in Computer Science. I'm taking a course, CS7641, and I missed a lecture on 'Attention Mechanisms'. I have a recording of the lecture and a couple of important diagrams the professor used. I need help organizing this into a proper study guide.",
+                "instruction": "Hi, I need your help creating a study guide. I have a video recording of my 'Attention Mechanisms' lecture (`lecture_video.mp4`). Could you please create a comprehensive set of notes in a Word document for me? First, please create the document and give it the title 'CS7641 Lecture Notes: Attention Mechanisms' and set the author as 'Alex Chen'. The notes should be well-structured with clear headings for the main topics discussed, like an introduction, the core concepts, a section comparing different models, and a final summary. During the lecture, the professor compares the original Transformer architecture with a more recent variant. Please summarize this comparison in a two-column table within the document. I've also saved two key images. The first one, `transformer_arch.png`, shows the overall architecture of the Transformer model. Please place this image in the section where the architecture is first explained in detail. The second image, `attention_viz.png`, is a visualization of the attention weights. Please insert this one where the professor talks about how attention scores are calculated and visualized. Finally, please make sure the notes are clean and easy to read. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture_video.mp4",
+                    "description": "A 2-3 minute video file where the only important component is the audio track. The audio is a professor's monologue explaining 'Attention Mechanisms'. The monologue contains distinct sections: 1. Introduction to sequence-to-sequence problems. 2. Detailed explanation of the Transformer architecture, mentioning key terms like 'Positional Encoding' and 'Self-Attention'. 3. A discussion on visualizing attention scores to understand model behavior. 4. A brief comparative analysis between the original Transformer and a later model like BERT. 5. A concluding summary."
+                },
+                {
+                    "file_name": "transformer_arch.png",
+                    "description": "An image file containing the standard architectural diagram of the Transformer model, as seen in the 'Attention is All You Need' paper. The agent must recognize the content of the lecture audio to place this image in the correct section."
+                },
+                {
+                    "file_name": "attention_viz.png",
+                    "description": "An image file showing a heatmap-style visualization of attention weights between words in a sentence (e.g., 'The animal didn't cross the street because it was too tired'). This image must be placed in the part of the notes corresponding to the professor's discussion of attention score visualization."
+                }
+            ]
+        }
+    ]
+}

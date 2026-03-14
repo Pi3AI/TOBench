@@ -1,0 +1,97 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Market Update Video Production",
+        "description": "A fintech content creator has a stock background video and wants to overlay current market data for a social media short. The agent acts as a video editor who fetches the latest index prices and adds them as text overlays to the video file.",
+        "candidate_mcp": [
+            "yfinance-mcp-server",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_stock_ticker_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Fetch the latest stock price for a specified company and overlay it onto a background video file using strict styling guidelines.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Fintech Social Media Editor",
+                "domain_rules": "1. Text Format: The overlay text must strictly follow the format 'SYMBOL: $PRICE' (e.g., 'AAPL: $150.25'), with the price rounded to two decimal places.\n2. Visual Style: Use font_size 60, font_color 'white', and enable the text background box (box=True) to ensure readability.\n3. Duration: The text overlay must be visible for the entire duration of the video clip (0 to 10 seconds)."
+            },
+            "user_request": {
+                "user_intro": "I run a fast-paced financial news channel on TikTok called 'MarketFlash'. We post hourly updates on major tech stocks.",
+                "instruction": "I need to publish an immediate update for NVIDIA (NVDA). I have the background video ready as `tech_loop.mp4`. Please fetch the current stock price for NVDA and overlay it clearly on this video. Save the final video as `nvda_status.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "tech_loop.mp4",
+                    "description": "A 10-second video clip (1920x1080) featuring abstract digital circuit animations, intended as a background for text overlays."
+                }
+            ]
+        },
+        {
+            "task_name": "tech_stock_update_video_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Retrieve real-time market data for three specific stocks and produce a short 15-second social media video by trimming a background clip, adding a logo watermark, and overlaying sequential stock price text.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Fintech Content Editor",
+                "domain_rules": "1. Text Format: Display stock data strictly as 'TICKER: $Price (Change%)' (e.g., 'AAPL: $150.00 (+1.25%)'), ensuring 2 decimal places. 2. Timing: The final video must be exactly 15 seconds long, allocated equally (5 seconds) to each stock. 3. Branding: The logo overlay must be positioned in the 'top_right'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a social media manager for 'MarketWatch Daily', needs to post a quick closing bell update to the company's TikTok account.",
+                "instruction": "I need to create today's closing update video for Apple (AAPL), Microsoft (MSFT), and Nvidia (NVDA). I have a raw background video `vertical_bg.mp4` and our logo `logo.png`. Please trim the background video to exactly 15 seconds. Then, fetch the latest price and percentage change for these three stocks. Display each stock's info in the center of the screen for 5 seconds each (in the order listed). Also, place our logo in the top right corner for the entire duration. Save the final video as `daily_update.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "vertical_bg.mp4",
+                    "description": "A 60-second abstract blue financial data background loop. Resolution 1080x1920 (9:16 aspect ratio), typical for mobile social media."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A semi-transparent PNG file of the channel's logo (200x200 px), suitable for watermarking."
+                }
+            ]
+        },
+        {
+            "task_name": "market_performance_video_overlay",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Fetch historical stock data for two tech companies to calculate their 5-day percentage performance, then produce a 15-second vertical video by trimming a raw file and overlaying the comparative data (winner in green on top, loser in red on bottom) along with a channel watermark.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Fintech Social Media Content Producer",
+                "domain_rules": "1. Visual Hierarchy: The better-performing stock (higher %) must be displayed at y=300 in 'Green', and the lower-performing stock at y=700 in 'Red'. 2. Data Formatting: Percentages must include the sign and one decimal place (e.g., '+4.2%'). 3. Branding: The watermark must be placed 'top_right' with an opacity of 0.8."
+            },
+            "user_request": {
+                "user_intro": "I run a 'Daily Tech Battle' channel on TikTok where I compare two tech giants based on their weekly stock momentum.",
+                "instruction": "I need to generate today's video comparing Apple (AAPL) and Microsoft (MSFT). Please fetch their stock history for the last 5 days and calculate the percentage change for each. \n\nThen, use the raw footage `studio_background.mp4`. I only need the segment from 00:00:05 to 00:00:20 (15 seconds total). Overlay the text showing the Ticker and Percentage (e.g., 'AAPL: +2.5%') starting 1 second into the trimmed clip. As always, put the winner on top and the loser on the bottom using our standard colors. Finally, add the channel logo `tech_logo.png` to the corner."
+            },
+            "input_files": [
+                {
+                    "file_name": "studio_background.mp4",
+                    "description": "A 1080x1920 (9:16 vertical) raw video file (duration 00:01:00) featuring a dynamic abstract tech background. The segment from 00:05 to 00:20 is the cleanest loop intended for the background."
+                },
+                {
+                    "file_name": "tech_logo.png",
+                    "description": "A transparent PNG image of the channel's logo, to be used as a watermark overlay."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Privacy-Compliant Street Interview Ad",
+        "description": "A graphic designer has a set of candid photos from a street interview campaign to be used in print ads. They need to obscure the faces of non-consenting bystanders using pixelation/mosaic effects and adjust the contrast for print. The agent acts as a photo retoucher.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "anonymize_and_enhance_ad_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Anonymize a specific bystander in a street campaign photo using provided coordinates and enhance the image contrast for print publication, adhering to strict agency guidelines.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Ad Compliance & Retouching Specialist",
+                "domain_rules": "1. Privacy Compliance: When anonymizing faces, always use a 'block_size' of 24 to ensuring sufficient obscuration. 2. Print Standards: For print advertisements, increase image contrast by a factor of 1.4 to ensure the image is not washed out on paper."
+            },
+            "user_request": {
+                "user_intro": "I am Jamie, a junior graphic designer at a marketing agency. I am finalizing assets for the 'Urban Coffee' magazine campaign but need help processing the raw photography to meet legal and print requirements.",
+                "instruction": "I have a raw photo named `street_campaign.jpg` that we want to use. However, there is a bystander in the background who didn't sign a release form, so we must hide their identity. The bystander's face is located at x=850, y=180 with a width of 160px and height of 200px. Please apply a mosaic effect to this area to anonymize them. Additionally, the raw photo is too flat for magazine printing; please adjust the contrast according to our print standards. Save the final ready-to-print image as `final_ad_print.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "street_campaign.jpg",
+                    "description": "A high-resolution candid street photo (1920x1080) showing a woman drinking coffee on a bench. In the background (upper right quadrant), a bystander's face is clearly visible, requiring anonymization before commercial use."
+                }
+            ]
+        },
+        {
+            "task_name": "street_interview_privacy_cleanup",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify non-consenting bystanders in a street interview photo based on visual descriptions, apply mosaic anonymization to their faces using specific coordinates, and enhance the image contrast for print publication.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Media Privacy Compliance Officer",
+                "domain_rules": "1. Anonymization Protocol: Apply `apply_mosaic` (block_size=20) to the faces of any individuals NOT identified as the primary consenting subject. 2. Print Standardization: To ensure visibility on newsprint, always increase image contrast by a factor of 1.3 (`adjust_contrast`). 3. File Hygiene: Ensure destination directories exist before saving output files."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a junior graphic designer at a local news outlet, rushing to prepare assets for a vox pop feature.",
+                "instruction": "I have a raw photo `street_interview.jpg` for tomorrow's column. The main subject is the man in the **striped polo shirt**—he's the only one who signed a release form. There are two other people visible in the background who need to be anonymized; please apply a mosaic effect to their faces so we remain compliant. After that, the photo looks a bit dull, so please adjust the contrast according to our print standards. Create a folder named `final_assets` and save the finished image there as `print_ready.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "street_interview.jpg",
+                    "description": "A street scene photo (1200x800). Visual contents: 1. Foreground Center: Man in a striped polo shirt (The Subject - Face must remain clear). 2. Background Left (approx x=200, y=300, w=100, h=100): Woman in a grey suit (Bystander - Face must be pixelated). 3. Background Right (approx x=950, y=250, w=90, h=90): Delivery driver in an orange vest (Bystander - Face must be pixelated)."
+                }
+            ]
+        },
+        {
+            "task_name": "privacy_compliant_street_ad_prep",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Cross-reference a 'debug' image and a coordinate log to identify bystanders in a street photo, anonymize them using mosaic effects while preserving the main subjects, and adjust image contrast for print.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Privacy Compliance Officer & Photo Retoucher",
+                "domain_rules": "1. Privacy Standard: Any individual not part of the primary interview (bystanders) must be anonymized using `apply_mosaic` with a `block_size` of exactly 25. 2. Subject Integrity: The primary subjects (Host and Interviewee) must remain completely untouched by the mosaic effect. 3. Print Specification: All final images must have their contrast increased by 20% (factor 1.2)."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Campaign Manager for a street fashion brand, preparing candid interview shots for a magazine ad.",
+                "instruction": "I have a candid photo from our latest street campaign, but legally we can only show the faces of our talent. I've uploaded the raw photo `street_interview.jpg`, along with a 'debug' version `street_interview_debug.jpg` where our AI camera marked all detected faces with IDs, and a `coordinates.json` file containing the pixel data for those IDs.\n\nPlease process this image:\n1. Look at the debug image to identify the **Host** (the man holding the black microphone) and the **Interviewee** (the woman wearing a red leather jacket).\n2. Everyone else marked with an ID is a bystander. Find their corresponding coordinates in the JSON file.\n3. Apply the mosaic effect to all bystander faces on the raw photo.\n4. Once anonymized, adjust the image contrast according to print standards and save the final file as `privacy_ad_final.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "street_interview.jpg",
+                    "description": "A high-resolution candid street photo. It features a man holding a microphone (left) interviewing a woman in a red leather jacket (center). In the background, there are three other visible faces: a pedestrian walking behind the man, someone looking at a phone on the right, and a person sitting on a bench in the distance."
+                },
+                {
+                    "file_name": "street_interview_debug.jpg",
+                    "description": "A copy of the street photo with red bounding boxes drawn around every face. Above each box is a clear text label: 'ID_01' (Host), 'ID_02' (Pedestrian), 'ID_03' (Interviewee), 'ID_04' (Phone User), 'ID_05' (Bench Sitter). The agent must visually distinguish who is who based on the user's description (Mic/Red Jacket) to filter the IDs."
+                },
+                {
+                    "file_name": "coordinates.json",
+                    "description": "A JSON file mapping the IDs found in the debug image to pixel coordinates. Example content: {\"ID_01\": {\"x\": 150, \"y\": 200, \"width\": 80, \"height\": 100}, \"ID_02\": {\"x\": 400, \"y\": 210, \"width\": 60, \"height\": 80}, ...}. This file provides the precise integer arguments needed for the mosaic tool."
+                }
+            ]
+        }
+    ]
+}

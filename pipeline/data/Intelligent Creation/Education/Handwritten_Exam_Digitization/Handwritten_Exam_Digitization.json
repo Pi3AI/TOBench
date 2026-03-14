@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Handwritten Exam Digitization",
+        "description": "A math teacher has a photo of an old handwritten calculus exam paper. They need it converted into a clean, typed Word document to distribute to students for practice. The agent acts as a transcriber and document formatter.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "calculator"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "digitize_rotated_math_problem",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Correct the orientation of a handwritten math problem image, transcribe the expression into a Word document, and use a calculator to append the solution.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "calculator",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digitization Assistant",
+                "domain_rules": "1. Document Structure: The transcribed math expression must be formatted as 'Heading 1'. 2. Answer Format: The calculated solution must be placed in a new paragraph using the format 'Answer: [result]'."
+            },
+            "user_request": {
+                "user_intro": "I am a math teacher creating a practice sheet for my students from my handwritten notes.",
+                "instruction": "I have a photo of a math problem `problem.jpg`, but I took the picture sideways (it is rotated 90 degrees clockwise). First, please rotate the image so it is upright. Next, create a Word document named `Practice_Quiz.docx`. Transcribe the arithmetic expression exactly as it appears in the image into the document. Finally, calculate the result of that expression and add it to the document as the answer."
+            },
+            "input_files": [
+                {
+                    "file_name": "problem.jpg",
+                    "description": "A photo of a handwritten arithmetic expression: '84 * 12 + 150'. The image content is currently rotated 90 degrees clockwise (the top of the text points to the right)."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_and_solve_calculus_exam",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a rotated, low-contrast photo of a handwritten exam to improve readability, transcribe the content into a formatted Word document, and calculate the answer to the final problem for a separate answer key.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "calculator",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Teaching Assistant & Document Specialist",
+                "domain_rules": "1. Layout & Style: The document title 'Calculus Midterm' must be a Centered Level 1 Heading; questions must be typed in clear paragraphs. 2. Structure: The Answer Key must be placed on a separate page at the end of the document (use a page break). 3. Accuracy: The numerical solution in the Answer Key must be verified using the calculator tool."
+            },
+            "user_request": {
+                "user_intro": "Mrs. Robinson, a high school Calculus teacher who is pressed for time and not very tech-savvy.",
+                "instruction": "I snapped a quick photo of the draft for tomorrow's midterm (`draft_exam.jpg`), but I realized I held my phone wrong—the image is rotated sideways and came out quite dark. Please fix the image first so it's actually readable. Once that's done, type up the exam content into a Word document named `Calculus_Midterm.docx`. Additionally, for the last question (the definite integral), please calculate the final numeric result and put it on a dedicated 'Answer Key' page at the very end of the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "draft_exam.jpg",
+                    "description": "A photo of a handwritten exam paper. Visually, the image is rotated 90 degrees clockwise and has poor contrast (dark lighting). The handwritten text reads:\n\n**Header:** Calculus Midterm\n**Q1:** Find the limit: lim(x->2) of (x^2 - 4) / (x - 2)\n**Q2:** Find the derivative: f(x) = x^3 + 2x\n**Q3:** Evaluate the definite integral: integral from 0 to 5 of (2x) dx"
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_and_solve_calculus_exam",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a handwritten exam photo into a formatted Word document, extract and enhance a specific visual diagram, and generate a verified answer key by solving the math problems.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "calculator",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Teaching Assistant & Document Specialist",
+                "domain_rules": "1. Formatting: Create and use a custom style named 'ExamHeader' (Arial, 14pt, Bold) for the document title and section headers ('Questions', 'Answer Key'). 2. Image Processing: Any extracted diagrams must be converted to Grayscale (saturation=0) and have High Contrast (factor >= 1.2) to simulate a clean photocopy. 3. Verification: The Answer Key must be generated by the agent's own calculations using the calculator tool, ignoring any handwritten answers found in the source image."
+            },
+            "user_request": {
+                "user_intro": "Mr. Harrison, a high school Calculus teacher who needs to digitize an old handwritten quiz draft for tomorrow's class.",
+                "instruction": "I found this old draft of 'Quiz 3' in my drawer and need it typed up professionally. Please create a Word document named `Calculus_Quiz_3.docx`.\n\nHere is the layout I need:\n1. **Page 1 (The Quiz)**: Transcribe the text from the photo. Note that Question 2 has a hand-drawn graph of a parabola. Please crop that graph out of the photo, process it to be black-and-white and high-contrast (so it looks like a clean print), and insert it nicely under the question text.\n2. **Page 2 (Answer Key)**: Insert a page break and create an Answer Key. Please calculate the solutions yourself to ensure accuracy—do not just transcribe my scribbles from the margins."
+            },
+            "input_files": [
+                {
+                    "file_name": "exam_draft.jpg",
+                    "description": "A 2000x3000px photo of a handwritten quiz page. \n- Header: 'Calculus AB - Quiz 3'.\n- Q1: 'Find the derivative f'(x) for f(x) = 3x^3 - 5x + 2'.\n- Q2: 'Calculate the area under the curve from x=0 to x=2.' (Accompanied by a hand-drawn graph of a parabola located roughly in the center of the page, occupying about 500x500 pixels).\n- Q3: 'A particle moves with velocity v(t) = 2t + 4. Find the position s(2) if s(0)=1.'\n- There are messy handwritten notes/answers in the margins that should be ignored."
+                }
+            ]
+        }
+    ]
+}

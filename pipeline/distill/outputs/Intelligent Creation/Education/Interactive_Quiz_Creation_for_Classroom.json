@@ -1,0 +1,129 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Interactive Quiz Creation for Classroom",
+        "description": "A teacher wants to create an engaging quiz as a PowerPoint presentation. They provide a folder of images (e.g., historical artifacts, scientific diagrams) and short audio clips (e.g., animal sounds, musical notes) and need the agent to assemble them into multiple-choice question slides.",
+        "candidate_mcp": [
+            "pptx",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_image_quiz_ppt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A teacher asks an assistant to create a simple two-question PowerPoint quiz based on provided images of animals, including a title slide and specific multiple-choice options for each question.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Classroom Technology Assistant",
+                "domain_rules": "1. Each quiz slide must have a title 'Question X', where X is the question number. 2. The image on each quiz slide must be centered. 3. The final file must be named 'Animal_Quiz.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am Mrs. Davis, a second-grade elementary school teacher. I'm preparing for my science class next week and need a quick visual quiz for my students to identify common animals.",
+                "instruction": "Hello, I'm Mrs. Davis, a second-grade teacher. I need your help creating a short PowerPoint quiz for my science class. I have put two images in a folder for you: `lion.jpg` and `elephant.jpg`. Could you please create a presentation for me? The first slide should be a title slide that says 'Animal Quiz'. After that, please create a question slide for each animal. Each question slide should show the animal's picture and ask 'What animal is this?'. For the lion picture, the choices should be 'A) Tiger', 'B) Lion', 'C) Leopard'. For the elephant picture, the choices should be 'A) Elephant', 'B) Rhino', 'C) Hippo'. Please save the final presentation when you're done."
+            },
+            "input_files": [
+                {
+                    "file_name": "lion.jpg",
+                    "description": "A clear, front-facing photograph of an adult male lion in a savanna environment. The lion's prominent mane makes it easily identifiable as a lion."
+                },
+                {
+                    "file_name": "elephant.jpg",
+                    "description": "A clear photograph of a large African elephant standing in a grassy field. Its large ears and long trunk are clearly visible, making it easy to identify as an elephant."
+                }
+            ]
+        },
+        {
+            "task_name": "create_geography_quiz_ppt",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will create a multi-slide PowerPoint geography quiz. It needs to identify landmarks from images, format them according to specific rules, and insert them into slides with corresponding questions and multiple-choice answers provided in the user's instructions.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Classroom Technical Assistant",
+                "domain_rules": [
+                    "1. Each question slide must use layout index 5 (Title and Content).",
+                    "2. All landmark images must be resized to a width of 400 pixels while maintaining aspect ratio before being added to a slide.",
+                    "3. The correct answer option must be formatted in bold text."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Mr. Harrison, a 6th-grade geography teacher. I'm preparing for my class next week and want to make learning about world landmarks more fun for my students.",
+                "instruction": "Hello, I need some help creating a PowerPoint quiz for my geography class. I have a folder named `quiz_materials` with all the images I want to use. Could you please create a presentation named `Geography_Quiz.pptx`? The presentation should have a title slide that just says 'World Landmarks Quiz'. After that, please create one question slide for each of the following landmarks. I'll provide the image file, the question, and the options. For the options, the first one I list is always the correct answer.\n\nHere are the questions:\n1. For the image `eiffel_tower.jpg`, the question is 'Which city is this famous tower in?' The options are: Paris, Rome, London, Berlin.\n2. For the image `statue_of_liberty.jpg`, the question is 'This statue was a gift to the United States from which country?' The options are: France, Spain, United Kingdom, Italy.\n3. For the image `pyramids.jpg`, the question is 'These ancient structures are located near which major city?' The options are: Cairo, Athens, Luxor, Alexandria.\n\nPlease make sure the images look neat on the slides. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "quiz_materials/eiffel_tower.jpg",
+                    "description": "A clear, day-time photograph of the Eiffel Tower in Paris, France. The structure is centered in the frame. The image dimensions are 1920x1280 pixels."
+                },
+                {
+                    "file_name": "quiz_materials/statue_of_liberty.jpg",
+                    "description": "A photograph of the Statue of Liberty in New York Harbor. The statue is viewed from a low angle. The image dimensions are 1080x1620 pixels."
+                },
+                {
+                    "file_name": "quiz_materials/pyramids.jpg",
+                    "description": "A photograph showing the three Great Pyramids at the Giza Necropolis in Egypt. A camel is visible in the foreground. The image dimensions are 2048x1152 pixels."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_history_quiz_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a multi-slide history quiz PowerPoint by parsing questions from a text file, processing and correcting various media (images) based on vague instructions (brighten, rotate, anonymize), and assembling them into formatted slides with watermarks and a final answer key.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Classroom Technology Assistant",
+                "domain_rules": "1. Question slides must use the 'Title and Content' layout (layout index 1). The question text goes in the title placeholder. 2. All primary images on slides (not watermarks) must be resized to a standard width of 5 inches while maintaining their aspect ratio. 3. The final slide must be an 'Answer Key' slide listing the question number and the correct answer letter (e.g., '1. C, 2. A')."
+            },
+            "user_request": {
+                "user_intro": "I'm Mr. Harrison, a high school history teacher. I'm trying to make my classes more interactive, but I'm not great with computers. I've put together some materials for a quiz and I need help turning them into a professional-looking PowerPoint presentation.",
+                "instruction": "Hello, I need your help creating a history quiz presentation. I've placed all the files we'll need in the current folder. There is a text file named `quiz_materials.txt` that has all the questions, options, and correct answers. Please create a presentation named `History_Quiz.pptx`. The first slide should be a title slide saying 'World History Pop Quiz' with 'By Mr. Harrison' as the subtitle. Then, please create a slide for each question from my text file. For the 'spot the difference' question about the Mona Lisa, please show both the original and the modified images side-by-side. For the Rosetta Stone question, the picture I have (`rosetta_stone.jpg`) is a bit too dark, please brighten it up before you use it. The photo of the Colosseum (`colosseum.jpg`) is a little crooked, please straighten it. For the question about the Berlin Wall, I used a photo with a tourist in it; please blur out the tourist's face to avoid any privacy issues. Also, could you please add our school's logo (`school_logo.png`) as a small, semi-transparent image in the bottom-right corner of every question slide? Finally, please add one last slide at the end that shows the answer key for all the questions. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "quiz_materials.txt",
+                    "description": "A text file containing the quiz content, structured with questions, multiple-choice options, and answers. The agent must parse this file to build the presentation slides. The content is as follows: Title: World History Pop Quiz\nSubtitle: By Mr. Harrison\n\nQuestion 1: The famous Mona Lisa painting was altered in the second image. What is the difference?\nA. She has eyebrows\nB. The background is different\nC. Her smile is gone\nAnswer: A\n\nQuestion 2: This artifact was key to deciphering ancient Egyptian hieroglyphs. What is its name?\nA. The Dead Sea Scrolls\nB. The Rosetta Stone\nC. The Cyrus Cylinder\nAnswer: B\n\nQuestion 3: This ancient amphitheater is located in the center of Rome, Italy. What is it called?\nA. The Pantheon\nB. The Parthenon\nC. The Colosseum\nAnswer: C\n\nQuestion 4: This wall, a symbol of the Cold War, was torn down in 1989. What is it?\nA. Hadrian's Wall\nB. The Great Wall of China\nC. The Berlin Wall\nAnswer: C"
+                },
+                {
+                    "file_name": "mona_lisa_original.jpg",
+                    "description": "The original, unaltered Mona Lisa painting by Leonardo da Vinci. This serves as the baseline for the 'spot the difference' question."
+                },
+                {
+                    "file_name": "mona_lisa_modified.jpg",
+                    "description": "A modified version of the Mona Lisa painting. This version has faint eyebrows digitally added, which are absent in the original. The agent must be able to visually compare this to the original to understand the context of the question."
+                },
+                {
+                    "file_name": "rosetta_stone.jpg",
+                    "description": "A photograph of the Rosetta Stone. The lighting is dim, and the details of the stone are somewhat obscured by shadows, making it appear dark. The agent must interpret the user's 'brighten it up' request and apply a brightness adjustment."
+                },
+                {
+                    "file_name": "colosseum.jpg",
+                    "description": "A photograph of the Roman Colosseum. The camera was held at an angle, so the horizon line is not level and the structure appears tilted by approximately -5 degrees. The agent must interpret 'straighten it' and apply a rotation correction."
+                },
+                {
+                    "file_name": "berlin_wall_tourist.jpg",
+                    "description": "A color photograph showing a section of the Berlin Wall covered in graffiti. In the foreground, a modern-day tourist is looking at the wall. The tourist's face is clearly visible and must be anonymized (e.g., pixelated) by the agent based on the user's request."
+                },
+                {
+                    "file_name": "school_logo.png",
+                    "description": "A simple school crest logo with a transparent background. It is intended to be used as a watermark on each question slide."
+                }
+            ]
+        }
+    ]
+}

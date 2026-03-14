@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Branded Financial Dashboard",
+        "description": "A portfolio manager wants an Excel dashboard that tracks their holdings with visual brand recognition. The agent acts as a financial modeler who fetches current stock info, searches for and downloads company logo images, creates thumbnails, and inserts them alongside data in a spreadsheet.",
+        "candidate_mcp": [
+            "yfinance-mcp-server",
+            "excel",
+            "google-image-search",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "stock_data_and_logo_prep",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract stock tickers from an image, create an Excel summary of their key metrics, and prepare resized logo thumbnails for each company.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "excel",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Financial Design Assistant",
+                "domain_rules": "1. Excel Columns: The data sheet must include headers 'Ticker', 'Current Price', and 'Market Cap'. 2. Image Consistency: All downloaded logo images must be resized to exactly 100x100 pixels."
+            },
+            "user_request": {
+                "user_intro": "A portfolio manager assistant organizing assets for a quarterly review presentation.",
+                "instruction": "I have a list of tech stocks in the attached image `portfolio_snapshot.png` that we need to review. Please create a new Excel workbook `tech_review.xlsx` and populate it with the Ticker, Current Price, and Market Cap for each company found in the image. Additionally, I need their logos for the slides; please search for a clear logo for each company, download them, and resize them to 100x100 pixels."
+            },
+            "input_files": [
+                {
+                    "file_name": "portfolio_snapshot.png",
+                    "description": "A digital screenshot of a notepad app containing a list of three stock tickers: 'AAPL', 'MSFT', 'GOOGL'. The text is clear and legible."
+                }
+            ]
+        },
+        {
+            "task_name": "financial_portfolio_asset_prep",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read stock tickers from an input Excel file, fetch their financial metrics (Price, Market Cap, PE) using yfinance, and generate a styled summary Excel dashboard. Concurrently, search for, download, and standardize company logos (100x100 PNG) into an assets folder.",
+            "required_mcp": [
+                "excel",
+                "yfinance-mcp-server",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Financial Portfolio Assistant",
+                "domain_rules": "1. **Excel Styling**: The summary table header must be bold and have a yellow background color (Hex: #FFFF00). 2. **Asset Standardization**: All company logos must be saved as PNG files and resized to exactly 100x100 pixels. 3. **File Organization**: The final Excel file must be named `market_summary.xlsx` and logos must be stored in a `logos/` folder named by ticker (e.g., `AAPL.png`)."
+            },
+            "user_request": {
+                "user_intro": "Alex, a content creator for a financial investment blog who needs structured data and visual assets for a 'Tech Giants' weekly column.",
+                "instruction": "I've listed the tech companies I want to feature this week in `input_tickers.xlsx`. Please check that file to get the list of tickers. I need you to create a comprehensive data package for my article. \n\nFirst, generate a new Excel file named `market_summary.xlsx` that includes the Ticker, Current Price, Market Cap, and P/E Ratio for each company. Make sure the header row is bold with a yellow background so I can easily screenshot it.\n\nSecond, I need a uniform set of icons for the website. Find the official logo for each of these companies, download them, and process them so they are all exactly 100x100 pixels and in PNG format. Save these in a folder named `logos` using the ticker symbol as the filename."
+            },
+            "input_files": [
+                {
+                    "file_name": "input_tickers.xlsx",
+                    "description": "A simple Excel spreadsheet containing a list of stock tickers in the first column. Example content: A1='Symbol', A2='NVDA', A3='MSFT', A4='GOOGL'."
+                }
+            ]
+        },
+        {
+            "task_name": "branded_portfolio_asset_pipeline",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract stock tickers from a handwritten note, fetch financial metrics using YFinance, download and standardize company logos into a specific local directory, and aggregate all data and file paths into a styled Excel master sheet.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "excel",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Financial Data Engineer",
+                "domain_rules": "1. Asset Standardization: All logos must be converted to PNG format and resized to a 128px thumbnail (longest side) saved in an `assets/` folder. 2. File Naming: Logo files must be named strictly as `{Ticker}_logo.png` (e.g., AAPL_logo.png). 3. Excel Formatting: The header row (A1:E1) must be bold with a yellow background color (#FFFF00)."
+            },
+            "user_request": {
+                "user_intro": "I am a Portfolio Manager building a new automated dashboard. I have the raw list of target companies, but I need the backend data and visual assets prepared and structured correctly for import.",
+                "instruction": "I've attached a photo of my whiteboard with the tickers for our 'Focus Group'. Please process this list to create a 'Holdings Master File'.\n\nFirst, for each stock, fetch the full Company Name, Current Price, and Market Cap.\n\nSecond, find the official company logo for each. Download them and process them so they are uniform: convert them to PNG and make them thumbnails (max 128px). Save them in a folder named `assets`.\n\nFinally, create an Excel file named `portfolio_master.xlsx`. It should contain the columns: Symbol, Company Name, Price, Market Cap, and Logo Path (the relative path to the image file). Format the headers so they stand out (bold and yellow), as defined in your data engineering standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "whiteboard_tickers.jpg",
+                    "description": "A clear photo of a whiteboard containing a handwritten list of stock tickers under the heading 'Focus Group'. The visible text is: 'NVDA, TSLA, JPM, V, KO'. The background is white, and the text is written in blue marker."
+                }
+            ]
+        }
+    ]
+}

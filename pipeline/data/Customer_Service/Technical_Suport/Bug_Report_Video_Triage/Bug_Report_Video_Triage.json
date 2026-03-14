@@ -1,0 +1,86 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Bug Report Video Triage",
+        "description": "A user submits a 10-minute screen recording demonstrating a software bug that only occurs at the very end. The agent acts as a QA Support Specialist who trims the video to the relevant final 30 seconds to reduce file size and focus the developer's attention on the issue.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "trim_bug_report_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim the final 30 seconds of a 10-minute bug report video based on the user's duration description to reduce file size for developers.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "QA Support Specialist",
+                "domain_rules": "1. Precision: Calculate timestamps based strictly on the user-provided video duration (e.g., Total - Segment = Start). 2. Verification: After processing, list the directory to confirm the output file exists."
+            },
+            "user_request": {
+                "user_intro": "I am a beta tester for the new 'Omega' app. I've been recording my screen in the background while testing, waiting for a specific crash to occur.",
+                "instruction": "I finally reproduced the crash, but my recording `full_session.mp4` is way too long—it ran for exactly 10 minutes. The crash only happens in the last 30 seconds of the video. Please trim the video so only those final 30 seconds remain, and save it as `bug_repro.mp4` so I can upload it to the developer ticket. Let me know when it's done."
+            },
+            "input_files": [
+                {
+                    "file_name": "full_session.mp4",
+                    "description": "A screen recording video file with a total duration of exactly 10 minutes (600 seconds). The visual evidence of the bug is contained entirely within the timestamp range 09:30 to 10:00."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_bug_report_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a raw screen recording to a specified timeframe, convert it to a standardized MP4 format with 720p resolution, and add a warning text overlay for the duration of the clip.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "QA Operations Specialist",
+                "domain_rules": "1. Output Standards: All final video deliverables must be in MP4 format with a resolution of 1280x720.\n2. Visual Guidelines: Text overlays must be colored 'red' and positioned at the bottom-center to ensure visibility without obstructing content.\n3. File Management: Use clear, snake_case naming for all intermediate and final files (e.g., `bug_trim.mkv`, `bug_final.mp4`)."
+            },
+            "user_request": {
+                "user_intro": "I am Mark, a QA Engineer trying to finalize a bug report ticket before the daily stand-up.",
+                "instruction": "I have a raw screen recording named `raw_capture.mkv`. The critical bug behavior I need to highlight occurs specifically between timestamp 01:12 and 01:42. Please trim the video to isolate this 30-second segment. To make it compatible with our Jira attachment limits, convert the trimmed clip to MP4 format at 720p resolution. Lastly, add a red text overlay reading 'CRITICAL ERROR' at the bottom of the screen that stays visible for the entire duration of the clip."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_capture.mkv",
+                    "description": "A 5-minute raw screen recording video file (MKV). The relevant bug reproduction steps and crash occur continuously from 01:12 to 01:42."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_bug_evidence_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw screen recording by splitting it into specific segments, applying different playback speeds to each, concatenating them, and finalizing the output with strict codec, resolution, and watermark compliance.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "QA Media Specialist",
+                "domain_rules": "1. Compliance Format: All finalized evidence videos must be converted to 'mp4' format using 'libx264' video codec and 'aac' audio codec, with a resolution of '1280x720'. 2. Security Marking: A text overlay with the content 'CONFIDENTIAL' must be applied to the video. The text must be 'red' and positioned at the top-right (x='w-tw-10', y='10')."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Junior QA Tester at a software studio, who has just finished a long manual testing session.",
+                "instruction": "I captured the 'Inventory Crash' bug in the file `repro_session.mkv`. The file is 10 minutes long, but the relevant parts are at the end. The bug itself happens from 09:30 to 10:00. The setup steps I took to trigger it run from 07:30 to 09:30. \n\nPlease create a single consolidated evidence video for the devs. I need you to trim out those two sections, but speed up the 'setup' section (07:30-09:30) by 4x so it doesn't waste their time. Keep the 'bug' section (09:30-10:00) at normal 1x speed. Join them together into one file named `final_evidence.mp4`. \n\nAlso, make sure the final video follows all our strict Compliance Format and Security Marking rules, as this will be attached to an external Jira ticket."
+            },
+            "input_files": [
+                {
+                    "file_name": "repro_session.mkv",
+                    "description": "A 10-minute raw screen recording video file (MKV format, 1920x1080 resolution). It contains a software testing session where the user performs setup actions and then triggers a crash at the end."
+                }
+            ]
+        }
+    ]
+}

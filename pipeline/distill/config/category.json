@@ -1,0 +1,102 @@
+[
+    {
+        "category": "Custom_Service",
+        "subcategory": "Technical_Suport",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "E_commerce",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Insurance",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Medicine",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Real_Estate",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Food_Delivery",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Finance",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Education",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Automotive",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Hotel",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Government_Service",
+        "domains": []
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Travel",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Education",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "E_commerce",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Social",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Advertising",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Finance",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Office",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Decoration",
+        "domains": []
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Game",
+        "domains": []
+    }
+]

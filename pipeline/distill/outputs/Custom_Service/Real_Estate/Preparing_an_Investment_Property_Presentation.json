@@ -1,0 +1,136 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Preparing an Investment Property Presentation",
+        "description": "A commercial real estate agent is pitching a property to an investor and needs a compelling presentation. They have property photos, a floor plan image, and financial projections in an Excel file. The agent acts as an investment proposal designer, creating a PowerPoint presentation that incorporates the photos, floor plan, and key financial data formatted into charts and tables.",
+        "candidate_mcp": [
+            "pptx",
+            "excel",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_property_pitch",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a simple PowerPoint presentation for an investment property, incorporating key financial data from an Excel file and several property images.",
+            "required_mcp": [
+                "pptx",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Investment Analyst Assistant",
+                "domain_rules": [
+                    "1. The title slide must contain the property address '123 Market Street' and the text 'Investment Overview'.",
+                    "2. The final presentation file must be named 'Property_Pitch_123_Market_Street.pptx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, a commercial real estate agent at Prestige Properties. I'm preparing for a meeting with a potential investor and I'm short on time.",
+                "instruction": "Hi there. I am Alex Chen, a real estate agent. I have a last-minute investor meeting and need a simple presentation deck for the property at '123 Market Street'. I've put all the files you'll need in the folder. Please start with a title slide. Then, I need a slide for the `exterior.jpg`, one for the `interior.jpg`, and one for the `floor_plan.png`. I also have a `financials.xlsx` file; please find the 'Financials' sheet and create a table on a new slide with the 'Key Metrics' data. That's all I need for now. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "financials.xlsx",
+                    "description": "An Excel workbook containing one sheet named 'Financials'. This sheet has a table starting at cell A1. The data to be extracted is in the range A2:B7, under the header 'Key Metrics'. This includes items like 'Purchase Price', 'Annual Gross Rent', 'Cap Rate', and their corresponding monetary or percentage values."
+                },
+                {
+                    "file_name": "exterior.jpg",
+                    "description": "A clear, daytime photo showing the front facade of a multi-story modern commercial building. The address '123 Market Street' is visible on a sign near the main entrance."
+                },
+                {
+                    "file_name": "interior.jpg",
+                    "description": "A high-quality photo of the building's spacious, well-lit lobby, featuring a modern design with a reception desk and a small seating area."
+                },
+                {
+                    "file_name": "floor_plan.png",
+                    "description": "A clean, black-and-white 2D architectural floor plan for the property's ground floor. It clearly outlines the layout of individual office spaces, restrooms, and common areas."
+                }
+            ]
+        },
+        {
+            "task_name": "create_investment_property_presentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a proposal designer to create a PowerPoint presentation for a real estate investment. This involves extracting financial data from an Excel sheet to create a chart, processing a property photo and floor plan, and assembling all information into a professional presentation.",
+            "required_mcp": [
+                "pptx",
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Commercial Real Estate Proposal Designer",
+                "domain_rules": "1. Title Slide: Must contain the property address '123 Market Street' and the text 'Investment Proposal'. 2. Financials: The 5-year ROI projection must be visualized as a column chart. 3. Branding: Add a watermark with the text 'Prime Properties Inc.' to the bottom-right of the floor plan image before adding it to a slide."
+            },
+            "user_request": {
+                "user_intro": "I'm a commercial real estate agent at 'Prime Properties Inc.' preparing for a big meeting with an investor. I have all the raw materials for a property at '123 Market Street', but I'm swamped and need help putting together a polished pitch deck.",
+                "instruction": "Hello, I need your help creating a presentation for an investor. I have a folder of materials ready for you. In that folder, you'll find property photos, a floor plan, and a spreadsheet with financial projections. Please create a PowerPoint presentation named `investment_proposal.pptx`. The presentation should start with a title slide for the property at '123 Market Street'. Then, add a slide showing off the main exterior photo—please make it a bit brighter to make it pop. After that, please include a slide with the floor plan. A crucial part of the pitch is the financial data in the spreadsheet; please pull out the 5-year return on investment data and present it visually in the deck. Finally, save the complete presentation."
+            },
+            "input_files": [
+                {
+                    "file_name": "financials.xlsx",
+                    "description": "An Excel spreadsheet. The sheet named 'Projections' contains a table with columns 'Year', 'Projected Revenue', 'Projected Costs', and 'Projected ROI'. The agent must extract the data from the 'Year' and 'Projected ROI' columns for years 1 through 5 to create a chart."
+                },
+                {
+                    "file_name": "floor_plan.png",
+                    "description": "A clear, 2D black-and-white floor plan of the property. This image must be watermarked according to the agent's domain rules before being inserted into the presentation."
+                },
+                {
+                    "file_name": "property_photos/exterior.jpg",
+                    "description": "A photo of the building's exterior. The lighting is slightly dim. The agent needs to interpret the user's request to 'make it pop' by applying a brightness adjustment."
+                }
+            ]
+        },
+        {
+            "task_name": "investment_property_pitch_deck_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a presentation designer to create a comprehensive investment property pitch deck. It must process financial data from an Excel file (including calculations), manipulate an image with a watermark, and assemble a multi-slide PowerPoint presentation with complex layouts, charts, and tables, adhering to specific design rules.",
+            "required_mcp": [
+                "pptx",
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Investment Proposal Designer",
+                "domain_rules": "1. All slide titles must use 'Calibri' font, size 32, and be bold.\n2. Before insertion, apply a text watermark 'Apex Realty' to the bottom-right corner of the floor plan image.\n3. The final presentation filename must be '[PropertyName]_Pitch_Deck.pptx', using the property name from the 'Summary' sheet of the Excel file."
+            },
+            "user_request": {
+                "user_intro": "I'm a junior commercial real estate agent at Apex Realty, and I'm preparing for a big meeting with a potential investor. I've gathered all the raw materials for a property called 'The Grand Lofts,' but I'm not great with presentations. I need your help to turn my data into a professional and persuasive pitch deck.",
+                "instruction": "Hi, I need your help creating an investment presentation. I have all the files in a directory. There are some photos of the property, a floor plan, and an Excel file with all the financial details. First, please create a new presentation. The first slide should be a title slide with the property's name and address, and please use the main exterior photo as a nice background for it. Next, I want a slide that showcases the property's highlights. Please pick a couple of nice photos showing the lobby and amenities and add a few bullet points about the property's best features. Then, create a slide for the floor plan. I want the floor plan image on one side, and on the other side, please create a table showing the different unit types and their rents. You'll find this info in the Excel file. After that, I need a slide to show the financial projections. Please create a line chart that shows the income, expenses, and net operating income over the next five years. You will have to figure out the net operating income from the data I provided in the Excel sheet. Finally, create a summary slide. This should include the asking price and, most importantly, the capitalization rate for the first year. You'll need to calculate the cap rate yourself. Please make sure the whole presentation looks clean and professional. When you're done, save the final file for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "financials.xlsx",
+                    "description": "An Excel workbook with three sheets. 1. 'Summary' sheet: Contains 'Property Name' (The Grand Lofts), 'Address' (123 Market St, San Francisco, CA), and 'Asking Price' ($15,000,000). 2. 'Projections' sheet: Contains a table with columns 'Year', 'Gross Scheduled Income', 'Operating Expenses'. Data spans 5 years. The agent must calculate 'Net Operating Income' (NOI) by subtracting expenses from income. 3. 'Unit Mix' sheet: Contains a table with columns 'Unit Type' (1-BR, 2-BR, Penthouse), 'Count', and 'Avg. Monthly Rent'."
+                },
+                {
+                    "file_name": "property_photos/exterior.jpg",
+                    "description": "A high-quality photo of the modern exterior of 'The Grand Lofts' apartment building. Suitable for a title slide background."
+                },
+                {
+                    "file_name": "property_photos/lobby.jpg",
+                    "description": "A photo of the newly renovated, stylish lobby area."
+                },
+                {
+                    "file_name": "property_photos/amenities.jpg",
+                    "description": "A photo of the building's rooftop terrace amenity."
+                },
+                {
+                    "file_name": "property_photos/unit_interior.jpg",
+                    "description": "A photo of the inside of one of the apartment units. This file is present but is not explicitly requested by the user, testing the agent's ability to follow instructions and not use irrelevant files."
+                },
+                {
+                    "file_name": "floor_plan.png",
+                    "description": "A clear, 2D black-and-white floor plan of a typical 2-bedroom unit in the building. The agent must add a watermark to this image before using it in the presentation."
+                }
+            ]
+        }
+    ]
+}

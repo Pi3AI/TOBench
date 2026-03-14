@@ -1,0 +1,123 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Small Business Loan Application Support",
+        "description": "A small business owner is applying for a loan and has a business plan in a PDF that includes charts and images. They also have a short video tour of their shop. The agent acts as a loan application advisor, extracting text and financial projections from the PDF, analyzing the video for business assets, and creating a condensed, professional-looking loan summary document for the bank.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "video_audio_editor_toolkits",
+            "word",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_loan_summary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract key details from a business plan PDF, and combine them with a provided image to create a simple, one-page loan summary in a Word document.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Loan Application Assistant",
+                "domain_rules": "1. The final document must be named `Loan_Summary_for_The_Sweet_Spot.docx`. 2. The document's main title must be 'Loan Application Summary'. 3. The loan amount figure must be presented in bold text."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Chen, the owner of a small bakery called 'The Sweet Spot'. I am applying for a small business loan to expand my kitchen equipment.",
+                "instruction": "Hello, I need your help preparing a document for my loan officer. I have a business plan in a PDF file and a photo of my bakery's storefront. Could you please create a simple summary for me in a Word document? First, please read my business plan, `bakery_business_plan.pdf`. From that document, you need to find my business name, the mission statement, and the loan amount I'm requesting. Then, create a new document. The document should have a main title. Below the title, please add a section called 'Business Overview' containing the mission statement. After that, create another section called 'Loan Request' that states the amount I am asking for. Finally, please insert the photo of my shop, `storefront.jpg`, under the Business Overview section. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "bakery_business_plan.pdf",
+                    "description": "A 1-page business plan PDF. The document contains the business name 'The Sweet Spot' on the first line. A section titled 'Our Mission' contains the sentence: 'Our mission is to create high-quality, artisanal baked goods for our local community.' A section titled 'Funding Request' contains the sentence: 'We are seeking a loan of $25,000 to purchase a new industrial oven.'"
+                },
+                {
+                    "file_name": "storefront.jpg",
+                    "description": "A clear, well-lit photo of a small, charming bakery storefront. A sign above the door clearly reads 'The Sweet Spot'. This image needs to be inserted into the final summary document."
+                }
+            ]
+        },
+        {
+            "task_name": "create_loan_summary_from_business_plan",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a loan consultant, must synthesize information from a PDF business plan and a video tour of a bakery to create a structured Word document summarizing the business for a loan application.",
+            "required_mcp": [
+                "pdf-tools",
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Business Loan Consultant",
+                "domain_rules": "1. The summary document must have three sections: 'Business Overview', 'Financial Projections', and 'Key Assets'. 2. Section titles must use 'Heading 1' style, and all financial data must be presented in a table. 3. All descriptions must be professional and objective, avoiding first-person language like 'I' or 'my'."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the owner of a small bakery called 'Sarah's Sweets & Treats'. I'm applying for a business loan to expand my operations and need to provide a summary document to the bank.",
+                "instruction": "Hi, I'm applying for a loan and need your help putting together a professional summary for the bank. I have my full business plan in a PDF file called `business_plan.pdf`. It has all the details about my company, market analysis, and financial forecasts. I also made a short video, `bakery_tour.mp4`, that shows my current shop and equipment. First, please create a new document for the loan summary. From the PDF, I need you to pull out the main points from the 'Executive Summary' and 'Company Description' sections to create a business overview. Then, find the 'Financial Projections' table in the PDF and recreate that information in the summary document. Next, please watch the video of my bakery. I need you to identify and list the major pieces of equipment you see, like the oven and mixers, to show the bank my current assets. Please put all this information together into the summary document. The final file should be named `Loan_Summary_SST.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "business_plan.pdf",
+                    "description": "A multi-page PDF document for 'Sarah's Sweets & Treats'. It contains standard business plan sections including 'Executive Summary', 'Company Description', and 'Market Analysis'. Crucially, it has a 'Financial Projections' section with a clear table containing columns for 'Year', 'Revenue', 'Cost of Goods Sold', and 'Net Profit' for the next three years. The agent must locate and extract the text from the summary/description sections and the data from this table."
+                },
+                {
+                    "file_name": "bakery_tour.mp4",
+                    "description": "A short, 30-second video walkthrough of a small bakery. The video clearly and visually shows key business assets: a commercial-grade stand mixer on a counter, a large deck oven against a wall, glass display cases filled with pastries, and a point-of-sale system near the entrance. The agent must visually identify these specific items to list them in the summary."
+                }
+            ]
+        },
+        {
+            "task_name": "synthesize_loan_summary_from_multimodal_plan",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a loan application advisor, extracting text and financial data from a PDF business plan, calculating key metrics in Excel, analyzing a video to describe operational workflow, and synthesizing all information and provided images into a professionally formatted Word document summary.",
+            "required_mcp": [
+                "pdf-tools",
+                "video_audio_editor_toolkits",
+                "word",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Business Loan Consultant",
+                "domain_rules": [
+                    "1. Document Structure: The final summary must contain three sections with these exact headings: '1. Executive Summary', '2. Operational Capacity & Key Assets', '3. Financial Projections'.",
+                    "2. Financial Table: The financial projections table header row must have a dark blue background (hex: #4472C4) and white text.",
+                    "3. Asset Images: All asset images must be center-aligned and include a caption formatted as 'Figure X: [Asset Name]' (e.g., 'Figure 1: Commercial Oven')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Sarah Chen, owner of 'The Sunrise Bakery'. I am applying for a small business loan of $50,000 to purchase a new delivery van and expand my kitchen. My business registration number is 88-123456.",
+                "instruction": "Hello, I need your help preparing a professional summary for my loan application. I have attached my business plan PDF, a short video tour of my bakery, and some photos of my key equipment. Please create a new Word document for me. First, pull the business description from the 'Executive Summary' section of my PDF. Second, watch the video tour to understand my bakery's workflow, and write a short paragraph describing how we make and sell our products. After that description, please insert the photos I provided of the oven, mixer, and display case. Third, I need you to extract the financial data from the table in the PDF. Please put this data into a new spreadsheet. In that spreadsheet, calculate the 'Profit Margin' for each year (using the formula: Profit / Revenue) and the 'Year-over-Year Revenue Growth' percentage. Finally, create a clean summary table in the Word document that includes the original data plus these two new calculated columns. Please name the final document `Loan_Summary_SChen.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "bakery_business_plan.pdf",
+                    "description": "A 5-page PDF document. Page 2 contains a section titled 'Executive Summary' with a paragraph describing the bakery's mission and market. Page 4 contains a table with financial data for the years 2022, 2023, and projected for 2024, 2025. The table has columns: 'Year', 'Revenue', 'Costs', 'Profit'. The data is text-based and extractable."
+                },
+                {
+                    "file_name": "bakery_tour.mp4",
+                    "description": "A 45-second silent video showing the bakery's operational process. It starts with dough being prepared in a large mixer, then moved to a prep table, then placed in a large commercial oven. The final shots show baked goods being arranged in a glass display case at the front of the shop. The agent must interpret these visual sequences to describe the workflow."
+                },
+                {
+                    "file_name": "oven.jpg",
+                    "description": "A clear, high-resolution photo of a large, stainless steel commercial oven."
+                },
+                {
+                    "file_name": "mixer.jpg",
+                    "description": "A clear, high-resolution photo of an industrial-grade planetary mixer."
+                },
+                {
+                    "file_name": "display_case.jpg",
+                    "description": "A clear, high-resolution photo of a curved glass display case filled with pastries."
+                }
+            ]
+        }
+    ]
+}

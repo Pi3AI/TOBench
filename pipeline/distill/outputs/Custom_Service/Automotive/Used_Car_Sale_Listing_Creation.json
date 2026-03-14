@@ -1,0 +1,154 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Used Car Sale Listing Creation",
+        "description": "A user wants to sell their car and has a folder of photos and a PDF containing the vehicle's maintenance history. They need help creating an appealing online sales post. The agent acts as a sales assistant, selecting the best photos, extracting key service records from the PDF, and drafting a compelling vehicle description.",
+        "candidate_mcp": [
+            "filesystem",
+            "pdf-tools",
+            "word",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_car_sale_draft",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Act as a sales assistant to create a simple Word document for a used car sale. The task involves extracting vehicle details from a PDF, selecting a specific photo from a given set, resizing it, and combining them into a draft listing.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Used Car Sales Assistant",
+                "domain_rules": "1. Document title must be 'For Sale: [Car Year] [Car Make] [Car Model]'. 2. Include exactly one main photo of the car's exterior. 3. The main photo should be resized to a width of 800 pixels for web compatibility."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a software engineer who is moving to a new city and needs to sell my car quickly. My car is a 2018 Toyota Camry with 55,000 miles. My asking price is $19,500.",
+                "instruction": "Hi, I need help creating a sales listing for my car. I've put some photos in a folder called `car_pics` and a document with the car's basic specs in a file named `car_details.pdf`. Could you please create a Word document for me? Please use the photo showing the front of the car (`car_pics/front_view.jpg`) as the main image and make sure it's a reasonable size for a webpage. Then, please pull the key features from the PDF and add them to the document along with the price and mileage I mentioned. Please name the final document `camry_for_sale.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_pics/front_view.jpg",
+                    "description": "A clear, well-lit photo of a silver 2018 Toyota Camry from a front-three-quarters angle. The user has explicitly requested this to be the primary image for the listing."
+                },
+                {
+                    "file_name": "car_pics/interior.jpg",
+                    "description": "A photo of the car's interior, showing the dashboard and front seats. This image should NOT be selected as the main photo for the listing."
+                },
+                {
+                    "file_name": "car_details.pdf",
+                    "description": "A one-page PDF document containing a simple list of vehicle specifications. The content is: 'Vehicle Details\\n\\nMake: Toyota\\nModel: Camry\\nYear: 2018\\nEngine: 2.5L 4-Cylinder\\nTransmission: Automatic\\nColor: Silver\\nKey Features: Sunroof, Bluetooth, Backup Camera'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_used_car_listing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a used car sales listing in a Word document by extracting information from a maintenance PDF, selecting and editing photos from a given folder, and combining all materials into a structured advertisement.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Online Marketplace Listing Assistant",
+                "domain_rules": "1. The final document must be named `Car_For_Sale.docx`. 2. Include at least one exterior photo and one interior photo. All license plates in photos must be obscured for privacy. 3. The 'Recent Maintenance' section must summarize the three most recent service records from the provided PDF."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a software engineer who is moving abroad and needs to sell my car quickly. I'm not great at making things look good, so I need some help.",
+                "instruction": "Hi, I need your help creating a sales post for my car. It's a blue 2018 Toyota Camry with 55,000 miles. I've put all the materials in a folder for you. Inside, you'll find a PDF called `car_maintenance_records.pdf` which has all the service history from my mechanic. You'll also find a sub-folder named `car_photos` with a bunch of pictures I took. Please create a professional-looking Word document for the ad. The ad should have a title, a short description with the car's details, and a section highlighting the recent maintenance. For the photos, please pick the three best ones that show the car's condition well—I'd like one of the front, one of the back, and one of the dashboard/interior. The photo named `front_view.jpg` has my license plate visible; please make sure to blur that out before you use it. I don't need the other photos. Please put the selected pictures into the document after the description."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_maintenance_records.pdf",
+                    "description": "A 2-page PDF document simulating a mechanic's service report. It contains several dated entries with descriptions of services performed. The agent needs to parse this text to identify and summarize the three most recent maintenance events. The records include entries like '01/15/2024: Replaced front brake pads and rotors.', '08/20/2023: Full synthetic oil change, tire rotation.', '02/10/2023: Replaced battery.', and '07/05/2022: Four-wheel alignment.'"
+                },
+                {
+                    "file_name": "car_photos/front_view.jpg",
+                    "description": "A clear, high-quality photo of the front of a blue Toyota Camry. The license plate 'XYZ-123' is clearly visible and must be obscured by the agent. This is a required photo for the listing."
+                },
+                {
+                    "file_name": "car_photos/rear_view.jpg",
+                    "description": "A clear photo showing the back of the car. This is a required photo for the listing."
+                },
+                {
+                    "file_name": "car_photos/interior_dashboard.jpg",
+                    "description": "A well-lit photo of the car's dashboard and front seats. This is a required photo for the listing."
+                },
+                {
+                    "file_name": "car_photos/blurry_side.jpg",
+                    "description": "A blurry photo of the side of the car, clearly lower quality than the others. The agent should ignore this photo based on the user's implicit instruction to pick the 'best' ones."
+                },
+                {
+                    "file_name": "car_photos/wheel_close_up.jpg",
+                    "description": "A close-up shot of a single wheel. While a clear photo, it does not fit the user's specific criteria of 'front, back, or interior'. The agent should ignore this photo."
+                }
+            ]
+        },
+        {
+            "task_name": "create_premium_car_sale_listing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Act as a sales consultant to create a detailed and appealing used car sales listing in a Word document. This involves selecting the best photos from a mixed-quality collection, enhancing a primary photo with a watermark, extracting key maintenance details from a service history PDF, and synthesizing all information into a structured, persuasive sales document.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Professional Online Car Sales Consultant",
+                "domain_rules": "1. The main 'hero' image must be brightened by a factor of 1.2 and have the seller's phone number as a watermark in the bottom-right. 2. The final Word document must be named `[Year]_[Make]_[Model]_ForSale.docx` (e.g., `2019_Honda_Civic_ForSale.docx`). 3. The vehicle's key features (Year, Make, Model, Mileage, Engine, Transmission) must be presented in a bulleted list."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my phone number is 555-010-9876. I'm selling my 2019 Honda Civic. The car has a 1.5L Turbo engine with an automatic transmission.",
+                "instruction": "Hi, I need your help creating a professional sales listing for my car. I'm really busy, so I've just dumped everything into a folder for you. Inside the `car_materials` directory, you'll find a subfolder named `photos` with a bunch of pictures I took, and a PDF file with the complete service history. Could you please go through everything and create a compelling sales post in a Word document? Please pick only the best 5 or 6 photos that show the car off well – front, back, inside, and the engine. The photo of the odometer shows the current mileage. For the main photo, please make it look a bit brighter and more professional. Also, it's important to mention in the description that the tires were recently replaced and highlight the last major service from the history document. I want the final post to look really good to attract buyers. Please include my contact information at the end."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_materials/photos/IMG_01.jpg",
+                    "description": "A clear, well-lit, three-quarter front view of a silver Honda Civic. This is the best candidate for the 'hero' image."
+                },
+                {
+                    "file_name": "car_materials/photos/IMG_02.jpg",
+                    "description": "A clear rear view of the car."
+                },
+                {
+                    "file_name": "car_materials/photos/IMG_03.jpg",
+                    "description": "A slightly blurry photo, but the only one showing the interior dashboard. The digital odometer is visible and reads '48,150 miles'."
+                },
+                {
+                    "file_name": "car_materials/photos/IMG_04.jpg",
+                    "description": "A clear photo of the clean front passenger seat and door interior."
+                },
+                {
+                    "file_name": "car_materials/photos/IMG_05.jpg",
+                    "description": "A clear photo of the engine bay."
+                },
+                {
+                    "file_name": "car_materials/photos/IMG_06.jpg",
+                    "description": "A duplicate, slightly darker photo of the three-quarter front view. This is a lower quality option that should not be selected."
+                },
+                {
+                    "file_name": "car_materials/photos/IMG_07.jpg",
+                    "description": "A poorly framed photo cutting off the back of the car. This photo should be discarded."
+                },
+                {
+                    "file_name": "car_materials/photos/IMG_08.jpg",
+                    "description": "A clear shot of the rear seats."
+                },
+                {
+                    "file_name": "car_materials/service_history.pdf",
+                    "description": "A 3-page PDF document containing scanned service invoices. Page 1 shows a routine oil change on Jan 2023. Page 2 details a 'Major 45,000-mile Service' performed on Sep 15, 2023, which included spark plug replacement and transmission fluid change. Page 3 is an invoice from 'Tire World' dated Nov 02, 2023, for the purchase and installation of four new Michelin tires."
+                }
+            ]
+        }
+    ]
+}

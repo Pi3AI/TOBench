@@ -1,0 +1,122 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Lab Report Assembly",
+        "description": "A biology student has raw growth data in an Excel file and several photos of petri dishes taken during the experiment. They need a formatted Word document lab report that presents the data in a table/chart and includes the photos with captions. The agent acts as a technical writer.",
+        "candidate_mcp": [
+            "excel",
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_lab_report_from_data_and_image",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a basic Word lab report by reading experimental data from an Excel file and processing a photo of the experiment. The agent must resize the image and format the data into a table within the document.",
+            "required_mcp": [
+                "word",
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lab Assistant & Technical Writer",
+                "domain_rules": "1. Report Structure: The document must start with the title 'Bacterial Growth Experiment' (Heading 1). 2. Image Standardization: All experiment photos must be resized to a width of 400 pixels (maintaining aspect ratio) before insertion. 3. Data Integrity: The data table in the Word document must contain exactly the same data values as the source Excel file."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a biology undergraduate student. I just finished recording the results for my Week 1 experiment.",
+                "instruction": "I need help assembling my lab report. Please create a Word document named `Lab_Report_Week1.docx`. First, add the standard title at the top. Then, process my photo `petri_dish.jpg`—resize it to a width of 400 pixels so it fits the page nicely—and insert it into the document. Finally, read the raw data from `growth_data.xlsx` and insert it as a table below the image."
+            },
+            "input_files": [
+                {
+                    "file_name": "growth_data.xlsx",
+                    "description": "An Excel file containing experimental data. It has one sheet named 'Sheet1' with two columns: 'Time (hours)' and 'Colony Count', containing about 5-10 rows of numerical data."
+                },
+                {
+                    "file_name": "petri_dish.jpg",
+                    "description": "A high-resolution (e.g., 4032x3024) photo of a petri dish showing bacterial colonies. The file size is large, requiring resizing before insertion into a document."
+                }
+            ]
+        },
+        {
+            "task_name": "lab_report_data_assembly",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific experimental data from an Excel file and process raw photos of petri dishes to generate a formatted Word lab report with a summary table and captioned figures.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Scientific Documentation Specialist",
+                "domain_rules": "1. Section Formatting: Use 'Heading 1' style for the 'Introduction' and 'Results' section titles. 2. Table Style: Data tables must have the header row background shaded with color 'D9E1F2' (Light Blue). 3. Image Layout: All inserted images must be set to a document width of 300 points to ensure layout consistency."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a biology undergraduate student who has just finished a temperature sensitivity experiment on E. coli bacteria.",
+                "instruction": "I need help assembling my final lab report from my raw files. I have the growth data in `growth_curve.xlsx` and three photos of my petri dishes taken at the end of the experiment (`plate_25C.jpg`, `plate_37C.jpg`, `plate_42C.jpg`). Please create a Word document named `Lab_Report.docx`. First, write a brief placeholder Introduction. Then, in the Results section, create a table that summarizes the *final* Optical Density (at the 24-hour mark) for each temperature condition found in the Excel file. After the table, insert the three photos. Since the original photos show too much of the messy lab bench, please crop each one to a 500x500 pixel square from the center to focus on the colony, and add a caption indicating the temperature. Ensure the formatting follows professional standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "growth_curve.xlsx",
+                    "description": "An Excel file containing bacterial growth data. It has columns 'Time (hrs)', 'Temp 25C', 'Temp 37C', and 'Temp 42C'. The rows contain data from 0 to 24 hours. The agent must locate the row corresponding to Time=24 to extract the specific OD values needed for the table."
+                },
+                {
+                    "file_name": "plate_25C.jpg",
+                    "description": "A high-resolution (e.g., 1920x1080) photo of a petri dish incubated at 25 degrees. The dish is in the center of the frame, surrounded by a lab bench background. The agent must calculate the center coordinates to crop a 500x500 square."
+                },
+                {
+                    "file_name": "plate_37C.jpg",
+                    "description": "A high-resolution photo of a petri dish incubated at 37 degrees, similar composition to the others."
+                },
+                {
+                    "file_name": "plate_42C.jpg",
+                    "description": "A high-resolution photo of a petri dish incubated at 42 degrees, similar composition to the others."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_bio_lab_report_with_analysis",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Calculate statistical data in an Excel file, perform multi-step image processing (info retrieval, math-based cropping, enhancement, resizing) on experiment photos, and synthesize everything into a structured Word report with data tables and figure captions.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Scientific Documentation Specialist",
+                "domain_rules": "1. Visual Consistency: All images inserted into the report must be final-processed to exactly 300x300 pixels. 2. Data Presentation: Numerical data in the Word table must be rounded to 2 decimal places. 3. Formatting: The report title must use 'Heading 1' style, and the data table header row must be bold."
+            },
+            "user_request": {
+                "user_intro": "I am a biology undergraduate student finalizing my 'Bacterial Colony Growth' project. I have the raw experiment data and photos, but I need a polished report submitted by midnight.",
+                "instruction": "I need your help assembling my final lab report `growth_report.docx`. First, open `experiment_data.xlsx`; for every row, calculate the Average of the three trials (Columns B, C, D) and write the result into Column E. \n\nNext, process the experiment photos (`dish_day1.jpg`, `dish_day3.jpg`, `dish_day5.jpg`). They are high-res but too dark and show the lab bench. For each photo:\n1. Check its dimensions.\n2. Crop a 1000x1000 pixel square from the **exact center** of the image.\n3. Increase the brightness by a factor of 1.2.\n4. Resize the final result to 300x300 pixels (per our lab guidelines).\n\nFinally, generate the Word document. It should include:\n- A title 'Bacterial Growth Analysis'.\n- A summary table containing the Day and the calculated Average values from Excel.\n- The three processed images inserted in chronological order, each with a caption (e.g., 'Figure 1: Day 1').\n- A concluding paragraph that explicitly states which Day had the highest average growth based on your calculations."
+            },
+            "input_files": [
+                {
+                    "file_name": "experiment_data.xlsx",
+                    "description": "An Excel file with headers: 'Day', 'Trial 1', 'Trial 2', 'Trial 3'. It contains 3 rows of data (Day 1, Day 3, Day 5) with numerical values representing colony diameter in mm. Column E is currently empty."
+                },
+                {
+                    "file_name": "dish_day1.jpg",
+                    "description": "A 2000x2000 pixel photo of a petri dish on a dark lab bench. The bacteria colony is small. The image is somewhat underexposed."
+                },
+                {
+                    "file_name": "dish_day3.jpg",
+                    "description": "A 2000x2000 pixel photo. The colony has grown. Needs cropping to focus on the dish."
+                },
+                {
+                    "file_name": "dish_day5.jpg",
+                    "description": "A 2000x2000 pixel photo. Large colony visible. Needs consistent processing with the others."
+                }
+            ]
+        }
+    ]
+}

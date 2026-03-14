@@ -1,0 +1,93 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Video-to-Blog Content Repurposing",
+        "description": "A content marketer wants to turn a YouTube product review into a written blog post. They need the video transcript for text and a generated thumbnail image that matches the video's topic. The agent acts as a content strategist who repurposes multimedia into text and visual assets.",
+        "candidate_mcp": [
+            "youtube",
+            "youtube-transcript",
+            "word",
+            "Image_Generation_Server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "video_to_blog_with_style_transfer",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Search for a tech review video, repurpose its content into a summarized blog post in Word, and generate a header image based on a provided style reference.",
+            "required_mcp": [
+                "youtube",
+                "word",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Digital Content Strategist",
+                "domain_rules": "1. Layout Priority: The generated header image must be inserted at the very beginning of the document, before any text. 2. Styling: The article title must be formatted using the 'Heading 1' style. 3. Content: The summary text must be derived strictly from the video transcript."
+            },
+            "user_request": {
+                "user_intro": "I run a tech news site called 'Future Gadgets' and need to repurpose trending video reviews into written articles for my readers.",
+                "instruction": "I want to create a blog post about the 'Rabbit R1' device. Please search for a relevant review video on YouTube and use its content to write a summary. Create a Word document named `rabbit_r1_review.docx`. Inside, first generate and insert a header image using `style_ref.jpg` as a reference with the prompt 'Rabbit R1 AI device close up on desk'. Then, below the image, add a catchy title and the summary of the video."
+            },
+            "input_files": [
+                {
+                    "file_name": "style_ref.jpg",
+                    "description": "A visually distinct reference image (e.g., using a cyberpunk or synthwave color palette) that defines the artistic style for the thumbnail generation."
+                }
+            ]
+        },
+        {
+            "task_name": "video_to_blog_repurposing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a product review video into a Word blog post by retrieving its transcript, generating a thematic header image, and formatting the document with the image, text, and a provided company logo.",
+            "required_mcp": [
+                "youtube-transcript",
+                "Image_Generation_Server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Strategist & Digital Publisher",
+                "domain_rules": "1. Document Structure: The Word file must start with the Title (Heading 1), followed by the AI-generated banner image, the Introduction, the Main Body (using Heading 2 for sections), and the Company Logo at the very end. 2. Visual Assets: The banner image must be generated based on the video's topic (16:9 aspect ratio) and saved locally as 'banner.png' before insertion. 3. File Naming: The final blog post must be saved as 'Lumina_Review.docx'."
+            },
+            "user_request": {
+                "user_intro": "Marketing Manager for 'TechLiving', a smart home lifestyle blog.",
+                "instruction": "I need to turn our latest YouTube review of the 'Lumina Smart Desk Lamp' into a blog post. The video link is `https://www.youtube.com/watch?v=LuminaSmartLamp2025`. Please extract the transcript from the video to write a structured review article. Additionally, I need you to generate a modern, cozy 16:9 banner image featuring a smart desk lamp to place at the top of the post. Finally, include our company logo `logo.png` at the very bottom of the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "logo.png",
+                    "description": "The TechLiving company logo image file. It must be inserted at the end of the Word document to ensure brand consistency."
+                }
+            ]
+        },
+        {
+            "task_name": "tech_review_video_to_formatted_blog",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a tech review video into a structured blog post. The agent must extract the transcript to identify technical specifications for a table, generate a context-aware thumbnail image, and format the Word document according to specific SEO and visual guidelines.",
+            "required_mcp": [
+                "youtube-transcript",
+                "youtube",
+                "word",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Senior Content Repurposing Specialist",
+                "domain_rules": "1. Visual Hierarchy: The document must start with the generated hero image (width: 450), followed strictly by the Video Title as a 'Heading 1'. 2. Data Formatting: Technical specifications found in the transcript must be organized into a table, and this table must have alternating row colors applied (Color1: FFFFFF, Color2: F2F2F2). 3. File Naming: The final file must be named '[Product_Name]_Review_Draft.docx', where [Product_Name] is identified from the video metadata."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a freelance tech blogger who needs to publish a written review of the 'PixelPhone X' based on my latest YouTube upload, but I'm running out of time to type it out and design the assets.",
+                "instruction": "I need your help turning my latest video (https://www.youtube.com/watch?v=pixel_x_review) into a polished blog post draft. I've uploaded a text file called `blog_requirements.txt` which contains the keywords I need to include. \n\nFirst, analyze the video to get the full transcript and identify the key technical specs (Processor, RAM, Battery, Camera) mentioned. Create a Word document that integrates the keywords from the text file into an introductory summary. I also need you to generate a high-quality 'hero' image of a smartphone in a futuristic setting to use as the thumbnail, and insert it at the very top of the document. Finally, present the technical specs in a neatly formatted table with alternating colors as per my standard style. Make sure the file is named correctly so I can find it easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "blog_requirements.txt",
+                    "description": "A text file containing a list of SEO keywords (e.g., 'flagship killer', 'night mode photography', 'battery life') that must be naturally woven into the introductory text of the blog post."
+                }
+            ]
+        }
+    ]
+}

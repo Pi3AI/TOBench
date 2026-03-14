@@ -1,0 +1,100 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Generating a Custom Product Mockup",
+        "description": "A customer for a print-on-demand service uploads their company logo image and wants to see how it would look on a mug before placing a bulk order. The agent acts as a design assistant, using image-to-image generation to create a realistic mockup of the logo on a mug and inserting it into a Word-based price quote.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_mug_mockup_and_quote",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a photorealistic mockup of a company logo on a coffee mug and insert the resulting image into a simple Word-based quote document.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Print-on-Demand Design Assistant",
+                "domain_rules": "1. All quote documents must be named `Quote_[ClientName].docx`. 2. Mockup generation prompts must include the phrase 'photorealistic mockup'. 3. The final document must contain a title and the generated mockup image."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, the owner of a new coffee shop named 'The Daily Grind Cafe'.",
+                "instruction": "Hi, I'm Sarah, the owner of 'The Daily Grind Cafe'. I'm considering ordering some custom mugs for my shop and would like to see a preview first. I have attached my cafe's logo in the file `cafe_logo.png`. Could you please generate a visual of how this logo would look on a standard white coffee mug? Once that's done, please create a simple Word document for me, title it as a quote for my cafe, and place the mug visual inside it."
+            },
+            "input_files": [
+                {
+                    "file_name": "cafe_logo.png",
+                    "description": "A circular logo for 'The Daily Grind Cafe'. The logo has a simple, clean design featuring a stylized coffee cup icon in the center with the text 'The Daily Grind' curved around the top and 'Cafe' at the bottom. The image has a transparent background."
+                }
+            ]
+        },
+        {
+            "task_name": "create_product_mockup_and_quote",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a coffee shop owner, provides a logo image and requests a realistic mockup of the logo on a white mug. The agent must generate this mockup, then create a Word document that includes the mockup image and a price quote table for a bulk order.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Custom Merchandise Consultant",
+                "domain_rules": [
+                    "1. The quote document must have a main title: 'Product Mockup & Price Quote'.",
+                    "2. The generated mockup image must be placed directly before the pricing table.",
+                    "3. The final quote document must be named using the client's business name, in the format: '[BusinessName]_Quote.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, the owner of 'The Daily Grind' coffee shop. I am interested in ordering custom mugs for our shop's upcoming anniversary.",
+                "instruction": "Hello, I have attached our coffee shop's logo, which is in the file named `daily_grind_logo.png`. I would like to see how this logo would look on a standard white ceramic coffee mug. Could you please create a realistic picture of that for me? After creating the visual, please prepare a price quote for me in a Word document. The document needs to show the picture you just created. Right below the picture, please add a simple table with the following headers: 'Item', 'Quantity', 'Unit Price', and 'Total'. The table should contain one row of data for an order of 100 'Custom White Mugs' at a unit price of $5.50. You will need to calculate the total price. Finally, please save the completed document with a filename based on my shop's name."
+            },
+            "input_files": [
+                {
+                    "file_name": "daily_grind_logo.png",
+                    "description": "A PNG image of a fictional coffee shop logo for 'The Daily Grind'. The logo features a stylized coffee bean and the shop's name. The image has a transparent background, making it suitable for placing onto other images or products."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_multi_mockup_quote",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must generate two product mockups (one from a base image, one creatively generated from a prompt), then compile them into a complex, multi-section Word price quote that includes a formatted table with calculated values and a footnote based on information parsed from the user's request.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Design & Quoting Specialist",
+                "domain_rules": "1. Quote Document Naming: The final file must be named `<ClientName>_Mug_Quote.docx`. 2. Image Placement: All mockup images in the document must be centered and have a width of 3 inches. 3. Table Formatting: All pricing tables must have a highlighted header row and alternating light-grey/white row colors for readability."
+            },
+            "user_request": {
+                "user_intro": "I am the marketing manager for InnovateSphere Tech. We are preparing for an upcoming trade show and need some promotional mugs.",
+                "instruction": "Hello, I need your help preparing a quote. I have our company logo, `innovate_sphere_logo.png`, and an image of a blank mug, `blank_mug.jpg`. First, please create a mockup showing our logo on this white mug. Second, I'd also like to see how it would look on a black mug, so please create a mockup for that as well. After you have the mockups, please create a formal price quote in a Word document for our company, 'InnovateSphere Tech'. The document should start with a title page. Then, have a section for the design mockups where you place both the white and black mug images. Following that, create a section for our bulk pricing. The pricing tiers are: $5.50 per mug for 100-500 units, $4.75 for 501-1000 units, and $4.25 for over 1000 units. Please create a table that shows these tiers. The table should have three columns: 'Quantity Tier', 'Price per Unit', and 'Example Total (1000 units)'. You'll need to calculate the cost for an order of 1000 mugs to fill the third column. Also, please add a note to the 'Price per Unit' header explaining that the price includes the mug and single-color printing."
+            },
+            "input_files": [
+                {
+                    "file_name": "innovate_sphere_logo.png",
+                    "description": "A circular tech company logo for 'InnovateSphere Tech'. The logo features a stylized 'I' and 'S' within a circuit board pattern. The background of the image is a light grey gradient, not transparent, which may require the agent to handle it creatively during mockup generation."
+                },
+                {
+                    "file_name": "blank_mug.jpg",
+                    "description": "A high-quality studio photograph of a plain, glossy white ceramic mug sitting on a neutral surface. The lighting is soft, coming from the side, creating realistic shadows and highlights. This image should be used as the base for the first mockup."
+                }
+            ]
+        }
+    ]
+}

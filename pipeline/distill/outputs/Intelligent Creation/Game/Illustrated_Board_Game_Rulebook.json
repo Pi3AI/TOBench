@@ -1,0 +1,109 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Illustrated Board Game Rulebook",
+        "description": "A first-time board game designer has a text document with the rules and a photo of their handmade prototype in play. They need to create a clear, illustrated rulebook for playtesters. The agent acts as a technical writer and graphic designer, formatting the rules and using the photo to help create helpful diagrams and visual aids.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "pdf-mcp-server",
+            "Image_Generation_Server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "format_basic_rulebook",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Format a raw text document of board game rules by adding a title and headings, insert a prototype photo, and save the result as a new Word document.",
+            "required_mcp": [
+                "word"
+            ],
+            "agent_config": {
+                "role": "Junior Technical Writer",
+                "domain_rules": [
+                    "1. The main title of the rulebook must use the 'Title' style.",
+                    "2. All section headers ('Objective', 'Setup', 'Gameplay') must use the 'Heading 2' style.",
+                    "3. The final formatted document must be saved as 'Formatted_Rulebook.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a hobbyist board game designer. I've just finished the first draft of the rules for my new game, 'Galaxy Raiders', and I have a photo of the game board setup. I need some help making the rules document look a bit more organized for my friends to playtest.",
+                "instruction": "Hello, I'm Alex. I have written the rules for my game in the `Galaxy_Raiders_Rules.docx` file, but the document is just plain text right now. Could you please help me format the document? First, please add the title 'Galaxy Raiders Rulebook' at the very beginning. Then, please find the lines that say 'Objective', 'Setup', and 'Gameplay' and turn them into proper section headers. I've also provided a photo of the game, `game_prototype.jpg`. Please insert this photo right after the 'Setup' section's text to show what the game looks like when it's ready to play. After you have finished, please save the newly formatted rulebook."
+            },
+            "input_files": [
+                {
+                    "file_name": "Galaxy_Raiders_Rules.docx",
+                    "description": "A Word document containing the unformatted rules for a board game. The document consists of plain text paragraphs. It contains the words 'Objective', 'Setup', and 'Gameplay', each on its own line, intended to be section titles. There is descriptive text under each of these lines."
+                },
+                {
+                    "file_name": "game_prototype.jpg",
+                    "description": "A clear, top-down photograph of a board game prototype set up for the start of a game. The image shows a game board, various colored player pieces, and stacks of cards, corresponding to the description in the 'Setup' section of the rules."
+                }
+            ]
+        },
+        {
+            "task_name": "create_illustrated_board_game_rulebook",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a formatted and illustrated board game rulebook by structuring a raw text file, generating clean icons of game components based on a prototype photo, and compiling the final document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Technical Writer & Graphic Design Assistant",
+                "domain_rules": [
+                    "1. All rulebooks must begin with the game's title in 'Title' style, followed by the author's name.",
+                    "2. Use 'Heading 1' for main sections (e.g., 'Components', 'Setup', 'Gameplay') and 'Heading 2' for subsections.",
+                    "3. Illustrations of game components must be clean, simple icons with a white background, and inserted centered on the page."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, an indie board game designer. I've finalized the rules for my new game, 'Cosmic Conquest', and I need a simple rulebook for my playtesters.",
+                "instruction": "Hello, I need your help creating a professional-looking rulebook. I have the rules typed out in the `Cosmic_Conquest_Rules.docx` file, but it's just plain text. I also have a photo of my prototype, `game_prototype.jpg`, so you can see what the pieces look like. Could you please format the rules text into a proper rulebook? Please create clear sections for everything. The rules mention a 'Starship' and an 'Energy Crystal'. I need some simple, clean pictures of these two components to be included in the document to make it easier to understand. Please create a new document for the final rulebook and name it `Cosmic_Conquest_Rulebook.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "Cosmic_Conquest_Rules.docx",
+                    "description": "A Word document containing the unformatted rules for a board game named 'Cosmic Conquest'. The text includes sections that should be identified and turned into headings, such as 'Components', 'Game Setup', 'Player Turn', and 'End of Game'. The text explicitly mentions key game pieces: 'Starship' and 'Energy Crystal'."
+                },
+                {
+                    "file_name": "game_prototype.jpg",
+                    "description": "A photograph of a handmade board game prototype in mid-play. The photo shows a game board with hexagonal spaces, some cards, and various game pieces. Clearly visible are red and blue plastic pieces shaped like simple spaceships ('Starship') and small, translucent plastic gems ('Energy Crystal'). The lighting is uneven and the background is slightly cluttered, making the photo unsuitable for direct use in a professional rulebook."
+                }
+            ]
+        },
+        {
+            "task_name": "create_illustrated_board_game_rulebook",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a professional, illustrated board game rulebook by combining a raw text file of rules with a photo of a game prototype. This involves interpreting the rules, identifying game components in the photo, generating new icons and diagrams based on the prototype, and formatting everything into a structured Word document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Technical Writer & Graphic Designer",
+                "domain_rules": "1. Document Structure: Use 'Heading 1' for main sections (e.g., 'Setup', 'Gameplay') and 'Heading 2' for sub-sections. 2. Visuals: All inserted images and diagrams must be centered and have a descriptive caption in italics below them. 3. Component Glossary: Create a 2-column table at the end of the document listing all game components and their descriptions."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an indie board game designer. I've just finished the first prototype of my game, 'Sunstone Caverns', and I need to get a rulebook ready for my playtesters this weekend. I'm not a graphic designer, so I need help making it look clear and professional.",
+                "instruction": "Hi, I'm Alex. I have a document called `game_rules.docx` that contains all the rules for my new game, 'Sunstone Caverns'. I also have a photo, `prototype_photo.jpg`, which shows the game set up. I need you to create a professional-looking rulebook for me in a new Word document called `Sunstone_Caverns_Rulebook.docx`. Please structure the text from my rules document with clear headings. The most important part is adding visuals. Please look at the photo to see what the components look like. For the 'Game Components' section, please create a simple, clean icon for each of the three main resources—the 'Sunstone' (the yellow crystal), the 'Gloomfang' (the purple tooth), and the 'Emberwood' (the reddish-brown stick)—and insert them next to their descriptions. For the 'Game Setup' section, I need a clear diagram. Please crop the main game board from the photo, but remove the player pieces so it's just the empty board layout. Finally, please add a summary table at the end of the rulebook that lists every component mentioned in the rules and shown in the photo, with a brief description."
+            },
+            "input_files": [
+                {
+                    "file_name": "game_rules.docx",
+                    "description": "A plain text Word document containing the complete rules for a board game. It includes sections titled 'Game Components', 'Game Setup', and 'How to Play'. The text explicitly describes components like 'Sunstone', 'Gloomfang', 'Emberwood', 'Adventurer Meeples', and the 'Cavern Board', which the agent must cross-reference with the provided image."
+                },
+                {
+                    "file_name": "prototype_photo.jpg",
+                    "description": "A well-lit, top-down photograph of a handmade board game prototype laid out on a table. The image clearly shows a main game board, several colored player pawns ('Adventurer Meeples'), and distinct handmade tokens for game resources. A bright yellow clay crystal ('Sunstone'), a painted purple tooth-shaped piece ('Gloomfang'), and a small reddish-brown twig ('Emberwood') are all clearly visible and identifiable."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Research Paper Visual Deconstruction",
+        "description": "An R&D specialist needs to present findings from a technical PDF paper. They need to convert the PDF pages into high-quality images and insert them into a PowerPoint presentation for a team review. The agent acts as a research assistant who bridges document formats for presentation.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "pdf_to_slides_conversion",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a multi-page technical PDF into a PowerPoint presentation where each page serves as a full-sized slide image for review purposes.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Research Presentation Specialist",
+                "domain_rules": "1. Presentation Structure: Create exactly one slide for each page of the source PDF. 2. Visual Layout: Images must be maximized to fit the slide (e.g., width set to approx 10 inches) and centered. 3. File Organization: Keep the generated images in a temporary folder or clean them up, ensuring only the final `.pptx` is the primary deliverable."
+            },
+            "user_request": {
+                "user_intro": "Dr. Sarah Chen, a lead researcher preparing for a team technical review meeting. She prefers reviewing raw papers on a big screen where she can annotate over them.",
+                "instruction": "I have a technical paper named `neural_networks_overview.pdf`. I need to present it to my team, but I want to walk through it page-by-page on a projector. Please convert every page of this PDF into a high-quality image. Then, create a new PowerPoint presentation called `review_deck.pptx` and insert each page image onto a separate slide so they are large and easy to read. Just keep the layout simple; the content of the paper is what matters."
+            },
+            "input_files": [
+                {
+                    "file_name": "neural_networks_overview.pdf",
+                    "description": "A 3-page PDF document containing technical text, formulas, and diagrams regarding neural network architectures. The agent must convert all 3 pages into image formats (e.g., PNG or JPG) before inserting them into the presentation."
+                }
+            ]
+        },
+        {
+            "task_name": "paper_pdf_to_pptx_summary",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert specific pages of a technical PDF into high-quality images and embed them into a newly created PowerPoint presentation with a specific title slide.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Presentation Assistant",
+                "domain_rules": "1. Presentation Structure: Slide 1 must be a Title Slide (Layout 0); subsequent slides must use Blank Layout (Layout 6) to display full-page images.\n2. Visual Clarity: PDF pages must be converted to PNG format with a DPI of at least 150 to ensure text is readable on the slides.\n3. Output Requirements: The final file must be saved as 'Weekly_Review.pptx'."
+            },
+            "user_request": {
+                "user_intro": "Dr. Alex Rivera, an R&D Lead who needs to present a new paper to the engineering team but is short on time.",
+                "instruction": "I need to present this paper (`technical_report.pdf`) at the meeting. Please generate a PowerPoint deck for me. Start with a title slide saying 'Deep Learning Advances' with the subtitle 'Internal Review'. Then, I need the first page of the PDF (for the abstract) on the second slide, and the third page (which has the architecture diagram) on the third slide. Ensure the images are high quality so we can read the text."
+            },
+            "input_files": [
+                {
+                    "file_name": "technical_report.pdf",
+                    "description": "A 5-page PDF technical report. Page 1 contains the title, abstract, and introduction text. Page 3 visually contains a complex schematic diagram labeled 'Figure 1: Model Architecture'."
+                }
+            ]
+        },
+        {
+            "task_name": "technical_paper_visual_extraction_pptx",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Convert specific visual findings (figures/tables) from a research PDF into a styled PowerPoint presentation by visually identifying the correct pages and inserting them into a template.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Research Communication Specialist",
+                "domain_rules": "1. Visual Verification: You must convert the PDF to images and visually inspect them to identify pages containing specific Figure/Table numbers (e.g., 'Figure 2') before using them. 2. Slide Layout: For image slides, use the 'Title and Content' layout; position the page image to maximize visibility (e.g., Width: 8.0, Centered) without obscuring the slide title. 3. Workspace Hygiene: Store all intermediate image files in a dedicated subfolder (e.g., 'temp_assets')."
+            },
+            "user_request": {
+                "user_intro": "Dr. Elena Vance, a Principal Investigator preparing a quarterly update for industry partners. She has a technical draft but needs to visualize the key components for a meeting.",
+                "instruction": "I have a new draft paper, `q3_results.pdf`. I need to generate a quick slide deck `update_deck.pptx` using our lab template `lab_theme.pptx`. \n\nPlease create a 3-slide presentation:\n1. **Title Slide**: Title it 'Q3 Research Update' with subtitle 'Deep Learning Optimization'.\n2. **Architecture Slide**: Scan the PDF to find the page showing 'Figure 2: Model Pipeline'. Insert that full page image onto this slide. Title the slide 'System Architecture'.\n3. **Results Slide**: Scan the PDF to find the page with 'Table 4: Comparative Analysis'. Insert that full page image onto this slide. Title the slide 'Performance Metrics'.\n\nYou'll need to convert the PDF pages to images to see which pages contain these specific figures."
+            },
+            "input_files": [
+                {
+                    "file_name": "q3_results.pdf",
+                    "description": "A 12-page technical research PDF. Page 4 contains a complex flowchart labeled 'Figure 2: Model Pipeline'. Page 9 contains a dense numerical table labeled 'Table 4: Comparative Analysis'. The other pages contain text and unrelated figures."
+                },
+                {
+                    "file_name": "lab_theme.pptx",
+                    "description": "A PowerPoint template file containing standard layouts (Title Slide, Title and Content, etc.) with the lab's branding colors and fonts."
+                }
+            ]
+        }
+    ]
+}

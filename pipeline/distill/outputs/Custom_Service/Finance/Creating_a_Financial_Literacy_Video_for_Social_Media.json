@@ -1,0 +1,107 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Creating a Financial Literacy Video for Social Media",
+        "description": "A financial influencer wants to create a short educational video about 'compound interest'. They provide a voice recording of the script and a stock image of a growing tree. The agent acts as a video production assistant, generating a simple animation or a series of slides based on the script, setting the user's audio as the voiceover, adding the tree image as a visual metaphor, and overlaying key numbers and text.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "Image-Processing-Toolkits",
+            "pptx",
+            "calculator"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_financial_literacy_slides",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A financial influencer asks an assistant to create a simple two-slide presentation about compound interest. The agent must listen to an audio script to extract key figures, use a calculator to verify the final amount, and combine the text with a provided image into a PowerPoint file, following specific formatting rules.",
+            "required_mcp": [
+                "pptx",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Assistant",
+                "domain_rules": "1. All slide titles must be in 'Arial' font, size 32. 2. All body text must be size 20. 3. The final output file must be named 'Compound_Interest_Explainer.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am a financial influencer named 'FinPro Alex'. I create short, educational content for my social media channels to help people understand basic financial concepts.",
+                "instruction": "Hi, I need your help creating some simple visuals for my next post about compound interest. I've recorded the main idea in an audio file, `script.mp3`. I also have a picture of a growing tree in `tree.png` that I want to use as the main visual metaphor. Could you create a short presentation for me? The first slide should be a title slide that says 'The Power of Compound Interest'. The second slide should feature the tree image. Please listen to my audio file to find the initial investment, interest rate, and time period. Then, please calculate the final amount after that period and add a text box to the second slide stating: 'Starting with $1000, after 10 years at 7% it becomes [calculated amount]!'. Finally, please save the presentation for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "script.mp3",
+                    "description": "A short, clear audio recording of a male voice. The spoken content is: 'Let's talk about compound interest. If you start with one thousand dollars and get a seven percent annual return, in ten years your investment will grow into a much larger amount. That's the magic of compounding!'"
+                },
+                {
+                    "file_name": "tree.png",
+                    "description": "A simple stock image depicting the growth of a money tree from a sapling to a large tree, symbolizing financial growth over time. The image has a neutral background suitable for text overlays."
+                }
+            ]
+        },
+        {
+            "task_name": "create_financial_literacy_slides",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Based on a user's audio script and a metaphorical image, the agent must calculate a compound interest example and create a multi-slide presentation to serve as the visual component for a social media video.",
+            "required_mcp": [
+                "pptx",
+                "calculator",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Video Production Assistant",
+                "domain_rules": "1. All presentations must start with a title slide containing a main title and a subtitle. 2. Key numerical results must be displayed prominently in a font size of 48pt and colored blue. 3. The final slide must contain the call-to-action: 'Follow for more financial tips!'"
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a financial influencer on social media with the handle @FinanceAlex. I create short, educational videos for my followers to improve their financial literacy.",
+                "instruction": "Hi, I need your help creating the visuals for my next video about compound interest. I have recorded the script in the attached audio file, `script.mp3`. I want the visual part to be simple and clear. I also have this image of a growing tree, `tree.png`, which I think would be a great visual metaphor. Could you please create a set of slides based on what I say in the audio? I'll handle the final video recording myself, so just focus on preparing the visual presentation. Please make it look professional and easy to understand, and save the final file as `compound_interest_slides.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "script.mp3",
+                    "description": "A 25-second audio recording where the influencer explains compound interest. The script is: 'Hey everyone, it's @FinanceAlex! Today let's talk about the magic of compound interest. It's like planting a money tree; your interest earns its own interest, making your money grow faster over time. For example, if you invest $1000 today at an annual interest rate of 7%, how much will you have in 10 years? Let's find out! The answer is quite impressive...'"
+                },
+                {
+                    "file_name": "tree.png",
+                    "description": "A simple and clear graphic illustrating a small sapling growing into a large, leafy tree. The image has a clean, white background and is suitable as a visual metaphor for investment growth over time."
+                }
+            ]
+        },
+        {
+            "task_name": "enhance_financial_video_with_calculations_and_overlays",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a financial influencer, provides a narrated video explaining compound interest. The agent must calculate a financial scenario mentioned in the video, create visual aids by resizing an image to show 'growth', and overlay the calculated results and visuals onto the video at specific times, along with a branded watermark, following strict formatting rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Senior Video Production Assistant",
+                "domain_rules": "1. All on-screen text overlays must use font size 48 and be positioned in the bottom center ('x_pos': 'center', 'y_pos': 'h-th-20'). 2. The company logo watermark must be placed in the top-right corner with 70% opacity. 3. The final output file must be named 'FinanceLiteracy_CompoundInterest_Final.mp4'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a financial influencer creating educational content for my social media channels. I focus on making complex financial topics easy to understand for beginners.",
+                "instruction": "Hi, I've recorded a video explaining compound interest, called `final_script_video.mp4`. The audio is finalized, but the visuals are just a plain background. I need your help to make this video more engaging. In the video, I talk about two scenarios. First, I discuss investing a lump sum of $1,500 at an 8% annual return for 10 years. Please calculate the final amount and display that number on the screen when I mention it. For the second scenario, where I talk about adding monthly contributions, I state the final amount is $12,450 – please just display that number on screen. I've also provided an image of a tree, `growing_tree.png`. I want this tree to visually represent the investment growth. Could you show a smaller version of the tree for the first scenario, and a much larger version for the second, more profitable scenario? The timing of these visuals should match my explanation in the video. Finally, please add my `company_logo.png` as a semi-transparent watermark on the top right for the entire duration of the video. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "final_script_video.mp4",
+                    "description": "A 30-second video with a voiceover narration on a plain background. The narration is clear. At approximately the 8-second mark, the speaker says, '...after 10 years, that $1,500 will grow to...'. At approximately the 18-second mark, the speaker says, '...your total investment value jumps to a whopping $12,450.' These are the key timestamps for the agent to synchronize the visual and text overlays."
+                },
+                {
+                    "file_name": "growing_tree.png",
+                    "description": "A stock image of a single, healthy tree on a transparent background. The agent needs to create two resized versions of this image to symbolize small and large growth corresponding to the two financial scenarios."
+                },
+                {
+                    "file_name": "company_logo.png",
+                    "description": "A simple, square company logo with a transparent background. This image should be used as a persistent watermark throughout the final video."
+                }
+            ]
+        }
+    ]
+}

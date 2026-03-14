@@ -1,0 +1,102 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Lab Result PDF to Excel Log",
+        "description": "A primary care office receives a patient's lab results as a PDF file containing several tables of data. A medical assistant needs to update the patient's longitudinal tracking sheet in Excel. The agent acts as a data entry specialist, reading the tables from the PDF, extracting key metrics (e.g., Cholesterol, Glucose), and entering them into the correct columns in the patient's Excel file.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "log_patient_lab_results",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract key health metrics from a patient's lab result PDF and add them as a new entry into an Excel health tracking log.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Medical Data Entry Assistant",
+                "domain_rules": "1. All new entries must be added to the first empty row in the 'Patient Vitals' sheet. 2. The 'Date of Test' must be recorded in YYYY-MM-DD format. 3. Only record the values for Total Cholesterol, HDL, LDL, and Glucose; ignore all other metrics."
+            },
+            "user_request": {
+                "user_intro": "I'm a medical assistant at a busy primary care clinic named Alex. I handle a lot of patient paperwork and data updates.",
+                "instruction": "Hello, I need some help with a routine data entry task. I have the latest lab results for a patient, John Doe, in this PDF file `lab_results_john_doe.pdf`. Could you please take the key blood panel results from the PDF and add them as a new entry into our master tracking sheet, `patient_health_tracker.xlsx`? This helps us keep the patient's long-term health record up to date."
+            },
+            "input_files": [
+                {
+                    "file_name": "lab_results_john_doe.pdf",
+                    "description": "A one-page PDF document for patient John Doe. It contains patient demographics (Name: John Doe, DOB: 1985-05-20) and a single, clearly formatted table of blood test results. The table includes rows for 'Test Name', 'Result', and 'Reference Range'. The key tests are Total Cholesterol, HDL Cholesterol, LDL Cholesterol, and Glucose, with their corresponding numeric values. The collection date is clearly stated on the document as 'Date of Collection: 2023-10-26'."
+                },
+                {
+                    "file_name": "patient_health_tracker.xlsx",
+                    "description": "An Excel workbook with a single sheet named 'Patient Vitals'. The sheet has a header row: 'Patient Name', 'Date of Test', 'Total Cholesterol (mg/dL)', 'HDL Cholesterol (mg/dL)', 'LDL Cholesterol (mg/dL)', 'Glucose (mg/dL)'. It already contains a few rows of data for other patients, so the new entry for John Doe must be appended to the next available empty row."
+                }
+            ]
+        },
+        {
+            "task_name": "log_patient_lab_results_from_pdf_to_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract key metabolic panel results from a patient's PDF lab report and accurately enter them into the next available row of their longitudinal tracking Excel sheet.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Medical Data Entry Specialist",
+                "domain_rules": "1. Verify Patient ID: Before entering data, ensure the Patient ID in the PDF matches the ID in the Excel tracker. 2. Chronological Entry: New results must be added in a new row, preserving the historical data. 3. Data Integrity: All numerical values and dates must be transcribed exactly as they appear in the source PDF."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a medical assistant at a primary care clinic. We're tracking a patient's health metrics over time to monitor their condition, and I handle the initial data logging.",
+                "instruction": "Hello, I need your help with some data entry. I have the latest lab results for our patient, John Smith, which came in as a PDF file named `john_smith_lab_report_2024-10-26.pdf`. I need you to update his long-term tracking sheet, which is an Excel file named `patient_tracker_john_smith.xlsx`. Please open the PDF and find the table with his metabolic panel results. From that table, please extract the values for 'Total Cholesterol', 'HDL Cholesterol', 'LDL Cholesterol', and 'Glucose'. After you have those numbers, please open the Excel tracker, add a new entry for the date listed on the lab report, and fill in the corresponding columns with the values you found. Thank you for your assistance."
+            },
+            "input_files": [
+                {
+                    "file_name": "john_smith_lab_report_2024-10-26.pdf",
+                    "description": "A one-page PDF lab report for patient John Smith (Patient ID: JS12345). The report is dated October 26, 2024. It contains a table titled 'Comprehensive Metabolic Panel'. This table includes the following key-value pairs: 'Total Cholesterol: 210 mg/dL', 'HDL Cholesterol: 45 mg/dL', 'LDL Cholesterol: 135 mg/dL', and 'Glucose: 95 mg/dL'."
+                },
+                {
+                    "file_name": "patient_tracker_john_smith.xlsx",
+                    "description": "An Excel workbook for tracking John Smith's lab results. The Patient's ID, 'JS12345', is noted in cell B1 for verification. The relevant data is in the 'Lipid Panel' worksheet, which has headers in row 3: 'Date', 'Total Cholesterol (mg/dL)', 'HDL Cholesterol (mg/dL)', 'LDL Cholesterol (mg/dL)', 'Glucose (mg/dL)'. Rows 4 and 5 already contain historical data from previous dates. The agent is expected to add the new data from the 2024-10-26 report into the next empty row, which is row 6."
+                }
+            ]
+        },
+        {
+            "task_name": "consolidate_lab_reports_with_analysis",
+            "task_difficulty": "hard",
+            "turn_mode": "multi_turn",
+            "task_description": "Extract key metrics from two separate patient lab report PDFs, enter them into a longitudinal Excel tracker, calculate a new metric (cholesterol ratio), and apply conditional formatting based on values being outside the reference range. A follow-up request involves calculating an average across all historical data.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Clinical Data Entry Specialist",
+                "domain_rules": "1. Data entries must be purely numerical; remove all units (e.g., 'mg/dL').\n2. If a lab value is marked as outside the normal range in the PDF (e.g., with an 'H' for high or 'L' for low), its corresponding cell in the Excel sheet must have a yellow background.\n3. All calculated values, such as ratios or averages, must be rounded to two decimal places."
+            },
+            "user_request": {
+                "user_intro": "I'm a medical assistant at a primary care office responsible for keeping patient records updated. I have the longitudinal health tracker for a patient, John Doe (DOB: 1975-05-10, MRN: JD12345), and two of his recent lab reports.",
+                "instruction": "Hello, I need some help updating a patient's file. I have the main tracking sheet `John_Doe_Health_Log.xlsx` and two recent lab results, `Lab_Report_2023-10-25.pdf` and `Lab_Report_2024-04-15.pdf`. Could you please add the results from these two reports to the tracking sheet? For each report, you need to find the values for Total Cholesterol, HDL, LDL, Triglycerides, and Glucose and put them in the correct columns. Also, please add a new column named 'Cholesterol Ratio' and calculate this value for the new entries using the formula (Total Cholesterol / HDL). Make sure the dates for the new entries are correct.\n<Second Turn>\nThat looks correct, thank you. One more thing. Could you please review the new entries you just made? If any of the values you entered are outside the normal range indicated on the lab reports, please highlight those specific cells with a yellow background. Also, can you calculate the average of all the glucose readings now in the log, place the label 'Avg. Glucose' in cell G1, and place the calculated average value in cell H1?"
+            },
+            "input_files": [
+                {
+                    "file_name": "John_Doe_Health_Log.xlsx",
+                    "description": "An Excel file containing several rows of historical lab data for patient John Doe. The columns are: `Date`, `Total Cholesterol`, `HDL`, `LDL`, `Triglycerides`, `Glucose`. The agent must identify the first two empty rows to append the new data from the two provided PDFs."
+                },
+                {
+                    "file_name": "Lab_Report_2023-10-25.pdf",
+                    "description": "A one-page PDF lab report for John Doe, with a collection date of 2023-10-25. The document contains multiple tables, such as a 'Lipid Panel' table (with Total Cholesterol, HDL, LDL, Triglycerides) and a 'Comprehensive Metabolic Panel' table (with Glucose). Each result includes a value, units, and a reference range. At least one value (e.g., LDL) is outside the reference range and is flagged with an 'H' (High) marker."
+                },
+                {
+                    "file_name": "Lab_Report_2024-04-15.pdf",
+                    "description": "A second one-page PDF lab report for John Doe, with a collection date of 2024-04-15. It has a similar structure to the first report but with different values. At least one value (e.g., Triglycerides) is outside its reference range and is flagged with an 'H' (High) marker, requiring the agent to apply conditional logic and formatting."
+                }
+            ]
+        }
+    ]
+}

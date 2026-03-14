@@ -1,0 +1,114 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Game Asset Optimization for Mobile",
+        "description": "A technical artist has a folder of high-resolution texture assets (images) that need to be resized and converted to a specific format to fit mobile device memory constraints. The agent acts as a Technical Artist who batch processes images to meet optimization standards.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "mobile_texture_optimization",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize and convert a high-resolution texture image to meet specific mobile game optimization constraints.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Artist",
+                "domain_rules": "1. Resolution Limit: All mobile textures must be resized to fit within 512x512 pixels while strictly maintaining their original aspect ratio. 2. File Format: Convert all textures to WEBP format to reduce build size. 3. Output Naming: The final optimized file must be named `<original_filename>_mobile.webp`."
+            },
+            "user_request": {
+                "user_intro": "I am an indie game developer preparing assets for an upcoming mobile release.",
+                "instruction": "I have a raw texture file `ancient_ruins.png` that needs to be included in the mobile build, but it's currently unoptimized and too heavy. Please process it according to our standard mobile asset specifications so I can use it immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "ancient_ruins.png",
+                    "description": "A high-resolution (2048x1536) PNG image showing detailed ancient stone ruins. The image is currently too large for mobile memory budgets and needs resizing and reformatting."
+                }
+            ]
+        },
+        {
+            "task_name": "mobile_asset_optimization_from_visual_specs",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read optimization rules from a specification image and batch process a folder of raw texture assets (resize and convert) based on those visual instructions.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Artist & Asset Pipeline Manager",
+                "domain_rules": "1. Adherence to Specs: Strictly follow the resolution and format constraints found in the visual documentation. 2. Directory Structure: Output files must always be saved to the requested target directory, never overwriting source files."
+            },
+            "user_request": {
+                "user_intro": "I'm a game producer organizing assets for our upcoming mobile launch. The lead engineer left a memo with the optimization requirements, but I don't have time to process the files manually.",
+                "instruction": "I need you to process the textures in the `raw_assets` folder. Please read the requirements from the `specs_memo.png` image I've attached. Based on those rules, resize and convert the files as needed and save the optimized versions into a new folder named `mobile_build`."
+            },
+            "input_files": [
+                {
+                    "file_name": "specs_memo.png",
+                    "description": "A digital image of a project sticky note containing the text: 'Mobile Optimization Rules: 1. Max Resolution: 1024px (resize if larger). 2. UI Assets (filename has \"UI\"): Keep as PNG. 3. World Textures (all others): Convert to JPEG, Quality 80.'"
+                },
+                {
+                    "file_name": "raw_assets/forest_ground.png",
+                    "description": "A large 2048x2048 landscape texture. Based on the specs, this requires resizing to 1024x1024 and conversion to JPEG (Quality 80)."
+                },
+                {
+                    "file_name": "raw_assets/inventory_UI_bg.png",
+                    "description": "A 512x512 UI background image. Size is under the limit and filename contains 'UI', so it must be kept as PNG and simply saved to the new folder."
+                },
+                {
+                    "file_name": "raw_assets/castle_wall.tiff",
+                    "description": "A 4096x4096 high-res uncompressed texture. Needs resizing to 1024x1024 and conversion to JPEG (Quality 80)."
+                }
+            ]
+        },
+        {
+            "task_name": "mobile_game_asset_optimization_pipeline",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Batch process a chaotic folder of game assets by classifying them via filename, checking dimensions, applying specific resize/convert/rotate logic per category, and organizing them into a clean build structure.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lead Technical Artist",
+                "domain_rules": "1. **Pre-Validation**: Always use `get_image_info` to check an image's current dimensions and format before processing to determine if specific actions (resize/convert) are actually needed. 2. **Precision Resizing**: When resizing to a specific target width, you must calculate the exact proportional height yourself and execute the resize using `maintain_aspect=False` with your calculated values. This ensures the width is exactly as requested rather than just fitting within a bounding box. 3. **Structure**: Always ensure destination directories exist using `create_directory` before moving or saving files."
+            },
+            "user_request": {
+                "user_intro": "Alex, the release manager for a mobile RPG game. The build size is currently over the limit, and the asset repository is disorganized.",
+                "instruction": "I have a folder named `raw_assets` full of mixed textures. I need you to generate a clean `mobile_build` folder by processing these files according to their prefixes. Please strictly follow these rules:\n\n1. **UI Assets** (start with `ui_`): These must be **PNG** format. If the width is greater than **512px**, resize it to exactly 512px wide (maintain aspect ratio). Save to `mobile_build/ui/`.\n2. **Environment** (start with `env_`): These must be **JPEG** format (quality 85). If the width is greater than **1024px**, resize it to exactly 1024px wide (maintain aspect ratio). Save to `mobile_build/environment/`.\n3. **Characters** (start with `char_`): These are currently sideways. Rotate them **90 degrees clockwise**. Keep the original format and size. Save to `mobile_build/characters/`.\n\nIgnore any files that don't match these prefixes."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_assets/ui_inventory_bg.tiff",
+                    "description": "A high-res uncompressed TIFF file (1024x2048). Needs conversion to PNG and resizing to width=512 (resulting in 512x1024)."
+                },
+                {
+                    "file_name": "raw_assets/env_dark_forest.png",
+                    "description": "A PNG background image (2048x1024). Needs conversion to JPEG and resizing to width=1024 (resulting in 1024x512)."
+                },
+                {
+                    "file_name": "raw_assets/env_small_rock.jpg",
+                    "description": "A small JPEG texture (512x512). It matches the `env_` prefix. Format is already JPEG. Width (512) is < 1024, so NO resize needed. Just needs to be copied/saved to the output folder."
+                },
+                {
+                    "file_name": "raw_assets/char_hero_atlas.png",
+                    "description": "A character texture (1024x1024) that is oriented incorrectly. Needs -90 (clockwise) rotation. No resize. Format stays PNG."
+                },
+                {
+                    "file_name": "raw_assets/todo_list.txt",
+                    "description": "A text file that should be ignored by the agent."
+                }
+            ]
+        }
+    ]
+}

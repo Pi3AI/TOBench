@@ -1,0 +1,123 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Video Lecture Study Guide Creation",
+        "description": "A university student has a 2-hour video lecture and a corresponding PDF of the slides. They need a consolidated study guide in a Word document. The agent acts as a teaching assistant, transcribing the professor's audio, summarizing key concepts, and inserting relevant slide images from the PDF next to the corresponding summary.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_study_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple Word document study guide by summarizing a key concept from a short video lecture clip and inserting a provided slide image.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Teaching Assistant",
+                "domain_rules": [
+                    "1. Create a document titled 'ML Study Guide'.",
+                    "2. Each topic summary must begin with a 'Heading 2' style header.",
+                    "3. All images inserted must be centered in the document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a university student preparing for my 'Introduction to Machine Learning' exam and I need some help organizing my study materials.",
+                "instruction": "Hello, I'm trying to get my notes in order for my upcoming Machine Learning exam. I'm a bit confused about the concept of 'Overfitting'. I have a short video clip from the lecture, `lecture_clip.mp4`, where the professor explains it. I also have the corresponding slide the professor was using, which is `overfitting_slide.png`. Could you please create a simple Word document for me named `ML_Study_Guide.docx`? In that document, I'd like you to first create a section for 'Overfitting'. Then, please write a brief summary of the professor's explanation from the video clip. Right after the summary, please add the slide image from `overfitting_slide.png` to the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture_clip.mp4",
+                    "description": "A short, 30-second video clip from a university lecture. The audio track contains a professor's clear explanation of 'overfitting' in machine learning, defining it as a model that learns the training data too well, including noise, and thus fails to generalize to new, unseen data."
+                },
+                {
+                    "file_name": "overfitting_slide.png",
+                    "description": "A single presentation slide in PNG format. The slide is titled 'What is Overfitting?'. It visually displays two graphs side-by-side. The left graph, labeled 'Good Fit / Generalization', shows a simple curve fitting the general trend of scattered data points. The right graph, labeled 'Overfitting', shows a highly complex, wiggly curve that passes through every single data point."
+                }
+            ]
+        },
+        {
+            "task_name": "create_lecture_study_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a teaching assistant to create a Word study guide from a video lecture and its corresponding PDF slides. The task involves summarizing specific topics from the video and inserting relevant text from the PDF slides into the document.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Teaching Assistant",
+                "domain_rules": [
+                    "1. The final Word document must be named 'CS229_Study_Guide.docx'.",
+                    "2. Each topic must start with a 'Heading 2' style, using the topic name as the title.",
+                    "3. The summary for each topic must be immediately followed by the complete, verbatim text extracted from the corresponding PDF slide."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a computer science student at Stanford University. I am currently preparing for my midterms and need assistance creating a study guide for my 'CS229: Machine Learning' class.",
+                "instruction": "Hi, I need your help making a study guide. I have provided the video lecture as 'lecture.mp4' and the professor's slides as 'slides.pdf'. I don't have time to review the entire lecture again. Could you create a Word document for me? First, I need a summary of two key topics from the lecture. The first topic is 'Linear Regression,' which the professor discusses around the 15-minute mark of the video. The second topic is 'Logistic Regression,' which starts around the 45-minute mark. For each topic, please write a concise summary of the professor's explanation. Right after each summary, I want you to insert the text from the relevant slide. 'Linear Regression' is covered on slide 12 of the PDF, and 'Logistic Regression' is on slide 35. Please structure the final document with a clear section for each topic."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture.mp4",
+                    "description": "A 2-hour video of a university lecture on machine learning. At the 15:00 mark, the professor provides a conceptual overview and mathematical formulation of Linear Regression. At the 45:00 mark, the professor explains the hypothesis representation and cost function for Logistic Regression."
+                },
+                {
+                    "file_name": "slides.pdf",
+                    "description": "A 50-page PDF document containing the presentation slides for the 'CS229: Machine Learning' lecture. Slide 12 is titled 'Linear Regression' and contains bullet points defining the model's hypothesis and cost function. Slide 35 is titled 'Logistic Regression' and contains text detailing its sigmoid function-based hypothesis and decision boundary."
+                }
+            ]
+        },
+        {
+            "task_name": "advanced_study_guide_from_lecture",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize a video lecture and PDF slides into a structured Word document. This involves audio extraction, identifying key concepts and their timestamps, extracting and processing specific slide content (cropping diagrams, adding watermarks), decoding QR codes, and assembling the final guide with footnotes.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Teaching Assistant",
+                "domain_rules": [
+                    "1. The final guide must be titled 'CS-501 Study Guide' with 'Author: Alex Chen' on the first page.",
+                    "2. For each major topic, the relevant diagram from the slides must be cropped to show only the diagram itself, watermarked with the university logo in the bottom-right, and inserted after its summary.",
+                    "3. The start time of each topic's discussion in the video must be added as a footnote to that topic's heading, formatted as 'Discussion begins at HH:MM:SS'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, a graduate teaching assistant for the 'CS-501: Advanced AI Architectures' course. I need to prepare a high-quality study guide for the undergraduate students based on Professor Emily Carter's latest lecture.",
+                "instruction": "Hello, I need your help creating a detailed study guide. I have the video recording of the lecture (`lecture.mp4`) and the corresponding slides (`slides.pdf`). I also have the university's logo (`university_logo.png`). Please create a Word document named `CS-501_Study_Guide.docx`. The guide should be structured by the main topics discussed in the lecture. For each topic, please write a concise summary of the professor's explanation. Then, find the most relevant diagram for that topic from the slide deck, crop out just the diagram (not the whole slide), and add the university logo as a small watermark to the bottom-right corner of the cropped image before inserting it below the summary. Crucially, please also identify the exact time in the video when the professor begins discussing each topic and add this information as a footnote to the topic's title. Finally, please check the slides for any QR codes related to the topics and include the links they point to under a 'Further Reading' subheading if you find any."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture.mp4",
+                    "description": "A 15-minute video of a university lecture. Key topics are discussed at specific, identifiable timestamps. For example, 'The Transformer Architecture' is introduced around the 2:30 mark, and 'The BERT Model' is detailed around 8:15. The professor explicitly refers to diagrams on the slides during the talk."
+                },
+                {
+                    "file_name": "slides.pdf",
+                    "description": "A 20-page PDF of lecture slides. It contains text, diagrams, and at least one QR code. For example, a slide on page 8 contains a detailed architectural diagram for the Transformer model. A slide on page 15 contains both a diagram explaining the BERT model's pre-training tasks and a QR code in the bottom-right corner that links to the original BERT paper."
+                },
+                {
+                    "file_name": "university_logo.png",
+                    "description": "A small, transparent PNG image of a university crest. This image must be used as a watermark on the figures extracted from the PDF."
+                }
+            ]
+        }
+    ]
+}

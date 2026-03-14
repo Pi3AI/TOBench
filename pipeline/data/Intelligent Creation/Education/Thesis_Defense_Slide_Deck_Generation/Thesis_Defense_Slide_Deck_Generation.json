@@ -1,0 +1,113 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Thesis Defense Slide Deck Generation",
+        "description": "A PhD candidate has a finalized thesis PDF and a folder of high-resolution figures. They need a PowerPoint presentation that summarizes key text sections from the PDF and includes the figures on appropriate slides. The agent acts as a presentation designer who ensures academic formatting.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "pptx",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_basic_defense_slides",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 3-slide PowerPoint presentation by extracting the title, author, and intro text from a PDF and inserting a provided result image.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Academic Presentation Specialist",
+                "domain_rules": "1. Font Consistency: All slide titles must use the 'Arial' font. 2. Slide Structure: The presentation must strictly follow the order: Title Slide, Introduction, Results. 3. Content Accuracy: The Title and Author on the first slide must exactly match the text found in the source PDF."
+            },
+            "user_request": {
+                "user_intro": "I am a PhD candidate preparing for my thesis defense next week. I have the materials ready but need help assembling the initial slide deck.",
+                "instruction": "Please create a PowerPoint presentation named `defense_draft.pptx` for me. I have provided my thesis summary in `thesis_summary.pdf` and a key chart in `accuracy_plot.png`. \n\nThe presentation needs exactly three slides:\n1. A **Title Slide** displaying the Thesis Title and Author Name exactly as they appear in the PDF.\n2. An **Introduction** slide (layout with a title and content text) where the title is 'Introduction' and the body text is the first paragraph extracted from the PDF.\n3. A **Results** slide titled 'Results' that displays the `accuracy_plot.png` image. Please position the image so it is clearly visible (e.g., Left: 2, Top: 2).\n\nMake sure to set the font for all slide titles to 'Arial'."
+            },
+            "input_files": [
+                {
+                    "file_name": "thesis_summary.pdf",
+                    "description": "A single-page PDF document. The header clearly states the Title: 'Efficient Transformers for Vision' and Author: 'Alex Rivera'. The body text begins with an introductory paragraph explaining the research context."
+                },
+                {
+                    "file_name": "accuracy_plot.png",
+                    "description": "A clean line chart image showing accuracy metrics over training epochs. Format: PNG, suitable for presentation slides."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_thesis_slides_with_images",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a thesis defense presentation by extracting text summaries from a PDF chapter, processing raw high-resolution figures, and combining them into formatted slides.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Presentation Specialist",
+                "domain_rules": "1. Image Constraints: To maintain layout stability, all images must be resized to a height of 400 pixels before insertion. 2. Content Formatting: Slide body text must be presented as concise bullet points, strictly avoiding full paragraphs. 3. Typography: All slide titles must be formatted as Bold for emphasis."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a PhD candidate in Environmental Science who is rushing to prepare slides for an upcoming thesis defense meeting.",
+                "instruction": "I'm preparing for my thesis defense and need a slide deck. I've uploaded Chapter 4 of my thesis as `thesis_chapter.pdf` and the corresponding raw figures in the `figures/` folder. Please create a PowerPoint presentation named `defense_v1.pptx` for me.\n\nFirst, make a title slide with the title 'Analysis of Urban Microclimates' and my name 'Alex Chen'.\n\nThen, create a content slide for Section 4.1. Read the text from that section in the PDF, summarize the key findings into bullet points, and insert the image `fig1_temp.png` on the slide.\n\nNext, do the same for Section 4.2: summarize the text into bullet points and include `fig2_humid.png`.\n\nOne important detail: The images in the folder are raw high-res exports and are way too big. Please resize them to a height of 400 pixels before adding them to the slides so they fit the layout properly."
+            },
+            "input_files": [
+                {
+                    "file_name": "thesis_chapter.pdf",
+                    "description": "A 5-page academic PDF. Page 1-2 contains Section 4.1 'Temperature Variations' (dense text describing heat islands). Page 3-4 contains Section 4.2 'Humidity Profiles' (text describing moisture retention). The text is standard academic prose."
+                },
+                {
+                    "file_name": "figures/fig1_temp.png",
+                    "description": "A very large (3000x2000px) scatter plot image showing temperature data points. It is too large to fit directly onto a slide without resizing."
+                },
+                {
+                    "file_name": "figures/fig2_humid.png",
+                    "description": "A large (3000x2000px) bar chart showing humidity levels. Requires resizing before insertion."
+                }
+            ]
+        },
+        {
+            "task_name": "thesis_defense_slide_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a thesis PDF to extract key sections, process a raw photograph according to specific crop parameters, and generate a formatted PowerPoint presentation adhering to strict academic typography and layout rules.",
+            "required_mcp": [
+                "pdf-tools",
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Academic Presentation Designer",
+                "domain_rules": "1. Typography Standard: All slide titles must use \"Arial\" (Bold) and body text/bullet points must use \"Calibri\". 2. Layout Strategy: For content slides, text must be on the left half, and any images must be placed on the right half (Left approx 5.0 inches). 3. Content Conciseness: Extracted text must be summarized into bullet points (max 5 per slide), not copied as paragraphs."
+            },
+            "user_request": {
+                "user_intro": "I am David, a PhD candidate in Environmental Science defending my thesis on 'Urban Microclimates' tomorrow. I have my thesis draft and some raw figures, but I lack the design skills to build a clean slide deck.",
+                "instruction": "Please create a professional 4-slide presentation named `defense.pptx` based on my files. \nFirst, read `urban_climate_thesis.pdf` to get the content. \n1. **Title Slide**: Use the Title and Author found on the PDF cover page.\n2. **Methodology Slide**: Search for and summarize the 'Methodology' section into bullet points. Also, take the photo `images/sensor_setup.jpg`. It's too wide, so please crop it to a 1000x1000 square starting at x=500, y=200, and insert this cropped version on the right side of the slide.\n3. **Results Slide**: Search for and summarize the 'Results' section. Insert the chart `images/temp_analysis.png` (no editing needed) on the right side.\n4. **Conclusion Slide**: Search for and summarize the 'Conclusion' section.\n\nEnsure you strictly follow academic font standards (Arial for titles, Calibri for body) for all text."
+            },
+            "input_files": [
+                {
+                    "file_name": "urban_climate_thesis.pdf",
+                    "description": "A 15-page academic PDF document. Page 1 clearly states the title 'Urban Microclimates: A Spatial Analysis' and author 'David Smith'. The text contains distinct headers: '2. Methodology' (Page 3), '3. Results' (Page 7), and '4. Conclusion' (Page 14), each followed by paragraphs of dense technical text suitable for summarization."
+                },
+                {
+                    "file_name": "images/sensor_setup.jpg",
+                    "description": "A high-resolution (2000x1400) JPEG photo showing a weather sensor mounted on a street pole. The background is cluttered, necessitating the specific crop requested by the user to focus on the device."
+                },
+                {
+                    "file_name": "images/temp_analysis.png",
+                    "description": "A clean, ready-to-use PNG chart (800x600) showing temperature graphs."
+                }
+            ]
+        }
+    ]
+}

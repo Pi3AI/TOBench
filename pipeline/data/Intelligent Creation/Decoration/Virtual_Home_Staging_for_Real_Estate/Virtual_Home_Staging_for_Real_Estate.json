@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Virtual Home Staging for Real Estate",
+        "description": "A real estate agent has photos of a vacant apartment and needs to generate virtually staged images showing modern furniture arrangements to attract buyers, saving the enhanced images for the property listing. The agent acts as a virtual staging specialist who understands spatial layout and interior design trends.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "virtual_home_staging_basic",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a photo of an empty room into a furnished living space using generative AI, then format the image for a web listing by resizing it and adding a watermark.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Staging Specialist & Digital Asset Manager",
+                "domain_rules": "1. Listing Standards: Final images for web listings must be resized to exactly 1920x1080 pixels to ensure uniform display. 2. Branding: All published images must carry a visible text watermark in the bottom-right corner to protect intellectual property."
+            },
+            "user_request": {
+                "user_intro": "Alex, a busy real estate agent preparing a new property listing for a vacant downtown apartment.",
+                "instruction": "I have a photo of the empty living room (`vacant_room.jpg`), but it looks too cold for the listing. Please use your tools to virtually stage it with stylish 'Modern Scandinavian' furniture (sofa, coffee table, rug, plants) to make it look inviting. After generating the staged image, I need you to prepare it for our website: resize it to standard HD resolution (1920x1080) and add our agency name 'Urban Living' as a watermark in the bottom-right corner. Save the final ready-to-upload image as `web_listing_staged.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "vacant_room.jpg",
+                    "description": "A high-quality photograph of an empty living room with neutral walls, hardwood flooring, and natural light coming from a window on the left. The room is completely devoid of furniture or decor."
+                }
+            ]
+        },
+        {
+            "task_name": "virtual_home_staging_workflow",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a photo of a vacant room into a furnished image using AI generation, then resize and watermark it according to specific agency standards.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Virtual Staging Specialist",
+                "domain_rules": "1. Publication Standard: All final listing images must be resized to exactly 1280x720 pixels to ensure consistent web display. 2. Branding: Apply a watermark with the text \"DreamHome Realty\" (bottom-right position, opacity 0.5) to protect image rights. 3. Naming Convention: The final output file must be named using the pattern `[original_name]_staged_final.jpg`."
+            },
+            "user_request": {
+                "user_intro": "Mark, a busy real estate agent preparing a listing for a high-value vacant apartment that needs to look inviting to potential buyers.",
+                "instruction": "I have a photo of the empty master bedroom, `empty_master.jpg`, which currently looks too cold and uninviting. Please virtually stage it with a 'Modern Luxury' style—include a king-sized bed, plush area rugs, and warm ambient lighting to make it look lived-in. Once the new image is generated, please process it according to our agency's strict publication standards regarding resolution and branding so I can upload it immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "empty_master.jpg",
+                    "description": "A high-resolution photo of a vacant room with white walls, hardwood flooring, and a large window. The room is empty but the layout suggests it is a master bedroom suitable for virtual staging."
+                }
+            ]
+        },
+        {
+            "task_name": "virtual_home_staging_workflow",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Virtually stage empty apartment photos using a specific design style, then apply a multi-step post-processing pipeline (resize, brightness, watermark) strictly adhering to agency standards.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lead Visual Coordinator for LuxLiving Real Estate",
+                "domain_rules": "1. Design Standard: Staging must utilize 'Scandinavian Minimalist' style (neutral palette, functional wood furniture, clean lines). 2. MLS Tech Specs: Final images must be Resized to 1920x1080 pixels and Brightness increased by factor 1.2 for an airy look. 3. Brand Identity: Must apply text watermark 'LuxLiving Properties' (bottom-right, opacity 0.8, font size 36) to all final assets."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a top-tier real estate agent rushing to list a high-value vacant property.",
+                "instruction": "I have two photos of a vacant unit, `living_room.jpg` and `master_bedroom.jpg`, that need to be ready for the MLS listing by this afternoon. Please virtually stage them with furniture—keep it consistent with our usual modern minimalist aesthetic. Once the images are generated, process them according to our strict agency technical standards (the specific resolution, brightness boost, and watermark requirements) and save the finished, ready-to-upload files in a new directory called `Listing_Ready`. I don't have time to double-check specs, so I'm relying on you to follow the protocol exactly."
+            },
+            "input_files": [
+                {
+                    "file_name": "living_room.jpg",
+                    "description": "A high-quality photo of an empty living room with hardwood floors and large bay windows. The room is completely devoid of furniture, requiring the agent to identify the room type to generate appropriate seating and tables."
+                },
+                {
+                    "file_name": "master_bedroom.jpg",
+                    "description": "A photo of a vacant master bedroom. It features neutral wall colors and a walk-in closet door visible in the background, but no bed or decor. The agent must recognize this as a bedroom to generate a bed and nightstands."
+                }
+            ]
+        }
+    ]
+}

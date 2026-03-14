@@ -1,0 +1,120 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Generating a Home Inspection Report from Visuals",
+        "description": "A home inspector has short video clips showing issues like a leaky faucet or a cracked wall. They need to create a formal inspection report. The agent acts as a report assistant, extracting still frames from the videos, embedding them into a structured Word document, and adding the inspector's text notes next to each image.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "draft_simple_inspection_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a simple home inspection report in a Word document by combining provided images of issues with their corresponding text descriptions.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Report Drafting Assistant",
+                "domain_rules": "1. The final document must be named 'Inspection_Report_123_Main_St.docx'. 2. Each issue must have a section titled with the location (e.g., 'Kitchen Sink'), formatted as 'Heading 2'. 3. The image must be placed immediately after the heading, followed by the descriptive text."
+            },
+            "user_request": {
+                "user_intro": "John is a busy home inspector for 'Reliable Home Inspections'. He needs to quickly generate a report for a property he just visited at 123 Main St and has sent the raw materials to his assistant.",
+                "instruction": "Hi, I need help drafting a report. I've uploaded two photos, `faucet.jpg` which shows the kitchen sink, and `wall_crack.jpg` from the living room. Please create a Word document titled 'Inspection Report for 123 Main St'. For the kitchen sink photo, add the description: 'Minor leak observed at the base of the faucet. Recommend plumber evaluation.' For the living room photo, please write: 'A vertical hairline crack is present on the west wall, approximately 10 inches long. Appears to be a settlement crack, but monitoring is advised.' Please put each issue in its own section, using the location as the section title."
+            },
+            "input_files": [
+                {
+                    "file_name": "faucet.jpg",
+                    "description": "A clear, well-lit photo of a standard chrome kitchen faucet. A small pool of water is visible at the base of the faucet on the countertop, indicating a leak."
+                },
+                {
+                    "file_name": "wall_crack.jpg",
+                    "description": "A photo of a light-colored, painted interior wall. A thin, vertical hairline crack runs down the center of the wall, clearly visible against the plain surface."
+                }
+            ]
+        },
+        {
+            "task_name": "create_home_inspection_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a structured home inspection report in a Word document by combining provided images of household issues with corresponding textual descriptions.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Report Generation Assistant",
+                "domain_rules": "1. Report Title: The document's main title must be 'Home Inspection Report', styled as a Level 1 Heading. 2. Issue Format: Each issue must start with a Level 2 Heading formatted as 'Issue #: [Location]'. 3. Structure: For each issue, the image must be inserted immediately after the heading, followed by the descriptive paragraph."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance home inspector named John Miller. I've just finished inspecting a property at 123 Maple Street for my client, Sarah Davis. I have video clips of the issues I found and my dictated notes for each.",
+                "instruction": "Hello, I need your help compiling a professional report. Please create a new Word document for me. The main title should be for the property at 123 Maple Street, and you can add an introduction stating the report is for Sarah Davis. I have three issues to document. For each one, please grab a clear picture from the video that shows the problem and put it in the report. Then, add my notes right after the picture. The first issue is a leaky faucet in the kitchen, shown in `kitchen_faucet.mp4`. My notes are: 'The kitchen faucet exhibits a persistent drip. Recommend replacement of the washer or the entire fixture.' The second issue is a cracked wall in the living room, which you can see in `living_room_wall.mp4`. The description for this is: 'A vertical hairline crack was observed on the west wall. This appears to be a settling crack, but monitoring is advised.' The last one is a bad window seal in the basement, from the `basement_window.mp4` clip. My notes are: 'The basement window well seal is compromised, showing signs of water ingress and minor mold growth on the sill. Recommend resealing and cleaning.' Please organize everything neatly and save the final file as `Inspection_Report_123_Maple_St.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "kitchen_faucet.mp4",
+                    "description": "A short, 5-second video clip showing a close-up of a kitchen sink faucet. A water droplet is clearly forming and falling from the spout around the 2-second mark. This moment is the best candidate for a still frame."
+                },
+                {
+                    "file_name": "living_room_wall.mp4",
+                    "description": "A 6-second video panning slowly across a plain, light-colored wall. A thin, vertical crack is visible for the entire duration of the video. Any frame from the clip would be suitable to show the issue."
+                },
+                {
+                    "file_name": "basement_window.mp4",
+                    "description": "A 4-second video focusing on the bottom corner of a basement window. The video is steady and clearly shows water staining and some dark specks of mold on the wooden window sill. The issue is visible throughout the clip."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_home_inspection_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a complex, multi-section home inspection report by integrating information from images and an audio dictation, applying conditional formatting based on issue severity, and populating a summary table.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Report Generation Specialist",
+                "domain_rules": [
+                    "1. Report Structure: A two-column summary table (Issue, Severity) must be placed under the 'Summary of Findings' heading. Detailed findings go under the 'Detailed Observations' heading.",
+                    "2. Severity Formatting: In the summary table, rows for 'Critical' issues must have their cells shaded with a light red color (e.g., FFD2D2).",
+                    "3. Content Order: For each issue in the detailed section, the order must be: Heading 2 for the issue title, the corresponding image, then a paragraph with the description."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm John, a home inspector. I've just finished inspecting the property at 123 Maple Street for my client, the Smith family, on December 11, 2025. I'm swamped with paperwork and need help putting the final report together.",
+                "instruction": "Hi, I need to generate an inspection report. I have a standard template `template.docx` that needs to be filled out. Please use the client and property information I just mentioned. I've taken several photos of the issues I found: `kitchen_faucet.jpg`, `basement_crack.jpg`, and `roof_shingle.jpg`. I've also recorded a single audio file, `inspection_notes.mp3`, where I dictate my findings for each issue one by one. Can you please listen to my notes, put everything together into the report, and create a summary of the issues at the top? Please make sure the most serious problems stand out in the summary. The final file should be named `Inspection_Report_123_Maple_St.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "template.docx",
+                    "description": "A standard Word document template. Contains placeholders `[CLIENT_NAME]`, `[ADDRESS]`, and `[INSPECTION_DATE]`. It also has two main headings: a 'Summary of Findings' heading and a 'Detailed Observations' heading, which the agent must use to structure the report."
+                },
+                {
+                    "file_name": "inspection_notes.mp3",
+                    "description": "An audio file where the inspector dictates his findings. The agent must parse this audio to extract the description and severity for each issue. The content is: 'Okay, first up is the kitchen faucet. You can see the persistent drip in the photo. It's a minor plumbing issue, recommend repair by a qualified plumber. ... Next, let's look at the basement wall. The photo shows a significant horizontal crack, maybe a quarter-inch wide. This is a structural concern, so I'm rating this as critical. Recommend immediate consultation with a structural engineer. ... Finally, the roof. One of the shingles is clearly damaged and lifting. This is a major issue that could lead to water ingress. It needs to be replaced soon.'"
+                },
+                {
+                    "file_name": "kitchen_faucet.jpg",
+                    "description": "A close-up image of a kitchen faucet with a water droplet forming at the spout, indicating a leak. This image corresponds to the 'kitchen faucet' part of the audio notes."
+                },
+                {
+                    "file_name": "basement_crack.jpg",
+                    "description": "An image of a concrete basement wall. A noticeable horizontal crack is visible across the center of the frame. This image corresponds to the 'basement wall' part of the audio notes."
+                },
+                {
+                    "file_name": "roof_shingle.jpg",
+                    "description": "An image of a section of an asphalt shingle roof. One shingle in the middle is visibly cracked, with one corner lifted up. This image corresponds to the 'roof' part of the audio notes."
+                }
+            ]
+        }
+    ]
+}

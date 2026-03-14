@@ -1,0 +1,130 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Vehicle Condition Verification for New Policy",
+        "description": "To insure a classic car, the owner needs to submit a detailed vehicle condition report. The owner provides a set of photos showing the car's exterior, interior, odometer, and VIN plate. The agent acts as an underwriting assistant, assembling the photos into a standardized report, ensuring all required angles are present, and adding annotations like date and time.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "classic_car_insurance_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as an underwriting assistant, compiles a vehicle condition report in Word by organizing provided photos of a classic car and watermarking them with the current date.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Underwriting Assistant",
+                "domain_rules": "1. The report title must be 'Vehicle Condition Report'. 2. Each photo must be placed under a descriptive heading (e.g., 'Exterior View', 'VIN Plate'). 3. The final document must be named using the client's name, like 'John_Doe_Vehicle_Report.docx'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Doe. I own a 1967 Ford Mustang with VIN: 7R02C100001.",
+                "instruction": "Hello, I need your help creating a condition report for my insurance application. I've uploaded four photos: one of the car's exterior, one of the interior, one showing the VIN plate, and one of the odometer. Could you please assemble these into a simple Word document? The document should start with my name, car model, and VIN at the top. Then, please add each photo under a suitable title. For verification purposes, please add today's date as a small watermark at the bottom-right of each photo. Thank you for your assistance."
+            },
+            "input_files": [
+                {
+                    "file_name": "mustang_exterior.jpg",
+                    "description": "A clear, side-view photograph of a classic red 1967 Ford Mustang parked outdoors."
+                },
+                {
+                    "file_name": "mustang_interior.jpg",
+                    "description": "A photograph showing the car's interior, focusing on the black leather front seats, dashboard, and steering wheel."
+                },
+                {
+                    "file_name": "mustang_vin.jpg",
+                    "description": "A close-up photograph of the vehicle's metal VIN plate, where the number '7R02C100001' is clearly legible."
+                },
+                {
+                    "file_name": "mustang_odometer.jpg",
+                    "description": "A close-up photograph of the car's analog odometer, displaying a mileage of 54,321 miles."
+                }
+            ]
+        },
+        {
+            "task_name": "create_vehicle_condition_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process four distinct car photos by adding a timestamp watermark to each, then compile them into a structured Word document report with specific headings and a policy number for an insurance application.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Underwriting Assistant",
+                "domain_rules": "1. Report Title: The document's main title must be 'Classic Car Condition Report'. 2. Image Processing: All vehicle photos must be watermarked with the current date (YYYY-MM-DD) in the bottom-right corner before being added to the report. 3. Report Structure: Use 'Heading 2' style for the sections: 'Exterior View', 'Interior View', 'Odometer Reading', and 'VIN Plate'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Appleseed. I am applying for a new insurance policy for my 1967 Ford Mustang. The application reference number is CLS-1967-MUSTANG.",
+                "instruction": "Hi, I'm applying for a new insurance policy for my classic car and need to submit a condition report. I have provided all the required pictures in a folder. There's a photo of the car's exterior, one of the interior, a shot of the mileage on the dashboard, and a close-up of the vehicle identification number plate. Could you please assemble these into a formal Word document for me? For verification, the insurance company requires that each photo has today's date stamped on it. Please organize the report into clear sections for each type of photo and remember to put my application reference number, CLS-1967-MUSTANG, at the top of the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "exterior.jpg",
+                    "description": "A high-resolution color photo of a classic red 1967 Ford Mustang. The entire vehicle is visible from a front-three-quarters angle, showing its excellent condition."
+                },
+                {
+                    "file_name": "interior.jpg",
+                    "description": "A clear photo of the car's interior, showing the front black leather seats, a wooden steering wheel, and the dashboard. The overall condition appears clean and well-maintained."
+                },
+                {
+                    "file_name": "odometer.jpg",
+                    "description": "A close-up photograph of the vehicle's analog odometer. The mileage clearly reads '085430 miles'."
+                },
+                {
+                    "file_name": "vin_plate.jpg",
+                    "description": "A close-up, sharp photo of the metal Vehicle Identification Number (VIN) plate. The VIN '7R02C100001' is clearly legible on the plate."
+                }
+            ]
+        },
+        {
+            "task_name": "classic_car_insurance_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as an underwriting assistant to create a vehicle condition report. This involves identifying and categorizing multiple car photos, enhancing a blurry VIN plate image for legibility, watermarking all images with the current date, extracting the VIN and mileage from the photos, and compiling all information into a structured Word document with a summary table and categorized sections.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Underwriting Assistant",
+                "domain_rules": "1. Report Structure: The report must begin with a title 'Vehicle Condition Report', a summary table (Make, Model, Year, VIN, Mileage), then three sections: 'Exterior Views', 'Interior Views', and 'Vehicle Identification'.\n2. Image Processing: The VIN plate image must be checked for clarity and sharpened if blurry. All images must be watermarked with the current date (YYYY-MM-DD) in the bottom-right corner before insertion.\n3. Data Integrity: The VIN and Mileage values recorded in the summary table must be directly extracted from the corresponding photographs."
+            },
+            "user_request": {
+                "user_intro": "I'm John Sterling, the owner of a 1968 Ford Mustang. My policy number is CLS-98765.",
+                "instruction": "Hi, I need to submit a condition report to my insurance company to finalize my new policy. I've uploaded a set of photos of my car: front view, side view, the interior, the odometer, and the VIN plate. Could you please assemble these into a formal Word document? The insurance company is very particular. They require a summary table at the top with the car's details: Make (Ford), Model (Mustang), Year (1968), plus the VIN and current mileage which you'll find in the photos. After the table, please add the photos under appropriate sections. One more thing, the photo I took of the VIN plate is a little fuzzy; could you try to make it sharper so it's readable? Finally, they insist that every single photo must have today's date stamped on it. Please name the final report `Sterling_Mustang_Report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "front_view.jpg",
+                    "description": "A clear, well-lit photo of the front of a classic red 1968 Ford Mustang."
+                },
+                {
+                    "file_name": "side_view.jpg",
+                    "description": "A clear, well-lit photo showing the driver's side profile of the same red 1968 Ford Mustang."
+                },
+                {
+                    "file_name": "interior_dashboard.jpg",
+                    "description": "A photo of the car's interior, showing the dashboard, steering wheel, and front seats in good condition."
+                },
+                {
+                    "file_name": "odometer.jpg",
+                    "description": "A close-up, clear photo of a classic car's analog odometer. The mileage clearly reads '086753'."
+                },
+                {
+                    "file_name": "vin_plate_blurry.jpg",
+                    "description": "A close-up photo of a metal VIN plate. The alphanumeric characters are slightly out of focus but decipherable upon close inspection or with digital sharpening. The VIN is '8F01C100145'."
+                }
+            ]
+        }
+    ]
+}

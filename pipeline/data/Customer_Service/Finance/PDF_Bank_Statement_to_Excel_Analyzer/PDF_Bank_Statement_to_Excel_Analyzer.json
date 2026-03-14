@@ -1,0 +1,98 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "PDF Bank Statement to Excel Analyzer",
+        "description": "A small business owner uploads a PDF bank statement and needs to analyze cash flow. The agent acts as an accountant to read the document, extract transaction tables, and organize the data into an Excel spreadsheet for financial calculation.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "simple_statement_extraction_excel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read a single-page PDF bank statement, extract the transaction table to an Excel file, and add a formula to sum the total expenses.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Financial Data Clerk",
+                "domain_rules": "1. Data Formatting: Extracted currency amounts must be saved as numeric values (e.g., 150.00) in Excel, not strings (e.g., '$150.00'), to ensure formulas work. 2. Excel Structure: The first row must be the headers: 'Date', 'Description', 'Amount'. 3. Formula: A SUM formula must be applied in the cell immediately following the last transaction amount."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a freelance graphic designer trying to organize my monthly business expenses for tax reporting.",
+                "instruction": "I have uploaded my credit card statement for last month as `statement_jan.pdf`. Please read this document and extract the transaction list (Date, Description, and Amount) into a new Excel spreadsheet called `expenses.xlsx`. Once the data is in there, please add a formula at the bottom of the Amount column to calculate the total sum of my expenses."
+            },
+            "input_files": [
+                {
+                    "file_name": "statement_jan.pdf",
+                    "description": "A single-page PDF credit card statement containing a clean, text-based table with 8-10 rows of transaction data. The columns are clearly labeled 'Date', 'Description', and 'Amount'. The text is selectable and follows a standard layout."
+                }
+            ]
+        },
+        {
+            "task_name": "bank_statement_to_excel_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract transaction data from a text-based PDF bank statement, categorize amounts into Debits and Credits, write the structured data to an Excel file, and apply formatting and summation formulas.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Financial Data Assistant",
+                "domain_rules": "1. Numeric Precision: All monetary values must be written to Excel as raw numbers (float/int) without currency symbols or commas, to ensure formulas work. 2. Header Styling: The header row must be Bold with a light gray background color to distinguish it from data. 3. Dynamic Totals: Use Excel formulas (e.g., =SUM()) for the total row, rather than calculating the value yourself and writing the static number."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelance graphic designer who needs to organize her monthly expenses for tax season but hates manual data entry.",
+                "instruction": "I've uploaded my bank statement for last month, `statement_oct2023.pdf`. I need you to convert this into an Excel spreadsheet named `expenses.xlsx`. \n\nPlease read through the PDF and extract the Date, Transaction Description, and Amount for each item. In the Excel file, I want the amounts split into two separate columns: 'Debit' (for money spent) and 'Credit' (for money received/deposits). \n\nOnce the data is in there, please make the top header row look professional (bold it and give it a background color) and add a row at the very bottom that automatically sums up the total Debits and Credits using formulas."
+            },
+            "input_files": [
+                {
+                    "file_name": "statement_oct2023.pdf",
+                    "description": "A text-based PDF (selectable text, not scanned image) containing a list of bank transactions. The visual layout mimics a table with headers: 'Date', 'Description', 'Withdrawals', 'Deposits', and 'Balance'. The agent must parse the raw text output to separate these fields correctly."
+                }
+            ]
+        },
+        {
+            "task_name": "quarterly_financial_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract transaction data from three monthly PDF bank statements, categorize expenses based on vendor descriptions, and generate a comprehensive Excel report with structured data, pivot table analysis, financial formulas, and a trend chart.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Financial Analyst",
+                "domain_rules": "1. Workbook Structure: The final Excel file must strictly contain two sheets: 'Transactions' (for the consolidated list) and 'Dashboard' (for the summary). 2. Formatting Standards: All monetary values must be formatted as Currency ($) with 2 decimal places; Transaction headers must be bold with a standardized background color. 3. Analysis Components: The Dashboard must contain a Pivot Table grouped by Category and a Chart visualizing the monthly income/expense trend."
+            },
+            "user_request": {
+                "user_intro": "Jordan, a freelance graphic designer preparing Q1 financial documents for a business loan application.",
+                "instruction": "I have uploaded my bank statements for the first quarter of the year: `jan_statement.pdf`, `feb_statement.pdf`, and `mar_statement.pdf`. I need you to create a consolidated financial report in an Excel file named `Q1_Financial_Report.xlsx`.\n\nFirst, extract all transaction rows from the PDFs and compile them into the 'Transactions' sheet with columns: **Date**, **Description**, **Category**, and **Amount**. You will need to infer the 'Category' (e.g., 'Software', 'Meals', 'Transport', 'Utilities') based on the description text (e.g., 'Adobe' is Software, 'Shell' is Transport). \n\nThen, in the 'Transactions' sheet, apply a red font color to any expense that is greater than $500 (i.e., less than -500).\n\nFinally, go to the 'Dashboard' sheet. Use Excel formulas to calculate the Total Income, Total Expenses, and Net Profit. Create a Pivot Table that summarizes expenses by Category, and insert a chart that compares the total Income vs. Expenses for each month."
+            },
+            "input_files": [
+                {
+                    "file_name": "jan_statement.pdf",
+                    "description": "A PDF bank statement for January containing a table of transactions. Columns include Date, Transaction Description, and Amount. Expenses are negative values; deposits are positive. Includes mixed vendors like 'Adobe Creative Cloud', 'Starbucks', 'Uber', and 'Client Deposit'."
+                },
+                {
+                    "file_name": "feb_statement.pdf",
+                    "description": "A PDF bank statement for February with the same layout as January, containing different transactions and amounts."
+                },
+                {
+                    "file_name": "mar_statement.pdf",
+                    "description": "A PDF bank statement for March with the same layout as previous months, completing the Q1 dataset."
+                }
+            ]
+        }
+    ]
+}

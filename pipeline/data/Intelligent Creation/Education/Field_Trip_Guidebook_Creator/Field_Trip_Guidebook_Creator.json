@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Field Trip Guidebook Creator",
+        "description": "A school coordinator is planning a trip to a national park. They need a guidebook (Word Doc) containing a map of the area, the weather forecast for the trip dates, and representative images of the trails. The agent acts as a travel coordinator.",
+        "candidate_mcp": [
+            "word",
+            "google_map",
+            "weather",
+            "google-image-search",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_yosemite_guidebook",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a field trip guidebook Word document containing a provided logo, a searched location address, current weather information, and a searched scenic image.",
+            "required_mcp": [
+                "word",
+                "google_map",
+                "weather",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "School Trip Coordinator",
+                "domain_rules": "1. Document Structure: The document must start with the school logo, followed by the Title 'Field Trip Guidebook: Yosemite' in Heading 1.\n2. Data Presentation: Weather information must be formatted as a table.\n3. Visuals: Any image found online must be saved locally before insertion."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a science teacher at Lincoln Elementary, is organizing a spontaneous field trip.",
+                "instruction": "I'm taking my class to Yosemite National Park today. Please create a Word document named 'Yosemite_Guide.docx' for the trip. \n\nHere is the layout I need:\n1. Insert the attached `school_logo.png` at the very top of the page.\n2. Add the main title 'Field Trip Guidebook: Yosemite'.\n3. Use the map tool to find the address of 'Yosemite National Park' and write it in a new paragraph.\n4. Check the current weather for 'Yosemite Valley' and insert the details in a table.\n5. Search online for a photo of 'Half Dome', save it, and add it at the end of the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "school_logo.png",
+                    "description": "A PNG image of the Lincoln Elementary School logo, to be placed at the beginning of the document."
+                }
+            ]
+        },
+        {
+            "task_name": "create_yosemite_field_trip_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a field trip guidebook in Word containing a weather forecast table for specific dates, a calculated hiking route description, and a representative image of the destination.",
+            "required_mcp": [
+                "word",
+                "weather",
+                "google_map",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Educational Event Coordinator",
+                "domain_rules": "1. Document Structure: The document must start with a Main Title (Heading 1), followed by sections for 'Weather Forecast' and 'Hike Details' (Heading 2). 2. Data Presentation: Weather data must be formatted as a table (Date, Condition, Temperature). 3. Asset Management: Downloaded images must be saved into an 'images/' folder before being inserted into the document."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a high school geography teacher organizing an educational trip to Yosemite National Park for her students.",
+                "instruction": "I am finalizing the handouts for our class trip to Yosemite Valley, scheduled for October 12th and 13th, 2024. Please create a new Word document named `Yosemite_Guide.docx`. \n\nFirst, check the weather forecast for Yosemite Valley for those two specific dates and present the information in a clear table. \n\nSecond, we plan to take the students on a hike from 'Curry Village' to 'Mirror Lake'. Please use your map tools to calculate the walking distance and duration, and write a brief paragraph describing the hike logistics based on that data. \n\nFinally, find a high-quality photo of Mirror Lake, save it locally, and insert it at the end of the document to show the students what to expect."
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "yosemite_trip_guidebook_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a handwritten trip itinerary, resolve relative dates to concrete dates, fetch specific weather forecasts, search for location images, and compile a structured Word guidebook.",
+            "required_mcp": [
+                "word",
+                "weather",
+                "google-image-search",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Field Trip Logistics Coordinator",
+                "domain_rules": "1. Information Accuracy: Resolve any relative dates (e.g., 'Next Friday') from the input into explicit YYYY-MM-DD format for both the weather query and the document headers.\n2. Safety Protocol: Create a 'Weather & Safety' section containing a summary table (Date | Condition); if rain or adverse weather is forecast, add a bold warning \"PACK RAIN GEAR\".\n3. Visual Formatting: The document must start with a Title (Heading 1), followed by a fetched map image of the area, and then specific sections for each trail with accompanying representative photos."
+            },
+            "user_request": {
+                "user_intro": "A high school science teacher organizing a last-minute ecology field trip for students.",
+                "instruction": "I've attached a photo of my planning notebook with the details for our Yosemite trip happening next weekend. Please create a professional guidebook for the students named 'Yosemite_Guide.docx'.\n\nYou need to figure out the exact dates for 'next weekend' based on today's date, check the weather forecast for the valley to advise on packing (I need to know if they should bring ponchos), and include a map of the valley plus photos of the specific trails I listed in the note. Please make sure the document is structured with a proper itinerary table and clear sections."
+            },
+            "input_files": [
+                {
+                    "file_name": "notebook_scan.jpg",
+                    "description": "A clear photo of a handwritten page titled 'Yosemite Ecology Trip'. The text reads:\n- **Timing**: Next Friday through Sunday.\n- **Location**: Yosemite Valley.\n- **Itinerary**: \n  - Day 1: Lower Yosemite Fall Loop (Easy start).\n  - Day 2: The Mist Trail to Vernal Fall (Steep!).\n- **Note**: Check weather for rain!"
+                }
+            ]
+        }
+    ]
+}

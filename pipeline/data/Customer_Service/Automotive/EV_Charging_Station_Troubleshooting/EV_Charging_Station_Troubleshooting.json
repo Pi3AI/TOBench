@@ -1,0 +1,91 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "EV Charging Station Troubleshooting",
+        "description": "An EV driver is unable to charge and uploads a photo of the error message displayed on the charging station screen. The agent acts as a charging support specialist, using OCR/search to identify the specific error code and generating a troubleshooting checklist.",
+        "candidate_mcp": [
+            "google-image-search",
+            "google-search",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "ev_charging_troubleshooting_doc",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a charging error code from a station screen photo, research the solution, and compile a troubleshooting checklist into a Word document.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "EV Technical Support Specialist",
+                "domain_rules": "1. Document Header: The document must begin with a 'Heading 1' titled 'Troubleshooting Guide'.\n2. Specificity: The text must cite the exact error code visible in the image.\n3. Formatting: The solution steps must be presented as a numbered list."
+            },
+            "user_request": {
+                "user_intro": "Alex, a new EV owner who is anxious because the car won't charge at a public station and needs immediate guidance.",
+                "instruction": "I'm stranded at a charging station and the machine isn't working. It's showing an error message on the screen which I've photographed in `station_error.jpg`. Can you look up what this specific error code means and create a Word document named `Fix_Steps.docx` for me? I need a clear, step-by-step checklist of what I should do to try and fix it."
+            },
+            "input_files": [
+                {
+                    "file_name": "station_error.jpg",
+                    "description": "A clear, close-up photo of an EV charging station display screen. The screen prominently displays a red warning triangle and the text 'Charging Fault: Error 0x14 - Pilot Signal Lost'. The bottom of the screen shows the charging network logo 'VoltaGrid'."
+                }
+            ]
+        },
+        {
+            "task_name": "ev_charger_error_diagnosis",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an image of an EV charging error, research the code's meaning, and generate a Word document with a structured troubleshooting checklist.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "EV Technical Support Specialist",
+                "domain_rules": "1. Document Header: The document must begin with a Title/Heading 1 containing the specific Error Code identified from the image. 2. Content Format: Troubleshooting steps must be formatted as a table (e.g., Step, Action, Result). 3. Safety Protocol: A distinct safety warning paragraph regarding high voltage must be included before the table."
+            },
+            "user_request": {
+                "user_intro": "Sarah, an EV driver stranded at a remote charging station late at night. She has no technical manual and relies completely on the agent's assistance.",
+                "instruction": "I can't get my car to charge. The station screen popped up this error message, and I have no idea what it means. I've uploaded a photo of the screen (`error_screen.jpg`). Please find out what this specific error code indicates for this brand of charger. Then, create a Word document named `troubleshooting_guide.docx` for me. It should clearly explain the problem and provide a checklist table of things I can try right now to fix it. If it's dangerous, please warn me."
+            },
+            "input_files": [
+                {
+                    "file_name": "error_screen.jpg",
+                    "description": "A clear photo of a 'VoltaGrid' EV charging station display. The screen shows a red alert icon and text reading: 'Session Terminated. Error 504: Connector Lock Failure'. The text is legible against the dark background."
+                }
+            ]
+        },
+        {
+            "task_name": "ev_charger_error_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an image of an EV charging station error, research the specific error code for the identified station model, and generate a strictly formatted Word document report containing technical causes and a troubleshooting table.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Documentation Specialist",
+                "domain_rules": "1. Alert Style: The document must begin with a Heading 1 titled \"DANGER: HIGH VOLTAGE\" formatted with red text color. 2. Table Design: Troubleshooting steps must be presented in a table with exactly three columns: \"Step\", \"Action\", and \"Safety Check\". The header row must be shaded blue (Hex: 4472C4) with white text. 3. File Naming: The output filename must strictly follow the format `Error_[Code]_Analysis.docx` (e.g., if the code is 404, the file must be `Error_404_Analysis.docx`)."
+            },
+            "user_request": {
+                "user_intro": "I am the fleet manager for GreenLogistics. One of my drivers is currently stranded at a remote charging station and has sent me a photo of the error screen. I need to quickly generate a formal technical incident guide to email to our dispatch team and the driver.",
+                "instruction": "I have received a photo, `station_error.jpg`, from the driver. It shows a specific error code on the screen and the station's model information on a plate below. Please perform the following: 1. visually identify the specific charging station model and the error code displayed. 2. Use Google Search to find the technical meaning of this error for this specific model (it is likely related to insulation or grounding). 3. Create a Word document that strictly follows our safety documentation standards. The document must start with a high-voltage warning, followed by a summary of the error's technical cause, and finally a structured table of troubleshooting steps the driver can safely attempt. Ensure the table is formatted professionally with colored headers as per protocol."
+            },
+            "input_files": [
+                {
+                    "file_name": "station_error.jpg",
+                    "description": "A high-resolution photo of an EV charging kiosk. The digital screen displays the text 'System Fault: 0x00A1 - Insulation Resistance Low'. Below the screen, a slightly worn metal specification plate is visible, reading 'Model: HyperCharge DC-150'. The glare on the screen makes the text require careful inspection."
+                }
+            ]
+        }
+    ]
+}

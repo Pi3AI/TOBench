@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Renovation Material Cost Estimation",
+        "description": "A contractor has a photo of a kitchen with handwritten notes on dimensions and required materials (tiles, cabinets) and needs an Excel spreadsheet estimating the total material costs based on current online prices. The agent acts as a procurement specialist who translates visual site notes into a structured budget.",
+        "candidate_mcp": [
+            "excel",
+            "google-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "kitchen_material_estimate",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract material quantities from a site photo containing handwritten notes, search for current unit prices online, and create a basic Excel budget with calculation formulas.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Construction Estimator",
+                "domain_rules": "1. Excel Structure: The spreadsheet must include specific headers: 'Material', 'Quantity', 'Unit Price', and 'Total'.\n2. Automation: The 'Total' column must be calculated using active Excel formulas (e.g., =B2*C2) rather than static numbers."
+            },
+            "user_request": {
+                "user_intro": "I'm Mike, a renovation contractor currently standing in a client's gutted kitchen. I prefer handling the physical work and hate doing paperwork, so I jot down measurements directly on the walls.",
+                "instruction": "I just uploaded a photo of the kitchen wall (`site_notes.jpg`) where I scrawled the materials we need to order. Please look at the handwritten notes to identify the items and their quantities. Then, find a standard market price for each item online (just pick a representative price from a major hardware store). Finally, create a spreadsheet named `kitchen_budget.xlsx` that lists these costs and calculates the totals for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "site_notes.jpg",
+                    "description": "A clear, well-lit photograph of a kitchen wall with exposed drywall. Written clearly in black marker are two lines of text: 'White Subway Tile: 200 sq ft' and 'Standard Oak Base Cabinet: 12 units'. The agent must interpret this visual text to obtain the quantities for the estimate."
+                }
+            ]
+        },
+        {
+            "task_name": "renovation_material_cost_estimator",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret handwritten renovation notes from a site photo to identify materials and dimensions, search for current market prices, and generate a formatted Excel cost estimation spreadsheet with specific waste calculations.",
+            "required_mcp": [
+                "filesystem",
+                "google-search",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Construction Cost Estimator",
+                "domain_rules": "1. Waste Factor: For all tile or flooring materials, calculate total cost based on 110% of the measured area (10% waste buffer). 2. Source Tracking: The spreadsheet must include a 'Reference URL' column for every price sourced. 3. Formatting: All monetary values must be formatted as Currency ($) with 2 decimal places."
+            },
+            "user_request": {
+                "user_intro": "Alex, a residential contractor working on the Miller kitchen renovation project.",
+                "instruction": "I've uploaded a photo of my site notes (`site_notes.jpg`) from today's walkthrough. It lists the measurements and material choices for the new kitchen. Please review the notes to understand the scope, then look up current average market prices for these specific materials. I need you to build a professional budget spreadsheet named `Miller_Kitchen_Estimate.xlsx`. It should list each item, the quantity, the estimated unit price found online, and the total line item cost. Also, please make sure to account for the standard 10% waste overage for any tiling work in the final calculations."
+            },
+            "input_files": [
+                {
+                    "file_name": "site_notes.jpg",
+                    "description": "A high-resolution photo of a notepad with legible handwritten text: 'Miller Project Scope: 1. Main Flooring: 200 sq ft, Wood-look Porcelain Tile. 2. Backsplash: 45 sq ft, White Subway Tile (3x6). 3. Countertops: 25 linear ft, Quartz (Carrara Marble style). 4. Baseboards: 60 linear ft, 4-inch White MDF.' The text is written in blue ink on lined paper."
+                }
+            ]
+        },
+        {
+            "task_name": "renovation_material_cost_estimator",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Calculate material quantities from a hand-drawn floor plan, search for current market prices, and generate a formula-driven Excel budget with professional formatting.",
+            "required_mcp": [
+                "excel",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Construction Estimator",
+                "domain_rules": "1. Quantity Calculation: Derive exact areas/lengths from the sketch dimensions. For all flooring and tiling materials, add a strict 15% waste margin to the calculated quantity. 2. Excel Integrity: Use live Excel formulas for all cost calculations (e.g., =Quantity*Price); do not hardcode totals. 3. Professional Formatting: Price columns must be formatted as Currency ($); The header row must be Bold."
+            },
+            "user_request": {
+                "user_intro": "Mike, a residential contractor preparing a rapid bid for the 'Johnson Kitchen' project while currently on-site.",
+                "instruction": "I'm at the site and need a preliminary material budget for the Johnson Kitchen. I've uploaded `site_sketch.jpg` (floor plan & dimensions) and `material_notes.jpg` (client's choices). Please create an Excel estimate named `Johnson_Budget.xlsx`. You need to calculate the square footage for the flooring and the backsplash (assume 18 inches high above all counters) based on my sketch dimensions—don't forget to include the standard waste margin we use for all tile work. Search for current average 2024 market prices for the specific materials listed. Make sure the Excel sheet uses formulas for the totals so I can update the unit rates later if needed."
+            },
+            "input_files": [
+                {
+                    "file_name": "site_sketch.jpg",
+                    "description": "A hand-drawn floor plan of a rectangular kitchen. Annotations clearly label the room dimensions as 12 ft x 14 ft. An L-shaped counter is drawn along the top and right walls, labeled 'Counter A: 10 ft' and 'Counter B: 8 ft'."
+                },
+                {
+                    "file_name": "material_notes.jpg",
+                    "description": "A photo of a handwritten sticky note listing material choices: 'Flooring: Travertine geometric tiles', 'Backsplash: White Subway tiles', 'Countertop: Quartzite (Standard Grade)'."
+                }
+            ]
+        }
+    ]
+}

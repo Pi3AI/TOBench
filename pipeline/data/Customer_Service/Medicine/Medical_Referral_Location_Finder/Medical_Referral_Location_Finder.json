@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Medical Referral Location Finder",
+        "description": "A patient has received a paper referral slip for a specialist and needs to find the clinic's location and save the details. The agent acts as a Medical Concierge who reads the address from the image of the slip, verifies the location, and saves it to a personal database.",
+        "candidate_mcp": [
+            "google_map",
+            "notion",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "referral_slip_digitization",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract clinic information from a referral slip image, verify the address using Google Maps, and save the details into a specific Notion database.",
+            "required_mcp": [
+                "google_map",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Medical Concierge",
+                "domain_rules": "1. Address Verification: Always validate the address extracted from the image using Google Maps to ensure it exists. 2. Database Entry: The new Notion page must contain the 'Clinic Name' and the verified 'Address'."
+            },
+            "user_request": {
+                "user_intro": "A patient who wants to organize their paper medical documents digitally.",
+                "instruction": "I have a paper referral slip that I scanned as `referral_slip.jpg`. Please read the clinic's name and address from the image. Then, use Google Maps to find the location and confirm the address is correct. Finally, add a new entry to my 'Medical Referrals' Notion database with the clinic name and the confirmed address."
+            },
+            "input_files": [
+                {
+                    "file_name": "referral_slip.jpg",
+                    "description": "A scanned image of a medical referral slip. It clearly displays the text: 'Referral to: Summit Dermatology Center, 1234 Alpine Way, Suite 200, Boulder, CO 80304'."
+                }
+            ]
+        },
+        {
+            "task_name": "process_medical_referral_slip",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specialist details from a referral slip image, verify the location and retrieve contact info using Google Maps, and save the data into a Notion database.",
+            "required_mcp": [
+                "google_map",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Health Concierge",
+                "domain_rules": "1. Database Schema: New entries must be added to the 'Medical Contacts' database with specific properties: 'Name' (Title for the doctor's name), 'Address' (Rich Text), and 'Phone' (Phone Number). 2. Data Verification: The address and phone number must be retrieved/verified via Google Maps to ensure accuracy, rather than relying solely on the possibly unclear text in the image."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a freelance illustrator managing my family's healthcare appointments. I often lose paper scraps, so I rely on digital records.",
+                "instruction": "I just received a paper referral slip for a specialist from my GP, and I've taken a picture of it named `referral_slip.jpg`. Please help me digitize this. First, read the doctor's name and address from the image. Then, use Google Maps to find the exact clinic location to verify the address is correct and get their official phone number. Finally, save the Doctor's Name, Verified Address, and Phone Number into my 'Medical Contacts' Notion database."
+            },
+            "input_files": [
+                {
+                    "file_name": "referral_slip.jpg",
+                    "description": "A clear photo of a medical referral slip. The text on the slip reads: 'Referral to: Dr. Emily Chen, Dermatology. Location: 450 Serra Mall, Stanford, CA'. The handwriting is slightly cursive but legible. The phone number is NOT present on the slip, requiring the agent to find it via external tools."
+                }
+            ]
+        },
+        {
+            "task_name": "referral_logistics_integration",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a medical referral slip by extracting details, calculating multi-mode travel times from a home address, and archiving the verified data into a Notion database with strict schema compliance.",
+            "required_mcp": [
+                "filesystem",
+                "google_map",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Medical Concierge & Data Assistant",
+                "domain_rules": "1. Schema Validation: Before adding data, retrieve the database definition (get_database) to ensure property names (e.g., 'Travel Time (Car)') match the user's schema exactly. 2. Verification First: Validate the clinic's address using Maps Search or Geocoding to ensure accuracy before calculating routes. 3. Numeric Precision: Store travel times as rounded integers (minutes) to maintain database consistency."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a caregiver for my father. We live at 350 5th Ave, New York, NY 10118. I maintain a detailed Notion dashboard called 'Providers & Logistics' to track his specialists.",
+                "instruction": "I've received a new referral slip and need to add it to my tracking system. Please read the attached image `referral_slip.jpg` to identify the doctor and the clinic address. First, verify the address on Google Maps to ensure it's a valid location. Next, calculate the travel time from my home to this clinic for both 'driving' and 'transit' modes. Finally, create a new entry in my 'Providers & Logistics' database with the Specialist Name, Verified Address, and the two travel times. I don't recall the exact property names I used for the times, so please check the database structure to ensure you fill in the correct fields."
+            },
+            "input_files": [
+                {
+                    "file_name": "referral_slip.jpg",
+                    "description": "A digital scan of a paper referral slip. The header displays 'NY Metro Health'. The body text refers patient 'John Doe' to specialist 'Dr. Alicia Velez' at 'Gotham Pulmonary Center'. The address is listed as '514 1st Ave, New York, NY 10016'. The text is clear and legible against a white background."
+                }
+            ]
+        }
+    ]
+}

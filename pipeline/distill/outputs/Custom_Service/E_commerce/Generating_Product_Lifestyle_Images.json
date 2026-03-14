@@ -1,0 +1,97 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Generating Product Lifestyle Images",
+        "description": "A seller has a standard product photo on a plain white background. To make their marketing more engaging, they need a lifestyle image. The agent acts as a virtual photographer, using the product photo as a base to generate a new image that shows the product in a real-world context, such as on a kitchen counter or in a garden.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_mug_lifestyle_image",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a lifestyle product image for a ceramic mug by placing it in a scene described by the user, adhering to specific output file naming and aspect ratio rules.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Product Photographer",
+                "domain_rules": "1. All final images must be saved in the 'output' directory. 2. Final images must be named in the format: <original_name>_lifestyle.png. 3. Generated images must have a square (1:1) aspect ratio for social media posts."
+            },
+            "user_request": {
+                "user_intro": "I am an artisan who runs a small online shop selling handmade ceramics. I need help creating more appealing photos for my product listings and social media.",
+                "instruction": "Hello, I have a new product, a handmade ceramic mug. I've attached the standard product photo, which is named `ceramic_mug.png`. This photo is a bit plain for my Instagram. Could you please help me create a new picture? I want the new picture to show the mug on a rustic wooden kitchen counter, with some soft morning light coming from a nearby window. It should look cozy and inviting. Please save the final result for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "ceramic_mug.png",
+                    "description": "A high-quality studio photo of a single, artisan-style ceramic mug. The mug is centered against a pure white, featureless background. This image is intended to be the source object for the image generation task."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_and_watermark_product_lifestyle_image",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a lifestyle image for a product based on a user-provided photo and scene description, then add a brand watermark to the final image and save it to a specified directory.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Marketing Photographer",
+                "domain_rules": [
+                    "1. Generated scenes must be photorealistic with natural lighting.",
+                    "2. All final images must be watermarked with the client's brand name in the bottom-right corner.",
+                    "3. The final output file must be named by appending '_lifestyle' to the original filename (e.g., 'product.jpg' becomes 'product_lifestyle.png')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am an e-commerce seller for my brand, 'Aura Home Goods'. I need to create more engaging marketing images for my online store.",
+                "instruction": "Hello, I need some help creating a better product photo. I have a picture of my ceramic vase on a plain background, named `ceramic_vase.jpg`. I would like you to create a new image where the vase is placed on a rustic wooden dining table. Please put some delicate, dried flowers in the vase. The background should be a bright, sunlit room with a soft-focus window visible. After generating the image, please add my brand name, 'Aura Home Goods', as a subtle mark in one of the corners. Finally, please save the completed image into the `marketing_assets` directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "ceramic_vase.jpg",
+                    "description": "A high-quality studio photograph of a modern, minimalist ceramic vase. The vase is cream-colored with a textured finish and is centered against a pure white background. The lighting is even and there are no shadows. This image is intended to be the source for generating a new lifestyle scene."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_scene_product_image_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate two distinct lifestyle images for a product from a single source image, add brand watermarks, create thumbnails for each, and organize the final assets into a specified directory structure.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Production & Marketing Asset Designer",
+                "domain_rules": [
+                    "1. All generated images must maintain a photorealistic and high-end aesthetic suitable for a luxury brand.",
+                    "2. Watermarks must be the brand name 'AuraGlow', placed in the bottom-right corner with 40% opacity.",
+                    "3. Final deliverables must be organized into a `/marketing/campaign_q3/` directory, with subdirectories for each distinct scene."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Manager for 'AuraGlow', a new line of high-end, organic skincare products. We are launching a new campaign with the theme 'Natural Elegance' and need some top-tier marketing assets.",
+                "instruction": "Hello, I need your help creating some lifestyle images for our new 'AuraGlow' facial serum. I've provided the standard product shot, `serum_bottle.png`. First, please create a new directory structure for this project at `/marketing/campaign_q3/`. For the campaign, I need two different scenes. The first scene should show the bottle in a minimalist, bright bathroom setting, perhaps on a marble counter with soft morning light. Please put this in a `bathroom_scene` subdirectory. The second scene should place the bottle in a nature-inspired setting, like on some moss near a stream. This one should go in a `nature_scene` subdirectory. After generating both images, please add our brand name 'AuraGlow' as a subtle watermark to the final version of each one, which you should name `final_lifestyle.png` in their respective folders. Finally, please also create a smaller preview version of each watermarked image, suitable for social media, and name it `preview_thumbnail.png`."
+            },
+            "input_files": [
+                {
+                    "file_name": "serum_bottle.png",
+                    "description": "A high-resolution studio photograph of a sleek, modern glass bottle containing a facial serum. The bottle has a minimalist label with the text 'AuraGlow'. The background is a pure, flat white (#FFFFFF), making the product easy to isolate visually for image generation tasks."
+                }
+            ]
+        }
+    ]
+}

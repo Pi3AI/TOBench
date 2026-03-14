@@ -1,0 +1,86 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Game Economy Spreadsheet Digitization",
+        "description": "A game balancer has screenshots of item statistic tables from a design document or wiki and needs them converted into a functional Excel spreadsheet for balancing calculations. The agent acts as a Data Analyst who transcribes visual data into structured Excel rows and columns.",
+        "candidate_mcp": [
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "digitize_weapon_stats_simple",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a simple weapon statistics table from an image into an Excel spreadsheet and apply basic header formatting.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Design Data Assistant",
+                "domain_rules": "1. Header Formatting: All table headers must be set to Bold and Center alignment. 2. Data Types: Numeric values (e.g., Damage, Cost) must be entered as numbers, not text."
+            },
+            "user_request": {
+                "user_intro": "I am an indie game developer currently organizing the baseline statistics for the starter equipment in my new RPG project.",
+                "instruction": "I have captured a screenshot of my design document, named `weapon_stats.png`, which lists the stats for our starting weapons. Please create a new Excel file named `starter_gear.xlsx` and transcribe the table data from the image into the first sheet. Ensure the column headers are styled professionally according to standard data formatting rules."
+            },
+            "input_files": [
+                {
+                    "file_name": "weapon_stats.png",
+                    "description": "A clear, high-contrast screenshot of a data table. The table contains 4 columns: 'Weapon Name' (Text), 'Class' (Text), 'Base Damage' (Integer), and 'Cost' (Integer). There are 5 rows of item data (e.g., 'Iron Sword', 'Short Bow')."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_game_weapon_stats",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a weapon statistics table from a screenshot into an Excel spreadsheet, apply a formula to calculate DPS (Damage Per Second), and format the headers.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Systems Data Analyst",
+                "domain_rules": "1. Dynamic Calculation: Calculated fields (like DPS) must use Excel formulas referencing the data cells (e.g., '=B2*C2'), not static transcribed values. 2. Visual Hierarchy: The header row of any digitized table must be styled with Bold font and a distinct Background Color."
+            },
+            "user_request": {
+                "user_intro": "I am a Combat Designer working on the 'Cyber-Conflict' RPG balance patch. I rely on raw data snapshots from our design wiki but need them in editable formats to run simulations.",
+                "instruction": "I've taken a screenshot (`weapon_stats_wiki.png`) of the current rifle statistics. I need this converted into a working Excel spreadsheet named `weapon_balance.xlsx`. Please transcribe the 'Weapon', 'Damage', and 'Rate' columns exactly as shown. Then, add a fourth column titled 'DPS' that automatically calculates the Damage Per Second (Damage multiplied by Rate) for each weapon. Finally, make sure the table headers look professional and distinct from the data."
+            },
+            "input_files": [
+                {
+                    "file_name": "weapon_stats_wiki.png",
+                    "description": "A clear, high-contrast screenshot of a table containing game weapon data. The table has 3 columns: 'Weapon' (Text), 'Damage' (Integer), and 'Rate' (Float). It lists 4 items: 1. 'Plasma Rifle' (25 Dmg, 4.0 Rate), 2. 'Void Cannon' (80 Dmg, 0.8 Rate), 3. 'Needler' (12 Dmg, 12.0 Rate), 4. 'Burst AR' (30 Dmg, 3.0 Rate). The visual layout is a standard grid with a dark header background."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_game_stats_with_complex_formulas",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a weapon statistics table from an image into an Excel workbook, implement conditional logic formulas for derived stats, apply specific formatting, and generate a pivot table summary.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lead Technical Game Designer",
+                "domain_rules": "1. Formula Dynamic Links: Derived values (e.g., DPS) must be calculated via live Excel formulas referencing cell addresses (e.g., '=B2*C2'), never static numbers. 2. Data Typing: All extracted numerical values must be stored as proper Number types, not text strings, to ensure calculations function. 3. Analysis Structure: Summary views (like Pivot Tables) must be created on separate, clearly named worksheets from the raw data."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Combat Designer at an RPG studio. I am finalizing the weapon balance for the upcoming Alpha patch and need to digitize my handwritten whiteboard notes for the engineering team.",
+                "instruction": "I have uploaded a photo of the new weapon stats table, `whiteboard_stats.jpg`. Please convert this into a functional Excel workbook named `alpha_weapons.xlsx`. \n\nFirst, transcribe the 'Name', 'Type', 'Base Damage', and 'Attack Speed' columns exactly as shown. \n\nNext, add two calculated columns using Excel formulas: \n1. 'DPS': Calculate this as `Base Damage * Attack Speed`. \n2. 'Impact Score': Use an IF formula; if the 'Type' is 'Heavy', the score is `DPS * 2`, otherwise it is just `DPS`.\n\nThen, format the main data range as a formal Excel Table named 'WeaponData' and apply a Red font color to any cell in the 'DPS' column where the value exceeds 50.\n\nFinally, create a new worksheet named 'Summary' and insert a Pivot Table that shows the 'Average DPS' for each 'Type'."
+            },
+            "input_files": [
+                {
+                    "file_name": "whiteboard_stats.jpg",
+                    "description": "A clear, high-contrast photo of a whiteboard table containing game weapon statistics. \nTable Content:\nHeader Row: Name, Type, Base Damage, Attack Speed\nRow 1: Iron Sword, Light, 12, 1.5\nRow 2: War Hammer, Heavy, 35, 0.6\nRow 3: Dagger, Light, 8, 3.0\nRow 4: Battle Axe, Heavy, 40, 0.5\nRow 5: Longbow, Ranged, 18, 1.1\n\nThe image is legible, but the agent must correctly interpret the tabular structure to map values to the correct Excel rows and columns."
+                }
+            ]
+        }
+    ]
+}

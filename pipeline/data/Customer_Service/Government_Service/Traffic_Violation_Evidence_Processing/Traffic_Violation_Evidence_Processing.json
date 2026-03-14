@@ -1,0 +1,98 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Traffic Violation Evidence Processing",
+        "description": "A driver wants to contest a traffic ticket using dashcam footage, but the file is too long and lacks context. The agent acts as a Traffic Dispute Assistant, trimming the video to the relevant incident timeframe and adding a text overlay with the case number for the dispute tribunal.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_traffic_citation_evidence",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a dashcam video to a specific incident timeframe and add a text overlay with the case number for a traffic dispute.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Evidence Specialist",
+                "domain_rules": "1. Text Overlay: The case number must be clearly visible in 'white' color with a 'black@0.5' box background for readability. 2. File Naming: The final video file must be named strictly following the format `Evidence_[CaseNumber].mp4`."
+            },
+            "user_request": {
+                "user_intro": "I am a delivery driver contesting an unfair traffic ticket. I have the raw dashcam footage, but the file is too large to upload to the tribunal portal.",
+                "instruction": "I need to submit video evidence for my dispute. The file is `dashcam_full.mp4`. The incident occurred between 04:15 and 04:35 in the video. Please trim the video to just that 20-second segment. Also, the court requires the case ID 'CASE-9921' to be displayed on the screen throughout the clip so they can track it. Please process this for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_full.mp4",
+                    "description": "A 10-minute raw dashcam video file (1920x1080). It contains driving footage including the specific traffic incident at the 04:15 mark."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_traffic_dispute_evidence",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw dashcam footage for a traffic court submission by trimming it to the relevant timeframe, resizing it for portal limits, and adding a text overlay with case details.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Traffic Dispute Evidence Specialist",
+                "domain_rules": "1. Overlay Standardization: Text overlays (Case Number and Date) must be white and positioned in the top-left corner to ensure visibility without obstructing the road view. 2. Submission Format: The final video height must be set to 720 pixels (720p) to meet file size limits. 3. Naming Convention: The final output file must be named `evidence_<CASE_NUMBER>.mp4`."
+            },
+            "user_request": {
+                "user_intro": "John, a driver contesting a traffic ticket, needs to upload video evidence to a strict government web portal.",
+                "instruction": "I need to submit video evidence for a traffic violation dispute. I have uploaded the raw dashcam footage (`dashcam_raw.mp4`) and a text file (`ticket_info.txt`) that contains the case number, date, and the specific timestamps of the incident. Please trim the video to keep only the relevant segment mentioned in the text file. The court portal is strict about file sizes, so please resize the video to 720p height. Also, burn the Case Number and Date into the video permanently so they are visible during playback. Finally, save the result using the case number in the filename."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_raw.mp4",
+                    "description": "A high-resolution (1080p) dashcam video file, approximately 10 minutes long, containing the driving footage."
+                },
+                {
+                    "file_name": "ticket_info.txt",
+                    "description": "A text file containing the citation details. Content example: 'Case Number: TR-9902-X\nDate: 2024-10-15\nIncident Timeframe: 03:10 to 03:40'. The agent must extract these details to configure the trim times, text overlay content, and output filename."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_traffic_court_evidence",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process dashcam footage for a court evidence submission. The agent must calculate specific trim timestamps based on a ticket image and video filename, apply a strict 30-second buffer rule, add a case number overlay, and transcode the video to meet specific tribunal technical requirements.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Forensic Video Analyst",
+                "domain_rules": "1. Evidence Context: When trimming incidents, ALWAYS include a 30-second buffer before and after the specific violation time to provide context. 2. Identification: The Case Number must be permanently added as a text overlay in the top-left corner of the video. 3. Compliance: Final output must strictly match the technical specifications (Resolution, FPS, Codec) defined in the court's requirement document."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a delivery driver who needs to submit video evidence to contest a traffic citation but lacks technical video editing skills.",
+                "instruction": "I'm fighting a traffic ticket and need to submit my dashcam footage to the tribunal. I've uploaded the raw video file `DC_Front_0800.mp4` (which starts recording at 8:00 AM sharp) and a photo of the ticket `ticket.jpg`. The court is very strict about file formats, so I've also attached their `court_requirements.txt`. \n\nPlease create the evidence video for me. You'll need to read the ticket to find the violation time and Case Number. Cut the video to the relevant moment (make sure to follow standard evidence rules for context buffering, don't just cut to the exact second!), burn the Case Number onto the screen so they know it's mine, and ensure the final file `evidence_submission.mp4` matches all the technical specs in the text file exactly."
+            },
+            "input_files": [
+                {
+                    "file_name": "DC_Front_0800.mp4",
+                    "description": "A raw dashcam video file (1080p, 60fps) that starts exactly at 08:00:00 AM. The filename indicates the start time. The video content covers the driving session from 08:00:00 to 09:00:00."
+                },
+                {
+                    "file_name": "ticket.jpg",
+                    "description": "A photo of the traffic citation. Legible text includes: 'Violation Time: 08:32:10 AM', 'Case Number: SF-2024-8842', 'Location: 4th & King St', 'Violation: Improper Turn'."
+                },
+                {
+                    "file_name": "court_requirements.txt",
+                    "description": "A text file listing technical standards for digital evidence. Content: 'Tribunal Video Submission Standards: \n1. Resolution must be exactly 1280x720 (HD).\n2. Frame Rate must be 30 fps.\n3. Video Codec must be H.264 (libx264).\n4. File format must be MP4.'"
+                }
+            ]
+        }
+    ]
+}

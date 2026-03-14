@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Automated Medical Bill Expense Logging",
+        "description": "A patient managing a Flexible Spending Account (FSA) has a pile of paper receipts and needs to digitize them into a structured log for reimbursement. The agent acts as a Medical Billing Assistant who extracts data from receipt images and organizes it into a spreadsheet.",
+        "candidate_mcp": [
+            "excel",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "medical_receipts_digitization",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Correct the orientation of a receipt image and digitize specific fields from medical receipts into a structured Excel spreadsheet with currency formatting.",
+            "required_mcp": [
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Billing Assistant",
+                "domain_rules": "1. Excel Structure: The worksheet must be named 'Expenses' and contain headers 'Date', 'Provider', and 'Amount' in the first row.\n2. Data Formatting: The 'Amount' column range must be explicitly formatted as currency using Excel formatting tools."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelancer managing her Flexible Spending Account (FSA) reimbursements who wants to digitize her paper trail.",
+                "instruction": "I have two medical receipts to organize. The file `receipt_pharmacy.jpg` is currently rotated 90 degrees clockwise, which makes it hard to read. Please rotate it 90 degrees counter-clockwise to make it upright and save the result as `receipt_pharmacy_fixed.jpg`. Once fixed, create a new Excel file named `fsa_log.xlsx`. In a sheet named 'Expenses', extract and list the Date, Provider Name, and Total Amount from both `receipt_urgent_care.jpg` and your corrected pharmacy receipt. Finally, ensure the Amount column is formatted as currency."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_urgent_care.jpg",
+                    "description": "A clear, upright photo of a receipt from 'City Urgent Care'. The date printed is '2024-03-15'. The line items show a consultation fee of $150.00 and lab work for $50.00. The Total labeled at the bottom is '$200.00'."
+                },
+                {
+                    "file_name": "receipt_pharmacy.jpg",
+                    "description": "A photo of a receipt from 'HealthPlus Pharmacy' that is visually rotated 90 degrees clockwise (top of receipt is at the right). When oriented correctly, the date is '2024-03-16' and the total amount is '$24.50'."
+                }
+            ]
+        },
+        {
+            "task_name": "medical_receipt_digitization_and_archiving",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract data from medical receipts into an Excel log and create a standardized archive of the images by correcting their orientation and resizing them.",
+            "required_mcp": [
+                "excel",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Medical Billing Assistant",
+                "domain_rules": "1. Excel Structure: The output file must include the headers \"Date\", \"Provider\", \"Service\", and \"Amount\". 2. Image Standardization: All archived images must be oriented upright (vertical text) and resized to a target width of 1024 pixels while maintaining their original aspect ratio."
+            },
+            "user_request": {
+                "user_intro": "I am a patient managing my Flexible Spending Account (FSA) reimbursements. I have a couple of raw receipt scans that are disorganized and inconsistent in size/orientation.",
+                "instruction": "I need help organizing my medical expenses. I have two receipt images in the current directory. First, please read the receipts and log the Date, Provider, Service, and Amount for each into a new Excel file named `fsa_expenses.xlsx`. Second, I need clean copies of these images for my records: create a folder named `processed`, and save versions of these receipts there. Ensure the processed images are rotated upright (one of them is currently sideways) and resized to a standard width of 1024 pixels."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_clinic.jpg",
+                    "description": "A photo of a medical clinic receipt from 'Valley Medical Group'. The text contains: Date: '2024-01-15', Service: 'Specialist Co-pay', Amount: '$50.00'. VISUAL DETAIL: The image is rotated 90 degrees clockwise (the text runs top-to-bottom on the right side). Resolution is 3000x4000."
+                },
+                {
+                    "file_name": "receipt_pharmacy.jpg",
+                    "description": "A photo of a pharmacy receipt from 'HealthMart'. The text contains: Date: '2024-01-16', Service: 'Prescription #4492', Amount: '$24.50'. VISUAL DETAIL: The image is oriented correctly (upright) but is very large (4032x3024)."
+                }
+            ]
+        },
+        {
+            "task_name": "fsa_claims_processing_and_analytics",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of medical receipt images by correcting orientation and redacting sensitive financial data, then extract structured data into an Excel workbook featuring formatted logging and a summary visualization.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Medical Billing Compliance Specialist",
+                "domain_rules": "1. Privacy Compliance: Any visible payment card information (e.g., card type, last 4 digits) on receipts must be redacted using a mosaic effect before saving the processed image. 2. Data Formatting: In the Excel log, the 'Amount' column must be strictly formatted as Currency ($), and the header row must be styled with a blue background and white text. 3. Reporting: The workbook must contain a visual summary (Chart) on a separate sheet named 'Dashboard' that visualizes expenses by category."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a freelancer managing her own health benefits and preparing for an annual FSA audit.",
+                "instruction": "I have a few medical bills in the `raw_bills` folder that I need to submit. The submission portal is strict about privacy and file orientation, so I need you to fix the images first: rotate them if they are sideways, and apply a blur/mosaic over the credit card section at the bottom so my card details aren't visible. Save these compliant images into a new folder called `ready_for_upload`. \n\nOnce the images are processed, I need a structured record. Create an Excel file named `FSA_Reimbursement_Log.xlsx`. On the first sheet named 'Expenses', list the Date, Provider, Service Category (e.g., Pharmacy, Lab, Consultation), and Amount for each bill. Finally, create a 'Dashboard' sheet with a chart that shows me how much I'm spending in each Category. Make sure the expense table looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_bills/receipt_01_rotated.jpg",
+                    "description": "A photo of a pharmacy receipt (CVS) for $45.20. The image is rotated 90 degrees clockwise. At the bottom, it clearly shows 'VISA **** 1234'. The agent must detect the rotation and the coordinates of the credit card info."
+                },
+                {
+                    "file_name": "raw_bills/receipt_02_lab.jpg",
+                    "description": "A photo of a lab work invoice (Quest Diagnostics) for $120.00. Orientation is correct (upright). Bottom section shows 'AMEX ************ 9001'. The agent must identify the sensitive region for redaction."
+                },
+                {
+                    "file_name": "raw_bills/receipt_03_clinic.jpg",
+                    "description": "A photo of a clinic copay receipt (City Health) for $30.00. Orientation is correct. Payment method lists 'CASH', so no sensitive card info is present to redact."
+                }
+            ]
+        }
+    ]
+}

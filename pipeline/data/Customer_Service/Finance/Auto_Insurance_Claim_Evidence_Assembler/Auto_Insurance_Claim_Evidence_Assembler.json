@@ -1,0 +1,110 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Auto Insurance Claim Evidence Assembler",
+        "description": "A policyholder submits a video of an accident scene and photos of vehicle damage for a claim. The agent acts as a claims adjuster assistant to extract key frames from the video, enhance the photos for clarity, and compile the visual evidence into a formal Word damage report.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_claim_evidence_simple",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a dashcam video to a specific timeframe, brighten a dark damage photo, and compile a simple Word report containing the photo and a brief description.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Claims Evidence Specialist",
+                "domain_rules": "1. Report Formatting: The document must start with a Heading 1 titled 'Incident Report'.\n2. Image Layout: All evidence photos inserted into documents must have a width set to 400 points.\n3. File Integrity: Do not overwrite original source files; save processed media with new names."
+            },
+            "user_request": {
+                "user_intro": "Alex, a policyholder who was just involved in a minor traffic accident and needs to submit digital evidence to their insurance portal quickly.",
+                "instruction": "I need to get my evidence files ready for a claim. I have a dashcam video `dashcam_raw.mp4`, but the file is too big; please trim it to keep only the accident part from 00:00:15 to 00:00:25 and save it as `accident_clip.mp4`. I also have a photo of the damage `bumper_damage.jpg`, but it's very dark. Please increase its brightness by a factor of 1.5 to make it clearer. Finally, create a Word document named `Claim_Summary.docx`, add the title 'Incident Report', write a brief description saying 'Minor collision at the intersection of Main and 4th.', and insert the brightened photo at the end."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_raw.mp4",
+                    "description": "A 1-minute raw video file from a dashcam. The relevant accident event occurs specifically between the 15-second and 25-second marks."
+                },
+                {
+                    "file_name": "bumper_damage.jpg",
+                    "description": "A photo of the vehicle's rear bumper taken at night. It is underexposed (dark) and requires brightness adjustment to reveal the scratch details for the report."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_insurance_claim_evidence",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw accident footage and photos by trimming video, extracting audio statements, enhancing image visibility, and compiling a formal Word report.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Claims Adjuster Evidence Specialist",
+                "domain_rules": "1. Image Enhancement Standard: Underexposed photos must be adjusted with a brightness factor of 1.3.\n2. Watermark Standard: All evidence photos must be watermarked with the Claim ID in the 'bottom-right' position.\n3. Reporting Standard: The Word document must use the title 'Accident Evidence Report', list the multimedia filenames, and then display the processed images."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a policyholder filing a claim for a parking lot collision. She has raw media files but lacks the technical skills to edit them for the insurance portal.",
+                "instruction": "I need help preparing my evidence for Claim ID CLM-2024-889. I have a dashcam video `dashcam_raw.mp4` and a photo of the damage `bumper_damage.jpg`. \n\nFirst, the accident happened specifically between the 2-minute 15-second mark and the 2-minute 25-second mark of the video. Please trim the video to exactly that 10-second segment and save it as `accident_clip.mp4`. \n\nSecond, I was speaking during that clip describing the other driver. Please extract the audio from that trimmed clip into a file named `statement.mp3`.\n\nThird, the bumper photo is too dark. Please brighten it up following your enhancement standards and add the Claim ID as a watermark.\n\nFinally, create a Word report named `Claim_889_Report.docx`. It should have the correct title, a sentence listing the video and audio files, and the final processed photo inserted."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_raw.mp4",
+                    "description": "A 5-minute raw dashcam video file (1920x1080). The relevant accident event occurs from timestamp 00:02:15 to 00:02:25."
+                },
+                {
+                    "file_name": "bumper_damage.jpg",
+                    "description": "A low-light, underexposed photograph of a car bumper. The scratches are barely visible due to the darkness."
+                }
+            ]
+        },
+        {
+            "task_name": "auto_insurance_evidence_prep",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw accident evidence materials: trim a dashcam video to the relevant timeframe, correct and watermark damage photos, and compile everything into a formal Word claim report.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Evidence Specialist",
+                "domain_rules": "1. Video Evidence Standard: Claims footage must be trimmed to a strictly 10-second clip centered on the reported impact time. 2. Photo Processing: All evidence photos must be corrected for orientation/exposure, resized to 400px width for consistency, and watermarked with the Claim ID. 3. Report Structure: The final Word report must use the Claim ID as the main Heading 1, followed by the processed photos (each with a caption), and conclude with a text reference to the attached video filename."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a policyholder who just got into a minor accident. She is stressed and has uploaded raw files from her phone and dashcam. The accident occurred at the 1-minute 15-second mark of the video. The Claim ID is 'CLM-4920'.",
+                "instruction": "I need to submit my evidence package immediately. I've uploaded the dashcam video and two photos of the damage. The video is too long, so please just clip the important part where the crash happened (at 1:15). The photos are a mess—`front_bumper.jpg` is sideways (rotated 90 degrees clockwise) and `side_scratch.jpg` is way too dark to see anything. Please fix the images, watermark them with my Claim ID so they don't get lost, and put everything into a Word document named `Evidence_Report_CLM-4920.docx`. Don't forget to list the video filename in the doc too."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_raw.mp4",
+                    "description": "A 3-minute raw dashcam video file (1920x1080). The relevant collision event occurs at timestamp 00:01:15."
+                },
+                {
+                    "file_name": "front_bumper.jpg",
+                    "description": "A high-resolution photo of the front bumper that is rotated 90 degrees clockwise (needs -90 rotation) and is too large for the document."
+                },
+                {
+                    "file_name": "side_scratch.jpg",
+                    "description": "A photo of the side door that is significantly underexposed (needs brightness increase, e.g., factor 1.5) and needs resizing."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,108 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Language Learning Study Guide",
+        "description": "A student learning a new language has a folder of images corresponding to vocabulary words. They need to create a visual study guide in a Word document. The agent acts as a language tutor's assistant, organizing the images with their corresponding terms and generating and embedding an audio clip for the pronunciation of each word.",
+        "candidate_mcp": [
+            "word",
+            "edge-tts-mcp",
+            "filesystem",
+            "google-image-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_japanese_vocab_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple Word document study guide for Japanese vocabulary. For each provided image, the agent must add the image, its corresponding term (from the filename), and generate a Japanese pronunciation audio file.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Language Tutor's Assistant",
+                "domain_rules": "1. Document Title: Must be 'My Japanese Vocabulary Guide'. 2. For each word, the image must appear first, followed by the word in plain text on the next line. 3. All generated audio files must be saved in a new directory named 'audio_files'."
+            },
+            "user_request": {
+                "user_intro": "I am a student who is just starting to learn Japanese. I have collected a few images to help me remember some basic words for animals.",
+                "instruction": "Hello, I need some help creating a simple study guide. I have a folder named `vocab_images` that contains a couple of pictures. The filename for each picture is the Japanese word it represents. Could you please create a Word document for me? Inside the document, please add each picture. Right below each picture, please write the corresponding word. I also need to learn how to pronounce these words, so could you generate an audio file with the correct Japanese pronunciation for each one? Please save the final Word file as `Japanese_Study_Guide.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "vocab_images/neko.png",
+                    "description": "A clear, simple image of a cat. The filename 'neko' is the Japanese word for cat, which the agent must extract and use for both the text label and the text-to-speech generation."
+                },
+                {
+                    "file_name": "vocab_images/inu.png",
+                    "description": "A clear, simple image of a dog. The filename 'inu' is the Japanese word for dog, which the agent must extract and use for both the text label and the text-to-speech generation."
+                }
+            ]
+        },
+        {
+            "task_name": "create_japanese_vocab_study_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will process a folder of images named after Japanese words, create a Word document containing each word and its corresponding image, and generate an accompanying audio file for the pronunciation of each word.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Language Tutor's Assistant",
+                "domain_rules": [
+                    "1. Document Title: The Word document must have its 'title' metadata set to 'Japanese Vocabulary Study Guide'.",
+                    "2. Content Structure: For each word, first add the vocabulary term as a 'Heading 2', then insert the corresponding image directly below it.",
+                    "3. Audio Files: Pronunciation audio files must be saved in a new subdirectory named 'audio_pronunciations' and named to match the vocabulary word (e.g., 'neko.mp3')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a student who has just started learning Japanese. My tutor gave me a set of images to help me remember some basic vocabulary words for animals.",
+                "instruction": "Hello, I need some help creating a study guide. I have a folder named `japanese_vocab` which contains images for the words I'm learning. The filename of each image is the Japanese word it represents. Could you please create a Word document for me named `Japanese_Study_Guide.docx`? In that document, for each vocabulary word, I'd like you to put the Japanese term as a sub-heading and then place the matching image right underneath it. Also, to help me practice pronunciation, please generate a standard female Japanese voice recording for each word. It would be great if you could organize all the audio files neatly for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "japanese_vocab/neko.png",
+                    "description": "An image of a cat. The filename 'neko' is the romanized Japanese word for 'cat'. The agent needs to use this filename as the vocabulary term."
+                },
+                {
+                    "file_name": "japanese_vocab/inu.png",
+                    "description": "An image of a dog. The filename 'inu' is the romanized Japanese word for 'dog'. The agent needs to use this filename as the vocabulary term."
+                },
+                {
+                    "file_name": "japanese_vocab/sakana.png",
+                    "description": "An image of a fish. The filename 'sakana' is the romanized Japanese word for 'fish'. The agent needs to use this filename as the vocabulary term."
+                }
+            ]
+        },
+        {
+            "task_name": "japanese_meal_study_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an image of a Japanese meal, identify individual food items, find separate images for each, and create a comprehensive Word study guide with a formatted table including English/Japanese names. Also, generate corresponding Japanese pronunciation audio files and organize them.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "filesystem",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Senior Language Tutor's Assistant",
+                "domain_rules": "1. Word Document: Create a table with 4 columns: 'Item (English)', 'Vocabulary (Romaji)', 'Image', 'Notes'.\n2. Formatting: Table headers must be bold. All images inserted into the table must be resized to a width of 1.5 inches.\n3. File Organization: Store all generated audio clips in a new folder named 'pronunciations', with filenames matching the Romaji vocabulary (e.g., 'gohan.mp3')."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a university student taking an advanced Japanese culture and language course. I am preparing for an exam on Japanese cuisine and need to learn the specific vocabulary.",
+                "instruction": "Hello, I need help creating a detailed study guide. I have an image, `japanese_meal.jpg`, which shows a typical `ichiju-sansai` set meal. Could you please prepare a study guide for me in a Word document called `Japanese_Cuisine_Study_Guide.docx`? First, please identify the main components of the meal shown in the picture. For each component, like the rice, the soup, and the main dish, please find a clear, individual picture of that item online and place it in the document. I want the guide to be a table. The table should list the English name for each food item, its Japanese name in Romaji, the individual picture you found, and a column for my own notes, which you can leave blank. Finally, to help me practice, please create the pronunciation audio for each Japanese vocabulary word. Please use a standard Japanese female voice for the recordings and save them for me to use alongside the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "japanese_meal.jpg",
+                    "description": "A high-quality photograph of a traditional Japanese set meal (ichiju-sansai). The image clearly shows several distinct dishes arranged on a tray. Key identifiable items must include: a bowl of white rice (gohan), a bowl of miso soup (misoshiru), a plate of grilled fish (yakizakana), a small dish of pickled vegetables (tsukemono), and a pair of chopsticks (hashi). The agent must visually parse these distinct elements to complete the task."
+                }
+            ]
+        }
+    ]
+}

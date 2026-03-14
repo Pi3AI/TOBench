@@ -1,0 +1,113 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Damaged Luggage Claim Filing",
+        "description": "A passenger discovers their suitcase was broken during a flight, has photos of the damage and the baggage claim tag, and needs to generate a formal Word claim document with embedded evidence. The agent acts as an insurance claims assistant who compiles visual evidence into formal reports.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "file_luggage_damage_claim",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a formal baggage claim Word document by formatting passenger details and embedding resized evidence photos.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Claims Documentation Specialist",
+                "domain_rules": "1. Image Formatting: All inserted images must be resized to a width of exactly 400 pixels to maintain a professional document layout.\n2. Document Structure: The file must start with the Title \"Damage Claim Report\" (Heading 1) and include distinct sections for \"Passenger Info\" and \"Evidence\"."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a frequent flyer who just landed on flight UA452 from Chicago and discovered her checked luggage was damaged during transit.",
+                "instruction": "I need to file a formal claim with the airline for my damaged suitcase. I have photos of the damage (`handle.jpg` and `crack.jpg`) and my baggage claim tag (`tag.jpg`). Please create a Word document named `Jenkins_Claim_UA452.docx` for me. The document should list my name (Sarah Jenkins) and flight details (UA452, Date: Dec 10, 2024), followed by a description stating: 'The retractable handle is jammed and bent, and there is a visible crack near the bottom wheel.' Finally, please resize all the photos to a standard width so they aren't too huge, and insert them into the document as evidence."
+            },
+            "input_files": [
+                {
+                    "file_name": "handle.jpg",
+                    "description": "A high-resolution photo of a suitcase's retractable handle that is bent at an awkward angle and stuck."
+                },
+                {
+                    "file_name": "crack.jpg",
+                    "description": "A high-resolution photo showing a jagged crack in the hard polycarbonate shell of a blue suitcase."
+                },
+                {
+                    "file_name": "tag.jpg",
+                    "description": "A photo of the paper baggage claim tag showing the tracking barcode and flight number UA452."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_luggage_claim_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read airline claim guidelines from a PDF, correct the orientation of an evidence photo, and generate a Word document report containing the passenger's details and the processed evidence image.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Specialist",
+                "domain_rules": "1. Policy Compliance: Strictly adhere to formatting requirements found in the provided airline guideline documents (e.g., font styles, image dimensions).\n2. Evidence Integrity: All visual evidence included in reports must be oriented correctly (upright) to ensure readability."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a passenger on Flight UA404, who discovered a large crack in her hard-shell suitcase upon arrival.",
+                "instruction": "I need to file a formal damage claim for my luggage. The airline sent me a `guidelines.pdf` detailing how to format the report. I have a photo of the damage named `damage_photo.jpg`, but I took it in a rush so it's rotated sideways and might be too large. Please read the guidelines to understand the required document structure and image size. Then, fix the photo's orientation, resize it if the guidelines say so, and create the final Word document `Claim_Report.docx` with my name, flight number, a brief description of the damage, and the fixed photo inserted."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_photo.jpg",
+                    "description": "A high-resolution photo of a cracked suitcase. The image is rotated 90 degrees clockwise (needs counter-clockwise rotation to appear upright) and is 4000px wide (requires resizing based on policy)."
+                },
+                {
+                    "file_name": "guidelines.pdf",
+                    "description": "A PDF document from the airline. It explicitly states: 'The claim document must have a Heading 1 title named \"Damage Report\". Evidence photos must be resized to a width of 500 pixels. The report must be saved as a .docx file.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_formal_baggage_claim",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract flight and baggage details from a PDF ticket and a tag photo, correct the orientation of a damage photo, and generate a standardized Word claim report with a specific filename and layout.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Insurance Claims Documentation Specialist",
+                "domain_rules": "1. File Naming Protocol: The final document must be named exactly `Claim_Report_[Tag_Number].docx` (extract [Tag_Number] from the baggage tag evidence). 2. Evidence Standardization: All inserted images must be upright (correct orientation) and resized to a fixed width of 400 pixels to maintain document file size standards. 3. Document Structure: The report must start with a summary table containing Passenger Name, Flight Number, Date, and Tag Number, followed by a 'Visual Evidence' heading with the processed images."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a professional photographer traveling for a shoot, discovered his equipment case was damaged upon arrival. He needs to submit a formal report immediately but only has raw files on his laptop.",
+                "instruction": "I need to file a damage claim for my suitcase. I've provided my e-ticket (`ticket.pdf`), a photo of the baggage tag (`tag.jpg`), and a photo of the crack in the hard shell (`damage.jpg`). The damage photo is currently sideways (rotated 90 degrees clockwise), so please fix the orientation so it looks professional. Create a formal Word report that lists my flight details and bag tag number in a table at the top, followed by the photos. Please ensure the document is ready for submission."
+            },
+            "input_files": [
+                {
+                    "file_name": "ticket.pdf",
+                    "description": "A digital PDF e-ticket containing the text: 'Passenger: Alex Chen', 'Flight: SQ321', and 'Date: 2024-10-24'. The agent must extract this text to fill the report table."
+                },
+                {
+                    "file_name": "tag.jpg",
+                    "description": "A photo of the luggage barcode tag. The text 'Tag No: SQ-889900' is clearly visible. The agent must visually read this alphanumeric code to populate the table and name the output file correctly."
+                },
+                {
+                    "file_name": "damage.jpg",
+                    "description": "A high-resolution photo of a cracked suitcase corner. The image is rotated 90 degrees clockwise (the top of the suitcase is facing the right). The agent must identify this rotation and use tools to rotate it -90 (or 270) degrees and resize it according to domain rules."
+                }
+            ]
+        }
+    ]
+}

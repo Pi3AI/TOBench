@@ -1,0 +1,92 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Trip Budgeting from a Tour Brochure PDF",
+        "description": "A user received a colorful PDF brochure for a guided tour package. They need to extract the pricing table, tour schedule, and included activities to create a comprehensive personal budget in Excel, adding their own estimates for flights and souvenirs. The agent acts as a travel budget analyst, parsing the mixed-content PDF to populate a structured spreadsheet.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "excel",
+            "google-search",
+            "calculator"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_trip_budget",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the tour cost from a PDF brochure, add user-provided estimates for flights and souvenirs into an Excel sheet, and calculate the total trip cost.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Travel Planning Assistant",
+                "domain_rules": "1. All costs must be in USD and formatted as currency (e.g., $2,450.00).\n2. The final Excel file must be named `Trip_Budget_Summary.xlsx`.\n3. The total cost must be calculated and placed in a cell with a bold font."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a software developer. I've been saving up for a vacation and found an interesting tour to Italy. I have the tour brochure and some personal cost estimates I'd like to organize.",
+                "instruction": "Hello! I'm planning a trip and need some help creating a simple budget. I have this PDF brochure for an 'Italian Vistas' tour. Could you please create an Excel sheet for me? The sheet should list the main tour price from the brochure. I also want you to add my personal estimates: I have budgeted $800 for round-trip flights and $250 for souvenirs. Finally, please calculate the total estimated cost for the entire trip. Just a simple, clean table is all I need."
+            },
+            "input_files": [
+                {
+                    "file_name": "italian_vistas_tour.pdf",
+                    "description": "A one-page PDF brochure for the 'Italian Vistas' tour. The document contains marketing text, a picture of the Colosseum, and a clearly marked 'Pricing Information' section. Within this section, the price for the 'Standard Package' is listed as '$2,450 per person'. This is the key piece of information the agent needs to extract."
+                }
+            ]
+        },
+        {
+            "task_name": "create_trip_budget_from_brochure",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract tour details and pricing from a PDF brochure, research additional costs like flights online, and consolidate all information into a structured and formatted Excel budget sheet with a final total cost.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Travel Budget Analyst",
+                "domain_rules": "1. Create two primary sections in the budget: 'Tour Package Costs' for items from the brochure and 'Personal Estimated Costs' for user-added items. 2. All monetary values in the final Excel sheet must be formatted as currency with two decimal places (e.g., $1,234.56). 3. The final budget must include a 'Total Estimated Cost' cell, calculated using an Excel SUM formula."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a software developer based in Chicago, Illinois. I'm planning a vacation to Japan and I've received a brochure for a tour that looks interesting. I'm not very skilled with spreadsheets and need some help organizing a budget to see if this trip is feasible for me.",
+                "instruction": "Hi, I need help creating a vacation budget. I've attached a PDF brochure for a '10-Day Essential Japan' tour. Could you please create a new Excel file for me called `Japan_Trip_Budget.xlsx`? In that file, I need you to list the main tour price and everything that the brochure says is included and excluded. Additionally, the tour doesn't include flights, so could you please search for an estimated round-trip flight cost from Chicago to Tokyo for me? Please also add a line item for 'Personal Spending & Souvenirs' and budget $500 for that. Finally, I'd like you to calculate the grand total for the entire trip. Please make sure the spreadsheet is clearly organized."
+            },
+            "input_files": [
+                {
+                    "file_name": "japan_tour_brochure.pdf",
+                    "description": "A 2-page, visually appealing PDF brochure for a '10-Day Essential Japan' tour. The first page contains promotional images and a brief overview. The second page contains a critical 'Pricing and Details' section, which explicitly states: the Tour Cost is $3,250 per person; 'Inclusions' are 9 nights hotel, daily breakfast, and guided tours in Tokyo and Kyoto; 'Exclusions' are international airfare, lunches/dinners, and travel insurance. The agent must parse this text to populate the budget."
+                }
+            ]
+        },
+        {
+            "task_name": "create_international_trip_budget",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract tour costs from a PDF brochure, convert currency, research flight prices, and compile a detailed budget in an Excel spreadsheet with specific formatting and calculations.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "google-search",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Travel Budget Analyst",
+                "domain_rules": "1. All monetary values in the final Excel budget must be presented in US Dollars (USD) and formatted as currency (e.g., $1,234.56). 2. The Excel sheet must be named \"Trip_Budget\" and contain a 'Grand Total' cell calculated using an Excel SUM formula. 3. A 'Notes' column must be included to specify details like 'per person, single occupancy' or 'estimated cost'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I live in Chicago, IL. I am planning a solo vacation to Europe and just received an interesting brochure for a tour package.",
+                "instruction": "Hello, I need some help creating a budget for a trip I'm planning. I've attached a PDF brochure for a tour of Spain that looks promising. Could you please create a budget spreadsheet for me? The spreadsheet should include the cost of the tour package from the brochure. Since I am traveling alone, please make sure to use the correct pricing. I'd also like to include the optional 'Flamenco Show' activity mentioned. Additionally, please find an estimated cost for a round-trip flight from Chicago to Spain. For personal spending, please budget for souvenirs; I think I will spend between $300 and $500, so please use the higher amount in the budget. I need the final breakdown and total cost in a clean Excel file."
+            },
+            "input_files": [
+                {
+                    "file_name": "tour_brochure_spain.pdf",
+                    "description": "A 2-page, visually appealing travel brochure for a '10-Day Spectacular Spain Adventure'. Page 1 contains the title, itinerary overview, and images. Page 2 contains a 'Pricing & Inclusions' section with a table. The table lists the base price as '€2,500 (per person, double occupancy)' and a 'Single Supplement' fee of '+€750'. It also lists an optional activity, 'Flamenco Show in Seville', for '€50'. The agent must identify that the prices are in Euros (€) and extract the correct components for a solo traveler to calculate the total tour cost before converting to USD."
+                }
+            ]
+        }
+    ]
+}

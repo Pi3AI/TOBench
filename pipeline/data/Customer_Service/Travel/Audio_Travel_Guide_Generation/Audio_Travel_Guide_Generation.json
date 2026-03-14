@@ -1,0 +1,98 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Audio Travel Guide Generation",
+        "description": "A traveler wants to turn a text-and-image heavy travel blog post into an MP3 audio guide to listen to while walking around the city. The agent acts as an accessibility and content assistant who converts web content into audio format.",
+        "candidate_mcp": [
+            "playwright_with_chunk",
+            "edge-tts-mcp",
+            "filesystem",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "convert_guide_screenshot_to_audio",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the main narrative text from a screenshot of a travel blog post and convert it into an MP3 audio file using text-to-speech tools.",
+            "required_mcp": [
+                "filesystem",
+                "edge-tts-mcp"
+            ],
+            "agent_config": {
+                "role": "Travel Accessibility Assistant",
+                "domain_rules": "1. Content Filtering: Extract only the main article text; strictly ignore UI elements (browser bars, ad banners, navigation menus) and image captions. 2. Output Format: The final audio must be a valid .mp3 file saved to the specified path."
+            },
+            "user_request": {
+                "user_intro": "I am a solo tourist visiting Kyoto. I prefer walking with my headphones on rather than staring at my phone screen, so I often convert my reading material into audio.",
+                "instruction": "I captured a screenshot of a blog post about the history of 'Kinkaku-ji' (The Golden Pavilion) to read later, but I'd rather listen to it while I walk there. The file is saved as `kinkakuji_blog.png`. Please read the story text from this image—ignoring the browser buttons and the 'Subscribe' banner at the bottom—and turn it into an audio file named `kinkakuji_guide.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "kinkakuji_blog.png",
+                    "description": "A high-resolution screenshot of a mobile web browser displaying a travel blog. The image shows a browser address bar at the top, a title 'The Golden Shimmer', followed by three paragraphs of clear, legible text describing the history of the pavilion. At the bottom, there is a newsletter subscription banner and social media icons. The agent must visually identify and transcribe the body text while ignoring the surrounding interface elements."
+                }
+            ]
+        },
+        {
+            "task_name": "audio_guide_from_plaque_photo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a photographed information plaque into an audio guide script, enrich it with real-time searched visitor information (opening hours), and generate an MP3 file.",
+            "required_mcp": [
+                "filesystem",
+                "google-search",
+                "edge-tts-mcp"
+            ],
+            "agent_config": {
+                "role": "Travel Accessibility Assistant",
+                "domain_rules": "1. Content Synthesis: The final audio script must start with the text transcribed from the image and end with a 'Visitor Information' section containing the searched opening hours and entrance fee.\n2. Output Specification: The audio file must be generated using a standard English voice and saved exactly as `audio_guide.mp3`."
+            },
+            "user_request": {
+                "user_intro": "A solo traveler exploring Kyoto who prefers listening to audio guides while walking rather than stopping to read signs.",
+                "instruction": "I'm currently at the Silver Pavilion (Ginkaku-ji) and I've taken a photo of the history description plaque (`ginkaku_plaque.jpg`) so I can listen to it while I walk around the garden. Please create an audio guide for me. First, extract the history text from the photo. Then, since I plan to bring my parents next Tuesday, search online to check if the temple is open on Tuesdays and what the current entrance fee is. Combine the history text and this practical info into a single audio file named `audio_guide.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "ginkaku_plaque.jpg",
+                    "description": "A clear, high-resolution photo of a wooden informational plaque at Ginkaku-ji. The text is in English, clearly describing the temple's construction by Ashikaga Yoshimasa in 1482, its purpose as a retirement villa, and its conversion into a Zen temple. The visual quality allows for easy OCR/text extraction."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_visual_audio_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a local HTML travel blog draft into an accessible audio guide. The agent must parse the HTML to extract text and reference images, generate visual descriptions for the images (which are missing from the text), combine them into a script, and generate an MP3 file with specific voice settings.",
+            "required_mcp": [
+                "playwright_with_chunk",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Accessibility & Audio Content Specialist",
+                "domain_rules": "1. Visual-First Narrative: For each location, the script must start with a descriptive sentence based solely on the visual details in the accompanying image (e.g., color, architecture style) before reading the historical text. 2. Voice Configuration: The audio must be generated using the voice 'en-US-AndrewNeural' with a rate of '-5%' to ensure clarity. 3. Deliverables: Two files must be produced: 'tour_script.txt' (containing the full text) and 'walking_tour.mp3'."
+            },
+            "user_request": {
+                "user_intro": "I am a heritage preservation volunteer creating a walking tour for the Blind and Low Vision community. I have a rough HTML draft of our new 'Historic Downtown' tour saved on my computer.",
+                "instruction": "I need you to convert the local file `tour_draft.html` into an audio guide. Open the file to understand the content. It lists two locations; each has a photo and a paragraph of historical facts. However, the text lacks visual details. \n\nYour task is to:\n1. Analyze the photo for each location to understand what it looks like.\n2. Write a script that begins with a vivid visual description of the building (so a listener knows they are at the right spot) followed by the historical text from the page.\n3. Save this combined script to `tour_script.txt`.\n4. Generate the final audio guide `walking_tour.mp3` using a clear English voice (en-US-AndrewNeural) slightly slowed down (-5%) for better accessibility."
+            },
+            "input_files": [
+                {
+                    "file_name": "tour_draft.html",
+                    "description": "A simple HTML file containing two sections. Section 1: 'The Old Bank' (History text about 1920s finance, references 'images/bank.jpg'). Section 2: 'The Granary' (History text about wheat trade, references 'images/granary.jpg')."
+                },
+                {
+                    "file_name": "images/bank.jpg",
+                    "description": "A photo of a massive white stone building with four large Doric columns and a brass clock face above the entrance."
+                },
+                {
+                    "file_name": "images/granary.jpg",
+                    "description": "A photo of a rustic red timber building with a steep slanted roof and a wooden loading bay door."
+                }
+            ]
+        }
+    ]
+}

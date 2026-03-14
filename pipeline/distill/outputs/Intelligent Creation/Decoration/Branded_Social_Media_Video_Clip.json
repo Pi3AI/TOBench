@@ -1,0 +1,113 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Branded Social Media Video Clip",
+        "description": "A small business owner has a short video of their new product and their company logo as a PNG file. They need a simple, branded video clip for social media. The agent acts as a video editor, overlaying the logo as a watermark and adding text captions highlighting the product's features.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_branded_social_media_clip",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a video editor to overlay a company logo as a watermark and add a simple text caption onto a product video for social media.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Assistant",
+                "domain_rules": "1. All final videos must be in MP4 format. 2. The company logo must be placed in the top-right corner as a watermark. 3. Text captions must use a white font color for visibility."
+            },
+            "user_request": {
+                "user_intro": "I am the owner of a small artisanal coffee bean company called 'Morning Ritual Roasters'. I am trying to create some simple promotional content for my social media pages.",
+                "instruction": "Hello, I need your help to prepare a short promotional video. I have a video of my new coffee beans, which is called `beans_video.mp4`, and our company logo file, `logo.png`. Could you please create a final video for me? I need you to add our company logo onto the video for the entire duration. Additionally, please add a text caption that says 'Freshly Roasted Weekly' from the beginning of the video until the 5-second mark. The text should appear at the bottom of the screen. Please name the final file `promo_video.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "beans_video.mp4",
+                    "description": "A 10-second, high-quality video clip showing roasted coffee beans being poured into a bowl. The video has no existing overlays, text, or logos. Its duration is important for correctly timing the text caption."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A PNG image file of the 'Morning Ritual Roasters' company logo. The image has a transparent background, which makes it suitable for direct use as a watermark overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "branded_pottery_social_clip",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Edit a product demonstration video for social media by changing its aspect ratio, resizing and adding a logo as a watermark, and adding timed, styled text captions based on the video's content.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Freelance Video Editor",
+                "domain_rules": [
+                    "1. All final videos for social media must be in a 9:16 vertical aspect ratio.",
+                    "2. The company logo watermark should be placed in the top-right corner and be semi-transparent (e.g., 80% opacity).",
+                    "3. The logo's width must not exceed 15% of the video's width to avoid being obtrusive."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, and I run a small online shop called 'Clay & Kiln' where I sell handmade pottery. I'm trying to get better at social media marketing and need some help with my videos.",
+                "instruction": "Hi there! I have a video of me making a new vase, which is in the file `pottery_demo.mp4`, and my shop's logo is in `logo.png`. I need your help turning this into a nice little clip for my Instagram. Could you please make the video vertical so it fits the screen better? Also, please put my logo on the video throughout the whole clip, maybe in one of the top corners so it doesn't block the view. I also want to add some text. From the start until the 4-second mark, please show the text 'Crafting the new Earthen Vase'. Then, right when I start shaping the top of the vase around the 5-second mark, can you add the text 'Hand-thrown with care' and keep it there until the end? Thanks so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "pottery_demo.mp4",
+                    "description": "A 10-second, 16:9 aspect ratio video showing a potter's hands shaping a clay vase on a wheel. At the 5-second mark, the potter's hands move to distinctly shape the rim of the vase. The video has no dialogue, only ambient workshop sounds."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A circular logo for 'Clay & Kiln'. The image file has a transparent background and its dimensions are 500x500 pixels, which is relatively large for a watermark on a vertical video and may require resizing."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_stage_promo_video_compilation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a complex promotional video by concatenating an intro and a product demo, adding a precisely styled and sized logo watermark, inserting multiple time-based text captions with specific styling, and applying both a transition and a final fade-out effect.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Specialist",
+                "domain_rules": [
+                    "1. Watermarks must be scaled to 15% of the video's width and placed in the top-right corner with 70% opacity.",
+                    "2. All text overlays must use a white font with a semi-transparent black background box for readability.",
+                    "3. The final output video must be named 'final_promo_v1.mp4'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of a small coffee shop called 'The Daily Grind'. I'm trying to create some marketing content for our Instagram page, but I'm not skilled with video editing.",
+                "instruction": "Hi, I need your help making a short promotional video. I have three files for you: `intro_clip.mp4` which is a short animation for our shop, `product_demo.mp4` which shows one of our baristas making a latte, and our logo `cafe_logo.png`. First, please combine the intro clip with the product demo. The intro should come first, and I'd like a smooth blend between the two clips. For the main demo part of the video, please add our logo as a watermark that stays for the whole demo segment. Next, I need some text to appear during the demo. When the barista is grinding the beans at the beginning, from 0 to 3 seconds of the demo clip, the text should say 'Freshly Ground Beans'. Then, when they are steaming the milk from 5 to 8 seconds of the demo clip, the text should say 'Expertly Steamed Milk'. Finally, for the last 3 seconds of the combined video, please display our tagline 'The Daily Grind: Your Perfect Brew.'. To finish it off, could you make the whole video fade to black at the very end? Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "intro_clip.mp4",
+                    "description": "A 3-second animated video with the text 'Welcome to The Daily Grind'. It has a simple, upbeat background music track."
+                },
+                {
+                    "file_name": "product_demo.mp4",
+                    "description": "A 12-second video clip without any audio. Its timeline is critical for the task: from 0-3s, it shows a close-up of coffee beans being ground. From 3-5s, it shows tamping the coffee grounds. From 5-8s, it shows milk being steamed in a pitcher. From 8-12s, it shows the final latte art being poured into a cup."
+                },
+                {
+                    "file_name": "cafe_logo.png",
+                    "description": "A high-resolution (1024x1024 pixels) PNG image of the coffee shop's logo. The logo has a transparent background. Its large size means it must be scaled down significantly to be used as a watermark."
+                }
+            ]
+        }
+    ]
+}

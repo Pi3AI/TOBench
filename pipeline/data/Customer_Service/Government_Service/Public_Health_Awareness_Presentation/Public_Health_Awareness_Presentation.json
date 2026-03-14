@@ -1,0 +1,110 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Public Health Awareness Presentation",
+        "description": "The health department needs to distribute a slide deck about flu prevention using a set of provided infographic images. The agent acts as a Health Communication Specialist, creating a PowerPoint presentation and organizing the provided images into a clean, professional layout.",
+        "candidate_mcp": [
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_flu_drive_presentation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple 3-slide PowerPoint presentation for a flu vaccination drive using provided text content and images, adhering to a specific color scheme and layout.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Health Communication Specialist",
+                "domain_rules": "1. Theme Consistency: Use the 'modern_blue' color scheme for the entire presentation. 2. Slide Layout: For content slides (Slides 2 & 3), text must be positioned on the left side and images on the right side. 3. Output Naming: The final presentation must be saved exactly as 'Flu_Drive_2024.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a community outreach coordinator at the City Health Department, preparing for a town council meeting.",
+                "instruction": "I need to create a slide deck for our upcoming campaign. I have prepared the text in `content.txt` and selected two images: `vaccine.png` and `schedule.png`. Please generate a PowerPoint named `Flu_Drive_2024.pptx` using the 'modern_blue' color scheme. The presentation needs three slides: \n1. A Title Slide using the header from the text file.\n2. A slide for the 'Benefits' section using the text provided and `vaccine.png` placed on the right side.\n3. A slide for the 'Logistics' section using the text provided and `schedule.png` placed on the right side.\nEnsure the text stays on the left so the slides look balanced."
+            },
+            "input_files": [
+                {
+                    "file_name": "content.txt",
+                    "description": "A text file containing the structured content for the presentation.\n\nTitle: Annual Community Flu Drive\nSubtitle: Protecting Our City Together\n\nSection: Benefits\nTitle: Why Vaccinate?\n- Reduces risk of flu illness by 40-60%\n- Prevents hospitalization and severe complications\n- Protects vulnerable community members\n\nSection: Logistics\nTitle: When & Where\n- City Hall: Oct 1-5, 9am-5pm\n- Community Center: Oct 12-15, 10am-6pm\n- No appointment necessary"
+                },
+                {
+                    "file_name": "vaccine.png",
+                    "description": "A clean, high-resolution clip-art image of a vaccine vial and syringe, suitable for a health presentation."
+                },
+                {
+                    "file_name": "schedule.png",
+                    "description": "A simple graphic icon depicting a calendar with dates highlighted, representing scheduling or events."
+                }
+            ]
+        },
+        {
+            "task_name": "flu_awareness_deck_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a professional public health presentation containing a title slide and three content slides based on provided infographic images, applying specific design themes and image enhancements.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Health Communication Specialist",
+                "domain_rules": "1. Theme Consistency: Utilize the 'modern_blue' color scheme for all slides to maintain professional branding. 2. Slide Structure: The deck must begin with a dedicated Title Slide, followed by content slides that each contain a descriptive header and one centered infographic image. 3. Visual Optimization: All inserted images must be enhanced by setting the contrast to 1.2 using the image management tools to ensure clarity."
+            },
+            "user_request": {
+                "user_intro": "Dr. Sarah Chen, a Community Health Officer preparing educational materials for a town hall meeting about the upcoming flu season.",
+                "instruction": "I have a town hall meeting tomorrow and need a slide deck created from these infographics I've collected. Please create a new PowerPoint presentation named `flu_campaign_2024.pptx`. \n\nStart with a main title slide: 'Flu Season 2024: Protect Yourself & Others', authored by 'Community Health Dept'.\n\nThen, create a separate slide for each of the three images: `symptoms.png`, `prevention.png`, and `vaccination.png`. For each slide, give it a clear headline based on the image topic (e.g., 'Know the Symptoms'), and place the image nicely on the slide. Ensure the presentation uses a consistent blue professional style and that the images are processed to look crisp and high-contrast for the projector."
+            },
+            "input_files": [
+                {
+                    "file_name": "symptoms.png",
+                    "description": "An infographic illustration listing common flu symptoms like high fever, body aches, and fatigue."
+                },
+                {
+                    "file_name": "prevention.png",
+                    "description": "A visual guide showing preventive measures: washing hands with soap, wearing a mask, and avoiding close contact."
+                },
+                {
+                    "file_name": "vaccination.png",
+                    "description": "An illustration of a syringe and a calendar, emphasizing the importance of getting the annual flu shot early in the season."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_flu_stats_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Parse a raw text report containing statistical data and schedules, then generate a formatted PowerPoint presentation. The task requires extracting data to create native charts and tables, strictly adhering to branding guidelines for fonts and logo placement.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Health Data Communications Specialist",
+                "domain_rules": "1. Branding Compliance: Every slide created must include the file `dept_logo.png` positioned in the bottom-right corner (Left: 9.0 inches, Top: 6.5 inches, Width: 1.0 inch). 2. Typography Standard: All Slide Titles must be explicitly formatted as Font 'Arial', Size 36, Bold. 3. Data Visualization: Statistical data series found in text must be converted into native PowerPoint Charts (not text lists), and schedule data must be presented as formatted Tables."
+            },
+            "user_request": {
+                "user_intro": "Dr. Alisha Vance, Regional Public Health Director. I need to present the latest influenza season data to the City Council tomorrow morning.",
+                "instruction": "I have uploaded the latest raw data in `flu_season_data.txt` and our assets. Please build a new presentation named `Flu_Update_2024.pptx`. \n\nI need four specific slides:\n1. A Title Slide with the report title and my name.\n2. A slide visualizing the 'Weekly Infection Cases' data from the text. Please use a Column Chart for this so the trend is obvious.\n3. A slide displaying the 'Vaccination Clinic Hours' as a clear, readable table.\n4. A 'Prevention Strategies' slide using the bullet points from the report. On this slide, also insert the `icon_prevention.png` to the right of the text (around Left: 6.0, Top: 2.0).\n\nEnsure you strictly follow our branding and typography rules for every slide."
+            },
+            "input_files": [
+                {
+                    "file_name": "flu_season_data.txt",
+                    "description": "A raw text file. \nHeader: '2024 Influenza Season Update - Dr. Alisha Vance'. \nSection 1 'Weekly Infection Cases': Contains data lines like 'Week 40: 120 cases', 'Week 41: 145 cases', 'Week 42: 180 cases', 'Week 43: 160 cases'. \nSection 2 'Vaccination Clinic Hours': Contains tabular text like 'Central Hospital | Mon-Fri 8am-8pm', 'Community Center | Sat-Sun 10am-4pm'. \nSection 3 'Prevention Strategies': Lists bullet points like '- Annual Vaccination', '- Frequent Handwashing', '- Masking in crowded areas'."
+                },
+                {
+                    "file_name": "dept_logo.png",
+                    "description": "The official health department logo image file. Required to be placed on every slide according to domain rules."
+                },
+                {
+                    "file_name": "icon_prevention.png",
+                    "description": "An infographic icon representing hygiene/health, to be used specifically on the Prevention Strategies slide."
+                }
+            ]
+        }
+    ]
+}

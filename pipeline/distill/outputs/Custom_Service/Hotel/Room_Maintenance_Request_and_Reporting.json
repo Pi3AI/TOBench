@@ -1,0 +1,96 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Room Maintenance Request and Reporting",
+        "description": "A hotel guest discovers a leaking pipe under the sink and sends a short video of the issue to the front desk. The agent acts as a virtual hotel manager, tasked with creating a formal maintenance work order, extracting a key frame from the video as photo evidence, and logging the incident in the hotel's internal system.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "notion",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "hotel_maintenance_report_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a virtual hotel manager, processes a guest's video report of a leaking pipe. The agent must create a formal maintenance work order in Word and log the incident in a Notion database based on the video and guest details.",
+            "required_mcp": [
+                "word",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Hotel Manager",
+                "domain_rules": [
+                    "1. Work order documents must be named `WO-<RoomNumber>-<YYYYMMDD>.docx`.",
+                    "2. The 'Urgency' status in the Notion log must be set to 'High' for all water-related issues.",
+                    "3. The work order document must contain a 'Problem Description' section detailing the issue seen in the video."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am John Smith, a guest staying in Room 402 of the hotel.",
+                "instruction": "Hello, I'm John Smith from Room 402. I've discovered a problem under my bathroom sink; it appears to be leaking steadily. I've attached a short video of the issue, `leak_video.mp4`. Could you please generate a formal maintenance work order and also log this issue in the hotel's internal system so that a technician can be dispatched to fix it promptly? Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "leak_video.mp4",
+                    "description": "A short, 5-second video filmed on a smartphone. The video clearly shows a steady drip of water coming from the U-bend pipe located under a white ceramic bathroom sink. A small puddle of water is visible on the floor tile directly below the leak. The sound of dripping water is audible."
+                }
+            ]
+        },
+        {
+            "task_name": "hotel_maintenance_video_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a virtual hotel manager, processes a guest's video report of a leaking pipe. The task involves creating a formatted Word document for a work order and logging the incident in a Notion database, following specific formatting and classification rules.",
+            "required_mcp": [
+                "word",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Hotel Manager",
+                "domain_rules": "1. Work orders must be named `WO-<RoomNumber>-<YYYYMMDD>.docx`. 2. For water-related issues, the urgency level in the Notion log must be set to 'High'. 3. The work order must contain a table with fields: 'Guest Name', 'Room Number', 'Reported Date', and 'Issue Description'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Smith, and I'm a guest staying in Room 404 for a business conference. My contact number is 555-0102. Today's date is October 26, 2023.",
+                "instruction": "Hello, I need to report an issue in my room. There's a pipe leaking under the bathroom sink. I've recorded a short video of it, which I'm sending over now as `pipe_leak_room404.mp4`. The leak is most visible around the 5-second mark in the video. Could you please create a formal maintenance work order for this and also log the issue in the hotel's system so the maintenance team can be dispatched? Please make sure all my details are correctly recorded in the report."
+            },
+            "input_files": [
+                {
+                    "file_name": "pipe_leak_room404.mp4",
+                    "description": "A 10-second smartphone video showing the cabinet under a bathroom sink. The first few seconds are shaky, but at the 5-second mark, the video stabilizes and clearly shows a steady drip of water from a U-bend pipe joint. The sound of dripping water is audible throughout the clip. A small puddle is visible on the floor of the cabinet."
+                }
+            ]
+        },
+        {
+            "task_name": "hotel_maintenance_multi_issue_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a hotel manager, processes a guest's video report of a leaking pipe and a verbal report of a flickering light. The task involves analyzing the video, trimming it for evidence, generating a formal multi-item work order in Word, assigning urgency levels based on rules, and logging the incident with a unique ID into a Notion database.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Operations Manager",
+                "domain_rules": "1. Work Order Generation: All work orders must be named `WO-<YYYYMMDD>-<RoomNumber>.docx`. They must contain a table with headers: 'Item No.', 'Description', 'Location', 'Urgency', and 'Evidence File'. \n2. Urgency Classification: Water leaks are 'High' urgency. Electrical faults (e.g., flickering lights) are 'Medium' urgency. All other issues are 'Low'. \n3. Notion Logging: A single page must be created in the 'Hotel Maintenance Log' database for each guest report. The page title must be the Incident ID (e.g., `WO-YYYYMMDD-RoomNumber`). The 'Status' property must be set to 'Pending Assignment', and the 'Urgency' property should reflect the highest urgency level of all items in the report."
+            },
+            "user_request": {
+                "user_intro": "My name is Arthur Thompson, and I am a guest staying in room 1205. I've encountered a couple of problems in my suite.",
+                "instruction": "Hello, I'm Arthur Thompson in room 1205. There's a pipe under the bathroom sink that has started leaking. It's a steady drip, and it's making a bit of a mess. I've sent you a video of it, which I've named `leak_report.mp4`. Also, while I have you, the main light in the little hallway when you first enter the suite is flickering quite a bit. Can you please get someone to look at both of these issues? I need this documented and handled properly. Please create the necessary paperwork and log this for your maintenance team."
+            },
+            "input_files": [
+                {
+                    "file_name": "leak_report.mp4",
+                    "description": "A short, 15-second video file. The first 3 seconds show a wide shot of a hotel bathroom. From second 4 to second 12, the camera focuses on a steady drip of water from a P-trap pipe under the sink. The dripping sound is clearly audible. The last 3 seconds pan away. The clearest view of the leak is around the 8-second mark."
+                }
+            ]
+        }
+    ]
+}

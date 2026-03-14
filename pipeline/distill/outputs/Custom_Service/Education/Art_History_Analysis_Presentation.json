@@ -1,0 +1,106 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Art History Analysis Presentation",
+        "description": "An art history student is analyzing a famous painting and has a high-resolution image file. They need to create a presentation that highlights and explains specific details within the artwork. The agent acts as a curatorial assistant, cropping sections of the image that the student describes and placing them on separate slides with the student's analytical notes.",
+        "candidate_mcp": [
+            "pptx",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "art_history_presentation_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a two-slide PowerPoint presentation analyzing details from a famous painting. This involves cropping specific elements from an image and pairing them with corresponding text notes on separate slides.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Curatorial Assistant",
+                "domain_rules": [
+                    "1. Slide Title Format: Each slide's title must be 'Detail Analysis'.",
+                    "2. Image Placement: Place the cropped image on the left half of the slide.",
+                    "3. Text Placement: Place the analytical notes on the right half of the slide."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, an art history student. I am working on a final project analyzing 'The Arnolfini Portrait' by Jan van Eyck and I need to prepare a short presentation focusing on specific symbolic details.",
+                "instruction": "Hello, I need your help creating a presentation for my art history class. I have a high-resolution image of the painting, `arnolfini_portrait.jpg`, and my analysis notes are in the file `analysis_notes.txt`. First, please create a new presentation. I want to focus on two specific details. The first detail is the convex mirror on the back wall. Please create a close-up image of just the round mirror. Then, create a slide for this mirror detail. On that slide, please add the close-up image of the mirror and the first paragraph from my notes file. The second detail is the single lit candle in the chandelier. Please create another close-up image of just that single lit candle. Then, create a second slide for the candle detail. On that slide, please add the close-up image of the candle and the second paragraph from my notes file. Finally, please save the complete presentation as `Arnolfini_Analysis.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "arnolfini_portrait.jpg",
+                    "description": "A high-resolution image of Jan van Eyck's painting, 'The Arnolfini Portrait'. Key visual details needed for the task include a prominent convex mirror in the center of the back wall and a brass chandelier hanging from the ceiling, which holds one single lit candle."
+                },
+                {
+                    "file_name": "analysis_notes.txt",
+                    "description": "A plain text file containing exactly two paragraphs. The first paragraph discusses the symbolism of the convex mirror, including its reflection of the room and figures. The second paragraph analyzes the meaning of the single lit candle as a symbol of God's presence. Each paragraph is intended for a separate slide."
+                }
+            ]
+        },
+        {
+            "task_name": "art_analysis_presentation_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a PowerPoint presentation by cropping specific details from a famous painting and pairing them with analytical notes provided in a text file.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Curatorial Assistant",
+                "domain_rules": "1. Each cropped detail must be placed on a separate slide. 2. The title of each slide should be 'Detail Analysis {N}', where N is the analysis number. 3. Place the cropped image on the left half of the slide and the corresponding text note on the right half."
+            },
+            "user_request": {
+                "user_intro": "I am an art history student at the University of Florence, preparing for a presentation on Rembrandt's 'The Night Watch'. I have a high-resolution image of the painting and my analysis notes ready.",
+                "instruction": "Hello, I need some assistance creating a presentation for my class. I have the main painting file, `the_night_watch.jpg`, and my notes are in `analysis_notes.txt`. Please create a presentation that highlights three key areas. First, I want to focus on the two central figures, the captain in black and his lieutenant in yellow. The first point in my notes file corresponds to this detail. Next, please make a slide for the brightly lit little girl in the background; my second note is about her. Finally, create a slide for the dog barking in the bottom right corner, using the third note from my file. Please assemble these three slides into a PowerPoint file and save it as `night_watch_analysis.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "the_night_watch.jpg",
+                    "description": "A high-resolution digital image of Rembrandt's famous painting, 'The Night Watch'. The painting depicts a large group of militiamen. The key visual elements to be identified are: the two central figures (a man in black with a red sash and a man in a yellow outfit), a small girl bathed in bright light to the left of center, and a small dog barking in the bottom-right foreground."
+                },
+                {
+                    "file_name": "analysis_notes.txt",
+                    "description": "A text file containing three distinct analysis points, each on a new line. The first line corresponds to the central figures, the second to the illuminated girl, and the third to the dog. The agent must read this file and correctly associate each line with the corresponding visual detail from the painting."
+                }
+            ]
+        },
+        {
+            "task_name": "art_history_presentation_from_notes",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must interpret descriptive text notes to locate and crop specific details from a famous painting ('The Arnolfini Portrait'), then create a multi-slide presentation where each slide pairs a cropped detail with its corresponding analysis, adhering to strict layout and file management rules.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Curatorial Assistant",
+                "domain_rules": "1. The presentation must begin with a title slide containing the painting's name and the artist's name (Jan van Eyck). 2. All detail slides must follow a 'Title and Content' layout (layout_index 1), with the cropped image placed on the left half of the slide and the analysis text on the right. 3. All cropped image files must be saved into a new directory named 'details' before being added to the presentation."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an art history PhD student. I'm preparing for a seminar presentation on Jan van Eyck's 'The Arnolfini Portrait'.",
+                "instruction": "Hello, I need some help creating a PowerPoint presentation. I have a high-resolution image of the painting, 'The Arnolfini Portrait', which is saved as `arnolfini_portrait.jpg`. I also have a text file, `analysis_notes.txt`, containing my analysis of several key symbols within the painting. Could you please create a presentation for me? The presentation should start with a title slide for the painting. Then, for each point in my notes, please create a separate slide. On each of these slides, I want you to show a close-up of the specific detail I describe, and next to it, place the corresponding analytical text from my notes file. The final presentation should be saved as `Arnolfini_Analysis.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "arnolfini_portrait.jpg",
+                    "description": "A high-resolution image of the painting 'The Arnolfini Portrait' by Jan van Eyck. The image is clear enough to see many fine details. Key visual elements for the task include: a single lit candle in the chandelier, an ornate convex mirror on the back wall reflecting the room, and discarded wooden clogs on the left foreground."
+                },
+                {
+                    "file_name": "analysis_notes.txt",
+                    "description": "A plain text file containing the user's analytical notes. Each note is separated by a blank line and starts with a descriptive title followed by the analysis. The content is: \n\nDETAIL: The Chandelier\nANALYSIS: The single lit candle in the ornate chandelier is often interpreted as symbolizing the presence of God or the holy spirit, sanctifying the marriage contract taking place.\n\nDETAIL: The Convex Mirror\nANALYSIS: The mirror on the back wall is a masterpiece of detail, reflecting two additional figures entering the room—possibly the witnesses to the event, one of whom may be the artist himself.\n\nDETAIL: The Discarded Clogs\nANALYSIS: The pattens or clogs removed and placed in the foreground suggest that the event is taking place on holy ground, lending a sacred character to the domestic space."
+                }
+            ]
+        }
+    ]
+}

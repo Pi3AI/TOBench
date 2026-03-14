@@ -1,0 +1,108 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Creating an Emergency Preparedness Guide",
+        "description": "A local emergency management agency wants to create a simple, visual guide for hurricane preparedness. They provide a text outline and have found a short public domain video clip of a storm. The agent acts as a public information officer, creating a Word document that includes key preparedness steps, screenshots from the video as illustrations, and a link to the full video.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_hurricane_preparedness_flyer",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple one-page hurricane preparedness guide in a Word document. The agent will use a provided text outline, find and insert relevant images from the web, and include a link to an external resource video.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Public Information Officer",
+                "domain_rules": [
+                    "1. The document's title must be 'Hurricane Preparedness Guide'.",
+                    "2. Use a 'Heading 2' style for all section titles from the outline text.",
+                    "3. All inserted images must be centered in the document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I work for the Ocean County Emergency Management agency. We need to quickly produce a simple flyer for residents about hurricane preparedness as a storm is approaching.",
+                "instruction": "Hello, I need your help creating a public safety flyer. I have a text file, `guide_outline.txt`, with the key points we need to include. Please create a new Word document named `Hurricane_Guide.docx` and put the text from the outline into the new document. To make it more engaging for our residents, please find and add two simple, clear images: one showing a family with an emergency kit, and another showing a house with boarded-up windows. Also, we have a short informational video, `storm_video.mp4`, that residents can watch. Please add a line at the end of the document that says 'Watch our video for more tips:' followed by this URL: https://www.ready.gov/hurricanes"
+            },
+            "input_files": [
+                {
+                    "file_name": "guide_outline.txt",
+                    "description": "A plain text file containing the content for the hurricane guide. It is structured with section titles followed by bullet points, for example: 'Build a Kit:\n- Water\n- Food\n- Flashlight'. The agent needs to parse this structure and apply appropriate formatting in the Word document."
+                },
+                {
+                    "file_name": "storm_video.mp4",
+                    "description": "A short, 15-second public domain video showing a windy, rainy storm scene. This file is provided as context for the user's request. The agent does NOT need to process or edit this video, but should be aware of its existence to understand the user's instruction to link to an external video resource."
+                }
+            ]
+        },
+        {
+            "task_name": "create_hurricane_preparedness_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a hurricane preparedness guide in a Word document using a provided text outline. The agent must search for and insert relevant stock images to illustrate key points and include a link to an informational video.",
+            "required_mcp": [
+                "word",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Public Information Officer",
+                "domain_rules": "1. All images must be sourced from public domain or stock photo sites (e.g., Pexels, Unsplash). 2. Each major section header must use the 'Heading 2' style. 3. The final document must be named 'Hurricane_Preparedness_Guide.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am a communications manager for the City of Miami's Emergency Management Agency. We are preparing for the upcoming hurricane season and need to create a simple, easy-to-read guide for our residents.",
+                "instruction": "Hello, I am the communications manager for our city's Emergency Management Agency. I need your help creating a one-page hurricane preparedness guide for our residents. I have provided the main points we need to cover in a text file named `guide_outline.txt`. Please create a new document for this guide and use the text from my outline to structure it. The first line of the outline should be the main title. To make the guide more visual, please find a suitable picture online for each of the main points listed. For example, for the 'Build a Kit' section, find a picture of an emergency supply kit. Please place each picture right after the section heading it illustrates. Finally, at the very end of the document, please add a line that says 'For more information, watch our video guide:' followed by this link: https://www.youtube.com/watch?v=b-z0E-2I_Gg. Please save the completed guide when you are finished."
+            },
+            "input_files": [
+                {
+                    "file_name": "guide_outline.txt",
+                    "description": "A plain text file containing the key sections for the hurricane preparedness guide. The content is structured with a main title on the first line, followed by section titles and their corresponding descriptive text. The agent must parse this text, using the first line as the main title ('Heading 1' or equivalent), and the subsequent bolded-style text as section headers, with the rest as paragraph text for each section. The content is as follows:\n\nGuide to Hurricane Preparedness\n\nBuild a Kit: Gather supplies for your household, including medication, water, non-perishable food, and a flashlight.\n\nMake a Plan: Develop a family emergency plan. Know your evacuation zone and have a designated meeting place.\n\nSecure Your Home: Cover windows with storm shutters or plywood. Secure loose outdoor items.\n\nStay Informed: Monitor weather alerts and listen to instructions from local officials."
+                }
+            ]
+        },
+        {
+            "task_name": "create_comprehensive_hurricane_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must revise a basic text draft into a comprehensive, professionally formatted Word document for hurricane preparedness. This involves searching for additional critical information (emergency kits, FEMA contacts), finding suitable illustrative images online guided by a provided storm video, and structuring/formatting the final guide according to specific branding rules, including adding a logo and source citations.",
+            "required_mcp": [
+                "word",
+                "google-search",
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Public Information Officer",
+                "domain_rules": "1. Document Header: Insert the `logo.png` on the left, set the main title 'Hurricane Preparedness Guide' in 20pt Arial Bold. 2. Formatting: Use 'Heading 2' style for all section titles. The body text must be 12pt Times New Roman. 3. Citation: All information obtained from external websites (like FEMA) must be cited in a footnote."
+            },
+            "user_request": {
+                "user_intro": "I'm a new intern at the 'Community Resilience Initiative', a local non-profit. I've been asked to update our old hurricane preparedness materials to make them more helpful and professional for the community.",
+                "instruction": "Hello, I need your help creating a new hurricane preparedness guide. I have our old text notes in `preparedness_draft.txt` and a short video clip, `storm_footage.mp4`, that shows the kind of imagery we want to evoke. Could you please create a new Word document named `Hurricane_Guide_Final.docx`? Please restructure the text from the draft to be clear and organized with proper sections. The guide feels a bit empty, so please search online for a standard list of items for a 'disaster supply kit' and add it as a table. Also, find and include the official contact information for FEMA. To make the guide more visual, please find and add three powerful images that match the feeling of the video: one for the 'Before the Storm' section showing preparation, one for the 'During the Storm' section showing the storm's intensity, and one for the 'After the Storm' section showing recovery. Finally, please make sure the entire document looks polished and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "preparedness_draft.txt",
+                    "description": "A plain text file with unformatted content. Contains sections like 'BEFORE THE STORM', 'DURING THE STORM', and 'AFTER THE STORM', but the text is in single, long paragraphs without clear headings or lists. The agent needs to parse this text and structure it logically."
+                },
+                {
+                    "file_name": "storm_footage.mp4",
+                    "description": "A short, 20-second public domain video showing a hurricane. It begins with dark clouds forming, transitions to intense wind and rain lashing against a window, and ends with a calm, post-storm scene with some debris. The video contains no text or speech and serves as a visual and thematic reference for the images the agent must find."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The official logo for the 'Community Resilience Initiative'. It's a simple graphic that needs to be placed in the document's header as per the agent's rules."
+                }
+            ]
+        }
+    ]
+}

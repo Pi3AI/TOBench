@@ -1,0 +1,113 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Lab Report with Visual Evidence",
+        "description": "A biology student needs to write a formal lab report in Word. They have photos of their experimental setup and resulting microscope images. The agent acts as a lab assistant, helping to structure the report, inserting the setup photo in the 'Methodology' section and the microscope images in the 'Results' section with appropriate captions.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_lab_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a biology student, provides text and two images (experimental setup and results) and asks the agent to create a structured Word lab report, placing the correct image in the correct section with a caption.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lab Report Assistant",
+                "domain_rules": "1. Lab reports must include 'Introduction', 'Methodology', 'Results', and 'Conclusion' sections as Level 1 Headings. 2. All images must have a caption formatted as 'Figure X: [Description]'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I am a high school biology student. I just completed a lab on observing onion root tip cells and need to write up a report.",
+                "instruction": "Hi, I need help creating a formal lab report. I have two photos from my experiment: one is of my microscope setup (`setup.jpg`), and the other shows the onion cells I observed (`onion_cells.jpg`). Could you please create a Word document for me named `Biology_Lab_Report.docx`? The report title should be 'Observation of Mitosis in Onion Root Tip Cells', and the author is 'Alex Chen'. Please create four main sections: 'Introduction', 'Methodology', 'Results', and 'Conclusion'. In the 'Methodology' section, please insert the photo of the microscope setup and add a caption. In the 'Results' section, please add the photo of the onion cells with its caption. I've written the text for each section, please add it as well. Introduction: 'This experiment aims to identify and observe the various stages of mitosis in onion root tip cells.' Methodology: 'A prepared slide of an onion root tip was examined using a compound light microscope at 400x magnification.' Results: 'Cells in different stages of mitosis, including prophase, metaphase, and anaphase, were clearly visible.' Conclusion: 'The experiment successfully allowed for the observation of cell division in a plant specimen.'"
+            },
+            "input_files": [
+                {
+                    "file_name": "setup.jpg",
+                    "description": "A clear, well-lit photo of a standard compound light microscope placed on a laboratory bench. This image represents the equipment used in the experiment."
+                },
+                {
+                    "file_name": "onion_cells.jpg",
+                    "description": "A microscopic view of onion root tip cells. The image clearly shows the rectangular plant cells with distinct cell walls and nuclei. Several cells are visibly undergoing different phases of mitosis. This image is the primary result of the experiment."
+                }
+            ]
+        },
+        {
+            "task_name": "biology_lab_report_image_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a biology lab report from a text file, process a single source image into multiple, enhanced result figures, and insert them along with an experimental setup photo into the correct sections of a Word document with proper captions.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University Lab Assistant",
+                "domain_rules": "1. Report Structure: The report must contain 'Introduction', 'Methodology', 'Results', and 'Conclusion' as Level 1 headings. 2. Image Enhancement: All microscope result images must have their contrast increased by a factor of 1.5 for clarity. 3. Caption Format: All image captions must be formatted as 'Figure X: [Description]'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a second-year biology student at City University. My student ID is 789012, and I'm preparing a report for my 'Cellular Biology' course.",
+                "instruction": "Hi, I need help putting together my lab report. I've written the text for the sections in a file called `report_content.txt`. Please create a formal Word document titled 'Observation of Onion Epidermal Cells' with me, Alex, as the author. The document needs the standard sections: Introduction, Methodology, Results, and Conclusion, using the text from my file. I have a photo of my lab setup, `lab_setup.jpg`; please place this image under the 'Methodology' section with the caption 'Figure 1: Experimental setup for slide preparation.' For the results, I have one main microscope image, `microscope_results.png`, which shows three distinct cell clusters. I need you to crop this image into three separate, roughly square images, one for each cluster. After cropping them, please make the details in each one clearer. Then, insert all three of these new images under the 'Results' section. They should all share one single caption placed below them: 'Figure 2: Stained onion epidermal cells at 400x magnification.' Please save the final report as `Alex_Lab_Report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "report_content.txt",
+                    "description": "A plain text file containing the content for the lab report. The content is organized under markers like '[Introduction]', '[Methodology]', '[Results]', and '[Conclusion]', which the agent must parse to populate the correct sections in the Word document."
+                },
+                {
+                    "file_name": "lab_setup.jpg",
+                    "description": "A clear photograph of a laboratory bench showing a microscope, glass slides, an onion, a dropper bottle of iodine solution, and forceps. This image is intended for the 'Methodology' section of the report."
+                },
+                {
+                    "file_name": "microscope_results.png",
+                    "description": "A single, wide digital microscope image showing three distinct, spatially separated clusters of purple-stained onion cells against a bright background. Each cluster is well-defined and roughly square-shaped, making them suitable for individual cropping. The agent must visually identify the coordinates for each cluster to perform the cropping task."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_biology_lab_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a formal biology lab report by synthesizing information from a text file and two microscope images. This involves image processing to improve clarity, creating a structured Word document with a data table and footnote, and inserting the processed images with specific caption formatting, all while adhering to strict documentation rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Lab Assistant & Scientific Documentation Specialist",
+                "domain_rules": [
+                    "1. Report Structure: Sections must be 'Introduction', 'Methodology', 'Results', 'Discussion'. Main title: 'Arial', 16pt, Bold. Headings: 'Arial', 12pt, Bold.",
+                    "2. Image Formatting: All inserted images must be centered. Captions must be 'Figure X: [Description]' in 'Times New Roman', 10pt, Italic.",
+                    "3. Data Presentation: Quantitative results must be presented in a 2-column table with a header row. The term 'cytokinesis' must have a footnote defining it as 'The cytoplasmic division of a cell at the end of mitosis or meiosis.'"
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, an undergraduate biology student (Student ID: 77592). I just finished my 'Onion Root Tip Mitosis' experiment and I'm swamped with other coursework. I need help putting my report together.",
+                "instruction": "Hello, I need your help creating a formal lab report. I've attached my rough notes in `lab_notes.txt`. You can pull the text for the different sections of the report from that file. I also have two microscope images. `control_slide.png` is the normal cell sample, and `treated_slide.png` is the sample I treated with caffeine. The microscope images look a bit dark, so please increase their contrast to make the chromosomes more visible before you put them in the report. Please create a new Word document named `mitosis_report.docx`. The title of the report should be 'The Effect of Caffeine on Mitosis in Onion Root Tip Cells'. Please use the content from my notes to fill out the report's sections. In the 'Results' section, please place both improved images. Make sure to label them correctly based on which is the control and which is the treated sample. My notes also mention a cell count; please put that data into a simple table in the 'Results' section. Lastly, in the discussion part, I mention the term 'cytokinesis'. Could you add a small note at the bottom of the page explaining what that means for me? Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "lab_notes.txt",
+                    "description": "A plain text file containing the student's raw notes, organized with informal headers. It must be parsed to populate the formal report. It includes: 'Background:' (for the Introduction), 'What I did:' (for Methodology), 'What I saw:' (for Results), and 'What it means:' (for Discussion). The 'What I saw:' section contains the sentence 'I counted 15 mitotic cells in the treated sample vs. 4 in the control.' The 'What it means:' section contains the word 'cytokinesis'."
+                },
+                {
+                    "file_name": "control_slide.png",
+                    "description": "A digital microscope image of onion root tip cells under normal conditions. The image is intentionally underexposed (dark), requiring contrast enhancement. It shows very few cells undergoing mitosis. This image represents the 'control' group."
+                },
+                {
+                    "file_name": "treated_slide.png",
+                    "description": "A digital microscope image of onion root tip cells treated with caffeine. This image is also underexposed. It clearly shows a significantly higher number of cells in various stages of mitosis compared to `control_slide.png`. This image represents the 'treated' or 'experimental' group and requires contrast enhancement."
+                }
+            ]
+        }
+    ]
+}

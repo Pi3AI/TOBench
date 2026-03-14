@@ -1,0 +1,118 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Visualizing Survey Data for a Report",
+        "description": "A sociology student has collected survey data in an Excel sheet and has a few photos from their field interviews. They need to write a report in Word that presents the data visually. The agent acts as a data analyst, creating charts from the Excel data, inserting them into the Word document, and adding the interview photos to provide qualitative context.",
+        "candidate_mcp": [
+            "word",
+            "excel",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_sociology_report_with_data_and_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will create a simple sociology report in Word. This involves creating the document, inserting a data table summarized from an Excel file, and adding a resized interview photo.",
+            "required_mcp": [
+                "word",
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Analyst Assistant",
+                "domain_rules": "1. Report Title: The main title must use the 'Heading 1' style. 2. Image Placement: All images must be inserted after the data table. 3. Image Size: All photos must be resized to a width of 400 pixels while maintaining the aspect ratio."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a sociology student. I've just finished collecting some initial data for my paper on community engagement in different age groups. I have the raw numbers in an Excel file and a photo from one of my interviews.",
+                "instruction": "Hello, I need your help putting together a very basic draft report. First, please create a new Word document for me named `Community_Engagement_Report.docx`. The report needs a title: 'Preliminary Findings on Community Engagement'. Next, please take the data from my Excel file, `survey_data.xlsx`. I need a summary table in the report that shows the 'Age Group' and 'Average Weekly Engagement (Hours)'. Finally, after the table, please add the photo `interview_photo_01.jpg` to the report. The photo seems a bit large, so could you make it a more reasonable size for the document?"
+            },
+            "input_files": [
+                {
+                    "file_name": "survey_data.xlsx",
+                    "description": "An Excel file containing one sheet named 'Raw Data'. The sheet has three columns: 'Participant ID', 'Age Group', and 'Average Weekly Engagement (Hours)'. The agent needs to extract the 'Age Group' and 'Average Weekly Engagement (Hours)' columns to create a summary table in the Word document."
+                },
+                {
+                    "file_name": "interview_photo_01.jpg",
+                    "description": "A high-resolution photograph (e.g., 2000x1500 pixels) showing two people in a friendly interview setting at a community center. The large size of the image requires the agent to perform a resizing operation to fit it appropriately into the report, according to the agent's domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "sociology_report_data_visualization",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze survey data from an Excel file, create a chart within that file, process related field photos by adjusting their brightness, and compile a Word report summarizing the findings with a data table and the processed images.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Analyst and Report Assistant",
+                "domain_rules": "1. Report Title: The document must be titled 'Community Engagement Survey Analysis' using the 'Heading 1' style. 2. Data Presentation: After creating the chart in Excel, present the source data as a table in the Word document for reference. 3. Image Handling: All photos inserted into the report must have their brightness increased by a factor of 1.2 to improve clarity."
+            },
+            "user_request": {
+                "user_intro": "I am a sociology student named Alex. I've just finished collecting some initial data for my research project on community engagement in different city districts. I have the survey results in an Excel sheet and a couple of photos from my field interviews.",
+                "instruction": "Hello, I need some help putting together a preliminary report. I have my survey data in a file named `survey_data.xlsx`. Could you please analyze the data in the 'Responses' sheet? I'm particularly interested in the 'Satisfaction Level' by 'District'. Please create a bar chart from this data to visualize the comparison and save it in the Excel file for my records. For the main report, please create a new Word document. In that document, I want a summary of the findings, and please also include the data you used for the chart. I also have two photos, `interview_photo_1.jpg` and `interview_photo_2.jpg`, that I'd like to include. They are a bit dark, so if you could make them a little brighter before adding them to the end of the report, that would be great. Please name the final report `Community_Survey_Report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "survey_data.xlsx",
+                    "description": "An Excel workbook containing one sheet named 'Responses'. The sheet has columns: 'Respondent ID', 'District' (with categorical values like 'North', 'South', 'East'), and 'Satisfaction Level' (numerical values from 1 to 5). This data is the source for the analysis, chart creation, and the table in the final report."
+                },
+                {
+                    "file_name": "interview_photo_1.jpg",
+                    "description": "A slightly underexposed photo of a person being interviewed in an outdoor community setting. The agent needs to increase its brightness as per the instructions and domain rules before inserting it into the Word document."
+                },
+                {
+                    "file_name": "interview_photo_2.jpg",
+                    "description": "Another slightly dark photo showing a different interview scene, this time inside a community center. Like the first photo, its brightness needs to be adjusted before being used in the final document."
+                }
+            ]
+        },
+        {
+            "task_name": "sociology_report_data_visualization_and_anonymization",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze messy survey data to create comparative charts in a new Excel file, anonymize and watermark interview photos to protect privacy, and then assemble these assets and placeholders into a structured Word report draft.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Analyst and Report Preparation Specialist",
+                "domain_rules": "1. Chart titles must be descriptive and include the specific garden name (e.g., 'Satisfaction Levels at Sunshine Meadows').\n2. Anonymized photos must have faces pixelated with a block size of 20.\n3. All processed photos must be watermarked with the text 'CONFIDENTIAL' in the bottom-right corner."
+            },
+            "user_request": {
+                "user_intro": "I am a junior researcher at 'Green Spaces Initiative', a non-profit organization. We recently conducted a satisfaction survey across two of our community gardens, 'Sunshine Meadows' and 'Green Valley'. I have the raw data and some photos from our field interviews and need help preparing assets for our annual report.",
+                "instruction": "Hello, I need your help preparing some materials for our annual impact report. I have uploaded our raw survey data in `community_survey_data.xlsx` and two interview photos, `interview_sunshine.jpg` and `interview_greenvalley.jpg`.\nFirst, please analyze the survey data. The data needs to be summarized. Please create a new Excel workbook called `report_visuals.xlsx`. Inside this new workbook, please create two separate bar charts. The first chart should show the distribution of 'Satisfaction Level' responses specifically for the 'Sunshine Meadows' garden. The second chart should do the same but for the 'Green Valley' garden.\nNext, please process the interview photos. For privacy, the faces of the people in both `interview_sunshine.jpg` and `interview_greenvalley.jpg` must be obscured. After obscuring the faces, please add a watermark to both of the processed photos.\nFinally, please update our report draft, `Impact_Report_Template.docx`. You will need to create a new directory named `report_assets`. Please save the two processed photos in that new directory. Then, in the Word document, please insert the anonymized photo from Sunshine Meadows under the heading 'Appendix A: Sunshine Meadows Field Notes' and the one from Green Valley under 'Appendix B: Green Valley Field Notes'. Also, under the 'Quantitative Analysis' heading in the report, please add two lines of placeholder text: one line should say '[INSERT SUNSHINE MEADOWS CHART]' and the second line should say '[INSERT GREEN VALLEY CHART]'."
+            },
+            "input_files": [
+                {
+                    "file_name": "community_survey_data.xlsx",
+                    "description": "An Excel sheet named 'Raw Data'. It contains columns: 'Participant ID', 'Garden Name' (values are 'Sunshine Meadows' or 'Green Valley'), 'Age Group', and 'Satisfaction Level' (values are text: 'Very Satisfied', 'Satisfied', 'Neutral', 'Unsatisfied', 'Very Unsatisfied'). The data is unsorted and contains entries for both gardens mixed together. The agent must filter by 'Garden Name' and then aggregate the counts of each 'Satisfaction Level' to generate the data for the bar charts."
+                },
+                {
+                    "file_name": "interview_sunshine.jpg",
+                    "description": "A photograph taken at the 'Sunshine Meadows' garden. It shows two people, an interviewer and an interviewee, sitting on a bench. Both of their faces are clearly visible and need to be pixelated for anonymization."
+                },
+                {
+                    "file_name": "interview_greenvalley.jpg",
+                    "description": "A photograph taken at the 'Green Valley' garden. It shows one person, an interviewee, standing and smiling near some vegetable patches. Their face is clearly visible and must be pixelated."
+                },
+                {
+                    "file_name": "Impact_Report_Template.docx",
+                    "description": "A Word document that serves as the report template. It contains pre-written text and several headings, including 'Quantitative Analysis', 'Appendix A: Sunshine Meadows Field Notes', and 'Appendix B: Green Valley Field Notes'. The agent must locate these specific headings to insert the placeholder text and images in the correct positions."
+                }
+            ]
+        }
+    ]
+}

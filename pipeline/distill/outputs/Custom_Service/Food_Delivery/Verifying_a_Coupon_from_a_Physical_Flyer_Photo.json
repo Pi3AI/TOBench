@@ -1,0 +1,97 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Verifying a Coupon from a Physical Flyer Photo",
+        "description": "A customer is trying to use a discount code from a paper flyer, but it's not working in the app. They send a clear photo of the coupon. The agent, in a Promotions Support role, must use OCR to extract the code from the image, check its validity in the system, and guide the user on how to apply it.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "notion",
+            "memory"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "verify_coupon_code_from_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as Promotions Support to verify a coupon code provided by a user. The agent must use the Notion tool to query a database to check the code's status and report the findings back to the user, who has also provided a photo of the coupon for context.",
+            "required_mcp": [
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Promotions Support Specialist",
+                "domain_rules": [
+                    "1. Always greet the user politely by their provided name.",
+                    "2. When checking a coupon, state its status (e.g., Valid, Expired, Not Found) clearly.",
+                    "3. If a coupon is invalid or expired, explain the reason politely without being accusatory."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a customer trying to use a discount code for an online purchase.",
+                "instruction": "Hello, my name is Alex. I'm trying to use a discount code from a flyer I received, but the website says it's not working. The code is `SAVE15NOW`. I have attached a picture of the flyer, `coupon_flyer.png`, for your reference. Can you please check for me what the problem is?"
+            },
+            "input_files": [
+                {
+                    "file_name": "coupon_flyer.png",
+                    "description": "A clear photo of a promotional flyer. The main text on the flyer says 'Special Offer!'. The discount code 'SAVE15NOW' is clearly visible in the center. In the bottom right corner, in smaller font, the terms state 'Offer expired on 12/31/2023'."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_and_log_coupon_issue",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a Promotions Support Specialist to analyze a user-provided coupon image, diagnose why the code isn't working by cross-referencing a Notion database, log the support interaction, and then find and record a suitable alternative coupon for the user.",
+            "required_mcp": [
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Promotions Support Specialist",
+                "domain_rules": "1. Always check a coupon's status and all its conditions (e.g., expiry date, applicable category) in the 'Promotions DB' before responding. 2. After resolving an issue, log the customer name, queried code, and resolution summary into the 'Support Interactions DB'."
+            },
+            "user_request": {
+                "user_intro": "I'm a customer named Alex, and I'm trying to place an order on your website. I have a physical coupon, but the checkout process is giving me an error.",
+                "instruction": "Hi there, I'm Alex. I'm trying to use a discount code from a flyer I picked up, but the website says it's invalid. I've attached a picture of the coupon; the file is `flyer_coupon.jpg`. My goal is to purchase a 'Smart Kettle'. Can you please look at the image, figure out why the code isn't working, and let me know? Also, after you've handled that, could you please check if there's any other active coupon I can use for 'Home & Kitchen' appliances and add it to my personal Notion tracker for me? The database ID for my tracker is 'abc-123-discounts'."
+            },
+            "input_files": [
+                {
+                    "file_name": "flyer_coupon.jpg",
+                    "description": "A clear, well-lit photo of a paper coupon. The main text on the coupon shows a large, easily readable discount code: 'GARDEN25'. Below the code, in smaller but legible text, are the terms and conditions: '25% off all items in the Outdoor & Garden category. Expires July 31, 2024.'"
+                }
+            ]
+        },
+        {
+            "task_name": "complex_coupon_verification_and_logging",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An agent must process a low-quality, skewed photo of a magazine ad containing multiple offers. The agent needs to improve the image quality, identify and verify two different coupon codes against a Notion database, determine the correct valid offer based on user and product context, and log the entire interaction, including a cleaned-up image, into a separate Notion database.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Promotions & Loyalty Support Specialist",
+                "domain_rules": [
+                    "1. Always log the outcome of a customer inquiry in the 'Customer Interaction Log' Notion database.",
+                    "2. If a user's primary coupon code is invalid, proactively query the 'Loyalty Program' database to find an alternative offer for their customer ID.",
+                    "3. When creating a log entry, attach a cleaned-up, cropped image of the specific coupon that was discussed."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a loyal customer with customer ID 'CUST-8842'. I am currently trying to purchase a 'Pro-Gear Backpack' from your online store.",
+                "instruction": "Hello, I'm Alex, customer ID CUST-8842. I'm trying to buy the 'Pro-Gear Backpack' and I have this coupon from a magazine ad, but the main code isn't working at checkout. I've attached a picture of the ad, `ad_photo.jpg`, but it's not a great photo. Could you please check why the discount isn't applying? The fine print is really hard to read. Since I've been a customer for a while, could you also see if there's a better deal available for me on this backpack? Finally, please create a record of this for me in my 'Purchase History' log so I can keep track of my savings."
+            },
+            "input_files": [
+                {
+                    "file_name": "ad_photo.jpg",
+                    "description": "A smartphone photo of a full-page magazine advertisement. The photo is slightly underexposed and taken at an angle, causing a noticeable skew. The ad features two distinct coupon offers. The main, prominent offer has the code 'GEARUP25' and its fine print, which is small and slightly blurry, states 'Valid only on purchases over $150. Expires 2024-11-30. Not valid for 'Pro-Gear' line products.' A second, smaller offer in a different section of the ad has the code 'LOYAL15' with fine print that reads '15% off any single item for returning customers.'"
+                }
+            ]
+        }
+    ]
+}

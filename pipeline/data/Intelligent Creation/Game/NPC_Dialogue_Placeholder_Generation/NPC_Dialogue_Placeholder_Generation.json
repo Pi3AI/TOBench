@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "NPC Dialogue Placeholder Generation",
+        "description": "A narrative designer has a script file for a new quest and needs temporary voiceover audio files for testing in the game engine. The agent acts as a Narrative Designer who converts the text script into speech audio files using specific voice profiles.",
+        "candidate_mcp": [
+            "edge-tts-mcp",
+            "filesystem",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_npc_voiceovers",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read a game script from a Word document and a character voice mapping from an image, then generate labeled voiceover audio files for specific characters using the TTS tool.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Audio Designer",
+                "domain_rules": "1. File Naming Convention: Files must be named `[Character]_[LineIndex].mp3` (e.g., `Knight_01.mp3`). 2. Output Organization: All generated audio files must be saved in a specific directory named `dialogue_audio`. 3. Voice Consistency: Strictly apply the voice model IDs specified in the provided casting image for each character."
+            },
+            "user_request": {
+                "user_intro": "I am a Level Designer prototyping the 'Old Ruins' starter quest. I need to test the timing of the dialogue events in the game engine.",
+                "instruction": "I have the dialogue script in `ruins_script.docx` and a casting reference image `voice_assignments.png` that assigns specific TTS voice models to our characters. Please read the script to get the lines for the 'Knight' and the 'Goblin', then generate the corresponding audio files using the voice models listed in the image. Save all the outputs into a folder named `dialogue_audio`."
+            },
+            "input_files": [
+                {
+                    "file_name": "ruins_script.docx",
+                    "description": "A Word document containing the quest dialogue. It follows a simple format:\n\nKnight: Halt! Who goes there?\nGoblin: Shiny... shiny gold!\nKnight: Back away, creature!\n..."
+                },
+                {
+                    "file_name": "voice_assignments.png",
+                    "description": "An image of a casting spreadsheet. It clearly displays the mapping between character names and specific Edge TTS voice IDs:\n- Knight: en-GB-RyanNeural\n- Goblin: en-US-GuyNeural"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_quest_dialogue_placeholders",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read a game script from a Word document, parse character lines and IDs, and generate corresponding voiceover audio files using specific voice profiles, saving them to a structured directory.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Audio Coordinator",
+                "domain_rules": "1. Voice Mapping: Use 'en-US-ChristopherNeural' for the 'Commander' (Male) and 'en-US-AriaNeural' for the 'Scout' (Female). 2. File Naming: Audio files must be named exactly as the Line ID found in the script brackets (e.g., 'CMD_001.mp3'). 3. Directory Structure: All generated audio files must be stored in a single directory named 'quest_audio'."
+            },
+            "user_request": {
+                "user_intro": "A level designer prototyping a new quest scene who needs placeholder audio immediately to test the timing of in-game events.",
+                "instruction": "I've uploaded the script for the ambush scene in `quest_lines.docx`. It lists the dialogue for the Commander and the Scout. I need you to generate the voiceover audio for all these lines so I can test them in the engine. \n\nPlease read the script and generate an MP3 file for each line of dialogue. Use a commanding male voice for the Commander and a clear female voice for the Scout. The filenames must match the Line IDs (the codes inside the brackets) exactly. Put all the resulting audio files into a folder called `quest_audio`."
+            },
+            "input_files": [
+                {
+                    "file_name": "quest_lines.docx",
+                    "description": "A Word document containing the dialogue script. Each paragraph follows a strict format: '[LineID] CharacterName: Dialogue Text'. Example content:\n[CMD_01] Commander: Hold your fire until my signal.\n[SCT_01] Scout: They are moving into position, sir.\n[CMD_02] Commander: Steady..."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_quest_vo_and_log",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Parse a Word document script to extract dialogue, cross-reference a JSON file for voice casting (Gender-based), apply prosody rules based on punctuation, generate audio files, and create a structured Word document report.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "edge-tts-mcp"
+            ],
+            "agent_config": {
+                "role": "Technical Narrative Designer",
+                "domain_rules": "1. Voice Casting: Use 'en-US-ChristopherNeural' for Male characters and 'en-US-AriaNeural' for Female characters (refer to cast_list.json). 2. Dynamic Prosody: If a line ends with an exclamation mark (!), set rate to '+15%'; if it contains ellipses (...), set rate to '-15%'; otherwise use default. 3. Reporting: Create 'production_log.docx' containing a table with headers [LineID, Character, Output_Filename]. The Output_Filename must be 'audio/[LineID].mp3'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Lead Game Producer who needs to prepare a playtest build by tomorrow. You have a raw script draft and a character manifest, but no audio files yet.",
+                "instruction": "I need to generate placeholder voice-over for the 'Whispering Woods' quest. The script is in `quest_draft.docx`, formatted as '[LineID] Character: Dialogue'. Please read it, extract the lines, and generate audio for them. You'll need to check `cast_list.json` to determine the gender of each character to pick the appropriate voice profile as per our domain rules. \n\nAlso, adjust the speech speed based on the punctuation in the text (faster for shouting, slower for hesitation). Save all audio files into a new folder named `audio`. Once finished, generate a Word document `production_log.docx` that lists the LineID, Character, and the resulting filename for the developers to integrate."
+            },
+            "input_files": [
+                {
+                    "file_name": "quest_draft.docx",
+                    "description": "A Word document containing the quest script. Each paragraph represents a line of dialogue in the strict format: '[LineID] CharacterName: Dialogue text'. \nExample content:\n[Q1_01] Eldric: We shouldn't be here... it's too quiet.\n[Q1_02] Sylara: Nonsense! We search until we find the artifact!\n[Q1_03] Eldric: I heard something."
+                },
+                {
+                    "file_name": "cast_list.json",
+                    "description": "A JSON file mapping character names to their metadata.\nExample content:\n{\n  \"Eldric\": {\"gender\": \"Male\", \"role\": \"Protagonist\"},\n  \"Sylara\": {\"gender\": \"Female\", \"role\": \"Companion\"}\n}"
+                }
+            ]
+        }
+    ]
+}

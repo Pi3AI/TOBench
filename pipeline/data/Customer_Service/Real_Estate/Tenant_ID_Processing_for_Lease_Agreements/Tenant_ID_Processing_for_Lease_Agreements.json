@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Tenant ID Processing for Lease Agreements",
+        "description": "A property manager has received a crooked, uncropped photo of a new tenant's ID card taken with a smartphone. They need to rotate and crop the image to look professional and then embed it into the standard lease agreement Word document for record-keeping.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_tenant_id_for_lease",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw tenant ID photo by rotating and cropping it according to specific parameters, then append the polished image to a lease agreement document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Property Management Assistant",
+                "domain_rules": "1. Processed Image Retention: The final modified image must be saved as 'clean_id_card.jpg' before insertion to ensure a clean record. 2. Lease Attachment Format: The ID image must be inserted at the end of the document with a width of 400 pixels, immediately followed by a caption paragraph reading 'Exhibit A: Tenant Identification'."
+            },
+            "user_request": {
+                "user_intro": "I am a leasing agent at CityView Properties, currently finalizing a lease agreement for a new tenant.",
+                "instruction": "I've prepared the lease document `lease_draft.docx`, but I need to attach the tenant's ID card. The tenant sent a photo (`raw_id_photo.jpg`) that is messy—it's sideways and includes too much of the desk background. Please fix it for me: rotate the image 90 degrees counter-clockwise to make it upright, and then crop it to the specific area x=120, y=80, width=600, height=380 to isolate the card. Once the image is processed, insert it at the very bottom of the lease document with the required caption."
+            },
+            "input_files": [
+                {
+                    "file_name": "lease_draft.docx",
+                    "description": "A standard text-based lease agreement Word document containing legal terms but currently lacking any appendices or images."
+                },
+                {
+                    "file_name": "raw_id_photo.jpg",
+                    "description": "A high-resolution smartphone photo of a driver's license lying on a wooden desk. The photo is rotated 90 degrees clockwise (the top of the ID is facing the right side of the image). The ID card occupies the center, surrounded by irrelevant background clutter that needs to be cropped out using the coordinates provided in the instruction."
+                }
+            ]
+        },
+        {
+            "task_name": "process_tenant_id_for_lease",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw, rotated ID card photo by rotating, cropping, and resizing it, then insert the processed image into a lease agreement document and rename the document based on the tenant's name found on the ID.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lease Documentation Specialist",
+                "domain_rules": "1. Image Standards: All ID photos included in lease files must be upright, cropped to remove background, and resized to a width of exactly 400 pixels to optimize file size. 2. Document Naming: The final lease agreement must be named using the format 'Lease_Agreement_<Tenant_LastName>.docx', where <Tenant_LastName> is extracted from the ID card. 3. Layout: The ID photo must be inserted at the very end of the document."
+            },
+            "user_request": {
+                "user_intro": "I am a property manager rushing to prepare paperwork for a new tenant moving in tomorrow.",
+                "instruction": "I have a standard lease template (`lease_template.docx`) and a photo I just took of the new tenant's ID (`raw_id_photo.jpg`). The photo is a bit messy—I took it sideways (90 degrees clockwise) and there's a lot of desk background visible. Please process the image for me: rotate it upright, crop it to the card area (I estimate the coordinates are x=150, y=200, width=1200, height=800), and resize it to the standard width required for our records. Once the image is ready, create a new lease file named correctly with the tenant's last name (read it from the ID), and insert the processed ID photo at the end of that document."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_id_photo.jpg",
+                    "description": "A high-resolution smartphone photo of a driver's license lying on a wooden desk. The image is rotated 90 degrees clockwise (the top of the ID points to the right). The text on the ID is clearly legible despite the rotation and reads: 'Name: Alice JOHNSON'. The card occupies the center portion of the image, surrounded by the desk surface."
+                },
+                {
+                    "file_name": "lease_template.docx",
+                    "description": "A standard text-based Word document containing lease terms and conditions. It has no existing images."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_lease_id_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw ID photo (rotate, crop, resize, watermark), append it to a lease agreement, add a verification footnote to specific legal text, and password-protect the final document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lease Compliance Specialist",
+                "domain_rules": "1. ID Image Standards: All ID photos must be resized to 500px width and watermarked with 'LEASE USE ONLY' (Position: center, Opacity: 0.5) before attachment. 2. Verification Protocol: When validating identity clauses, add a footnote after the text 'valid government ID' stating exactly: 'Identity verified by Compliance Officer.' 3. Security: All final lease documents must be password-protected."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Property Manager processing a new tenant's lease application.",
+                "instruction": "I need to finalize the lease for our new tenant. I have the draft agreement `lease_draft.docx` and the tenant's raw ID photo `id_raw.jpg`. The photo was taken sideways (it's rotated 90° clockwise) and shows too much background. \n\nPlease fix the image: rotate it upright, crop it to the card area (x:450, y:300, w:1200, h:750), and apply our standard resizing and watermarking protocols. \n\nOnce the image is ready, insert it at the end of the lease document. Then, locate the clause referencing 'valid government ID' and add the required verification footnote. Finally, lock the document with the password 'Tenant#2024'."
+            },
+            "input_files": [
+                {
+                    "file_name": "lease_draft.docx",
+                    "description": "A standard lease agreement Word document. Paragraph 4 contains the sentence: 'The Tenant shall provide a valid government ID prior to occupancy.' This is the target for the footnote insertion."
+                },
+                {
+                    "file_name": "id_raw.jpg",
+                    "description": "A high-resolution smartphone photo of a driver's license lying on a wooden desk. The image is rotated 90 degrees clockwise (portrait orientation, but the card text runs vertically). The card occupies a specific portion of the frame surrounded by clutter, requiring cropping to coordinates (450, 300, 1200, 750) to look professional."
+                }
+            ]
+        }
+    ]
+}

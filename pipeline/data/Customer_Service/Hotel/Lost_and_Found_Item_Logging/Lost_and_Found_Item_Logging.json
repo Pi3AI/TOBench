@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Lost and Found Item Logging",
+        "description": "Housekeeping staff sends a photo of a personal item found in a vacated room. The agent acts as a Lost & Found Coordinator who needs to crop/enhance the image for clarity, save it to the system, and log the item details into the hotel's central Excel tracking database.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "filesystem",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "log_found_item_excel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process an image of a found item into a standardized thumbnail and append its details (Date, Room, Description, Path) to an Excel log.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Lost & Found Coordinator",
+                "domain_rules": "1. Image Standards: Evidence photos must be converted to thumbnails (max 200px size) and saved in a 'thumbnails' directory. 2. Logging Format: New entries in the Excel log must record the Date, Room Number, Item Description, and the relative file path of the saved thumbnail."
+            },
+            "user_request": {
+                "user_intro": "Sarah, the Head Housekeeper at the Grand Horizon Hotel, currently clearing rooms after checkout.",
+                "instruction": "I just found a pair of sunglasses left behind in Room 302. I've uploaded the photo `sunglasses_room302.jpg`. Please process this image according to our archiving standards and add a new entry for this item into the `lost_and_found_log.xlsx` file."
+            },
+            "input_files": [
+                {
+                    "file_name": "sunglasses_room302.jpg",
+                    "description": "A high-resolution photo showing a pair of black aviator sunglasses sitting on a hotel nightstand."
+                },
+                {
+                    "file_name": "lost_and_found_log.xlsx",
+                    "description": "An Excel file serving as the central database. The first row contains headers: 'Date', 'Room Number', 'Item Description', 'Image Path'. Rows 2-4 contain previous entries."
+                }
+            ]
+        },
+        {
+            "task_name": "lost_found_image_log",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a low-quality photo of a lost item (rotate, brighten, crop), save the standardized image, and append the item details including the discovery date and file path into an Excel logbook.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Lost & Found Coordinator",
+                "domain_rules": "1. Image Standardization: Images must be rotated to be upright, brightness adjusted for clarity, and cropped to frame the item tightly. Save processed files in a `processed_items/` directory using the format `room_<number>_<item>.jpg`.\n2. Logging Protocol: New entries must be appended to the first empty row in `logbook.xlsx` (Sheet1). required columns: [Date, Room Number, Item Description, Image Filename]."
+            },
+            "user_request": {
+                "user_intro": "I am the Housekeeping Supervisor at the Grand Hotel. I'm currently rushing to clear rooms for new arrivals and need to quickly log items left behind by previous guests.",
+                "instruction": "I just found a guest's leather wallet in Room 502. I took a quick photo named `IMG_ROOM_502.jpg`, but because I was in a hurry, the picture is too dark and it's rotated 90 degrees clockwise (sideways). Please fix the photo so it's upright, bright enough to see clearly, and cropped to just show the wallet. Save the fixed image properly according to our file naming rules. After that, please log this finding into our `logbook.xlsx` file with today's date so we can track it."
+            },
+            "input_files": [
+                {
+                    "file_name": "IMG_ROOM_502.jpg",
+                    "description": "A raw, underexposed (dark) photo taken with a smartphone. The image orientation is rotated 90 degrees clockwise (the top of the subject is at the right). The subject is a brown leather wallet lying on a messy nightstand, occupying roughly the center 50% of the frame."
+                },
+                {
+                    "file_name": "logbook.xlsx",
+                    "description": "An Excel file containing a log of lost items on 'Sheet1'. The first row contains headers: ['Date', 'Room Number', 'Item Description', 'Image Filename']. Rows 2 and 3 contain previous data. The agent must read this file to determine that Row 4 is the next available empty row."
+                }
+            ]
+        },
+        {
+            "task_name": "process_lost_item_complex_archiving",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a crime-scene-like photo of a lost item by redacting sensitive guest info and creating a standardized web thumbnail, then log the item with calculated timestamps into an Excel tracker with specific conditional styling and summary analysis.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lead Digital Archivist & Inventory Manager",
+                "domain_rules": "1. Privacy Protocol: Any visible guest Personal Identifiable Information (PII) in evidence photos must be obscured using a mosaic filter before storage.\n2. Web Assets: Public-facing item images must be cropped to the item, strictly upright (vertical), and resized to a width of exactly 200px.\n3. Critical Inventory: In the Excel log, any item marked with 'High' priority must have its specific Priority cell formatted with a Red background (#FF0000) and White text (#FFFFFF) for immediate visibility."
+            },
+            "user_request": {
+                "user_intro": "Alex, the Head of Housekeeping at the Grand Budapest Hotel, is currently managing a chaotic VIP checkout period.",
+                "instruction": "I found a misplaced tablet in Room 502 roughly 45 minutes ago. I have uploaded the photo `tablet_on_desk.jpg` showing the item and the guest's folio. Please handle the complete archiving procedure:\n1. Create a redacted evidence photo named `evidence_safe.jpg` by pixelating the guest's name visible on the folio to protect their privacy.\n2. Prepare a clean image of just the tablet for our lost-and-found website named `tablet_web.jpg`. The tablet is rotated in the photo, so please orient it upright and ensure it matches our standard web width.\n3. Log this find into `inventory.xlsx` on the 'Log' sheet. Enter the calculated finding time, Location 'Room 502', Description 'iPad Pro', Category 'Electronics', and Priority 'High'.\n4. Apply the required formatting to the Priority cell for this high-value item.\n5. Finally, create a Pivot Table in a new sheet named 'Stats' that counts the total items by Category so I can report the numbers to management."
+            },
+            "input_files": [
+                {
+                    "file_name": "tablet_on_desk.jpg",
+                    "description": "A high-resolution photo of a hotel desk. On the left (coordinates approx x:50, y:50, w:600, h:800), a black tablet lies rotated 90 degrees clockwise. On the right (coordinates approx x:700, y:200, w:400, h:150), a hotel receipt clearly displays the text 'Guest: Mr. Smith', which constitutes PII."
+                },
+                {
+                    "file_name": "inventory.xlsx",
+                    "description": "An Excel file acting as the central database. It contains a sheet named 'Log' with headers in Row 1: [Time, Location, Description, Category, Priority]. It currently contains 10 rows of historical data."
+                }
+            ]
+        }
+    ]
+}

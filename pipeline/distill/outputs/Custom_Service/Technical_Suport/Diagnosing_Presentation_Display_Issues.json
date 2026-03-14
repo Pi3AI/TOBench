@@ -1,0 +1,114 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Diagnosing Presentation Display Issues",
+        "description": "An employee is preparing for a presentation, but an important diagram looks distorted and pixelated when projected. They send the PowerPoint file along with a photo of the projected slide. The agent, acting as a presentation specialist, examines the original diagram within the PPTX and compares it to the photo to diagnose a resolution or aspect ratio mismatch, then fixes the issue.",
+        "candidate_mcp": [
+            "pptx",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "fix_distorted_presentation_diagram",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as a Presentation Support Specialist, diagnoses why a diagram in a PowerPoint slide appears stretched and pixelated when projected. By comparing the original image file with a photo of the projection, the agent identifies an aspect ratio mismatch, resizes the original image to a higher resolution while preserving its aspect ratio, and replaces the faulty image in the presentation.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Presentation Support Specialist",
+                "domain_rules": "1. Image Quality: Ensure all inserted images have a resolution of at least 1920 pixels on their longest side. 2. Aspect Ratio: Strictly preserve the original aspect ratio of all diagrams and photos. 3. File Naming: Save the corrected presentation with the suffix '_fixed' (e.g., 'original_name_fixed.pptx')."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a marketing associate, and I am preparing for a very important client meeting tomorrow.",
+                "instruction": "Hello, I need some urgent help. I have a client presentation tomorrow, but one of the most important diagrams on a slide looks terrible when I test it on the projector. The diagram appears stretched out and blurry. I've attached the PowerPoint file, `Q3_Marketing_Report.pptx`. I also took a picture of how it looks on the screen, which is `projected_view.jpg`. The original diagram image that I inserted into the slide is `market_share_diagram.png`. Could you please look into this and fix the presentation file for me?"
+            },
+            "input_files": [
+                {
+                    "file_name": "Q3_Marketing_Report.pptx",
+                    "description": "A standard PowerPoint presentation. One of the slides (e.g., slide 3) contains an image of a pie chart diagram. This image has been improperly resized to fit a placeholder that has a different aspect ratio, causing it to appear distorted within the slide."
+                },
+                {
+                    "file_name": "projected_view.jpg",
+                    "description": "A photograph taken of a projector screen displaying the problematic slide from `Q3_Marketing_Report.pptx`. The image clearly shows that the pie chart diagram is distorted (visibly stretched horizontally) and looks pixelated or blurry due to low effective resolution."
+                },
+                {
+                    "file_name": "market_share_diagram.png",
+                    "description": "The original, source image file for the diagram. It is a clear, well-proportioned image with a 4:3 aspect ratio (e.g., 1200x900 pixels). The agent needs to use this file as the basis for the correction, ensuring the final version in the presentation respects this original aspect ratio and meets the quality standards."
+                }
+            ]
+        },
+        {
+            "task_name": "fix_presentation_diagram",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Diagnose a distorted diagram issue in a PowerPoint presentation by comparing a photo of the projected slide with the source file. The agent must then use a provided high-resolution image to cover the faulty diagram, ensuring the new image is placed correctly and maintains its aspect ratio, before saving the fixed presentation.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Presentation Support Specialist",
+                "domain_rules": [
+                    "1. When fixing images, use the highest-resolution source file available in the working directory.",
+                    "2. The new image must cover the old one, using the old image's position as a reference, but the aspect ratio of the new image must be preserved within the available space.",
+                    "3. Save the final corrected file with a `_fixed` suffix before the extension (e.g., `Report_fixed.pptx`)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a marketing manager. My big quarterly review presentation is in an hour and I've hit a major snag.",
+                "instruction": "Hi, I need your help urgently. I'm working with this file, `Quarterly_Report.pptx`. On the slide titled 'Market Share Growth', the main circular chart looks awful on the projector—it's stretched and blurry. I've attached a photo of the projector screen, `projected_view.jpg`, so you can see what I mean. I have a correct, high-quality version of the chart named `high_res_diagram.png`. Could you please fix the slide in the presentation for me? I need it to look sharp and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "Quarterly_Report.pptx",
+                    "description": "A single-slide PowerPoint presentation. The slide is titled 'Market Share Growth' and contains a low-resolution (200x200 pixels) circular diagram. This image shape is located on the slide and has been improperly resized to non-square dimensions, causing it to appear stretched and distorted."
+                },
+                {
+                    "file_name": "projected_view.jpg",
+                    "description": "A photo of a projector screen displaying the PowerPoint slide. The circular diagram is clearly distorted into an oval and appears pixelated, visually confirming the user's complaint of poor quality and stretching."
+                },
+                {
+                    "file_name": "high_res_diagram.png",
+                    "description": "A high-resolution (1000x1000 pixels) PNG image of the same circular diagram. This file has a 1:1 aspect ratio and is the correct source image the agent must use for the fix."
+                }
+            ]
+        },
+        {
+            "task_name": "fix_distorted_presentation_diagram",
+            "task_difficulty": "hard",
+            "turn_mode": "multi_turn",
+            "task_description": "An agent must diagnose a distorted and pixelated diagram in a PowerPoint slide by comparing the PPTX file with a photo of the projected screen. The agent then needs to request the original high-resolution diagram from the user, resize it appropriately, and overlay it on the problematic slide to fix the visual issue, saving the result as a new file.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Presentation Support Specialist",
+                "domain_rules": "1. Do not delete existing slides or shapes. If an image is faulty, overlay a corrected version that completely covers the old one.\n2. The corrected image must be resized to a maximum width of 1280 pixels while maintaining its original aspect ratio before being placed on the slide.\n3. Save the final corrected presentation as `[original_name]_revised.pptx` in the same directory."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a marketing manager, and I am in a real rush preparing for a big client pitch that starts in an hour.",
+                "instruction": "Hi, I have a huge problem. Our key 'Competitor Landscape' slide looks absolutely terrible on the projector. The main diagram is all fuzzy and stretched out, which is completely unprofessional. I've sent you the presentation file, `Q3_Marketing_Pitch.pptx`, and a photo I took of the screen, `projector_view.jpg`, so you can see what I mean. Please can you fix this for me as soon as possible? I need the diagram to look sharp and correctly proportioned."
+            },
+            "input_files": [
+                {
+                    "file_name": "Q3_Marketing_Pitch.pptx",
+                    "description": "A PowerPoint presentation file. Slide 5, titled 'Competitor Landscape', contains a diagram image that has been poorly inserted. The image is low-resolution and has been stretched to fit the slide, causing significant visual degradation."
+                },
+                {
+                    "file_name": "projector_view.jpg",
+                    "description": "A smartphone photograph of a projection screen displaying slide 5 of the presentation. The photo clearly shows that the diagram is heavily pixelated and horizontally distorted, with circular elements appearing as ovals. The slide title 'Competitor Landscape' is legible at the top."
+                }
+            ]
+        }
+    ]
+}

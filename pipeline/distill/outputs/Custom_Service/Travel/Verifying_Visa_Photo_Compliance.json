@@ -1,0 +1,106 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Verifying Visa Photo Compliance",
+        "description": "A user applying for a tourist visa has a digital headshot and the embassy's PDF guide detailing strict photo requirements (e.g., background color, dimensions, head size). They need to ensure their photo is compliant and ready for submission. The agent acts as a visa application assistant, analyzing the photo against the rules in the PDF and cropping it to the exact specifications.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "visa_photo_compliance_check",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must read visa photo requirements from a PDF, check the user's photo against these rules, and resize it to the specified dimensions.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visa Application Assistant",
+                "domain_rules": "1. The final, compliant photo must be saved as `final_photo.jpg`. 2. Before finishing, explicitly confirm that the final photo's dimensions exactly match the requirements stated in the PDF document."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I'm a first-time traveler applying for a tourist visa. I'm trying to get all my application documents in order.",
+                "instruction": "Hello, I have my digital headshot ready in a file called `my_photo.jpg`, and I also have the official guide from the embassy, which is `visa_photo_requirements.pdf`. Could you please help me check if my photo meets the requirements listed in that PDF? If it doesn't meet the size rules, please adjust my photo to make it compliant and ready for me to upload."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_photo.jpg",
+                    "description": "A clear, front-facing digital headshot of a person against a plain, solid white background. The photo is high-resolution but has a rectangular aspect ratio of 1200x1600 pixels, which does not match the square dimension requirement that will be found in the PDF."
+                },
+                {
+                    "file_name": "visa_photo_requirements.pdf",
+                    "description": "A one-page PDF document detailing the official photo requirements for the visa application. The document contains a clear, bulleted list. One of the key requirements explicitly states: 'The digital photo must be exactly 600x600 pixels in size.' It also mentions the background must be white, a condition the provided photo already satisfies."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_and_crop_visa_photo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent must act as a visa application assistant to analyze a user's headshot against requirements specified in a PDF guide, then crop, resize, and reformat the image to be fully compliant for submission.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visa Application Assistant",
+                "domain_rules": [
+                    "1. Final processed photos must be saved in JPEG format.",
+                    "2. The new file must be named using the pattern 'FirstName_LastName_VisaPhoto.jpg'.",
+                    "3. Before finishing, provide a brief summary of the checks performed and corrections made."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I'm applying for a U.S. tourist visa and I need to prepare my digital photo for the online application.",
+                "instruction": "Hello, my name is Alex Chen. I'm getting my documents ready for a U.S. tourist visa application. I have my headshot, `alex_photo.png`, and the official photo requirements guide from the embassy, `us_visa_photo_reqs.pdf`. Could you please help me check if my photo meets all the requirements listed in the guide? If my photo doesn't meet the rules, please adjust the photo to make it compliant. The final photo should be ready for me to upload."
+            },
+            "input_files": [
+                {
+                    "file_name": "us_visa_photo_reqs.pdf",
+                    "description": "A one-page PDF document detailing the photo requirements for a U.S. visa application. Key rules that the agent must extract and follow are: 1. The photo must be in color. 2. The photo dimensions must be exactly 2x2 inches (which corresponds to 600x600 pixels at 300 DPI). 3. The background must be plain white. 4. The final image file must be in JPEG format."
+                },
+                {
+                    "file_name": "alex_photo.png",
+                    "description": "A high-quality digital portrait of Alex Chen. The photo is in color with a plain white background and a neutral facial expression, meeting most qualitative requirements. However, its format is PNG, and its dimensions are 600x900 pixels (a 2:3 aspect ratio), which does not comply with the 2x2 inch (1:1 aspect ratio) requirement from the PDF. The agent needs to crop the image to a 600x600 pixel square, ensuring Alex's head is centered, and then convert the file format to JPEG."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_visa_photo_compliance_check",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must parse a multi-section PDF guide to find specific visa photo requirements, then perform a multi-step image correction process (adjusting brightness, cropping to meet a relative head-size rule, resizing, and format conversion) to make a user's photo compliant.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visa Application Service Specialist",
+                "domain_rules": "1. All final photos must be saved as JPEG files with a quality of 95. 2. Create a new directory named 'processed_visa_photos' for all final output files. 3. If a photo requires multiple corrections, address lighting/color issues before cropping or resizing."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and I am a prospective international student preparing my F-1 student visa application for the United States.",
+                "instruction": "Hello, I need some help preparing my application photo. I have my headshot saved as `my_photo.png` and the official PDF guide from the embassy, `visa_photo_guide.pdf`. Could you please check my photo against the specific requirements for the F-1 student visa listed in the guide? My photo might be a bit dark and I'm not sure if my head is the right size in the frame. Please perform all necessary corrections to make the photo fully compliant and save the final version for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_photo.png",
+                    "description": "A portrait photo of a person against a plain, off-white background. The image dimensions are 800x1000 pixels. The person's head (from chin to the top of hair) occupies approximately 300 pixels in height. The photo is slightly underexposed, making the background appear grayish and the facial features a bit dark."
+                },
+                {
+                    "file_name": "visa_photo_guide.pdf",
+                    "description": "A 3-page PDF document. Page 1 contains general instructions. Page 2 details photo requirements for Tourist Visas (B-2). Page 3 contains the specific requirements for Student Visas (F-1), which state the following: the digital photo must be exactly 600x600 pixels; the head height (from chin to top of hair) must be between 350 and 420 pixels; the background must be plain white; and the final file must be a JPEG."
+                }
+            ]
+        }
+    ]
+}

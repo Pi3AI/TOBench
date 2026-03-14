@@ -1,0 +1,78 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Competitor Product Launch Analysis Report",
+        "description": "A market research analyst needs to compile a report on a competitor's recent product launch. They have a link to the competitor's YouTube launch video and their product landing page. The agent acts as a research assistant, extracting the video transcript, analyzing the content and visuals on the webpage, and summarizing the key marketing messages and product features into a consolidated Word document.",
+        "candidate_mcp": [
+            "word",
+            "youtube-transcript",
+            "playwright_with_chunk",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_competitor_launch_materials",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract a YouTube video transcript and a competitor's webpage text, then compile them into a structured Word document report.",
+            "required_mcp": [
+                "word",
+                "youtube-transcript",
+                "playwright_with_chunk"
+            ],
+            "agent_config": {
+                "role": "Market Research Assistant",
+                "domain_rules": "1. The report must contain two main sections: 'Launch Video Transcript' and 'Product Webpage Content'. 2. Use 'Heading 1' style for the main section titles. 3. The final report must be saved as 'Competitor_Launch_Analysis.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a junior market research analyst at a tech company. I'm currently tracking our main competitor, 'Innovate Inc.', and their new product launch.",
+                "instruction": "Hi, I need your help with some quick research. Our competitor just launched a new product, and I need to compile some basic information for a report. Could you please get the full transcript from their launch video here: https://www.youtube.com/watch?v=QRqY_20ti9A. After that, please get all the text content from their product landing page, which is located at http://example.com/. I need you to create a new Word document named 'Competitor_Launch_Analysis.docx'. Inside that document, please create a main heading titled 'Launch Video Transcript' and paste the full transcript below it. Then, create another main heading titled 'Product Webpage Content' and paste the text you gathered from the website there. Thanks for your help!"
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "competitor_product_analysis_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a research assistant to analyze a competitor's product launch. It will process a YouTube launch video and a product landing page to extract key marketing messages and features, take a screenshot of the product, and compile all findings into a structured Word report.",
+            "required_mcp": [
+                "word",
+                "youtube-transcript",
+                "playwright_with_chunk",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Market Research Assistant",
+                "domain_rules": "1. Report Structure: The document must have a title 'Competitor Analysis: [Product Name]', followed by three sections with Level 1 headings: 'Executive Summary', 'Key Marketing Messages', and 'Product Features'. 2. Content Sourcing: The 'Key Marketing Messages' section must be summarized from the video transcript. The 'Product Features' section must be summarized from the product webpage. 3. Visual Element: A screenshot of the main product image from the webpage must be included under the 'Product Features' heading."
+            },
+            "user_request": {
+                "user_intro": "I am a Market Research Analyst for a tech company. I'm currently tracking a new product launch from a major competitor, 'Innovate Inc.', and I need a quick-turnaround report for our strategy meeting tomorrow.",
+                "instruction": "Hi, I'm a market research analyst and I need your help. I'm preparing a quick report on a competitor's new product, the 'Aura Pro' laptop, for a meeting. I have the YouTube launch video here: https://www.youtube.com/watch?v=8_J6B4k_ySo, and the product landing page is at https://example-product-page.com/aura-pro. Could you please review the video to understand their main marketing messages and browse the webpage to list the key product features? I'd also like you to include a picture of the laptop from their webpage in the report. Please compile everything into a Word document named `Innovate_Aura_Pro_Analysis.docx`, and start the report with a brief summary of the product."
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "competitive_product_launch_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a competitor's product launch by extracting information from a YouTube video and a product webpage, capturing key visuals, and synthesizing the findings into a structured Word document report that includes a comparative feature table.",
+            "required_mcp": [
+                "word",
+                "youtube-transcript",
+                "playwright_with_chunk",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Market Intelligence Assistant",
+                "domain_rules": "1. Report Structure: The final document must contain these sections in order: Title, 'Executive Summary', 'Key Marketing Messages' (from video), 'Product Features & Pricing' (from webpage), and a 'Comparative Analysis' table. 2. Visual Evidence: All screenshots must be immediately followed by a descriptive caption paragraph. 3. Citation: Conclude the report with a 'Sources' section, listing the full title of the YouTube video and the product page URL."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a Market Research Analyst at FutureGadgets Inc. My team is analyzing the recent launch of a competitor's new product, the 'SynergyHub' from InnovateNext, and I need a detailed report for an upcoming strategy meeting.",
+                "instruction": "I need your help compiling a detailed analysis report on a competitor's new product. I have the link to their YouTube launch video and their official product landing page. First, please process the video at `https://www.youtube.com/watch?v=fakedata` to pull out the main marketing slogans and value propositions they are pushing. Next, go to their product page at `https://innovatenext.com/synergyhub` to extract the key product features and their pricing tiers. While you are on the webpage, please take a screenshot of the main 'hero' image at the top of the page and another screenshot of their pricing table; include both in the report. The most critical part is a comparison table. Create a table that compares the SynergyHub's main features against our own product, the 'ConnectSphere 2.0'. For SynergyHub, analyze 'AI-powered scheduling', 'Cross-platform integration', and 'Data encryption level'. For our ConnectSphere 2.0, use the features 'Automated reminders', 'API-based integration', and 'Enterprise-grade security'. Please consolidate all of this information into a single Word document named `SynergyHub_Analysis_Report.docx`. The report needs to be well-structured and professional for my presentation."
+            },
+            "input_files": []
+        }
+    ]
+}

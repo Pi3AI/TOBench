@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Student ID Photo Standardization",
+        "description": "A new enrollee uploads a casual selfie for their student ID card via the student portal. The agent acts as an ID Card Services Specialist who crops the image to square dimensions and resizes it to specific pixel requirements to ensure it meets printing standards.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_standardized_id_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw student selfie into a standardized ID card photo by cropping it to a square and resizing it to fixed dimensions, utilizing the student's ID for the filename.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Student ID Card Processing Specialist",
+                "domain_rules": "1. Format Standards: The final ID photo must be a square image with a resolution of exactly 600x600 pixels. 2. File Naming: The processed image must be saved using the student's 8-digit Student ID as the filename (e.g., 12345678.jpg)."
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, a new freshman enrolling this semester. My Student ID is 20240505.",
+                "instruction": "I need to submit my photo for the student ID card. I've uploaded `alex_raw.jpg`, but it's just a regular rectangular selfie I took with my phone. Please process this image to meet the strict square ID photo standards and save the final file so the system automatically links it to my student ID number."
+            },
+            "input_files": [
+                {
+                    "file_name": "alex_raw.jpg",
+                    "description": "A high-resolution portrait-oriented selfie (e.g., 1080x1920) of a student. The subject's face is centered horizontally but located in the upper half of the image. The agent must determine appropriate crop coordinates to create a square composition focusing on the head and shoulders before resizing."
+                }
+            ]
+        },
+        {
+            "task_name": "standardize_student_id_photo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw, rotated selfie into a standardized student ID photo by correcting its orientation, cropping it to a square centered on the face, and resizing it to specific dimensions.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University ID Card Services Specialist",
+                "domain_rules": "1. Dimensions & Format: Final image must be exactly 600x600 pixels and in JPEG format. 2. Composition: The image must be cropped to a 1:1 aspect ratio centered on the subject's face before resizing. 3. Orientation: The subject's head must be upright (vertical portrait orientation)."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a newly enrolled freshman trying to submit my photo for the university ID card.",
+                "instruction": "I have uploaded a raw selfie named `raw_selfie.jpg` for my ID card. The system rejected it because the specs are wrong. The photo is currently rotated sideways, and the file size/dimensions are too big. Please fix the orientation so I'm upright, crop it to a square focusing on my face (cut out the messy background), and resize it to exactly 600x600 pixels. Save the final ready-to-upload file as `alex_id_final.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_selfie.jpg",
+                    "description": "A high-resolution smartphone selfie (e.g., 3000x4000). The image is rotated 90 degrees clockwise (the subject appears to be lying on their side relative to the frame). The subject is in the center-right portion of the original frame. The agent must visually identify the rotation angle (-90 degrees needed) and the coordinate bounding box for the face to perform the crop correctly."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_process_student_id_photos",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw student selfies into standardized ID cards by extracting IDs from filenames, visually identifying faces to crop, resizing, and watermarking with the ID.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Campus Card Production Specialist",
+                "domain_rules": "1. Composition: Images must be cropped to a square aspect ratio (1:1) centered on the subject's face. 2. Specification: Final images must be resized to exactly 512x512 pixels. 3. Identification: The numeric Student ID must be watermarked in the bottom-right corner of the final image."
+            },
+            "user_request": {
+                "user_intro": "I am the Campus Registrar responsible for the bulk import of student photos into the central database.",
+                "instruction": "I have uploaded a batch of raw student selfies to the `raw_uploads` directory. The filenames follow the format `FirstName_LastName_StudentID.jpg`. I need you to process these for the printing queue. Please create a new folder named `ready_to_print`. For each photo, perform the following steps: 1. Identify the student's face and crop the image to a square centered on the face. 2. Resize the cropped image to the standard 512x512 px. 3. Add the Student ID (extracted from the filename) as a visible watermark in the bottom-right corner. 4. Save the final processed image into the `ready_to_print` folder using the filename `<StudentID>.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_uploads/Alex_Rivera_90210.jpg",
+                    "description": "A high-resolution (1920x1080) outdoor photo of a student named Alex Rivera. The student is standing slightly to the right of the frame. The agent must visually locate the face coordinates to crop a square region that centers the subject, ignoring the irrelevant park background on the left."
+                },
+                {
+                    "file_name": "raw_uploads/Jamie_Chen_11223.jpg",
+                    "description": "A portrait-oriented (1080x1920) selfie of Jamie Chen. The face is located in the upper third of the image. The agent needs to crop a square around the head and shoulders, ensuring the crop does not cut off the chin or top of the head."
+                }
+            ]
+        }
+    ]
+}

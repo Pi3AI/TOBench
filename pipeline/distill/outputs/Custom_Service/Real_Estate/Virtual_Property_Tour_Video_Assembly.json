@@ -1,0 +1,154 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Virtual Property Tour Video Assembly",
+        "description": "An agent has multiple short video clips from a property walkthrough. They need a polished virtual tour video for online listings. The agent acts as a video editor, stitching the clips together, adding text overlays with room dimensions, trimming awkward pauses, and adding a suitable background music track.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "assemble_basic_property_tour",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a real estate agent, provides three raw video clips of a property and asks the agent to assemble them into a single tour video, adding a title card at the beginning.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Editing Assistant",
+                "domain_rules": [
+                    "1. All final videos must start with a 3-second title card showing the property address.",
+                    "2. The title card text must be white with a font size of 48.",
+                    "3. Use a simple 'dissolve' transition with a 1-second duration between video clips."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a busy real estate agent. I need to quickly create a marketing video for a new apartment listing located at 123 Maple Street. I have already filmed the raw footage.",
+                "instruction": "Hi there, I need your help creating a simple virtual tour video for a new property at 123 Maple Street. I have uploaded three video clips: `living_room.mp4`, `kitchen.mp4`, and `bedroom.mp4`. Please combine these clips into one video. The video should show the living room first, then the kitchen, and finally the bedroom. Could you also add a title at the beginning of the video? Please name the final video `final_tour.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "living_room.mp4",
+                    "description": "A 15-second video clip showing a slow pan of a bright, empty living room. The clip is steady and clear."
+                },
+                {
+                    "file_name": "kitchen.mp4",
+                    "description": "A 10-second video clip showing the kitchen area, focusing on the countertops and appliances. The clip is well-lit."
+                },
+                {
+                    "file_name": "bedroom.mp4",
+                    "description": "A 12-second video clip of the main bedroom, showing the space and a window with a view of the street."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_property_tour_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a property tour video from multiple clips, trim shaky footage, add text overlays with room dimensions from a file, and apply transitions and fades for a professional finish.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Video Marketing Assistant",
+                "domain_rules": [
+                    "1. All final videos must start with a 2-second fade-in and end with a 2-second fade-out.",
+                    "2. Text overlays must be positioned at the bottom-center of the screen with a semi-transparent black background box for readability.",
+                    "3. Use a 1-second 'dissolve' transition between all concatenated video clips."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a real estate agent. I'm not great with video editing and need help creating a virtual tour for a new apartment listing.",
+                "instruction": "Hi there. I'm Alex, a real estate agent. I've just filmed a walkthrough of a new two-bedroom apartment and have all the raw footage. I need you to create a polished virtual tour video for me. I have uploaded four video clips: one for the living room, one for the kitchen, one for the first bedroom, and one for the master bedroom. I also uploaded a text file called `dimensions.txt` that has the exact size for each room. Could you please assemble the clips in this specific order: Living Room, Kitchen, First Bedroom, then Master Bedroom. The start and end of each clip are a bit shaky, so please cut off the first two seconds and the last two seconds from every clip before you join them. When showing each room, please display its dimensions on the screen for the first five seconds of that segment. Finally, please make the transitions between the rooms look smooth. The final video should be named `final_property_tour.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "living_room_raw.mp4",
+                    "description": "A 15-second video clip showing a bright, modern living room. The first 2 seconds and the last 2 seconds contain shaky camera movement that needs to be trimmed."
+                },
+                {
+                    "file_name": "kitchen_raw.mp4",
+                    "description": "A 12-second video clip of a kitchen with stainless steel appliances. The first 2 seconds and the last 2 seconds show the camera being adjusted and should be removed."
+                },
+                {
+                    "file_name": "bedroom1_raw.mp4",
+                    "description": "A 10-second video clip of a standard-sized bedroom. The footage at the very beginning and end is unstable and should be trimmed off (first 2 seconds and last 2 seconds)."
+                },
+                {
+                    "file_name": "master_bedroom_raw.mp4",
+                    "description": "A 16-second video clip showcasing a larger master bedroom with an en-suite bathroom door visible. The first 2 seconds and the last 2 seconds are blurry and shaky."
+                },
+                {
+                    "file_name": "dimensions.txt",
+                    "description": "A plain text file containing the dimensions for each room shown in the video clips. The content is: 'Living Room: 18ft x 15ft\nKitchen: 12ft x 10ft\nFirst Bedroom: 12ft x 12ft\nMaster Bedroom: 16ft x 14ft'"
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_complex_property_tour_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must assemble a professional property tour video from multiple unordered, raw video clips, a text file with notes, and branding assets. This involves identifying the logical sequence of the tour, trimming clips to their best segments, integrating textual information as overlays with specific styling, applying transitions, and adding a branded watermark and intro/outro sequences.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Video Editor for Real Estate Marketing",
+                "domain_rules": [
+                    "1. Video Order: Assemble clips in a logical property tour sequence: Entrance, Living Room, Kitchen, Bedroom, Bathroom.",
+                    "2. Text Overlays: Room dimensions must be displayed for 3 seconds in the top-left corner with font size 30. Feature callouts must appear for 2 seconds in the bottom-center.",
+                    "3. Branding: The company logo watermark must have 70% opacity and be positioned in the bottom-right corner during the entire duration of all room tour clips, but not on the intro or outro."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a real estate agent for 'Prestige Properties'. I just filmed a new apartment listing, but my videography skills aren't great. I have a bunch of raw clips from my phone and a text file with some notes. I need a polished video for our website.",
+                "instruction": "Hi, I need your help creating a professional virtual tour video. I've uploaded all the necessary files to the workspace. There's an `intro.mp4` and an `outro.mp4` which should be placed at the very beginning and end of the final video. The other video files are raw clips for the different rooms, but they are completely out of order and a bit shaky. Please pick the best, steadiest shots from each room's clip and trim out the junk at the beginning and end. I also have a `notes.txt` file that lists the dimensions for each room and one special feature I want to highlight. Please add this information as text on the corresponding video clips. Also, please add our company logo, `logo.png`, as a small watermark on the video. To make it look professional, please add smooth transitions between the main room clips. The final video should be named `final_tour.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "intro.mp4",
+                    "description": "A 3-second branded intro video. It displays the text 'Welcome to 123 Maple Street' on a blue background."
+                },
+                {
+                    "file_name": "living_room_raw.mp4",
+                    "description": "A 15-second shaky clip of a living room. It starts with a blurry view of the floor, then pans unsteadily. The best, most stable shot showing the entire room is from timestamp 0:05 to 0:10."
+                },
+                {
+                    "file_name": "kitchen_raw.mp4",
+                    "description": "A 12-second clip of a kitchen. The first 3 seconds show the user fumbling with the camera. The clearest, steadiest view of the kitchen is between timestamp 0:04 and 0:09."
+                },
+                {
+                    "file_name": "bedroom_raw.mp4",
+                    "description": "A 14-second clip that pans across a bedroom. The view is most stable and clear from timestamp 0:03 to 0:08."
+                },
+                {
+                    "file_name": "bathroom_raw.mp4",
+                    "description": "A 10-second quick, shaky shot of the bathroom. The only usable part with a clear view is from timestamp 0:02 to 0:06."
+                },
+                {
+                    "file_name": "entrance_raw.mp4",
+                    "description": "An 11-second clip showing the apartment's front door and entryway. The camera is stable and the view is good from timestamp 0:02 to 0:07."
+                },
+                {
+                    "file_name": "outro.mp4",
+                    "description": "A 4-second branded outro video. It displays contact information and the 'Prestige Properties' logo."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A PNG image of the 'Prestige Properties' company logo. The image has a transparent background and is suitable for use as a watermark."
+                },
+                {
+                    "file_name": "notes.txt",
+                    "description": "A plain text file containing room information. The agent must parse this file to extract dimensions and feature text for each corresponding room. The content is:\nLiving Room: 15' x 20'\n- Feature: 'Bright natural light from large windows'\nKitchen: 10' x 12'\n- Feature: 'Brand new stainless steel appliances'\nBedroom: 12' x 14'\n- Feature: 'Spacious walk-in closet'\nBathroom: 8' x 6'\n- Feature: 'Modern glass-door shower'\nEntrance: 5' x 7'\n- Feature: 'Secure keypad entry'"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Science Fair Poster from Research Data",
+        "description": "A middle schooler is preparing for a science fair. They have their research typed in a Word document, their results in an Excel spreadsheet, and photos of their experiment. The agent acts as a science fair coach, helping to synthesize this information into a single, well-designed presentation slide that can be printed as a poster, including charts from the Excel data and captioned photos.",
+        "candidate_mcp": [
+            "pptx",
+            "word",
+            "excel",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_science_fair_poster",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize text from a Word document, data from an Excel sheet, and two images into a single, well-structured PowerPoint slide for a middle school science fair poster.",
+            "required_mcp": [
+                "pptx",
+                "word",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Science Fair Project Assistant",
+                "domain_rules": "1. The final poster must be a single slide using the 'Title only' layout (layout index 5). 2. The poster title must be exactly 'The Effect of Light Color on Plant Growth'. 3. All images included must have a descriptive caption placed directly below them."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a middle school student. I have just completed my science fair project which investigates how different colors of light affect the way plants grow. I have prepared all my materials and need help putting them together for my presentation.",
+                "instruction": "Hello, I need your help to create a poster for my science fair project. I have put all the necessary files in the current folder. First, please look at my research paper, which is named `Science_Report.docx`. I need you to take the summary from the 'Introduction' and 'Conclusion' sections and put that text on the poster. Next, I have a spreadsheet called `Experiment_Data.xlsx` that contains my results. Please create a bar chart from this data to show how tall the plants grew. Lastly, please add the two photos of my experiment, `red_light_plant.jpg` and `blue_light_plant.jpg`, to the poster. Make sure to add a simple caption under each photo describing what it shows. Please create the final poster as a single PowerPoint slide and save it as `Science_Fair_Poster.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "Science_Report.docx",
+                    "description": "A simple Word document containing the student's research report. The document is clearly structured with headings: 'Introduction', 'Methodology', 'Results', and 'Conclusion'. The agent's task is to extract the complete text content from the 'Introduction' and 'Conclusion' sections to use on the poster."
+                },
+                {
+                    "file_name": "Experiment_Data.xlsx",
+                    "description": "An Excel spreadsheet with a single sheet named 'Sheet1'. It contains two columns of data. Column A is 'Light Color' (with values: Red, Blue, Green, White) and Column B is 'Average Height (cm)' (with corresponding numerical values). This data must be used to generate a bar chart for the poster."
+                },
+                {
+                    "file_name": "red_light_plant.jpg",
+                    "description": "A clear, well-lit photograph of a plant that has grown tall and healthy under a red light source. This image should be included on the poster to visually represent one of the experimental conditions."
+                },
+                {
+                    "file_name": "blue_light_plant.jpg",
+                    "description": "A clear, well-lit photograph of a plant that has grown under a blue light source. This plant is visibly shorter than the one in `red_light_plant.jpg`, illustrating a different outcome of the experiment. This image must also be included on the poster."
+                }
+            ]
+        },
+        {
+            "task_name": "create_science_fair_poster",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize a research report (Word), experiment data (Excel), and photos into a single, well-structured science fair poster on a PowerPoint slide, including a chart generated from the data.",
+            "required_mcp": [
+                "pptx",
+                "word",
+                "excel",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Science Fair Presentation Coach",
+                "domain_rules": "1. The poster must have a main title, and sections for 'Hypothesis', 'Results' (with a chart), and 'Conclusion'.\n2. The chart created from the Excel data must be a bar chart illustrating the final plant heights for each music genre.\n3. At least one experiment photo must be included on the poster with a descriptive caption."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a 7th-grade student. I just finished my science project on how different types of music affect plant growth. I have all my notes, data, and some pictures, but I am not very good at making things look nice for the science fair.",
+                "instruction": "Hi, I need your help creating a poster for my science fair project. I have a Word document named `Science_Project_Report.docx` that contains my project title, hypothesis, and conclusion. My experiment results are in an Excel file named `Plant_Growth_Data.xlsx`; I think a graph would be the best way to show that data. I also have a photo of my healthiest plant in `plant_closeup.jpg` that I'd like to include. Could you please take all this information and put it together onto a single presentation slide? The slide will be printed as my poster. Please name the final file `Science_Fair_Poster.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "Science_Project_Report.docx",
+                    "description": "A Word document containing the text for the science fair project. It includes a line 'Project Title: The Effect of Music on Plant Growth', a paragraph under the heading 'Hypothesis', and another paragraph under the heading 'Conclusion'. The agent needs to extract this text to place it in the correct sections on the poster."
+                },
+                {
+                    "file_name": "Plant_Growth_Data.xlsx",
+                    "description": "An Excel spreadsheet with the final experiment results. The sheet named 'Final Data' contains two columns: 'Music Genre' (with values 'Classical', 'Rock', 'No Music') and 'Final Plant Height (cm)' (with corresponding numerical values: 15, 8, 11). The agent must use this data to create a bar chart for the poster's 'Results' section."
+                },
+                {
+                    "file_name": "plant_closeup.jpg",
+                    "description": "A clear, close-up photo of a healthy green plant next to a ruler, showing its significant growth. This image should be included on the poster, and the agent should create a caption for it, such as 'The plant exposed to classical music showed the most growth.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_science_fair_poster_from_multi_source_data",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a science fair coach to create a single-slide PowerPoint poster. This involves synthesizing text from a Word document, calculating averages from raw Excel data to create a chart, processing experiment photos, and arranging all elements on the slide according to specific design constraints.",
+            "required_mcp": [
+                "pptx",
+                "word",
+                "excel",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Science Fair Coach and Presentation Designer",
+                "domain_rules": [
+                    "1. Poster Content: The final slide must contain a main title and separate text sections for 'Hypothesis', 'Procedure', and 'Conclusion' extracted from the research notes.",
+                    "2. Data Charting: Calculate the average final height for each plant group from the Excel file. Display these averages in a bar chart with a title and labeled axes. The chart's color scheme must be grayscale for printer-friendliness.",
+                    "3. Image Handling: Add two images: the initial setup (`setup.jpg`) and the final results (`final_results.jpg`). Both images must have a caption underneath (e.g., 'Figure 1: Experiment Setup') in 10pt font."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a middle school student. I just finished my science project and I'm so excited, but also super stressed about making the poster.",
+                "instruction": "Hi! I need your help. I did an experiment on how different liquids affect plant growth. I have all my notes in a Word file called `research_notes.docx`, my measurement data in an Excel file `plant_growth_data.xlsx`, and a bunch of photos from the experiment in the `experiment_photos` folder. Can you please make a cool-looking poster for me? It needs to be a single PowerPoint slide that my dad can print. The poster should have the project title, my hypothesis, a summary of the steps I took, and what I found out in the end. It definitely needs a chart to show my results from the Excel data. I also want to include a 'before' and 'after' picture of my plants. I think one of the photos, `blurry_plant.jpg`, might be a little blurry; maybe you can fix it if you think it's needed? Please make the whole thing look neat and professional for the judges and save it as `Science_Fair_Poster.pptx`. Thanks a million!"
+            },
+            "input_files": [
+                {
+                    "file_name": "research_notes.docx",
+                    "description": "A Word document containing the student's research notes. It has distinct sections with headings: 'Project Title: The Effect of Different Liquids on Plant Growth', 'Hypothesis', 'Materials', 'Procedure', and 'Conclusion'. The agent must extract the text from the 'Hypothesis', 'Procedure', and 'Conclusion' sections to use on the poster."
+                },
+                {
+                    "file_name": "plant_growth_data.xlsx",
+                    "description": "An Excel spreadsheet with a single sheet named 'Weekly Growth (cm)'. It contains raw data with columns: 'Plant ID', 'Liquid Type', 'Week 1', 'Week 2', 'Week 3', 'Week 4'. There are multiple plant entries for each of the three liquid types (Tap Water, Salt Water, Sugar Water). The agent must calculate the average final height (from the 'Week 4' column) for each liquid type to create a meaningful chart."
+                },
+                {
+                    "file_name": "experiment_photos/setup.jpg",
+                    "description": "A clear 'before' photo showing three small, identical pots with unsprouted seeds at the beginning of the experiment. This image is intended to be used for the 'before' part of the visual comparison."
+                },
+                {
+                    "file_name": "experiment_photos/final_results.jpg",
+                    "description": "A clear 'after' photo showing the state of the three plants at the end of the experiment. The plant in 'Tap Water' is healthy and tall, the one in 'Sugar Water' is smaller, and the one in 'Salt Water' is wilted. This visually corroborates the data and should be used as the 'after' image."
+                },
+                {
+                    "file_name": "experiment_photos/blurry_plant.jpg",
+                    "description": "A blurry close-up photo of one of the plants mid-experiment. The user mentions it might need to be fixed. The agent should demonstrate its ability to process the image (e.g., sharpen it) but use its reasoning to select the more appropriate 'setup.jpg' and 'final_results.jpg' for the poster as per the user's 'before and after' request and the domain rules."
+                }
+            ]
+        }
+    ]
+}

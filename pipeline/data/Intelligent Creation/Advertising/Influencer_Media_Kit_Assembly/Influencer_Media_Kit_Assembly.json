@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Influencer Media Kit Assembly",
+        "description": "A PR manager has raw bio text and several high-res photos of an influencer. They need to create a standardized media kit by adjusting photo brightness, creating web-friendly thumbnails, and formatting everything into a professional Word document. The agent acts as a layout specialist.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_media_kit",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a standardized media kit Word document by reading a bio text file and generating a compliant thumbnail from a high-res photo.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Digital Marketing Assistant",
+                "domain_rules": "1. Image Standardization: All photos inserted into media kits must be processed as thumbnails with a maximum size of 500px to ensure email compatibility. \n2. Document Header: The document must start with a Level 1 Heading formatted as 'Media Kit - [Influencer Name]'."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a lifestyle influencer who needs to quickly pitch to a brand sponsor.",
+                "instruction": "I have a brand pitch due in 30 minutes and I need you to assemble my basic media kit. My details are in `bio.txt` and my headshot is `headshot.jpg`. Please create a Word document named `Sarah_Media_Kit.docx` that includes my name as the title, followed by my photo and bio text. Make sure to process the image according to our standard guidelines so the file size isn't too large for email."
+            },
+            "input_files": [
+                {
+                    "file_name": "bio.txt",
+                    "description": "A text file containing the influencer's information. Content: 'Name: Sarah Jenkins\\n\\nBio: Sarah is a lifestyle content creator based in Seattle, focusing on sustainable living and modern home decor. She has a dedicated audience of over 100k followers.'"
+                },
+                {
+                    "file_name": "headshot.jpg",
+                    "description": "A high-resolution (4000x3000) portrait photo of Sarah. The agent must process this image (resize/thumbnail) before inserting it into the Word document to comply with domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "influencer_media_kit_assembly",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a professional media kit Word document by processing a raw profile photo (brightness adjustment and square cropping) and structuring text bio/stats into formatted sections and a table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "PR Media Specialist & Layout Editor",
+                "domain_rules": "1. Visual Consistency: Profile photos must be cropped to a strict 1:1 aspect ratio (square) and have their brightness increased by 20% (factor 1.2) to ensure visibility.\n2. Data Presentation: All social media statistics (e.g., follower counts, engagement rates) must be presented in a Word table, not as plain text paragraphs.\n3. Typography: The influencer's name must be a 'Heading 1', and section titles (e.g., 'Bio', 'Stats') must be 'Heading 2'."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a rising travel and lifestyle influencer who is preparing to pitch to hotel brands. She has raw materials but lacks design skills.",
+                "instruction": "I need you to assemble my official Media Kit document (`Media_Kit_Sarah.docx`). I've attached my raw bio and stats in `bio_data.txt` and a recent photo `profile_raw.jpg`. The photo is a bit too dark and is rectangular, which looks bad in the layout. Please fix the lighting according to standard PR standards and crop it into a perfect square for a headshot before adding it to the document. Then, layout my name, bio, and put my stats into a neat table. Make sure it looks structured and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "bio_data.txt",
+                    "description": "A text file containing the influencer's name, a paragraph of biography text, and a list of statistics (Instagram Followers: 120k, TikTok: 85k, Engagement Rate: 4.5%). The agent must parse this to populate the document correctly."
+                },
+                {
+                    "file_name": "profile_raw.jpg",
+                    "description": "A high-resolution, slightly underexposed (dark) rectangular portrait photo (e.g., 1200x1800 px). The agent needs to read its dimensions, calculate coordinates for a center-square crop, apply the brightness correction, and save the intermediate image before inserting it into the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_standardized_media_kit",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw influencer photo using specific cropping and style rules, extract filtered bio/stats from a text file, and generate a formatted Word media kit with a styled data table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Brand Asset Manager",
+                "domain_rules": "1. Image Compliance: All profile photos must be cropped to exactly 1000x1000 pixels, converted to Grayscale (saturation: 0.0), and watermarked with text 'CONFIDENTIAL' (opacity 0.3). 2. Table Style: All data tables must use alternating row colors (Color1: 'FFFFFF', Color2: 'E6E6E6') and a highlighted header row (Background: '000000', Text: 'FFFFFF'). 3. File Hygiene: All intermediate processed images must be stored in a newly created directory named 'assets'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, PR Lead for the influencer 'Jinx'. She needs to prepare materials for a corporate sponsorship pitch.",
+                "instruction": "I need you to assemble the Q4 Media Kit for Jinx using the raw files I've uploaded. \nFirst, process the image `jinx_studio.jpg`. It's too wide, so crop a 1000x1000 square starting at x=800, y=400 to frame her correctly. Then, strictly apply our 'Image Compliance' rules (Grayscale, Watermark, etc.) and save the result in the proper folder.\n\nNext, read `jinx_info.txt`. It contains multiple bio versions; I only want the 'Corporate Bio' section. Also, extract the platform statistics.\n\nFinally, generate `Jinx_Media_Kit.docx`:\n1. Add the Title 'Jinx - Q4 Media Kit' (Heading 1).\n2. Insert the processed photo (resized to width 300 points for the doc so it fits well).\n3. Add the Corporate Bio text below the photo.\n4. Create a table for the stats (Columns: Platform, Followers, Engagement) and apply our standard 'Table Style' rules to it.\n5. Save the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "jinx_studio.jpg",
+                    "description": "A high-resolution (2400x1600) color studio photograph of the influencer. The subject is off-center, requiring the specific crop coordinates (800, 400) to center the headshot properly."
+                },
+                {
+                    "file_name": "jinx_info.txt",
+                    "description": "A text file containing three sections: 'Creative Bio' (casual tone), 'Corporate Bio' (professional tone), and 'Stats Data' (unstructured list: Instagram - 500k/2.5%; TikTok - 2M/5%; YouTube - 100k/10%). The agent must correctly identify and extract only the Corporate Bio and parse the stats into a table structure."
+                }
+            ]
+        }
+    ]
+}

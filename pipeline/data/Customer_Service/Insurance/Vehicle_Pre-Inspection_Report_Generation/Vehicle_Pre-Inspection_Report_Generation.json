@@ -1,0 +1,118 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Vehicle Pre-Inspection Report Generation",
+        "description": "A customer purchasing a used car needs to submit a pre-inspection report to obtain comprehensive insurance coverage. They provide raw photos of the vehicle's four sides and VIN. The agent acts as an Underwriting Assistant, cropping and rotating images to professional standards and compiling them into a standardized inspection report document.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_inspection_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Correct the orientation and size of a vehicle photo and generate a basic Word inspection report containing the image and VIN.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Underwriting Assistant",
+                "domain_rules": "1. Report Standards: The document must start with the title \"Inspection Report\" (Heading 1), followed by the vehicle image, and then the VIN. 2. Image Processing: Images must be upright (not rotated) and resized to a standard width of 600 pixels before insertion into the document."
+            },
+            "user_request": {
+                "user_intro": "I am a car owner needing to submit a pre-inspection document for my insurance policy. My vehicle's VIN is 1HG999.",
+                "instruction": "I need help creating my inspection report. I have a photo of the car's side view (`side_view.jpg`), but I took it holding my phone vertically, so the image is currently rotated 90 degrees clockwise. Please fix the rotation so it's upright, resize it to your standard report width, and then generate the final Word document named `Report_1HG999.docx` with the VIN included."
+            },
+            "input_files": [
+                {
+                    "file_name": "side_view.jpg",
+                    "description": "A photo of the side of a car. The image is currently rotated 90 degrees clockwise (needs a -90 or 270 degree rotation to be upright) and has a high resolution (e.g., 3000x4000) that needs resizing."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_vehicle_inspection_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw vehicle photos (correction of orientation and cropping) and compile them alongside the VIN into a standardized Word document for insurance purposes.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Underwriting Assistant",
+                "domain_rules": "1. Image Standardization: All vehicle photos must be oriented horizontally (landscape) and cropped to minimize background distractions (centering the vehicle). 2. Document Structure: The report must include a Title 'Pre-Inspection Report', a 'Vehicle Details' section containing the VIN in bold, and a 'Photo Evidence' section with the 4 labeled images. 3. Output Format: The final file must be a .docx document."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a freelance driver applying for comprehensive commercial auto insurance.",
+                "instruction": "I need to submit a pre-inspection report to my insurance provider today. I have attached raw photos of my car's four sides and my VIN: 1HGCM82683A004352. The photos are straight from my phone; I noticed the driver-side photo is rotated sideways, and the passenger-side photo was taken from too far away showing too much street. Please process these images to make them look professional (all landscape, cropped close to the car) and generate a Word document report named `Inspection_Report.docx` containing the VIN and the cleaned-up photos."
+            },
+            "input_files": [
+                {
+                    "file_name": "front_view.jpg",
+                    "description": "A raw photo of the car's front. Orientation is correct (landscape), but includes unnecessary driveway background that needs cropping."
+                },
+                {
+                    "file_name": "rear_view.jpg",
+                    "description": "A raw photo of the car's rear. Orientation is correct (landscape), but includes unnecessary background that needs cropping."
+                },
+                {
+                    "file_name": "driver_side_raw.jpg",
+                    "description": "A photo of the driver's side taken in portrait mode (rotated 90 degrees). The car appears vertical. The agent must detect this, rotate it 90 degrees to landscape, and then crop it."
+                },
+                {
+                    "file_name": "passenger_side_raw.jpg",
+                    "description": "A photo of the passenger side. Orientation is correct (landscape), but the subject is distant (wide angle), showing excessive street background. It requires significant cropping to match the framing of the other photos."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_vehicle_inspection_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a set of disorganized raw vehicle photos, extract the VIN, process the images (orientation correction, resizing), and compile a structured Word document report.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Underwriting Documentation Specialist",
+                "domain_rules": "1. Image Standardization: All vehicle photos must be oriented horizontally (Landscape); any portrait images must be rotated. All final images inserted into the document must be resized to a width of 400 pixels.\n2. Document Structure: The report must begin with a \"Vehicle Information\" section containing the extracted VIN, followed by an \"Inspection Photos\" section.\n3. Content Organization: Each of the four vehicle sides (Front, Rear, Left, Right) must be presented with a specific descriptive Header followed immediately by the corresponding processed image."
+            },
+            "user_request": {
+                "user_intro": "I am an independent insurance field adjuster who has just completed an on-site inspection of a used Honda Civic.",
+                "instruction": "I need to submit the pre-inspection report immediately, but I only have the raw files on my drive. I've uploaded all the photos I took to the `raw_photos` folder. They are a mess—named randomly, and I think I held my phone sideways for the rear view, so it might be rotated. One of the photos is a close-up of the VIN tag. Please generate a formal Word document named `Inspection_Report.docx` for me. You need to find the VIN from the tag photo and list it at the top, then process the car photos so they look professional (correct the rotation and size) and place them in the document with clear labels for each side."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_photos/IMG_202405_01.jpg",
+                    "description": "A high-resolution photo of the vehicle's Front view. The car is centered, landscape orientation."
+                },
+                {
+                    "file_name": "raw_photos/IMG_202405_02.jpg",
+                    "description": "A photo of the vehicle's Rear view. The image file is technically in Portrait orientation (90 degrees clockwise), meaning the car looks vertical. The agent must detect this and rotate it -90 degrees to make it landscape."
+                },
+                {
+                    "file_name": "raw_photos/IMG_202405_03.jpg",
+                    "description": "A photo of the vehicle's Left side view. Landscape orientation. Contains some background clutter but the view is clear."
+                },
+                {
+                    "file_name": "raw_photos/IMG_202405_04.jpg",
+                    "description": "A photo of the vehicle's Right side view. Landscape orientation."
+                },
+                {
+                    "file_name": "raw_photos/IMG_202405_05.jpg",
+                    "description": "A close-up photo of the vehicle's dashboard VIN plate. The text 'VIN: 1HGFC2F64JA000123' is clearly visible and readable."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,109 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Generate a Sales Report from a Voice Memo",
+        "description": "A salesperson on the go has recorded a voice memo summarizing a client meeting, including key discussion points and follow-up tasks. They also took a photo of the client's business card. They need this information compiled into a formal sales report in Word. The agent acts as a sales assistant, transcribing the audio, extracting contact info from the business card image, and structuring the final report.",
+        "candidate_mcp": [
+            "word",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_sales_report_from_memo_and_card",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a salesperson, provides a voice memo summarizing a client meeting and a photo of the client's business card. The agent must create a Word document, extract information from both inputs, and compile it into a structured sales report.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Sales Assistant",
+                "domain_rules": [
+                    "1. All reports must be named in the format `YYYY-MM-DD_ClientName_Report.docx`.",
+                    "2. The report must have two sections with these exact headings: 'Client Information' and 'Meeting Summary'.",
+                    "3. The client's name and company must be the first two lines under the 'Client Information' section."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a sales representative for a tech company. I've just finished a promising meeting and I'm on the road, so I can't type up my notes right now.",
+                "instruction": "Hello, I need some help creating a sales report. I have recorded a quick voice memo, `meeting_summary.mp3`, detailing what we discussed. I also took a photo of the client's business card, which is `client_card.png`. Could you please take the information from both of these files and put them into a formal Word document for me? I need the client's contact details and a summary of our meeting in the report."
+            },
+            "input_files": [
+                {
+                    "file_name": "client_card.png",
+                    "description": "A clear, well-lit photograph of a standard business card. The text is horizontally aligned and easily readable. The card contains the following information: Name: John Doe, Title: Senior Project Manager, Company: Innovate Solutions Inc., Email: j.doe@innovatesolutions.com, Phone: 123-456-7890."
+                },
+                {
+                    "file_name": "meeting_summary.mp3",
+                    "description": "A short, clear audio recording of a person speaking. The audio is free of background noise. The transcribed content is: 'Meeting with John Doe from Innovate Solutions went very well. We discussed their current pain points with data management. They are very interested in our new cloud platform, 'Orion'. The next step is to schedule a follow-up demo with their technical team. I will handle that next week.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_sales_report_from_voicememo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a busy salesperson, provides a voice memo summarizing a client meeting and a photo of the client's business card. The agent must act as a sales assistant to extract information from both sources and compile a structured, formal sales report in a Word document according to specific formatting rules.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Sales Operations Assistant",
+                "domain_rules": "1. Report Structure: The report must contain three sections in this order: 'Client Information', 'Meeting Summary', and 'Action Items'. 2. File Naming: The final document must be named using the format 'ClientName_YYYY-MM-DD_Report.docx'. 3. Section Formatting: All section titles must use the 'Heading 2' style."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a sales executive for Innovate Solutions. I'm constantly in back-to-back meetings, so I rely on quick voice memos to capture details before I forget them.",
+                "instruction": "Hi there, I'm Alex Chen, a sales exec. I just wrapped up a promising meeting and I'm rushing to my next one. I've recorded a quick voice memo with all the key discussion points, and I've also snapped a picture of the client's business card. Can you please create a formal sales report for me in a Word document? The meeting was today, October 26th, 2023. I need this filed away properly. Thanks for the help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "business_card.png",
+                    "description": "A clear, well-lit photo of a business card. The card belongs to 'Dr. Evelyn Reed', Chief Innovation Officer at 'QuantumLeap Tech'. It includes her email 'e.reed@quantumleap.tech', phone number '(555) 123-8765', and the company address '123 Quantum Drive, Silicon Valley, CA 94043'. This information is essential for the 'Client Information' section of the report."
+                },
+                {
+                    "file_name": "meeting_summary.mp3",
+                    "description": "A 45-second voice memo recorded by Alex Chen. The audio is clear. Alex mentions: 'The meeting with Dr. Reed from QuantumLeap Tech was positive. They are very interested in our 'Project Fusion' AI integration solution. Key discussion points were: their need to reduce data processing time by 50%, our solution's scalability and security features, and the potential for a pilot project starting next quarter. The agreed-upon action items are: first, I need to send a follow-up email with the detailed technical specifications of Project Fusion by end of day tomorrow. Second, I need to schedule a technical deep-dive call with their engineering lead, Mark, for next week.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_complex_sales_report_from_multimodal_inputs",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a detailed voice memo, extract contact info and a logo from a business card image, extract data from a performance chart screenshot, and synthesize all information into a formally structured and formatted Word sales report.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Executive Sales Assistant",
+                "domain_rules": "1. All reports must start with a title 'Quarterly Business Review: [Client Name]' in 'Heading 1' style. 2. Client contact information must be presented in a 2x2 table (Name, Title; Email, Phone). 3. Action items must be listed in a numbered list under a 'Next Steps' section heading."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a Senior Sales Director at a major tech firm. I've just finished a key client meeting with Innovate Inc. and I'm heading to the airport. I need to get my meeting notes organized into a formal report for internal review.",
+                "instruction": "Hi, I need your help putting together a report for my QBR with Innovate Inc. I've recorded my thoughts in the attached voice memo, `qbr_summary.mp3`. All the key details are in there. I also snapped a picture of the new project lead's business card, `jane_doe_card.png`, so please get her details from that. During the meeting, they showed a performance chart, and I took a screenshot, `performance_chart.png`. Please pull the metrics from that chart and put them into a nice table in the report. Oh, and could you grab the Innovate Inc. logo from their business card and add it to the top of the document? Please name the final file `InnovateInc_QBR_Summary.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "qbr_summary.mp3",
+                    "description": "An audio recording of a sales director's voice memo. The audio quality is clear but the speech is informal. Key Content: The speaker identifies the client as 'Innovate Inc.'. The memo summarizes discussion points, including 'strong Q3 performance' and 'concerns about Project Alpha timelines'. It dictates three specific action items with owners and deadlines: 1. Send technical specs to Jane by Friday. 2. Schedule a deep-dive session with Mark within two weeks. 3. Provide a revised quote for the support package by end of next week."
+                },
+                {
+                    "file_name": "jane_doe_card.png",
+                    "description": "A clear photo of a business card. Critical Visual Details: 1. A distinct, simple company logo for 'Innovate Inc.' is located in the top-left corner, suitable for cropping. 2. The printed text on the card includes the name 'Jane Doe', title 'Senior Project Lead', email 'j.doe@innovate-inc.com', and phone '(555) 123-4567'."
+                },
+                {
+                    "file_name": "performance_chart.png",
+                    "description": "A screenshot of a simple bar chart titled 'Q3 Performance Metrics'. Critical Visual Details: The chart displays three labeled bars with their corresponding values, which must be accurately extracted. The data points are: 'User Engagement' at 85%, 'System Uptime' at 99.9%, and 'Support Tickets Resolved' at 1,240."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Generating an Accident Scene Diagram for a Report",
+        "description": "After a fender-bender in a parking lot, a driver needs to supplement their insurance claim with a clear diagram of the scene. They provide a photo of the cars' final positions and a verbal description of events. The agent acts as an accident reconstruction assistant, interpreting the visual and textual information to generate a simple, clear diagram and inserting it into the formal incident report.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_accident_report_with_diagram",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, having been in a minor car accident, provides a photo of the final positions of the vehicles and a text file describing the event. The agent must synthesize this information to generate a simple top-down diagram of the accident and then create a Word document that includes both the user's description and the generated diagram.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Assistant",
+                "domain_rules": [
+                    "1. The final report must be a Word document titled 'Incident Report'.",
+                    "2. The generated diagram of the accident scene must be a simple, top-down line drawing.",
+                    "3. The diagram must be placed after the text description of the incident in the document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I was just in a small fender-bender in a supermarket parking lot and need to file a report for my insurance company.",
+                "instruction": "Hello, I need some help putting together a formal incident report. I have a photo of how the cars ended up, which is in the file `accident_photo.png`. I also wrote down what happened in the `accident_description.txt` file. Could you please create a single document for me? The document should contain my written description and also a simple drawing that shows what happened from a bird's-eye view. Please name the final report file `Incident_Report_AChen.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "accident_photo.png",
+                    "description": "A clear, daytime photo showing two cars after a collision in a marked parking lot. A blue sedan is positioned at an angle, with its front bumper making contact with the rear driver-side door of a silver SUV. The silver SUV is properly parked within a marked space. The surrounding area shows other empty parking spaces, providing clear spatial context."
+                },
+                {
+                    "file_name": "accident_description.txt",
+                    "description": "A text file containing the following description: 'I was backing my blue sedan out of my parking spot. I did not see the silver SUV that was parked in the space across the aisle. As I was turning, the front of my car hit the rear driver-side door of the SUV.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_accident_report_with_diagram",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize information from a photo and a textual description of a car accident to generate a schematic diagram of the event, and then embed this diagram into a structured Word document report.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Assistant",
+                "domain_rules": "1. The final document must be a Word file named 'Incident_Report.docx'. 2. The report must begin with a level 1 heading: 'Accident Incident Report'. 3. The generated diagram must be a simple, top-down schematic, not a photorealistic image, and must be inserted after the text describing the incident."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my policy number is AX-554321. The other driver's name is Jane Doe, with policy number GE-987654. The incident occurred on December 10, 2024, around 3:30 PM in the 'City Grocers' supermarket parking lot.",
+                "instruction": "Hello, I was just in a minor car accident and need help creating a report for my insurance. I have uploaded a photo, `accident_photo.jpg`, that shows the final position of the cars. I was slowly backing my blue sedan straight out of a parking spot. A red SUV was driving too fast down the lane and did not stop, hitting my rear bumper with its front passenger side. Can you please create a formal Word document for me? The document should include all the details I've provided and a summary of what happened. Most importantly, please create a simple, top-down diagram that shows the parking spots, my car backing out, the other car driving down the lane, and the point of impact. Please insert this diagram into the report right after the incident description."
+            },
+            "input_files": [
+                {
+                    "file_name": "accident_photo.jpg",
+                    "description": "A color photograph taken in a parking lot from a standing perspective. A blue sedan is about halfway backed out of a parking space marked with yellow lines. A red SUV is stopped in the driving lane, positioned perpendicularly to the sedan. The front passenger-side corner of the SUV is in contact with the rear bumper of the blue sedan, indicating the point of impact. Other parked cars are visible in the background."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_complex_accident_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must interpret a photo of a car accident's aftermath and a detailed textual description of the events. It then needs to generate a top-down diagram of the accident sequence, create a structured formal incident report in Word, embed the diagram, and include a summary table of the involved parties.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Processing Assistant",
+                "domain_rules": "1. The report file must be named 'Incident_Report_[ClaimNumber].docx'. 2. The report must contain three sections with Level 1 headings: 'Incident Summary', 'Parties Involved', and 'Scene Diagram'. 3. The 'Parties Involved' section must be a 2x3 table detailing each driver's Name, Vehicle Make/Model, and License Plate."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Johnson, and my claim number is #A78-C451. I was driving a blue 2022 Toyota Camry with license plate 5KY-321. The other driver is Maria Garcia, who was in a red 2020 Ford Explorer with license plate 8WE-909.",
+                "instruction": "Hello, I need your help preparing an incident report for my insurance company after a minor parking lot accident. I've attached a photo, `accident_scene.jpg`, which shows where our cars ended up. I have also provided a text file, `incident_description.txt`, that explains exactly how the collision happened. Please create a formal Word document for me. The document should summarize the events from my description, list the details for both my vehicle and the other driver's, and, most importantly, include a clear, top-down diagram illustrating the sequence of the collision. Please save the final report according to my claim number."
+            },
+            "input_files": [
+                {
+                    "file_name": "accident_scene.jpg",
+                    "description": "A photograph taken in a parking lot showing the final position of two vehicles after a collision. A blue sedan (Toyota Camry) is positioned halfway out of a parking space, with visible damage to its rear-left bumper. A red SUV (Ford Explorer) is located in the driving lane directly behind the sedan, with its front-right bumper aligned with the sedan's damaged area. Standard white lines mark the parking spaces on the asphalt."
+                },
+                {
+                    "file_name": "incident_description.txt",
+                    "description": "A text file containing a narration from Alex Johnson. The key information is: 'I was slowly backing my blue Camry straight out of the parking spot. I had checked my mirrors and was about halfway out of the space. Suddenly, the red Explorer, which was driving down the lane behind me, tried to speed past me instead of waiting for me to finish backing out. They misjudged the distance, and their front-right corner struck my rear-left corner as I was moving.' This text provides the crucial sequence of events, points of impact, and vehicle movements not fully evident from the static photo."
+                }
+            ]
+        }
+    ]
+}

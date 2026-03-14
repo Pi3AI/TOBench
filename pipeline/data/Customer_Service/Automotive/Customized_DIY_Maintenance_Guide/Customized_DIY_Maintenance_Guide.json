@@ -1,0 +1,96 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Customized DIY Maintenance Guide",
+        "description": "A user wants to perform basic maintenance and provides a photo of their specific engine bay for context. The agent acts as a DIY instructor, finding a relevant video tutorial, extracting the transcript, and creating a step-by-step PDF guide tailored to the user's vehicle model.",
+        "candidate_mcp": [
+            "youtube",
+            "youtube-transcript",
+            "word",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_civic_oil_check_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Search for a YouTube tutorial on checking engine oil for a specific car model, summarize the steps from the transcript, and create a formatted Word document guide.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Automotive DIY Guide Creator",
+                "domain_rules": "1. Document Structure: The output Word document must include a bold Title, a 'Tools Needed' section, and a 'Step-by-Step Procedure' section. 2. List Format: The instructions in the procedure section must be formatted as a numbered list. 3. Citation: The URL of the YouTube video used as the source must be included at the very end of the document."
+            },
+            "user_request": {
+                "user_intro": "I am a college student who recently bought a used 2018 Honda Civic. I want to learn how to perform basic maintenance checks myself to save money.",
+                "instruction": "I need to check the oil level on my 2018 Honda Civic, but I've never done it before. I've attached a photo of my engine bay (`civic_engine.jpg`) so you can see what I'm working with. Please find a clear, reliable video tutorial on YouTube for this specific car, extract the key steps from it, and write them down for me in a Word document named `oil_check_guide.docx`. I need to know exactly what to do in order."
+            },
+            "input_files": [
+                {
+                    "file_name": "civic_engine.jpg",
+                    "description": "A clear, overhead photo of a 2018 Honda Civic engine bay. Key maintenance points are visible, specifically the yellow loop handle of the oil dipstick located near the front center of the engine block."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_diy_maintenance_doc",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a vehicle's engine layout from a photo, find a matching YouTube tutorial for air filter replacement, transcribe the steps, and generate a formatted Word document guide with safety warnings.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Technical Writer & DIY Automotive Consultant",
+                "domain_rules": "1. Document Structure: Start with a 'Heading 1' title including the car model, followed immediately by a Safety Warning paragraph in bold text. 2. Instruction Format: The actual replacement steps must be formatted as a standard Numbered List. 3. Attribution: The final line of the document must explicitly state 'Source Video: [URL]'."
+            },
+            "user_request": {
+                "user_intro": "I am a new owner of a 2018 Honda Civic who wants to learn basic car maintenance to save on service costs.",
+                "instruction": "I need to replace the engine air filter myself. I have attached a photo of my engine bay (`civic_engine.jpg`) so you can confirm the specific engine type. Please search for a clear, high-quality YouTube tutorial on how to replace the air filter for this specific setup. Then, create a Word document named `Civic_Filter_Guide.docx` that outlines the process. Include a clear title, a safety warning about engine heat, and write out the step-by-step instructions derived from the video."
+            },
+            "input_files": [
+                {
+                    "file_name": "civic_engine.jpg",
+                    "description": "A clear, well-lit photo of a 2018 Honda Civic engine bay. The image focuses on the driver's side where the black plastic air filter housing is located. The intake piping configuration identifies this specifically as the 1.5L Turbo engine variant, distinguishable from the 2.0L naturally aspirated version."
+                }
+            ]
+        },
+        {
+            "task_name": "create_engine_specific_maintenance_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific vehicle engine from a photo, locate a relevant video tutorial, cross-reference safety protocols from a PDF manual, and synthesize a structured Word document guide containing a tools table and step-by-step instructions.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "word",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Senior Automotive Technical Writer",
+                "domain_rules": "1. Document Structure: The final Word document must strictly follow this order: Main Title (identifying the engine), 'Safety Precautions' (Heading 1), 'Required Tools' (Table with columns for Tool Name and Usage), and 'Procedure' (Numbered List). 2. Safety Compliance: The 'Safety Precautions' section must contain specific PPE and warning protocols extracted from the 'Ignition Systems' section of the provided PDF manual. 3. Engine Specificity: The search query and resulting guide content must be tailored specifically to the engine model visually identified in the user's photo."
+            },
+            "user_request": {
+                "user_intro": "Alex, a hobbyist mechanic who prefers having a printed guide handy while working on his car.",
+                "instruction": "I need to change the spark plugs on my car, but I'm not exactly sure which engine model I have. I've uploaded a photo of the engine bay (`engine_bay.jpg`). Please identify the specific engine model from the picture first. Once identified, find a good YouTube tutorial on changing spark plugs for that exact engine.\n\nI need you to generate a professional Word guide (`spark_plug_guide.docx`) for me. Start the document by checking the attached `workshop_safety_manual.pdf`; find the specific safety rules for 'Ignition System Maintenance' and summarize them in a Safety section. Then, listen to the video (or check the transcript) to identify what tools are needed and list them in a table. Finally, write out the step-by-step instructions from the video so I can follow along."
+            },
+            "input_files": [
+                {
+                    "file_name": "engine_bay.jpg",
+                    "description": "A clear photo of a Toyota engine bay showing the 2ZR-FE engine with its distinct plastic engine cover, oil filler cap placement, and intake manifold. These visual features allow for precise identification of the engine model."
+                },
+                {
+                    "file_name": "workshop_safety_manual.pdf",
+                    "description": "A standard workshop safety PDF. It contains various sections on lifting, chemical handling, and electrical systems. Section 4.2 specifically details 'Ignition System Maintenance', requiring the disconnection of the negative battery terminal and the use of insulated pliers."
+                }
+            ]
+        }
+    ]
+}

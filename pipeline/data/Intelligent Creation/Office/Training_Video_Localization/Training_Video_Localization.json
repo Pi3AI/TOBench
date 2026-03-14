@@ -1,0 +1,118 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Training Video Localization",
+        "description": "An HR manager provides an instructional video file and a translated text script. The agent acts as a Media Localization Specialist who generates a voiceover using text-to-speech, replaces the original audio track, and adds subtitles to the video.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "localize_safety_video_assets",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a Japanese voiceover audio file and a subtitled version of a corporate training video using provided text and SRT files.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Media Localization Specialist",
+                "domain_rules": "1. Voiceover: Always use the 'ja-JP-NanamiNeural' voice for Japanese narration. 2. Naming Convention: All generated files must be suffixed with '_jp' (e.g., 'filename_jp.mp3'). 3. Subtitles: Ensure high readability by setting the font size to 24 and font color to white."
+            },
+            "user_request": {
+                "user_intro": "I am an HR Manager at a multinational logistics company, preparing onboarding materials for our new branch in Tokyo.",
+                "instruction": "I need to localize our 'Safety First' training video for the new employees in Japan. I have the original video and the translated materials ready. Please read the Japanese text from `script_jp.txt` and generate a voiceover audio file. Additionally, use the provided `subtitles_jp.srt` file to burn hardcoded subtitles into the video `safety_training.mp4`. I need these assets separate but clearly labeled for the video editor."
+            },
+            "input_files": [
+                {
+                    "file_name": "safety_training.mp4",
+                    "description": "A 45-second video clip showing warehouse safety protocols (1920x1080 resolution, English audio)."
+                },
+                {
+                    "file_name": "script_jp.txt",
+                    "description": "A text file containing the Japanese script for the voiceover narration."
+                },
+                {
+                    "file_name": "subtitles_jp.srt",
+                    "description": "A SubRip subtitle file with Japanese text and timestamps synchronized to the video."
+                }
+            ]
+        },
+        {
+            "task_name": "training_video_localization_jp",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read a translated script to generate a Japanese voiceover and create a hard-subbed version of a video with specific styling, saving all outputs in a dedicated directory.",
+            "required_mcp": [
+                "filesystem",
+                "edge-tts-mcp",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Multimedia Localization Specialist",
+                "domain_rules": "1. Subtitle Styling: When burning subtitles, force high readability by using Font Size 24, Alignment 2 (Bottom Center), Font Color '&H00FFFFFF' (White), and Outline Width 2 with Outline Color '&H00000000' (Black).\n2. Audio Standards: For Japanese voiceovers, strictly use the 'ja-JP-NanamiNeural' voice model.\n3. File Organization: Create a directory named 'localized_assets' and ensure all generated media files are saved there."
+            },
+            "user_request": {
+                "user_intro": "Sarah, an HR Training Manager preparing onboarding materials for the new Tokyo branch office.",
+                "instruction": "I need help preparing our 'Company Vision' video for the Japanese team. I have the original video (`vision.mp4`), the translated text script (`jp_script.txt`), and the subtitle file (`jp_subs.srt`). Please generate a professional Japanese voiceover audio file for our editors to use later. Also, I need a version of the video with the subtitles burned in so I can upload it to our internal portal immediately. Please make sure the subtitles are clearly visible and easy to read at the bottom of the screen."
+            },
+            "input_files": [
+                {
+                    "file_name": "vision.mp4",
+                    "description": "A 1080p promotional video (MP4) with background music and English speech. It has varied visual backgrounds (light and dark), necessitating the outlined subtitle style for legibility."
+                },
+                {
+                    "file_name": "jp_script.txt",
+                    "description": "A UTF-8 text file containing the Japanese translation of the video's narration. The agent must read this content to generate the voiceover."
+                },
+                {
+                    "file_name": "jp_subs.srt",
+                    "description": "A SubRip subtitle file containing the synchronized Japanese subtitles. This file is used specifically for the hard-subbing process."
+                }
+            ]
+        },
+        {
+            "task_name": "localize_training_video_assets",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw training footage by trimming, burning styled subtitles, and adding a watermark, while separately generating a format-compliant localized voiceover file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Multimedia Localization Specialist",
+                "domain_rules": "1. Workflow Integrity: Execute video editing steps (trimming, subtitles, overlays) in a logical order to ensure synchronization (e.g., trim before applying timed overlays if necessary).\n2. Branding Compliance: Strictly adhere to visual style guides (logo opacity/position, subtitle font/outline) provided in instructions.\n3. Technical Specs: Audio deliverables must strictly match requested formats and sample rates (e.g., WAV, 44.1kHz) to ensure compatibility with downstream systems."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, HR Coordinator at the Tokyo branch. We are finalizing the 'Workplace Safety' training module for our local staff and need the raw assets processed for final assembly.",
+                "instruction": "I have the raw footage `safety_raw.mp4`, a subtitle file `safety_jp.srt` (which is already timed to match the video content *after* the intro slate), a voiceover script `script.txt`, and our logo `logo.png`.\n\nPlease complete the following localization workflow:\n\n**1. Video Visuals**\nFirst, the raw video has a 5-second countdown slate at the start. Trim the video to start from 00:00:05 and end at 00:03:00. \nNext, on this trimmed version, burn in the Japanese subtitles using the SRT file. For readability, set the font size to 24, font color to white, and add a black outline with a width of 2.\nFinally, overlay the `logo.png` in the top_right corner with 50% opacity (0.5) so it is visible throughout the entire video.\nSave this final processed video as `safety_localized.mp4`.\n\n**2. Audio Voiceover**\nRead the content of `script.txt` and generate a Japanese voiceover using the default female voice.\nOur studio software requires specific settings, so please convert this generated audio to WAV format with a sample rate of 44100Hz.\nSave the final audio file as `safety_voiceover.wav`."
+            },
+            "input_files": [
+                {
+                    "file_name": "safety_raw.mp4",
+                    "description": "Raw video file (3 mins 5 secs). Contains a 5-second countdown slate at the beginning, followed by the actual training content."
+                },
+                {
+                    "file_name": "safety_jp.srt",
+                    "description": "Japanese subtitle file. Timestamps are synchronized to the video content assuming the first 5 seconds (slate) are removed."
+                },
+                {
+                    "file_name": "script.txt",
+                    "description": "Plain text file containing the Japanese script for the voiceover."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "Company logo image with transparent background, to be used as a watermark."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Hardware Diagnostic Audio Prep",
+        "description": "A user uploads a 5-minute audio recording of their laptop fan making intermittent grinding noises, but most of the file is silence. The agent acts as a Hardware Technician who processes the file to remove long silent segments, creating a concise audio clip of the symptoms for the repair team.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "clean_diagnostic_audio",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a long, mostly silent audio recording of a malfunctioning laptop fan to remove silent segments based on specific technical thresholds.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hardware Diagnostic Technician",
+                "domain_rules": "1. Silence Removal Parameters: To capture faint mechanical noises, always set the silence threshold to -40dB and the minimum silence duration to 1000ms.\n2. Output Naming: The final processed file must be named `clean_symptom.wav`."
+            },
+            "user_request": {
+                "user_intro": "I am a customer support specialist for a laptop manufacturer handling a warranty claim.",
+                "instruction": "I have received a 5-minute audio recording named `raw_fan_recording.wav` from a client demonstrating a grinding fan noise. The file is mostly silence with only intermittent noises. Please process this file to strip out the silent gaps so the technical team can listen to just the symptoms. Use our standard diagnostic parameters for silence removal to ensure we don't miss the quiet grinding sounds, and save the file with the required naming convention."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_fan_recording.wav",
+                    "description": "A 5-minute WAV audio file. It contains three 10-second segments of mechanical grinding noise (peaking around -10dB), while the remaining time consists of low-level room ambience/silence (averaging -50dB)."
+                }
+            ]
+        },
+        {
+            "task_name": "diagnostic_audio_condensing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a raw diagnostic video, remove silent segments to isolate intermittent mechanical noises, and rename the file according to support ticket standards.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hardware Support Triage Specialist",
+                "domain_rules": "1. Evidence Format: All diagnostic recordings must be converted to MP3 audio format to ensure compatibility with the ticketing system. 2. Symptom Isolation: To save technicians' time, silent periods longer than 2 seconds (2000ms) must be removed from the recording. 3. File Naming: The final file must follow the pattern `Ticket[ID]_[Device]_Symptom.mp3`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a remote developer dealing with a failing workstation. I have an open support case (Ticket #9942) regarding my laptop's fan.",
+                "instruction": "I recorded a video `fan_noise_test.mp4` while working to catch the weird grinding sound my laptop makes. It only happens occasionally, so the video is mostly quiet with just a few bursts of noise. Please turn this into an audio-only file for the support team. Make sure to cut out the long pauses so they hear the grinding immediately, and name the file using my ticket number and device type (Laptop) so it gets attached to the right case."
+            },
+            "input_files": [
+                {
+                    "file_name": "fan_noise_test.mp4",
+                    "description": "A 5-minute video file showing a laptop keyboard. The visual is static. The audio track is mostly low-level room tone (below -35dB) but contains three distinct 10-second events of loud grinding noise (-10dB). The file is too large and sparse for efficient review by a technician."
+                }
+            ]
+        },
+        {
+            "task_name": "process_machinery_diagnostic_evidence",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract and condense intermittent noises from a long machinery video into a standardized audio format for spectral analysis, and prepare a downscaled, watermarked video archive.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Industrial Forensic Analyst",
+                "domain_rules": "1. Audio Spec Compliance: Audio for spectral analysis must be strictly formatted as WAV, 16,000 Hz sample rate, and Mono (1 channel). 2. Archive Video Standards: Evidence videos must be downscaled to 1280x720 resolution to save storage. 3. Evidence Labeling: All archived videos must have the Case ID (found in metadata) burned in as a white text overlay in the top-left corner for the entire duration."
+            },
+            "user_request": {
+                "user_intro": "I am a field technician for Heavy Industries Corp. I've recorded a 10-minute diagnostic video of a failing hydraulic pump, but the file is massive and the clicking sounds are intermittent, separated by long periods of silence.",
+                "instruction": "I need you to prepare this evidence for the HQ Engineering Team. First, process `pump_failure.mp4` to create a dedicated audio log: extract the audio, remove the long silences so they don't waste time listening to nothing, and ensure the final file `pump_audio_log.wav` matches the strict Audio Spec Compliance rules for their spectral analyzer. Second, create a video file `pump_archive.mp4` for the records system. This video needs to follow the Archive Video Standards and must have the Case ID (read from `case_metadata.txt`) visually stamped on it according to Evidence Labeling rules. The video is exactly 600 seconds long."
+            },
+            "input_files": [
+                {
+                    "file_name": "pump_failure.mp4",
+                    "description": "A 10-minute (600 seconds) 4K video recording of a hydraulic pump. The video track is high bitrate. The audio track contains background hum and intermittent loud mechanical clicking noises."
+                },
+                {
+                    "file_name": "case_metadata.txt",
+                    "description": "A plain text file containing job details. Content: 'Technician: A. Smith\nDate: 2023-11-15\nCase ID: CASE-998-HYD\nLocation: Sector 4'."
+                }
+            ]
+        }
+    ]
+}

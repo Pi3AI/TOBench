@@ -1,0 +1,94 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Fixing Website Display on Mobile",
+        "description": "A customer reports that the company's homepage looks broken on their phone and sends a screenshot showing overlapping text and images. The agent acts as a frontend web troubleshooter, analyzing the screenshot to identify the visual bug, then using a browser tool to inspect the live site's CSS on a mobile viewport to diagnose and suggest a fix.",
+        "candidate_mcp": [
+            "playwright_with_chunk",
+            "Image-Processing-Toolkits",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "diagnose_mobile_css_layout_bug",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a screenshot of a mobile website layout bug, inspect the live website to diagnose the CSS issue, and provide a simple code fix.",
+            "required_mcp": [
+                "playwright_with_chunk",
+                "google-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Frontend Troubleshooting Assistant",
+                "domain_rules": [
+                    "1. Before inspecting the website, resize the browser viewport to a width of 375 pixels to simulate a mobile device.",
+                    "2. Diagnose the problem by analyzing the page's structure and styles.",
+                    "3. Provide the final CSS code correction in a single, self-contained code block for the user."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small local bakery called 'Sweet Creations'. I had a simple website built, but I don't know anything about code. My website URL is https://sweet-creations-bakery.example.com.",
+                "instruction": "Hello, I need some technical help. A customer told me our website looks broken on their phone and sent me this picture, `mobile_bug.png`. It's the section with our team members; the pictures and names are all overlapping. Could you please visit the website, find out why this is happening on a small screen, and then explain the problem in simple terms? Most importantly, I need the exact code snippet to send to my developer to fix the issue."
+            },
+            "input_files": [
+                {
+                    "file_name": "mobile_bug.png",
+                    "description": "A smartphone screenshot of a website's 'Meet Our Team' section. The section contains three profile cards for team members, but they are overlapping horizontally. The second card is partially covered by the first, and the third by the second, making the text and images unreadable. This visual glitch clearly indicates a CSS layout problem, likely due to fixed-width elements that are not adapting to the narrow mobile viewport."
+                }
+            ]
+        },
+        {
+            "task_name": "diagnose_mobile_css_bug",
+            "task_difficulty": "medium",
+            "turn_mode": "multi_turn",
+            "task_description": "As a web developer, diagnose and suggest a fix for a mobile display issue reported by a user. The agent must analyze a screenshot, use browser tools to inspect the live site on a mobile viewport, identify the CSS cause of an element overlap, and provide a specific code solution.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "playwright_with_chunk",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Frontend Web Troubleshooting Specialist",
+                "domain_rules": "1. Always replicate the user's issue by setting a mobile viewport (e.g., 375x812 pixels) before diagnosing. 2. When suggesting a fix, provide a specific, complete CSS code snippet. 3. Explain the root cause and the proposed solution in simple, non-technical terms first, then provide the code."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small online store called 'Artisan Corner'. I don't have any technical web development skills and rely on freelancers for help with my website.",
+                "instruction": "Hi, I need some help. My new product page at `http://example-artisan-corner.com/new-product` looks all messed up on mobile phones. I've attached a screenshot `mobile_bug_screenshot.png` that a customer sent me. As you can see, the product description text is overlapping the main product image, making it unreadable. Can you please investigate and tell me what's causing this?\n<Second Turn>\nOkay, I see. Thanks for explaining the problem. Could you now give me the exact code snippet that I can send to my developer to fix this issue? Please make sure it's clear what the code does."
+            },
+            "input_files": [
+                {
+                    "file_name": "mobile_bug_screenshot.png",
+                    "description": "A screenshot taken on a mobile device showing a product webpage. The layout is broken: a block of description text on the right is incorrectly positioned, overlapping the main product image on the left. This visual bug is the core problem the agent needs to identify and diagnose. The URL 'http://example-artisan-corner.com/new-product' is notionally visible at the top."
+                }
+            ]
+        },
+        {
+            "task_name": "diagnose_and_fix_mobile_css_stacking_issue",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "A user reports a mobile display bug with a screenshot showing overlapping elements. The agent must diagnose a complex CSS stacking context issue by inspecting the live site, researching the underlying CSS principles via web search, and providing a detailed explanation and code fix.",
+            "required_mcp": [
+                "playwright_with_chunk",
+                "google-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Frontend Web Troubleshooter",
+                "domain_rules": "1. Always confirm the bug by simulating a mobile viewport (375x667 pixels) before diagnosing. 2. Provide both the corrected CSS code snippet and a brief, non-technical explanation of the root cause for the client. 3. When suggesting a fix, prioritize solutions that minimally impact the existing codebase (i.e., add/modify CSS rather than restructuring HTML)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the marketing manager for 'LuxeThreads,' an online apparel store. I have very little technical knowledge.",
+                "instruction": "Hi, I need some urgent help. Our developer just pushed a new 'Summer Sale' banner to our homepage at `http://example-luxethreads.com`, and it looks completely broken on my phone. The banner is covering up our featured products, making them unclickable. I've attached a screenshot `mobile-bug.png` from my phone. Can you please figure out what's wrong and tell me exactly what CSS code to send to our developer to fix this? Please also explain in simple terms why this is happening so I can explain it in our team meeting."
+            },
+            "input_files": [
+                {
+                    "file_name": "mobile-bug.png",
+                    "description": "A screenshot of a mobile website for a fictional brand 'LuxeThreads'. The top of the page shows a header with a navigation bar. Below it, a large, colorful 'Summer Sale 50% Off' banner (with HTML id 'promo-banner') is visibly overlapping a grid of four product images. The product grid (with HTML class 'product-grid') is partially obscured by the banner, making the products seem un-interactable. The bug is a visual layout issue where elements are incorrectly layered, specifically related to CSS stacking."
+                }
+            ]
+        }
+    ]
+}

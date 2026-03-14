@@ -1,0 +1,93 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Pet Travel Documentation Verification",
+        "description": "A pet owner has a photo of a handwritten vaccination record and needs to verify if it meets the specific entry requirements of a destination country found online. The agent acts as a pet travel consultant who validates visual health records against regulations.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "google-search",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "pet_travel_eligibility_check",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Verify a pet's travel eligibility by searching for UK entry regulations, comparing them against a vaccination photo, and creating a formal Word report.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Pet Travel Consultant",
+                "domain_rules": "1. Report Structure: The document must start with a Heading 1 title \"Travel Eligibility Assessment\". 2. Decision Format: The final conclusion line must be strictly formatted as \"STATUS: APPROVED\" or \"STATUS: REJECTED\" based on the regulations."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a pet owner planning to travel to the United Kingdom with her dog, Max. Today's date is July 1st, 2024.",
+                "instruction": "I need to confirm if my dog Max is ready to travel to the UK. I've attached a photo of his rabies vaccination record (`max_vax.jpg`). Please search online for the official UK government waiting period requirement after a rabies shot. Based on the date in the photo and today's date (July 1st, 2024), calculate if enough time has passed. Create a Word document named `Max_Travel_Assessment.docx` that explains the rule, shows the calculation, and states the final decision. Please also insert the vaccination photo into the document as proof."
+            },
+            "input_files": [
+                {
+                    "file_name": "max_vax.jpg",
+                    "description": "A clear photo of a veterinary vaccination card. The handwritten text reads: 'Patient Name: Max', 'Vaccine Type: Rabies', 'Date Administered: June 1, 2024', 'Next Due: June 1, 2025'. The background is a veterinary clinic table."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_pet_entry_compliance",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Enhance a low-quality photo of a pet vaccination record, research entry requirements for France, and generate a Word document report comparing the record against regulations.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Pet Travel Consultant",
+                "domain_rules": "1. Report Structure: The final document must strictly follow this heading structure: 'Official Entry Requirements', 'Record Analysis', and 'Eligibility Verdict'.\n2. Image Formatting: The processed evidence image must be inserted at the very end of the document with a width of exactly 300 points."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a pet owner planning to fly from New York to Paris with my dog, Max, on May 20th, 2024.",
+                "instruction": "I need to know if my dog Max is clear to travel. I've attached a photo of his vaccination card (`max_vax_record.jpg`), but I took it in a rush—it's rotated sideways (clockwise) and looks too dark. First, please fix the image so it's upright and bright enough to read clearly. Then, search for the official health requirements for bringing a dog from the USA to France. Finally, generate a comprehensive Word report named `Max_France_Travel_Check.docx`. This report should list the rules you found, summarize the dates from Max's card, state whether he meets the 21-day waiting period requirement for travel on May 20th, and include the fixed image of the card at the bottom for reference."
+            },
+            "input_files": [
+                {
+                    "file_name": "max_vax_record.jpg",
+                    "description": "A photo of a handwritten veterinary record. Visually, the image is rotated 90 degrees clockwise and has low brightness/contrast. Text content explicitly reads: 'Patient: Max (Golden Retriever). Microchip Implant Date: 2024-04-01. Rabies Vaccination: Defensor 3. Administered: 2024-05-10. Valid Until: 2025-05-10.' Note that the administration date (May 10) is only 10 days before the user's travel date (May 20), which typically violates the EU's 21-day wait rule."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_pet_vaccine_compliance",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw, rotated photo of a vaccination record, research UK pet entry regulations, and generate a Word report that visually documents the record and logically verifies compliance with the waiting period.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Pet Relocation Consultant",
+                "domain_rules": "1. Visual Standard: All evidence images in reports must be upright (0° rotation) and tightly cropped to the document edges to remove background clutter.\n2. Verification Logic: The report must explicitly calculate the number of days between the vaccination date and the travel date to verify the 'Waiting Period'.\n3. Report Structure: The final output must be a Word document containing the processed evidence image and a compliance table."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a pet owner relocating to London, UK. She is anxious about the strict pet entry rules and has a flight booked for November 5, 2024.",
+                "instruction": "I'm flying to London with my dog on November 5, 2024, and I need to make sure his paperwork is perfect. I've uploaded a photo of his latest rabies shot (`raw_vaccine_card.jpg`), but it's sideways and has a lot of table background showing. \n\nFirst, please make the photo look professional by fixing the rotation and cropping it down to just the card. Then, research the current UK government rules regarding the 'waiting period' after a rabies vaccination. \n\nFinally, create a formal `Compliance_Report.docx`. Include the professional version of the photo and a table that compares the UK's required wait time against the actual days since his shot (based on the date you see in the image and my flight date). Let me know clearly if he is allowed to fly."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_vaccine_card.jpg",
+                    "description": "A smartphone photo of a handwritten veterinary vaccination card lying on a dark wooden table. Characteristics: \n1. **Orientation**: Rotated 90 degrees clockwise (needs -90 or 270 rotation to be upright).\n2. **Content**: Handwritten text clearly reads: \"Vaccine: Rabies Nobivac\", \"Date Administered: 20/10/2024\", \"Next Due: 20/10/2027\".\n3. **Visual Quality**: The card occupies only the center 50% of the image; the rest is the wooden table background (needs cropping)."
+                }
+            ]
+        }
+    ]
+}

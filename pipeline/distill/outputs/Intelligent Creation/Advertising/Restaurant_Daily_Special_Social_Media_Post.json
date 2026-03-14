@@ -1,0 +1,96 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Restaurant Daily Special Social Media Post",
+        "description": "A restaurant owner takes a photo of their 'daily special' dish and records a quick voice memo describing it. They need an attractive graphic for their social media pages that features the photo and the description as text. The agent acts as a food promotion designer, enhancing the photo, transcribing the audio into text, and creating a well-designed graphic post.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem",
+            "edge-tts-mcp"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_daily_special_promo_doc",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as a promotion designer for a restaurant, enhances a photo of a dish and combines it with a text description to create a simple promotional flyer in a Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Restaurant Promotion Designer",
+                "domain_rules": "1. The document title must be \"Today's Special\". 2. The final enhanced image must be centered in the document. 3. The dish description must be placed directly below the image."
+            },
+            "user_request": {
+                "user_intro": "I'm Marco, the owner of a small Italian restaurant called 'Marco's Trattoria'. I'm not very good with computers, so I need help with daily promotions.",
+                "instruction": "Hi, I need a quick promotional flyer for today's special dish. I've taken a photo of the dish, and the file is named `pasta_special.jpg`. The dish is 'Spaghetti Aglio e Olio with Sundried Tomatoes'. The description for the flyer should say: 'A classic Italian dish featuring spaghetti tossed in garlic-infused olive oil, red pepper flakes, fresh parsley, and sweet sundried tomatoes. Only $15 today!'. Could you please make the photo look more vibrant and appetizing? Then, please put the enhanced photo and the text together in a simple document. Please save the final file as `promo_flyer.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "pasta_special.jpg",
+                    "description": "A photo of a pasta dish on a white plate. The lighting is slightly dim and the colors are a bit dull. The agent needs to perform image enhancement (like increasing brightness and saturation) to make the dish look more appealing for a promotional post."
+                }
+            ]
+        },
+        {
+            "task_name": "create_restaurant_special_post",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Enhance a photo of a restaurant's daily special, add a watermark, and combine it with a description to create a promotional post in a Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Food Promotion Designer",
+                "domain_rules": "1. Image Enhancement: All promotional food images must have their brightness increased by a factor of 1.2 and saturation by 1.3 to look more appetizing. 2. Branding: Add the restaurant's name, 'The Golden Spoon', as a watermark to the bottom-right of the image. 3. Post Structure: The final document must have a main title in 'Heading 1' style, followed by the enhanced image, and then the dish description as a normal paragraph."
+            },
+            "user_request": {
+                "user_intro": "My name is Maria, and I own a small restaurant called 'The Golden Spoon'. I'm great at cooking but not so good with computers and marketing.",
+                "instruction": "Hi there! I need some help creating a post for our social media. I just made our daily special, the 'Spicy Tuscan Pasta', and took a picture of it. The photo (`pasta_special.jpg`) came out a little dark, so can you please make the colors pop and look more vibrant? Also, please put our restaurant name, 'The Golden Spoon', on the photo somewhere so people know it's ours. After you've fixed the picture, please create a simple promotional flyer in a Word document. The title should be 'Today's Special: Spicy Tuscan Pasta'. Below the title, add the picture you improved, and then add this description underneath the picture: 'A delightful blend of al dente pasta with a fiery tomato and herb sauce, topped with fresh basil and Parmesan cheese. Available all day for only $18!' Please name the final document `todays_special_post.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "pasta_special.jpg",
+                    "description": "A photo of a pasta dish on a white plate. The lighting is slightly dim, causing the colors of the red sauce and green basil to appear muted and underexposed. The image needs color and brightness correction to look appealing."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_restaurant_promo_package",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a promotion designer, must process a dish photo and a text description to create a comprehensive promotional package: an enhanced watermarked image, a formatted A4 flyer in Word with text and a table, and a text-to-speech audio announcement.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem",
+                "edge-tts-mcp"
+            ],
+            "agent_config": {
+                "role": "Senior Food Promotion Designer",
+                "domain_rules": [
+                    "1. Flyer Title Style: Must be 'Calibri', 24pt, Bold.",
+                    "2. Watermark Specs: Must use a 24pt font size and an opacity of exactly 0.3.",
+                    "3. Audio Generation Specs: Must use the 'en-US-JennyNeural' voice with a -15% speech rate for a professional and calm tone."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Chef Antoine, the owner of a small French bistro called 'Le Coeur de la Provence'. I'm great in the kitchen but not so good with computers, so I need help with my daily promotions.",
+                "instruction": "Hello, I need your expert help to promote today's special. I have a photo of the dish, `lamb_shank.jpg`, and I've recorded a quick audio memo describing it. The key text from my memo is: 'Our special today is a slow-braised Provençal Lamb Shank, cooked for 8 hours with rosemary, thyme, and garlic. It's served on a bed of creamy polenta with a red wine reduction sauce. Only $32. Limited portions available!'. \nFirst, please make the photo look more appetizing. The lighting in my kitchen wasn't great, so the picture is a bit dark; please brighten it up and give it a warm, rustic feel. After that, please add my restaurant's name, 'Le Coeur de la Provence', as a watermark in the bottom-right corner of the enhanced image. \nNext, I need you to create an elegant A4-sized flyer in a Word document named `promo_flyer.docx`. The flyer needs a main title at the top that says 'Today's Special'. Below the title, please insert the beautiful photo you just created. Underneath the photo, add the description of the dish. I want the name of the dish itself, 'Provençal Lamb Shank', to be in a more elegant and distinct font than the rest of the text. \nAfter the description, please add a new section with the heading 'Perfect Pairings'. In this section, I want a small two-column table. The first column should list 'Wine Pairing' and 'Side Dish'. The second column should list 'Château Bellevue Rouge - $15/glass' and 'Garlic Roasted Asparagus - $8'. Please also make the header row of this table stand out with some color. \nFinally, I want to use the description for a short audio clip for our social media. Please take the main descriptive text starting from 'Our special today is...' and convert it into a professional-sounding audio announcement. Please make the voice a bit slower than normal to sound more inviting and save it as `special_announcement.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "lamb_shank.jpg",
+                    "description": "A photo of a plated lamb shank dish. The image is slightly underexposed (dark) and has neutral color tones. The agent needs to understand the user's request to 'brighten it up' and give it a 'warm, rustic feel', which requires interpreting creative intent and applying multiple image adjustments (e.g., brightness, saturation/contrast)."
+                }
+            ]
+        }
+    ]
+}

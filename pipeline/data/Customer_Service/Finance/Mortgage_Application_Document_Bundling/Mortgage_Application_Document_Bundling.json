@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Mortgage Application Document Bundling",
+        "description": "A home buyer sends photos of tax returns and pay stubs taken with a smartphone. The agent acts as a loan processor to convert these raw images into a single, professional, password-protected PDF file for the underwriter review.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "basic_mortgage_doc_bundling",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Correct the orientation of a document image, convert multiple document images into a single merged PDF, and apply password protection.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Mortgage Loan Processor Assistant",
+                "domain_rules": "1. Final Filename: Must strictly follow the format `Loan_Docs_<ClientName>.pdf`. 2. Presentation: Ensure all document pages are oriented upright (portrait) in the final file. 3. Security: The final PDF must be encrypted using the client's provided numeric code as the user password."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Jenkins, a first-time home buyer getting my pre-approval documents sorted out.",
+                "instruction": "I've taken photos of my documents, but I need them processed professionally. My `drivers_license.jpg` is currently sideways (rotated 90 degrees), so please rotate it to be upright first. Then, bundle it together with my `pay_stub.jpg` into a single PDF file named `Loan_Docs_Sarah_Jenkins.pdf`. Finally, please password protect the PDF with the code '9876' so it's secure."
+            },
+            "input_files": [
+                {
+                    "file_name": "drivers_license.jpg",
+                    "description": "A smartphone photo of a driver's license. The image content is rotated 90 degrees clockwise (landscape) and must be rotated counter-clockwise to appear upright (portrait) before processing."
+                },
+                {
+                    "file_name": "pay_stub.jpg",
+                    "description": "A clear, upright smartphone photo of a monthly pay stub. No geometric corrections are needed for this file."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_mortgage_doc_bundling",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw smartphone photos of mortgage documents by correcting orientation and lighting, converting them to PDF, merging them into a single file, and applying password protection.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Loan Processor",
+                "domain_rules": "1. Visual Compliance: All document images must be processed to be upright (vertical orientation) and legible (enhance brightness/contrast if underexposed). \n2. Format & Naming: Convert processed images to PDF, merge them into a single file, and name the final file `[ClientLastName]_MortgageDocs.pdf`. \n3. Security: The final PDF must be encrypted using the client's specified PIN (or SSN fragment) as the user password."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a first-time home buyer trying to submit her application documents before a 5 PM deadline. She only has access to her smartphone photos.",
+                "instruction": "I'm panicking a bit—I need to get my W-2 and Pay Stub to the underwriter right now, but I only have the photos I took on my kitchen counter last night. \n\nThe W-2 photo (`w2_2023.jpg`) came out sideways because I held my phone wrong, and it looks really dark because of a shadow. The Pay Stub (`paystub_may.jpg`) looks okay but might be a different size. \n\nCan you please fix the W-2 so it's upright and bright enough to read, then turn both of them into a single professional PDF? Please name the file with my last name so they don't lose it, and password protect it with the last 4 digits of my SSN (4589) just to be safe."
+            },
+            "input_files": [
+                {
+                    "file_name": "w2_2023.jpg",
+                    "description": "A smartphone photo of a W-2 tax form. The image is rotated 90 degrees clockwise (landscape orientation) and is significantly underexposed (dark) due to poor indoor lighting, making the text hard to read without adjustment."
+                },
+                {
+                    "file_name": "paystub_may.jpg",
+                    "description": "A smartphone photo of a pay stub. The orientation is correct (portrait) and lighting is acceptable, though the white balance is slightly warm. It is a standard JPEG image."
+                }
+            ]
+        },
+        {
+            "task_name": "mortgage_doc_processing_and_bundling",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify document types from raw photos, correct visual defects (rotation/lighting), convert them to PDF, and bundle them into a secure, watermarked loan package following strict ordering rules.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Loan Processor",
+                "domain_rules": "1. Bundling Order: The final PDF sequence must be Identity Documents -> Income Proof (Paystubs) -> Tax Returns. 2. Visual Standards: All pages must be oriented upright (readable text) and have sufficient brightness/contrast for OCR. 3. Security Protocol: The final PDF must be watermarked with 'INTERNAL USE' (using add_text_watermark_direct) and encrypted using the client's birth year as the user password."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a freelance graphic designer born in 1990. He is currently traveling and had to scan his mortgage documents using his phone in poor lighting conditions.",
+                "instruction": "I've uploaded three photos for my loan application (`scan_01.jpg`, `scan_02.jpg`, `scan_03.jpg`). They are a bit messy—I think the tax return is upside down, and the paystub came out really dark. Please fix them so they look professional. Combine them into a single PDF named `Alex_Chen_Loan_Bundle.pdf`. Ensure they are in the correct order for the underwriter (ID first, then Paystubs, then Tax), mark the pages as internal documents, and password-protect the file with my birth year."
+            },
+            "input_files": [
+                {
+                    "file_name": "scan_01.jpg",
+                    "description": "A photo of a US Individual Tax Return (Form 1040). The image is rotated 180 degrees (upside down) relative to upright. Content is visually identifiable as a tax document."
+                },
+                {
+                    "file_name": "scan_02.jpg",
+                    "description": "A photo of a Driver's License (Identity Document). The image is rotated 90 degrees clockwise (vertical) relative to upright. Lighting is adequate."
+                },
+                {
+                    "file_name": "scan_03.jpg",
+                    "description": "A photo of a monthly Paystub (Income Proof). The orientation is correct, but the image is significantly underexposed (dark), requiring brightness adjustment to meet visual standards."
+                }
+            ]
+        }
+    ]
+}

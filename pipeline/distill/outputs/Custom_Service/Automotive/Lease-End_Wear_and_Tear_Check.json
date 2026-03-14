@@ -1,0 +1,125 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Lease-End Wear and Tear Check",
+        "description": "A user is preparing to return their leased vehicle and is concerned about minor damages. They provide photos of a wheel scuff and a small upholstery tear, along with the PDF lease agreement that outlines wear-and-tear standards. The agent acts as a lease return advisor, comparing the user's photos to the guidelines in the PDF to predict potential fees.",
+        "candidate_mcp": [
+            "filesystem",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "lease_damage_assessment_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A user provides a photo of a scuffed car wheel and their lease agreement PDF. The agent must analyze the PDF for wear-and-tear rules, assess the damage in the photo against those rules, and generate a simple Word document report summarizing the findings, including the photo as evidence.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Lease Return Advisor",
+                "domain_rules": [
+                    "1. The final report must be a Word document named 'assessment_report.docx'.",
+                    "2. The report must include the title 'Vehicle Wear and Tear Assessment'.",
+                    "3. The assessment must quote the specific rule from the lease agreement that applies to the damage."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a driver whose car lease is ending soon. I'm not familiar with the fine print of lease agreements and I'm worried about potential extra charges for minor damage.",
+                "instruction": "Hello, my car lease is up for return next week. I noticed a scuff on one of the wheels and I took a picture of the damage, which I've attached as `wheel_scuff.jpg`. I also have a copy of my lease agreement in the `lease_agreement.pdf` file. Could you please look at the agreement to find the rules for wheel damage? I need to know if this scuff is considered normal wear and tear or if I should expect to be charged for it. Please create a simple report for me in a Word document that explains your findings and also includes the picture I sent so I have it all in one place."
+            },
+            "input_files": [
+                {
+                    "file_name": "wheel_scuff.jpg",
+                    "description": "A close-up photo of a car's alloy wheel. There is a noticeable silver scuff mark along the outer rim. The scuff is approximately 1.5 inches long and has broken the paint surface. The rest of the wheel appears to be in good condition. The length of the scuff is the key detail for assessment."
+                },
+                {
+                    "file_name": "lease_agreement.pdf",
+                    "description": "A 5-page standard vehicle lease agreement. The agent must find the 'Wear and Tear Guidelines' section. On page 3, under a subsection for 'Wheels and Tires', a specific rule states: 'Scratches or scuffs on wheels measuring less than 2 inches in length are considered normal wear. Damage exceeding this limit may incur repair charges.'"
+                }
+            ]
+        },
+        {
+            "task_name": "lease_end_damage_assessment_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "As a lease return advisor, the agent must analyze photos of vehicle damage (a wheel scuff and an upholstery tear), cross-reference them with wear-and-tear guidelines in a PDF lease agreement, and generate a structured Word report outlining potential fees, including photos as evidence and quoting relevant policy sections.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Lease Return Advisor",
+                "domain_rules": "1. The final report must be a Word document titled 'Lease_Return_Inspection_Report.docx'. 2. The report must contain a two-column table with headers 'Damage Item' and 'Lease Agreement Clause & Assessment'. 3. For each damage item, the corresponding photo must be embedded directly within the table for visual reference."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and my car lease is ending next month. I want to be prepared for the return inspection so I'm not surprised by any unexpected charges for minor damages.",
+                "instruction": "Hello, I need your help figuring out if I'll be charged for some minor damage on my leased car. I have the lease agreement, which is in the file `lease_agreement.pdf`, and I've taken photos of the two spots I'm worried about: `wheel_scuff.jpg` and `upholstery_tear.jpg`. Could you please review these for me? I need you to check the damage in the photos against the wear-and-tear standards in the agreement. Then, please create a clear report for me. In the report, I'd like to see each piece of damage described, the relevant rule from the agreement quoted, and your assessment of whether it's likely to be chargeable. Please also include the photos in the report next to your analysis of them so I have everything in one place."
+            },
+            "input_files": [
+                {
+                    "file_name": "lease_agreement.pdf",
+                    "description": "A 5-page vehicle lease agreement PDF. It contains a section titled 'Excessive Wear and Tear Standards' on page 3. This section includes the following critical clauses: 'Tires and Wheels: Any wheel scuffs or scratches greater than 2 inches in length are considered excessive wear.' and 'Interior: Any cuts, tears, or burns to the upholstery, regardless of size, are considered excessive wear.'"
+                },
+                {
+                    "file_name": "wheel_scuff.jpg",
+                    "description": "A clear, well-lit photo of a car's 18-inch alloy wheel. There is a visible silver scuff mark along the outer rim. The scuff is long and thin, clearly appearing to be approximately 4 inches long when compared to the size of the wheel itself."
+                },
+                {
+                    "file_name": "upholstery_tear.jpg",
+                    "description": "A close-up photo of a car's black fabric seat. A small but distinct tear, about half an inch long, is visible in the fabric weave. The edges of the tear are slightly frayed."
+                }
+            ]
+        },
+        {
+            "task_name": "generate-lease-end-damage-report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze multiple photos of car damage, including one requiring measurement via a ruler in the photo and another requiring image enhancement to see. Cross-reference these findings with a provided PDF lease agreement to determine which damages are chargeable. Finally, generate a formal Word document report that includes the analysis, estimated costs in a table, and resized images of the damage.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Lease Return Consultant",
+                "domain_rules": "1. The final report must be a Word document named `Lease_End_Report.docx`. 2. The report must contain a summary table with columns: 'Damage Type', 'Photo Evidence', 'Lease Clause Ref.', 'Assessment (Acceptable/Chargeable)', and 'Estimated Cost'. 3. All images embedded in the report must be resized to a standard width of 300 pixels before insertion."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and my car lease is ending next month. I'm worried about being overcharged for minor damages and want to be prepared. I've gathered all the relevant files in a folder for you.",
+                "instruction": "Hello, I need your help creating a pre-inspection report for my leased car. I've provided a folder named `lease_return_files` which contains my lease agreement as a PDF and a subfolder with photos of the damages I've noticed. Please review the 'Normal Wear and Tear' section of the lease agreement to understand the rules. Then, examine each photo in the `damage_photos` subfolder, assess whether the damage is acceptable or chargeable according to the contract, and estimate any potential costs. I've included a photo of a wheel scuff with a ruler next to it for accurate measurement. Also, I'm not sure, but I think there's a small dent on the door in one of the pictures; please take a closer look and confirm. Finally, compile all your findings into a single, professional Word document. This report should present your analysis clearly, include a summary table, and feature the pictures of the damage. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "lease_return_files/lease_agreement.pdf",
+                    "description": "A 10-page PDF document for a car lease. The critical information is in a section titled 'Section 7: Vehicle Wear and Tear Guidelines' on page 8. This section contains a table specifying acceptable damage limits and charges. Key rules include: 'Wheel scuffs under 3 inches are acceptable.', 'Dents without paint damage under 1 inch in diameter are acceptable.', 'Any interior upholstery tear is chargeable, base fee $150.', and 'Scratches penetrating the clear coat are chargeable at $40 per inch.'"
+                },
+                {
+                    "file_name": "lease_return_files/damage_photos/wheel_scuff_1.jpg",
+                    "description": "A clear, close-up photo of a scuff mark on an alloy car wheel. The damage is visibly apparent."
+                },
+                {
+                    "file_name": "lease_return_files/damage_photos/wheel_scuff_2_ruler.jpg",
+                    "description": "The same wheel scuff as in the first photo, but with a standard inch ruler placed alongside it. The ruler clearly shows the scuff measures 4.5 inches in length. The agent must read the measurement from this image."
+                },
+                {
+                    "file_name": "lease_return_files/damage_photos/interior_tear.jpg",
+                    "description": "A photo of the car's interior, showing a small but distinct tear in the leather upholstery of the driver's seat."
+                },
+                {
+                    "file_name": "lease_return_files/damage_photos/door_dent.jpg",
+                    "description": "A photo of the car's side door, taken in even lighting. There is a very subtle, shallow dent on the panel that is difficult to see without adjusting image contrast or brightness. The agent must enhance this image to confirm the dent's existence."
+                }
+            ]
+        }
+    ]
+}

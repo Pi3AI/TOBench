@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "VIP Room Welcome Experience Design",
+        "description": "A VIP guest is arriving for a 'Space Themed' birthday. The General Manager provides a text brief and asks for a digital welcome slide for the in-room TV and a printable greeting card. The agent acts as a Creative Designer to generate thematic background images, create a PowerPoint slide, and a Word document card.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "pptx",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "vip_space_themed_welcome_assets",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read greeting messages from a text file, generate a space-themed background image, and use them to create a customized PowerPoint slide and a Word greeting card for a VIP guest.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "pptx",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Guest Experience Designer",
+                "domain_rules": "1. Theme Consistency: The generated imagery must strictly follow a 'Deep Space/Galaxy' theme. 2. File Naming: Deliverables must be exactly named 'Welcome_Slide.pptx' and 'Greeting_Card.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am the Concierge Manager at the Orbit Hotel. We have a VIP child guest arriving today who loves astronomy.",
+                "instruction": "I have prepared the specific welcome messages in `greetings.txt`. Please read them first. Then, generate a high-quality 'deep space galaxy' background image. Using that image and the text from the file, create a PowerPoint slide (`Welcome_Slide.pptx`) for the room TV and a printable Word greeting card (`Greeting_Card.docx`). Ensure the space image is prominent in both."
+            },
+            "input_files": [
+                {
+                    "file_name": "greetings.txt",
+                    "description": "A plain text file containing two lines of text. Line 1: 'Slide Text: Happy 7th Birthday, Captain Leo!' Line 2: 'Card Body: Mission Brief: Welcome to your Galactic Base, Leo. Enjoy your stay!'"
+                }
+            ]
+        },
+        {
+            "task_name": "vip_space_welcome_package",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a space-themed image for a VIP guest's birthday, then use it to create a digital welcome slide (PPTX) and a printable greeting card (Word) that includes the hotel's logo.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "pptx",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Experience Designer",
+                "domain_rules": "1. Visual Consistency: The *same* generated space image must be used for both the PPTX slide background and the Word document header. 2. Legibility: The PPTX slide title ('Happy 10th Birthday, Leo!') must be at least 60pt size. 3. Branding: The provided `hotel_logo.png` must be inserted at the bottom of the Word greeting card."
+            },
+            "user_request": {
+                "user_intro": "I am the General Manager of Nebula Heights Resort. We have a very important guest checking in today: a boy named Leo celebrating his 10th birthday who loves astronauts and space exploration.",
+                "instruction": "I need your help setting up the 'Space Explorer' welcome amenities for Leo. First, please generate a high-quality image of a 'futuristic astronaut standing on a colorful alien planet'. Once you have that, I need two files created:\n\n1. A PowerPoint presentation (`welcome_tv.pptx`) for the in-room TV. It should feature the generated image prominently and display the text 'Happy 10th Birthday, Leo!' in a large, easy-to-read font.\n\n2. A printable welcome letter (`welcome_card.docx`) to place on his bed. Insert the generated astronaut image at the top, write a short, encouraging paragraph wishing him an adventurous year ahead, and sign it off by inserting our hotel logo (`hotel_logo.png`) at the bottom."
+            },
+            "input_files": [
+                {
+                    "file_name": "hotel_logo.png",
+                    "description": "The official transparency-enabled PNG logo of the Nebula Heights Resort. This image must be included in the printable Word document as part of the signature/footer area."
+                }
+            ]
+        },
+        {
+            "task_name": "vip_space_welcome_package_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a text brief to extract VIP guest details, generate a thematic background image, create a customizable PowerPoint slide with specific overlays, and produce a Word document itinerary with a custom style and table, while strictly adhering to brand design guidelines.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "pptx",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Creative Experience Designer",
+                "domain_rules": "1. Brand Identity: Use 'DarkBlue' (#00008B) for all primary text and table borders, and ensure all Headings are font 'Arial' (Bold). 2. Slide Layout: The welcome slide text must be centered, with the guest's name in at least size 60pt and the age message in size 40pt. 3. Document Structure: The Word itinerary must utilize a newly created custom style named 'MissionStyle' for the schedule details."
+            },
+            "user_request": {
+                "user_intro": "I am the General Manager of the Stellar Horizon Hotel, preparing for a high-profile VIP arrival in 2 hours.",
+                "instruction": "I've uploaded the guest details and schedule in `vip_brief_notes.txt`. We need a full 'Space Commander' welcome set for this 10-year-old guest. First, read the notes to get the name, age, and schedule. \n\nThen, generate a realistic 16:9 image of a 'Futuristic Mars Colony Window View' to serve as our visual anchor. \n\nUse this image to create a PowerPoint slide (`Mission_Welcome.pptx`) for the in-room TV. It needs to display 'Commander [Guest Name]' and 'Level [Age] Initiated' clearly over the background. \n\nFinally, create a 'Mission Briefing' document in Word (`Mission_Itinerary.docx`). It must have a 'TOP SECRET' header, and a table displaying the time and activities from my notes. Please define a specific custom style for the text inside the itinerary to make it look unique. Ensure all fonts and colors match our strict design rules."
+            },
+            "input_files": [
+                {
+                    "file_name": "vip_brief_notes.txt",
+                    "description": "A text file containing the General Manager's rough notes. It includes the guest's name (Leo), the occasion (10th Birthday), specific itinerary times (e.g., '15:00 Arrival', '18:00 Zero-G Dinner'), and a note about the preferred colors (Deep Blue)."
+                }
+            ]
+        }
+    ]
+}

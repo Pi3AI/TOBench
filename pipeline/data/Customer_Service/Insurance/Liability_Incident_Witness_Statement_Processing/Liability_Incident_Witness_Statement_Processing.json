@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Liability Incident Witness Statement Processing",
+        "description": "A business owner has a raw voice memo recorded by a witness after a slip-and-fall incident on their premises. They need to archive this as part of a liability claim. The agent acts as a Risk Management Assistant, converting the audio to a standard format for storage and creating a Word template for the transcription.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_liability_witness_statement",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw witness audio recording to a standardized archival format and create a formatted Word template for subsequent transcription.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Risk Management Assistant",
+                "domain_rules": "1. Audio Archiving Standard: All witness recordings must be converted to MP3 format with a sample rate of 44100 Hz. 2. Documentation: Create a Word file named 'Witness_Statement_Form.docx' containing three sections using Heading 1 style: 'Incident Overview', 'Witness Contact Info', and 'Verbatim Transcription'."
+            },
+            "user_request": {
+                "user_intro": "I am a retail store manager handling a liability claim after a customer slipped on a wet floor.",
+                "instruction": "I recorded a statement from a bystander on my phone, and the file is named `raw_recording.wav`. I need to archive this for the insurance claim. Please process the audio file according to our internal archiving standards. Additionally, create the blank Word template we use for these incidents so I can hand it off to the typist."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_recording.wav",
+                    "description": "A raw audio file recorded on a mobile device. The format and sample rate are currently inconsistent with the company's archival standards."
+                }
+            ]
+        },
+        {
+            "task_name": "process_liability_witness_statement",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw witness audio recording into a strictly formatted archival file and generate a standardized Word template for manual transcription.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Risk Management Compliance Assistant",
+                "domain_rules": "1. Audio Archival Standards: To minimize long-term storage costs, all voice evidence files must be converted to MP3 format, set to a bitrate of 128k, and mixed down to Mono (1 channel). 2. Transcription Template: The Word document must strictly follow this structure: a 'Heading 1' title reading 'Official Witness Statement', followed immediately by a 4-row by 2-column table for witness metadata (Name, Contact, Date, Location), and finally a 'Heading 2' section labeled 'Transcription'."
+            },
+            "user_request": {
+                "user_intro": "I am the store manager of a downtown retail branch. A customer just slipped and fell near the entrance, and I used my smartphone to record a bystander's account of the incident.",
+                "instruction": "I need to prepare the liability claim file right now. I have uploaded the raw recording `witness_voice_memo.m4a`. Please process this audio file into our standard archival format so it is ready for the legal team's server. Additionally, create a blank Word document named `Statement_Template.docx` that I can use to type up what the witness said. Make sure the document is formatted correctly with a table for their details and a section for the text, as per our compliance protocols."
+            },
+            "input_files": [
+                {
+                    "file_name": "witness_voice_memo.m4a",
+                    "description": "A raw audio recording from a smartphone (M4A container, likely AAC codec, variable high bitrate, stereo). It contains a 2-minute spoken statement from a witness describing a slip-and-fall accident."
+                }
+            ]
+        },
+        {
+            "task_name": "process_liability_evidence_and_form",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract and normalize audio from a witness video file according to strict archival standards, and recreate a specific legal form layout in Word based on a scanned image reference.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Legal Compliance Data Specialist",
+                "domain_rules": "1. Audio Archival Standard: All witness audio must be saved as MP3, Mono channel, 44100 Hz sample rate, with silences removed to minimize storage. 2. Form Layout Standard: Incident forms must be created as Word tables where the top header row is merged across all columns and shaded Light Grey (#D9D9D9). 3. Security Protocol: Any document containing 'Liability' or 'Claim' in the filename must be password protected with the code 'LegalSafe2024'."
+            },
+            "user_request": {
+                "user_intro": "I am the store manager at FreshMart. We had a slip-and-fall incident today, and I'm preparing the digital evidence package for our legal team.",
+                "instruction": "I have two tasks that need to be handled exactly according to the compliance protocols. \n\nFirst, I received a witness statement recorded on a phone (`witness_clip.mov`). It has video we don't need and a lot of dead air. Please process this file to extract the audio, remove the silence, and format it strictly according to our Audio Archival Standard. Save the result as `evidence_audio_final.mp3`.\n\nSecond, I need to digitize our physical incident report form. I've scanned a blank copy (`form_layout.jpg`). Please recreate this exact table structure in a new Word document named `Liability_Claim_8821.docx`. Make sure the table layout matches the image, apply the required styling to the header row as per the protocols, and secure the document with the standard password."
+            },
+            "input_files": [
+                {
+                    "file_name": "witness_clip.mov",
+                    "description": "A video file recorded on a smartphone (MOV format). It contains the audio testimony of a witness but includes unnecessary video data and several long pauses (silence) that need to be removed."
+                },
+                {
+                    "file_name": "form_layout.jpg",
+                    "description": "A scanned image of a blank form. It visually depicts a specific table structure: Row 1 is a header spanning the full width containing the text 'INCIDENT REPORT'. Row 2 is split into two columns: 'Date:' and 'Time:'. Row 3 is split into two columns: 'Location:' and 'Manager:'. Row 4 is a large merged cell for 'Description of Incident'. The agent must interpret this visual grid to make the correct table generation and cell merging calls."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,99 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Instagram Carousel from Blog Post",
+        "description": "A content creator has a text-heavy blog post (Word document) and wants to turn it into a visually appealing 5-slide Instagram carousel presentation. The agent needs to extract key points, find relevant stock images, and arrange them into slides. The agent acts as a Content Repurposer and Visual Storyteller.",
+        "candidate_mcp": [
+            "word",
+            "pptx",
+            "google-image-search",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "blog_post_to_instagram_carousel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a text-based blog post containing 5 tips into a 5-slide PowerPoint presentation suitable for an Instagram carousel, using generated 1:1 images for visuals.",
+            "required_mcp": [
+                "word",
+                "pptx",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Manager",
+                "domain_rules": "1. Structure: The presentation must contain exactly 5 slides, corresponding one-to-one with the 5 tips in the source text. 2. Visual Format: All images must be generated with a '1:1' aspect ratio to fit the square Instagram format. 3. Content: Slides should only contain the tip title and the image (no long body text)."
+            },
+            "user_request": {
+                "user_intro": "I am a lifestyle blogger who wants to repurpose my latest article into visual content for Instagram.",
+                "instruction": "I have a draft blog post named `morning_tips.docx` that lists 5 essential habits for a productive morning. I need to turn this into an Instagram carousel presentation.\n\nPlease read the Word document to extract the titles of the 5 habits. Then, create a PowerPoint presentation named `morning_carousel.pptx`. For each habit, add a slide that features:\n1. The habit's title.\n2. A generated illustration of that habit. Since this is for Instagram, please ensure the images are generated with a 1:1 (square) aspect ratio.\n\nKeep it visual—I don't need the detailed paragraphs on the slides, just the titles and the images."
+            },
+            "input_files": [
+                {
+                    "file_name": "morning_tips.docx",
+                    "description": "A Word document titled '5 Habits for a Better Morning'. It contains 5 clearly numbered headers (e.g., '1. Drink Water', '2. Meditate', etc.), each followed by a 2-3 sentence description. The content is plain text."
+                }
+            ]
+        },
+        {
+            "task_name": "blog_to_instagram_carousel_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a text-based blog post into a 5-slide Instagram carousel presentation by summarizing key points, searching for relevant aesthetic images, and arranging them on square slides.",
+            "required_mcp": [
+                "word",
+                "pptx",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visual Content Strategist",
+                "domain_rules": "1. Structure Constraints: The output must be exactly 5 slides: 1 Title Slide followed by 4 Content Slides (one for each main point). 2. Content Brevity: Extracted text must be summarized into concise bullets or short sentences (under 30 words per slide) suitable for mobile viewing. 3. Layout Standard: For content slides, the image must occupy the top half of the slide, and the text must be placed in the bottom half."
+            },
+            "user_request": {
+                "user_intro": "I am the creator of 'The Daily Zen', a wellness blog. I've written a new guide on a 'Sunday Reset Routine' and want to repurpose it for my Instagram audience.",
+                "instruction": "I have attached my latest blog draft (`sunday_reset.docx`) and a blank square PowerPoint template (`insta_square_template.pptx`). Please read the blog post to identify the 4 main steps of the routine. Then, create a 5-slide carousel presentation using the template. \n\nThe first slide should just be the main title. For the other 4 slides, I need you to summarize each step into a short, punchy blurb (don't copy the long paragraphs!) and find a relevant, aesthetic photo online for each one (like 'tidying room' or 'planning journal'). Please arrange the content slides so the photo sits nicely on the top half and the text is on the bottom half."
+            },
+            "input_files": [
+                {
+                    "file_name": "sunday_reset.docx",
+                    "description": "A Word document containing the blog post. It has a main title 'The Ultimate Sunday Reset' and 4 distinct sections with headings: '1. Declutter Your Space', '2. Review Your Calendar', '3. Self-Care Ritual', and '4. Digital Detox', each followed by a detailed paragraph of text."
+                },
+                {
+                    "file_name": "insta_square_template.pptx",
+                    "description": "A PowerPoint file pre-configured with a 1:1 aspect ratio (10 inches x 10 inches) suitable for Instagram posts. It contains a blank master layout but no content."
+                }
+            ]
+        },
+        {
+            "task_name": "tech_blog_to_solarpunk_carousel",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a technical article into a 5-slide visual narrative by summarizing key points, generating consistent 'Solarpunk' style metaphorical images, and constructing a dark-themed PowerPoint carousel with strict formatting.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Visual Storyteller",
+                "domain_rules": "1. Visual Consistency: All generated images must be Square (1:1) aspect ratio and share a 'Solarpunk' aesthetic (nature fused with technology). 2. Branding Specs: Slides must have a dark background (RGB: 30, 30, 30) and White text (RGB: 255, 255, 255). 3. Typography: Headers must use 'Arial Black' font (size 40 or larger)."
+            },
+            "user_request": {
+                "user_intro": "I am a Tech Futurist who writes dense whitepapers about Sustainable AI. I want to repurpose my content for Instagram to reach a younger, eco-conscious audience.",
+                "instruction": "I have attached a draft article `sustainable_ai_trends.docx`. Please convert this into a 5-slide Instagram carousel presentation (PPTX) following a specific narrative arc.\n\nFirst, read the text to extract the 3 most innovative points. Then, create the slides as follows:\n- **Slide 1:** A catchy title hook.\n- **Slides 2-4:** One key point per slide.\n- **Slide 5:** A summary with a 'Link in Bio' call to action.\n\nFor the visuals, I want a **Solarpunk** aesthetic. Instead of boring servers, generate **Square (1:1)** images that show glowing technology seamlessly integrated with lush nature (e.g., vines growing on mainframes, solar panels resembling leaves). Generate a unique image for each slide based on its content.\n\nFinally, assemble the PPTX. Since Instagram has a light mode UI, make the slide background **Dark Grey** with **White text** to stand out. Use a heavy font for titles so they are readable on mobile. Save the final file as `solarpunk_carousel.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "sustainable_ai_trends.docx",
+                    "description": "A Word document containing a technical article about 'Green Computing', 'Algorithmic Efficiency', and 'AI in Reforestation'. The text is dense and needs to be summarized into punchy bullet points for the slides."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,83 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Build a Project Status Report from a Notion Board",
+        "description": "A project lead tracks their team's progress in a Notion database, where each task has a description and an attached design mockup image. For a weekly stakeholder update, they need a formal Word report that summarizes all tasks marked 'Complete' and includes the associated mockup images. The agent acts as a project reporting assistant, querying Notion, retrieving the text and images, and assembling the document.",
+        "candidate_mcp": [
+            "notion",
+            "word",
+            "terminal",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_project_report_from_notion",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a project assistant to generate a Word status report by querying a Notion database for completed tasks, extracting their descriptions and mockup images, and compiling them into a formatted document.",
+            "required_mcp": [
+                "notion",
+                "word",
+                "terminal",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Project Reporting Assistant",
+                "domain_rules": "1. The main document title, set in the file's properties, must be 'Zenith Project - Weekly Status Report'. 2. Each task name from Notion must be added to the report as a 'Heading 2'. 3. All mockup images must be inserted immediately after their corresponding task summary text."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the project lead for the Zenith project. My team uses a Notion database named 'Zenith Project Tracker' to manage all our design and development tasks. The database has columns for 'Task Name', 'Status', 'Summary', and 'Mockup'.",
+                "instruction": "I'm preparing for our weekly stakeholder meeting and I'm completely swamped. I need you to create a status report in a Word document for me. Please find our 'Zenith Project Tracker' database in Notion and pull all the tasks that have the status 'Complete'. For each of those completed tasks, I need you to add the task's name as a sub-heading, then add the content from the task's 'Summary' property as a paragraph below it, and finally, insert the mockup image that is attached in the 'Mockup' file property. Please name the final document 'Zenith_Weekly_Report.docx'."
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "notion_to_word_status_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Query a Notion project board for completed tasks, download their associated mockup images from URLs, and generate a formatted Word document report summarizing the completed work.",
+            "required_mcp": [
+                "notion",
+                "word",
+                "terminal",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Project Reporting Assistant",
+                "domain_rules": [
+                    "1. Report Title: The document must begin with 'Project Phoenix - Weekly Status Report' as a level 1 heading.",
+                    "2. Task Formatting: Each completed task's name must be a 'Heading 2'.",
+                    "3. Image Placement: The mockup image for each task must be inserted immediately after its description paragraph."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, the project lead for 'Project Phoenix'. I use a Notion board to manage our team's design and development tasks.",
+                "instruction": "Hello, I'm Alex, the project lead for 'Project Phoenix'. I need your help putting together a weekly status report for our stakeholders. All our tasks are managed in a Notion database called 'Project Phoenix Task Board'. Could you please create a Word document named `weekly_report.docx` that summarizes our progress? The report should only list the tasks that are marked as 'Complete' in the 'Status' property. For each of those tasks, I'd like you to include the task title, its full description, and the mockup image that is available at the URL in the 'Mockup URL' property."
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "generate_structured_project_report_with_summary",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Query a Notion database for all 'Done' tasks, generate a structured Word report with a summary table and detailed sections including specific mockup images, and finally, package the report and all images into a date-stamped zip archive.",
+            "required_mcp": [
+                "notion",
+                "word",
+                "terminal",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Automated Project Reporting Specialist",
+                "domain_rules": "1. Report Structure: The report must start with a title 'Phoenix Project Weekly Update', followed by a summary table with three columns: 'Task Name', 'Assignee', and 'Completion Date'.\n2. Image Selection: For tasks with multiple attachments, only include the image whose filename contains 'final-mockup'. If no such image exists, insert the placeholder text: '[Mockup Not Available]' instead of an image.\n3. Final Output: The final deliverable must be a zip archive named `Project_Update_<YYYY-MM-DD>.zip`, containing the Word report (`Status_Report.docx`) and a folder named `mockups` with all included images."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a Project Manager for the 'Phoenix Project'. I track all our design and development tasks in a Notion board. I need to prepare a weekly progress report for our stakeholders.",
+                "instruction": "Hello, I need your help generating my weekly report. Can you please look at our 'Phoenix Project Tasks' Notion board? I need a formal Word document that summarizes everything we've finished. Specifically, find all the tasks that are marked as 'Done' in the status column. For each of these tasks, please create a section with its description and the final design mockup that's attached to it. It's really important that the report is easy to read, so please start with a quick overview table of the completed tasks before diving into the details for each one. Once you're done with the document, please package everything up nicely for me so I can easily share it."
+            },
+            "input_files": []
+        }
+    ]
+}

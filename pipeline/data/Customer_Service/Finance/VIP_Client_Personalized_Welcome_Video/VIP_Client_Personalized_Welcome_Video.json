@@ -1,0 +1,118 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "VIP Client Personalized Welcome Video",
+        "description": "A wealth management firm wants to send a personalized welcome video to a new VIP client. The input includes the client's profile photo and text details about their account benefits. The agent acts as a content creator to generate a voiceover, overlay the client's photo on a background, and produce a welcome video.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "vip_welcome_assets_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a personalized voiceover from a text script and create a video draft by overlaying a client's photo onto a background template.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Content Specialist",
+                "domain_rules": "1. Voiceover Standard: Always use the 'en-US-ChristopherNeural' voice for VIP client communications to ensure a professional male tone.\n2. Visual Layout: Client identification photos must always be overlaid in the 'top_right' position to adhere to branding guidelines."
+            },
+            "user_request": {
+                "user_intro": "I am a Relationship Manager at Apex Wealth Management, preparing a digital welcome package for a new high-net-worth client.",
+                "instruction": "I have prepared the materials for Mr. Henderson's welcome package. The welcome message is in `script.txt`, his headshot is `client_photo.jpg`, and the background video is `bg_template.mp4`. Please generate the audio voiceover from the script and create a video draft by overlaying his photo onto the background video. Save the final audio as `welcome_voice.mp3` and the video as `video_draft.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "script.txt",
+                    "description": "A text file containing a short, formal welcome message for the client."
+                },
+                {
+                    "file_name": "client_photo.jpg",
+                    "description": "A professional portrait photo of the client (JPEG format)."
+                },
+                {
+                    "file_name": "bg_template.mp4",
+                    "description": "A 10-second abstract 1080p background video loop used for corporate branding."
+                }
+            ]
+        },
+        {
+            "task_name": "vip_welcome_asset_prep",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a personalized welcome video and voiceover for a VIP client by converting a script to speech, overlaying the client's photo on a stock video, and adding a text greeting, strictly adhering to branding guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Content Producer",
+                "domain_rules": "1. Visual Branding: Client photos must always be overlaid in the 'top_right' position with an opacity of 0.8 to ensure background visibility. 2. Text Overlay: Greetings must be displayed for the first 5 seconds (00:00:00 to 00:00:05) in 'white'. 3. Audio Standard: All English voiceovers for VIPs must use the 'en-US-ChristopherNeural' voice."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Junior Relationship Manager at Prestige Wealth, is preparing a digital onboarding package for a high-net-worth client.",
+                "instruction": "I need to prepare the welcome media assets for our new VIP client, Mr. James Sterling. I've uploaded his profile photo `james_sterling.jpg`, our standard background video `luxury_office.mp4`, and the welcome script in `script.txt`. \n\nPlease handle the following:\n1. Read the script and generate a professional voiceover audio file named `sterling_vo.mp3`.\n2. Create a customized video file named `sterling_video.mp4` using the background video. This video needs to feature his photo and the text 'Welcome, James Sterling' overlaid on the screen according to our branding guidelines.\n\n(Note: I will combine the audio and video in the final rendering engine later, so just provide the two separate processed files.)"
+            },
+            "input_files": [
+                {
+                    "file_name": "script.txt",
+                    "description": "A text file containing the welcome message: 'Dear Mr. Sterling, welcome to Prestige Wealth. We are dedicated to preserving and growing your legacy...'"
+                },
+                {
+                    "file_name": "james_sterling.jpg",
+                    "description": "A professional headshot of the client, James Sterling, in JPEG format."
+                },
+                {
+                    "file_name": "luxury_office.mp4",
+                    "description": "A 1080p, 20-second stock video footage of a modern office interior used as the background for welcome messages."
+                }
+            ]
+        },
+        {
+            "task_name": "vip_client_mobile_onboarding_media",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a localized Japanese voiceover and process a welcome video for a VIP client by converting formats, resizing for mobile, applying branding overlays (photo and text), and burning subtitles, strictly adhering to studio technical standards.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Multimedia Production Specialist",
+                "domain_rules": "1. Mobile Video Standard: Vertical 9:16 aspect ratio is required for all mobile app assets. 2. Branding Guidelines: Client profile photos must be overlaid in the 'top_right' corner with 0.8 (80%) opacity. 3. Audio Studio Standard: Final voiceover deliverables must be in WAV format with a sample rate of 48000 Hz."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Relationship Manager at a private bank, preparing a personalized digital welcome package for a new Japanese VIP client.",
+                "instruction": "I need to finalize the welcome media assets for our new VIP client, Mr. Kenji Tanaka. I have uploaded the standard background loop (`background.mp4`), his profile photo (`photo.jpg`), the voiceover script (`script.txt`), and the compliance subtitles (`disclaimer.srt`).\n\nPlease handle the following production tasks:\n1. Read the script and generate a voiceover. Since the client is Japanese, please use a suitable Japanese voice. Then, convert this audio file to our required studio standard format and save it as `voiceover_master.wav`.\n2. Process the video to fit our mobile app specifications. Apply the standard client branding with his photo, add a centered greeting text \"Welcome, Mr. Tanaka\" that appears for the first 3 seconds, and burn in the provided subtitles.\n\nSave the final processed video as `welcome_mobile.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "script.txt",
+                    "description": "A text file containing the Japanese welcome message to be spoken by the TTS engine."
+                },
+                {
+                    "file_name": "background.mp4",
+                    "description": "A high-quality 1920x1080 (16:9) stock video background loop featuring abstract luxury patterns."
+                },
+                {
+                    "file_name": "photo.jpg",
+                    "description": "The client's headshot image."
+                },
+                {
+                    "file_name": "disclaimer.srt",
+                    "description": "A subtitle file containing legal disclaimers that must be visible on the video."
+                }
+            ]
+        }
+    ]
+}

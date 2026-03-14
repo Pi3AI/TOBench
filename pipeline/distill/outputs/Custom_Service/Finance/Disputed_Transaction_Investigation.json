@@ -1,0 +1,115 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Disputed Transaction Investigation",
+        "description": "A bank customer has found a suspicious charge on their account. They upload a screenshot of the transaction from their mobile banking app and a brief audio recording explaining why they believe it's fraudulent. The agent acts as a fraud analyst, transcribing the audio, using OCR on the screenshot to get transaction details, and drafting a formal dispute claim form for the customer to review.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "video_audio_editor_toolkits",
+            "word",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "file_simple_transaction_dispute",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "As a bank analyst, use a customer's screenshot and audio message to extract details of a suspicious transaction and draft a formal dispute claim in a Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Bank Fraud Analyst",
+                "domain_rules": "1. The dispute claim document must be named `DisputeClaim_[CustomerID].docx`. 2. The document must start with the main title: 'Official Transaction Dispute Claim'. 3. All monetary values must be prefixed with the currency symbol '$'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my customer ID is AC-8866. I have been a customer with this bank for five years and I check my account regularly.",
+                "instruction": "Hello, I need help with a transaction I saw on my account today. I have attached a screenshot of the charge from my banking app, which is the file named `transaction_details.png`. I have also recorded a short audio message, `dispute_reason.wav`, explaining why I think this charge is wrong. Could you please review these materials and help me prepare a formal dispute claim document? I need something that I can submit to the bank."
+            },
+            "input_files": [
+                {
+                    "file_name": "transaction_details.png",
+                    "description": "A screenshot from a mobile banking app. The screenshot clearly shows a single transaction with the following details: Merchant: GloboMart Inc., Date: 2024-10-26, Amount: $79.99, Transaction ID: TXN987654321. The image is clean and high-contrast, making all text easily readable."
+                },
+                {
+                    "file_name": "dispute_reason.wav",
+                    "description": "A short, clear audio recording of a male voice. The audio is high quality with no background noise. The transcript is: 'Hi, this is Alex Chen. I'm calling about the seventy-nine ninety-nine charge from GloboMart Inc. I did not make this purchase. I bought a coffee maker online last week, but that was from 'KitchenWiz' and it was for a different amount. I have never heard of GloboMart. Please help me dispute this charge.'"
+                }
+            ]
+        },
+        {
+            "task_name": "draft_dispute_claim_from_multimodal_evidence",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a bank fraud analyst, must process a customer's dispute request by extracting transaction details from a screenshot and the reason for the dispute from an audio file, then synthesize this information to create a formal Word document claim form.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Bank Fraud Analyst Assistant",
+                "domain_rules": [
+                    "1. The dispute claim document must be titled 'Transaction Dispute Claim - [Customer Name]'.",
+                    "2. The document must contain three distinct sections with the exact headings: 'Claimant Details', 'Disputed Transaction Information', and 'Reason for Dispute'.",
+                    "3. All monetary values mentioned in the document must be formatted with a dollar sign prefix (e.g., $49.99)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my bank account number is 9876-5432-1001. I'm a busy professional who recently noticed a suspicious charge on my account that I need to dispute.",
+                "instruction": "Hello, I need your assistance to file a dispute for a charge that I do not recognize. I have provided a screenshot from my banking app named `transaction_details.png`, which shows all the specific information about the charge. I have also recorded a brief audio message, `dispute_reason.mp3`, which explains why I believe this charge is incorrect. Could you please use the information from both files to prepare a formal dispute claim document for me in Word format? Please save the final document as `Dispute_Claim_Alex_Chen.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "transaction_details.png",
+                    "description": "A clear screenshot of a mobile banking app's transaction details page. The image contains the following text that needs to be extracted: Merchant Name: 'Zenith Digital Subscription', Transaction Date: 'October 26, 2024', Amount: '49.99', and Transaction ID: 'T-8A3B5C7D9E2F'."
+                },
+                {
+                    "file_name": "dispute_reason.mp3",
+                    "description": "A short, clear audio recording of the user's voice. The spoken content is: 'Hi, this is for the $49.99 charge from Zenith Digital Subscription. I have never heard of this company and I did not sign up for any services with them. I'm certain this is a fraudulent transaction. I have already checked my email inbox and spam folder and found no receipts or welcome messages from them. Please proceed with the dispute.'"
+                }
+            ]
+        },
+        {
+            "task_name": "multi_transaction_dispute_with_redaction",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a fraud analyst to process a customer's dispute claim involving multiple transactions. The agent must understand an audio explanation, analyze a transaction screenshot, redact sensitive information from the screenshot, replicate a report structure from a PDF template, and compile all information into a formal Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits",
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Fraud Analyst",
+                "domain_rules": "1. All dispute documents must be named using the format `Dispute_Claim_SC[Last four digits of account number].docx`. 2. The final report must contain a table summarizing all disputed transactions, including Date, Merchant, and Amount. 3. Before embedding any customer-provided images as evidence, redact all Personally Identifiable Information (PII) such as account balances or full card numbers."
+            },
+            "user_request": {
+                "user_intro": "My name is Sarah Chen. My bank account number is 1234-5678-90-1129, and my phone is 555-010-9876. I'm having an issue with some recent charges.",
+                "instruction": "Hello, I need help filing a dispute. I found three charges from a company called 'Starfield Digital' that shouldn't be there. I've attached a screenshot from my banking app, `transactions.png`, which shows them. I also recorded a voice memo, `explanation.mp3`, with the full story. I found a standard dispute form template online, `Dispute_Form_Template.pdf`, which shows the kind of information the bank needs. Could you please review all my materials and prepare a formal dispute claim document in a Word file for me? Please make sure it's complete and professional so I can send it to the bank."
+            },
+            "input_files": [
+                {
+                    "file_name": "transactions.png",
+                    "description": "A screenshot from a mobile banking app. It lists about 8-10 recent transactions. Among them are three transactions from 'Starfield Digital' on different dates (e.g., Oct 25, Nov 25, Dec 25) for $14.99 each. The screenshot also clearly displays the customer's current account balance (e.g., '$3,456.78') at the top, which needs to be redacted."
+                },
+                {
+                    "file_name": "explanation.mp3",
+                    "description": "A 30-second audio recording. The user, Sarah Chen, states her name, account number (1234-5678-90-1129), and phone number. She explains that she subscribed to 'Starfield Digital' but canceled her service on October 15th. She confirms she was incorrectly charged three times after the cancellation date and wants to dispute all three charges."
+                },
+                {
+                    "file_name": "Dispute_Form_Template.pdf",
+                    "description": "A one-page, text-based PDF document that serves as a visual template. It is not a fillable form. It contains four main section headers in bold: '1. Claimant Information', '2. Disputed Transaction Details', '3. Reason for Dispute', and '4. Supporting Evidence'. Under each header, there is placeholder text describing what should be included."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,113 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Generating a Presentation from an Audio Lecture",
+        "description": "A professor has an audio recording of a guest lecture and wants to create a PowerPoint presentation from it for students who missed the session. The agent acts as a Teaching Assistant, transcribing the audio, identifying key topics to serve as slide titles, summarizing content for bullet points, and assembling the presentation.",
+        "candidate_mcp": [
+            "pptx",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_lecture_summary_ppt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Act as a Teaching Assistant to create a simple 3-slide PowerPoint presentation summarizing a short audio lecture clip provided by a professor.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Teaching Assistant",
+                "domain_rules": "1. The presentation must have exactly 3 slides: a title slide, a content slide, and a concluding slide. 2. The title of the presentation file must be 'LectureSummary.pptx'. 3. The content slide must use bullet points for the summary."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Reed, a busy university professor who needs help preparing materials for my class.",
+                "instruction": "Hello, I have a short audio clip from a guest lecture on 'The Basics of Machine Learning'. I need a simple PowerPoint presentation to share with students who could not attend. Please listen to this audio file, `lecture_clip.mp3`, and create a presentation from it. The presentation should have a title slide for the topic, a second slide summarizing the main points discussed, and a final slide for questions. After creating the presentation, please save the file for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture_clip.mp3",
+                    "description": "A 60-second audio clip of a lecture. The speaker first introduces the topic: 'The Basics of Machine Learning'. Then, the speaker explains two core concepts: Supervised Learning (learning from labeled data) and Unsupervised Learning (finding patterns in unlabeled data). The clip ends with the speaker opening the floor for questions."
+                }
+            ]
+        },
+        {
+            "task_name": "create_lecture_slides_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a teaching assistant, extracting audio from a lecture video, removing silences, and then creating a PowerPoint presentation based on a provided text outline and a university template file.",
+            "required_mcp": [
+                "pptx",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University Teaching Assistant",
+                "domain_rules": "1. The presentation's author property must be set to 'Professor Davis'. 2. The title slide must use layout index 0 (Title Slide). 3. All subsequent content slides must use layout index 1 (Title and Content)."
+            },
+            "user_request": {
+                "user_intro": "I am Professor Davis from the Computer Science department. I need assistance with preparing materials for my 'Intro to AI' course.",
+                "instruction": "Hello, I have a video recording of a recent guest lecture titled 'The History of Artificial Intelligence', which is the file `guest_lecture.mp4`. I need you to create a PowerPoint presentation from this for my students. I have prepared a text file, `lecture_outline.txt`, that contains the exact titles and bullet points for each slide. Please use my university's standard presentation template, which is `university_template.pptx`. Before you begin, please extract the audio from the video, and if possible, remove any long pauses to make the content more concise. Once the presentation is complete, please save the final file as `AI_History_Lecture.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "guest_lecture.mp4",
+                    "description": "A short video file of a speaker giving a lecture. The audio track contains the speech content but also includes several noticeable pauses and silent gaps between topics, which should be removed by the agent using the available tools."
+                },
+                {
+                    "file_name": "lecture_outline.txt",
+                    "description": "A plain text file containing the structure for the presentation. The content is formatted with slide titles preceded by 'TITLE:' and bullet points for each slide listed below, each starting with a hyphen '-'. This structure must be parsed correctly to create the slides."
+                },
+                {
+                    "file_name": "university_template.pptx",
+                    "description": "A PowerPoint template file. It contains pre-defined slide layouts. Layout index 0 is a 'Title Slide' with placeholders for a main title and a subtitle. Layout index 1 is a 'Title and Content' layout with a title placeholder and a main content placeholder for bullet points. The agent must use these specific layouts as instructed by the domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_multimodal_lecture_slides",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a Teaching Assistant, must create a complex PowerPoint presentation from a lecture video, unstructured notes, an image, and a data file. It needs to parse the notes for structure, create slides with titles, bullet points, an image, and a data-driven chart, all while adhering to a university template. Additionally, it must extract a specific audio clip from the end of the lecture video.",
+            "required_mcp": [
+                "pptx",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Graduate Teaching Assistant & Presentation Specialist",
+                "domain_rules": "1. All slide titles must be 32pt, and body text (bullet points) must be 20pt.\n2. The final presentation must be saved as `AI_Lecture_Summary.pptx` in the `/output` directory.\n3. The extracted Q&A audio clip must be in MP3 format and named `lecture_Q&A.mp3`."
+            },
+            "user_request": {
+                "user_intro": "I'm Professor Evelyn Reed from the Computer Science department. I'm preparing materials for my 'Intro to AI' course and need some help with a recent guest lecture.",
+                "instruction": "Hello, I have a video recording of a guest lecture given by Dr. Anya Sharma on 'The Evolution of AI'. I need you to create a PowerPoint presentation summarizing the lecture for my students. I've uploaded the lecture video (`lecture_video.mp4`) and a PowerPoint template from our university (`university_template.pptx`) that you must use. I also took some rough notes during the talk, which are in `lecture_notes.txt`. Please use my notes to structure the presentation; the notes indicate the main topics for slide titles and the key points for the content. My notes also mention an image, `imagenet_winner.jpg`, and a data file, `model_growth.csv`. Please find the right places in the presentation to insert that image and to create a bar chart from the data. Finally, the last part of the lecture was a Q&A session. My notes indicate where it starts. Please extract just the audio from that Q&A portion and save it as a separate file for me. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture_video.mp4",
+                    "description": "A 10-minute video of a lecture with clear audio. The lecture covers the history of AI, from the Turing Test and Symbolic AI (0:15-5:00), to the rise of Machine Learning and ImageNet (5:10-7:40), and finally Modern Deep Learning and LLMs (7:45-9:29). A Q&A session starts at the 9:30 mark and continues to the end of the video."
+                },
+                {
+                    "file_name": "lecture_notes.txt",
+                    "description": "An unstructured text file containing the professor's notes with timestamps that loosely map to topics in the lecture. The content is as follows:\n'AI Lecture Notes - Dr. Anya Sharma\n(0:15) Intro - What is AI?\n- Turing Test\n- Dartmouth Workshop\n(2:30) Symbolic AI\n- Expert Systems\n- LISP, Prolog\n- a bit slow, brittle\n(5:10) The Rise of Machine Learning\n- Neural Networks, Backpropagation\n- Big Data's role\n- ImageNet competition (huge deal)\n- photo for this slide: imagenet_winner.jpg\n(7:45) Modern Deep Learning & LLMs\n- Transformers! (mention attention is all you need)\n- GPT, BERT\n- ethical concerns\n- data for this slide: model_growth.csv\n(9:30) Q&A starts here. just want this part as a separate audio file for the class website.'"
+                },
+                {
+                    "file_name": "university_template.pptx",
+                    "description": "A PowerPoint template file with a pre-defined theme, color scheme, and a university logo on the master slide. It has several slide layouts, including a 'Title Slide' (layout index 0) and 'Title and Content' (layout index 1)."
+                },
+                {
+                    "file_name": "imagenet_winner.jpg",
+                    "description": "An image depicting a neural network diagram, symbolizing an AI achievement. This image should be placed on the slide discussing the ImageNet competition."
+                },
+                {
+                    "file_name": "model_growth.csv",
+                    "description": "A CSV file with data to be visualized. The content is:\n'Model,Parameters (Billions),Year\nGPT-2,1.5,2019\nGPT-3,175,2020\nPaLM,540,2022\nGPT-4,1760,2023'"
+                }
+            ]
+        }
+    ]
+}

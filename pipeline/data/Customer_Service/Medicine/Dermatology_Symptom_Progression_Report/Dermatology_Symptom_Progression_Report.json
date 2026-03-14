@@ -1,0 +1,116 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Dermatology Symptom Progression Report",
+        "description": "A patient tracking a skin condition provides a series of daily photos and brief text notes about pain levels. The agent acts as a Nursing Assistant who compiles the images and notes into a chronological report document for the dermatologist.",
+        "candidate_mcp": [
+            "word",
+            "time",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_dermatology_progress_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read daily patient notes and photos, resize the images to a standard width, and compile them into a chronological Word document report.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Dermatology Clinic Nursing Assistant",
+                "domain_rules": "1. Report Header: The document must begin with the main title \"Patient Symptom Progression Log\".\n2. Image Standards: To maintain a manageable file size, all photos must be resized to a width of 300 pixels before being added to the document.\n3. Entry Layout: Each entry must be organized by date (using a heading), followed by the patient's note, and ending with the resized image."
+            },
+            "user_request": {
+                "user_intro": "I am a patient named Alex monitoring a contact dermatitis flare-up on my forearm. I have been taking photos and writing brief notes for the past two days to show Dr. Chen.",
+                "instruction": "I need to send my progress report to the doctor. I've saved my daily notes and photos in the current folder. Please read them to get the details, resize the photos so they comply with the clinic's file size standards, and compile everything into a single Word document named `Alex_Report.docx`. Organize it day by day so the doctor can see the changes clearly."
+            },
+            "input_files": [
+                {
+                    "file_name": "oct10_note.txt",
+                    "description": "Text file containing: 'Date: October 10. Condition: Very red and itchy. Pain level: 4/10.'"
+                },
+                {
+                    "file_name": "oct10_photo.jpg",
+                    "description": "A high-resolution photo of the patient's forearm showing severe redness. The agent must resize this image to 300px width."
+                },
+                {
+                    "file_name": "oct11_note.txt",
+                    "description": "Text file containing: 'Date: October 11. Condition: Redness decreasing, skin is dry. Pain level: 2/10.'"
+                },
+                {
+                    "file_name": "oct11_photo.jpg",
+                    "description": "A high-resolution photo of the patient's forearm showing reduced redness but dry skin. The agent must resize this image to 300px width."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_dermatology_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Compile a dermatology symptom report by parsing a text diary, matching entries with daily photos, physically resizing images for file optimization, and generating a structured Word document.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Dermatology Nursing Assistant",
+                "domain_rules": "1. Report Structure: The document must follow a chronological linear format. Each entry must start with a Level 1 Heading (the Date), followed by the patient's image, and ending with a paragraph containing the pain level and notes. 2. File Optimization: To keep the final .docx file size manageable, all images must be physically resized to a width of 400 pixels using image processing tools before being inserted into the document."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a patient tracking the progression of a skin reaction over the past few days.",
+                "instruction": "I need to email a report to my dermatologist about how my rash has developed. I've written my daily observations in `diary.txt` and stored the photos in the `rash_photos` folder (the filenames match the dates in my diary). Please create a Word document named `Rash_Report.docx`. For each day I recorded, please resize the corresponding photo to 400px wide (so the file size doesn't get huge), and arrange the date, photo, and my notes into the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "diary.txt",
+                    "description": "A text file containing daily symptom logs. Content format: '2024-05-20: Pain 3/10. Slight redness.\n2024-05-21: Pain 6/10. Blisters forming.' The dates serve as keys to find the matching images."
+                },
+                {
+                    "file_name": "rash_photos/2024-05-20.jpg",
+                    "description": "High-resolution photo of the skin condition corresponding to the first diary entry. Needs resizing before insertion."
+                },
+                {
+                    "file_name": "rash_photos/2024-05-21.jpg",
+                    "description": "High-resolution photo of the skin condition corresponding to the second diary entry. Needs resizing before insertion."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_dermatology_progression_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Correlate a text-based symptom diary with a folder of images, process the images (resize and rotate) according to specific requirements, and generate a chronological Word report with calculated timelines and a timestamp.",
+            "required_mcp": [
+                "filesystem",
+                "word",
+                "Image-Processing-Toolkits",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Clinical Documentation Specialist",
+                "domain_rules": "1. Visual Standardization: All inserted images must be resized to a width of 400 pixels to maintain document layout consistency.\n2. Chronological Formatting: Organize the report by date. Use Heading 2 for each entry formatted as 'YYYY-MM-DD (Day X)', where Day 1 is the start date.\n3. Metadata: The document must include a main title and the precise generation timestamp."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a dermatology patient tracking a severe rash over the course of two weeks.",
+                "instruction": "I need help compiling my symptom tracker for my dermatologist. I have a text diary `symptom_diary.txt` and a folder `photos/` with daily pictures. Please create a Word document named `Jenkins_Skin_Report.docx`.\n\nFirst, add a main title 'Symptom Progression Report' and the current date/time on the first page.\nThen, for each entry in my diary:\n1. Find the corresponding photo (filenames match the diary dates).\n2. Calculate the treatment day (e.g., the first date in the diary is Day 1).\n3. Resize the photo to 400px wide.\n4. Add a section with the date and 'Day X', the text notes, and the photo.\n\nNote: The photo for '2023-11-05' was taken sideways (rotated 90 degrees counter-clockwise); please rotate it back to upright before adding it."
+            },
+            "input_files": [
+                {
+                    "file_name": "symptom_diary.txt",
+                    "description": "A text file containing 5 chronological entries. Format example: '2023-11-01: Redness appearing on forearm.' ... '2023-11-05: Blisters forming.' The dates serve as the keys to match the photos."
+                },
+                {
+                    "file_name": "photos/",
+                    "description": "A directory containing 5 images named by date (e.g., `rash_2023-11-01.jpg`, `rash_2023-11-03.jpg`). The image `rash_2023-11-05.jpg` has dimensions where width > height but the subject is oriented sideways (rotated 90° CCW relative to upright), requiring a corrective rotation."
+                }
+            ]
+        }
+    ]
+}

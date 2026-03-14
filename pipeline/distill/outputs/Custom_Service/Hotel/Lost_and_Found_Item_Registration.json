@@ -1,0 +1,97 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Lost and Found Item Registration",
+        "description": "A guest has lost their watch and provides a photo of it to the hotel concierge. The agent, acting as a Lost & Found coordinator, needs to log the item in the hotel's database, using the guest's photo and description to create a detailed record for the housekeeping team to reference.",
+        "candidate_mcp": [
+            "notion",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "log_lost_watch_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "As a hotel concierge, the agent needs to create a standard Lost & Found report in a Word document. The task involves extracting guest information from the request, analyzing a photo of a lost watch to describe it, and formatting the report according to hotel policy.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Lost & Found Coordinator",
+                "domain_rules": [
+                    "1. Report Filename Format: The final document must be named 'LostItem_[GuestLastName]_[Date].docx'.",
+                    "2. Document Structure: The report must have a main title 'Lost Item Report' and two sections: 'Guest Details' and 'Item Details'.",
+                    "3. The photo of the lost item must be included under the 'Item Details' section."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is John Appleseed, I am a guest staying in Room 402. My contact number is 555-123-4567.",
+                "instruction": "Hello, I believe I've lost my wristwatch somewhere in my room this morning, October 26th, 2023. Can you please create a formal report for the Lost and Found department? I have attached a photo of the watch, named `lost_watch.jpg`. Please use my information and the details from the picture to fill out the report so that the housekeeping team can identify it. Thank you."
+            },
+            "input_files": [
+                {
+                    "file_name": "lost_watch.jpg",
+                    "description": "A clear, well-lit photo of a men's wristwatch. The watch has a silver-colored metal case, a black leather strap, and a white face with black Roman numerals. The brand name 'Titan' is clearly visible on the watch face."
+                }
+            ]
+        },
+        {
+            "task_name": "register_lost_watch_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "As a hotel concierge, the agent must log a guest's lost watch by analyzing a photo to extract details, creating a formal Word report with a thumbnail, and logging the item in the hotel's Notion database, following specific formatting rules for both.",
+            "required_mcp": [
+                "word",
+                "notion",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Concierge & Lost and Found Coordinator",
+                "domain_rules": "1. Word Report Naming: The report filename must be `LostItem_Room<RoomNumber>_<GuestLastName>.docx`. 2. Word Report Content: The report must contain the title 'Lost Item Report', guest details, a description of the item, and a thumbnail of the item (max 256 pixels on the longest side). 3. Notion Entry: The 'Item Name' property in the Notion database must be formatted as '[Item Type] - [Primary Color]' (e.g., 'Watch - Gold')."
+            },
+            "user_request": {
+                "user_intro": "My name is David Chen, and I am a guest staying in room 1205. I checked in yesterday, July 28th, 2024.",
+                "instruction": "Hello, I seem to have misplaced my watch. I think I might have left it in the hotel gym this morning. It's quite important to me. I have a picture of the watch, which is called `lost_watch.jpg`. Could you please help me file a lost item report so the staff can keep an eye out for it? Please make sure all my details and the watch's description are logged correctly in the hotel's system. I would appreciate a formal record of this."
+            },
+            "input_files": [
+                {
+                    "file_name": "lost_watch.jpg",
+                    "description": "A clear, well-lit photo of a men's wristwatch. The watch has a gold-colored case, a white face with gold hands and hour markers, and a brown leather strap. The brand name 'Seiko' is clearly visible on the face. The agent needs to extract these visual details to create a comprehensive report."
+                }
+            ]
+        },
+        {
+            "task_name": "lost_watch_registration_and_reporting",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, as a hotel concierge, must process a guest's report of a lost watch. This involves analyzing a photo of the watch, anonymizing the photo to remove personal information, logging the detailed item description into a Notion database, and generating a formal internal report in a Word document with the anonymized photo and a structured table of details.",
+            "required_mcp": [
+                "notion",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Concierge & Lost and Found Coordinator",
+                "domain_rules": "1. Guest Privacy Protocol: Before logging any guest-provided images, all identifiable personal information (e.g., faces, unique tattoos) must be obscured using a mosaic effect. 2. Internal Report Format: All lost item reports must be created in a Word document titled `LostItemReport_[GuestLastName]_[Date].docx`. The report must contain a 2x7 table summarizing the item's details. 3. Database Entry: All lost items must be logged in the 'Lost & Found Registry' Notion database with the 'Status' property set to 'Reported'."
+            },
+            "user_request": {
+                "user_intro": "I am Johnathan Miller, staying in Room 1205. My phone number is 555-888-1234. Today's date is December 11th, 2025.",
+                "instruction": "Hello, I seem to have misplaced my watch yesterday evening, I think I left it somewhere near the main lobby bar. I'm really worried about it. It's a silver Rolex Submariner with a black dial. I've attached a photo of me wearing it, `my_watch_photo.jpg`. The photo shows the watch clearly, but could you please handle my personal picture with care? Can you please log this into the hotel's system so the staff can keep an eye out for it? I also need you to prepare whatever internal paperwork is necessary to get the housekeeping and security teams notified."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_watch_photo.jpg",
+                    "description": "A high-quality photo of a person's wrist and forearm, clearly showing a silver Rolex Submariner watch with a black dial. The person's face is partially visible in the upper corner of the photo, and there's a unique floral tattoo on their forearm. Both the face and the tattoo are considered personally identifiable information that must be obscured by the agent according to the privacy protocol."
+                }
+            ]
+        }
+    ]
+}

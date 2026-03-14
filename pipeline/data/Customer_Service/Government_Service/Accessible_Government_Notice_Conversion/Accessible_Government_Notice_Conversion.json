@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Accessible Government Notice Conversion",
+        "description": "A visually impaired citizen needs to access a new official tax guidance document released as a PDF. The agent acts as an Accessibility Support Officer, extracting the text from the PDF and converting it into a clear audio file (MP3) using text-to-speech technology.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "convert_tax_notice_to_audio",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract text from the first page of a government tax notice PDF and convert it into an audio file using a specific English voice for accessibility.",
+            "required_mcp": [
+                "pdf-tools",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Accessibility Support Officer",
+                "domain_rules": "1. Voice Configuration: Must use the voice 'en-US-ChristopherNeural' and set the rate to '0%' to ensure the English content is clear and formal. 2. Output Standard: The generated audio file must be named 'tax_notice.mp3'."
+            },
+            "user_request": {
+                "user_intro": "I am a visually impaired citizen who relies on screen readers and audio files to access government documents.",
+                "instruction": "I received a new tax document named `tax_guidance_2024.pdf`. I need to hear the contents of the first page to understand the deadline and payment instructions. Please convert the text from the first page of this file into an audio MP3 file for me. I need the voice to be a clear male English voice."
+            },
+            "input_files": [
+                {
+                    "file_name": "tax_guidance_2024.pdf",
+                    "description": "A standard one-page government tax notification in English (PDF format). It contains text paragraphs regarding tax filing deadlines, payment options, and contact details. The text is selectable and clear."
+                }
+            ]
+        },
+        {
+            "task_name": "accessible_tax_guidance_conversion",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Locate specific sections within a government tax PDF, extract the relevant text, and convert it into a specified audio format using text-to-speech tools for a visually impaired user.",
+            "required_mcp": [
+                "pdf-tools",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Accessibility Services Coordinator",
+                "domain_rules": "1. Content Scope: Extract text ONLY from the 'Eligibility Criteria' and 'How to Apply' sections; exclude legal disclaimers or introductions. 2. Voice Settings: Use the 'en-US-GuyNeural' voice to ensure a clear, professional male tone. 3. Output: Save the final result as a single file named 'Tax_Relief_Audio.mp3'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a visually impaired freelancer who needs to quickly understand new tax regulations without listening to the entire document via a screen reader.",
+                "instruction": "I have downloaded the '2024_Tax_Relief_Guide.pdf', but it's quite long to navigate. I strictly need to know the requirements and the application process. Please find the sections titled 'Eligibility Criteria' and 'How to Apply' within the file, extract the text from just those parts, and convert them into a single audio file for me. I prefer listening to a male voice."
+            },
+            "input_files": [
+                {
+                    "file_name": "2024_Tax_Relief_Guide.pdf",
+                    "description": "A 10-page government PDF document. Page 2 contains a Table of Contents indicating: '3. Eligibility Criteria ... Page 5' and '4. How to Apply ... Page 7'. The actual text for these sections is located on the indicated pages. The document also contains introductory text and appendices which are not required for the task."
+                }
+            ]
+        },
+        {
+            "task_name": "accessible_tax_audio_conversion",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Locate specific regulatory sections within a PDF document based on user descriptions, extract the text, archive the transcripts, and convert them into accessible audio files using specific voice and speed settings.",
+            "required_mcp": [
+                "pdf-tools",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Accessibility Tech Specialist",
+                "domain_rules": "1. Audio Settings: For English content, you MUST override the default voice to 'en-US-AriaNeural' and set the rate to '-10%' to ensure clarity for the visually impaired. 2. Output Organization: All outputs must be saved in a new directory named 'audio_guide'. 3. Artifact Verification: For every section converted, you must first save the extracted text as a '.txt' file (e.g., 'topic.txt') before generating the '.mp3' file."
+            },
+            "user_request": {
+                "user_intro": "I am Elias, a visually impaired small business owner who relies on screen readers and audio files to stay compliant with government regulations.",
+                "instruction": "I have received the new 'FY2025 Tax Guidance' PDF, but I cannot read the visual document. I need you to locate and process two specific parts for me so I can listen to them. First, find the section titled 'Digital Services Tax'. Second, find the section that contains the 'Payment Schedule' table (I don't know the exact page numbers). \n\nPlease extract the full text from these two sections. Create a folder named 'audio_guide' for me. Inside that folder, save the text transcripts for both sections, and then generate a separate audio file for each. Since I need to take notes while listening, please make sure the audio is spoken slightly slower than normal speed."
+            },
+            "input_files": [
+                {
+                    "file_name": "FY2025_Tax_Guidance.pdf",
+                    "description": "A 20-page official government PDF document. It contains a Table of Contents on Page 2. 'Section 4: Digital Services Tax' is located on pages 5-6. 'Section 9: Payment Schedule' (containing a table of dates) is located on page 14. The rest of the document contains unrelated legal text."
+                }
+            ]
+        }
+    ]
+}

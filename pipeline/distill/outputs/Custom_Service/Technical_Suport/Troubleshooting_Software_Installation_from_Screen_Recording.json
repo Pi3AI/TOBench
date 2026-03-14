@@ -1,0 +1,102 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Troubleshooting Software Installation from Screen Recording",
+        "description": "A user is struggling to install a new application and repeatedly encounters an error message. They provide a short screen recording of their installation attempt, showing all the steps they took. The agent acts as a technical support specialist, watching the video to identify the step where the user went wrong, looking up the error message shown, and providing corrected instructions.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "google-search",
+            "filesystem",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "troubleshoot_simple_command_error",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a tech support specialist to diagnose a software installation error from a user's screen recording. The agent must identify a mistyped command in the video, search for the correct syntax, and provide the solution in a Word document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Technical Support Specialist",
+                "domain_rules": "1. All solution documents must start with a 'Problem Summary' section. 2. The 'Corrected Steps' section must use a numbered list. 3. Use neutral, non-judgmental language when describing the user's error."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a graphic design student. I'm not very experienced with command-line tools but I need to use this 'Pixelator' application for a class project.",
+                "instruction": "Hello, I'm trying to use a program called 'Pixelator', but I keep getting an error message. I have recorded my screen showing exactly what I did in the file `install_attempt.mp4`. Could you please watch the video, figure out what I'm doing wrong, and write down the correct steps for me in a document? I would appreciate the help."
+            },
+            "input_files": [
+                {
+                    "file_name": "install_attempt.mp4",
+                    "description": "A short, 15-second screen recording of a terminal window. The video shows the user typing the command `pixelator --convert my_image.png -o my_image.jpg` and pressing Enter. The terminal immediately returns an error message: `Error: unrecognized option '--convert'. Did you mean 'convert'?`. The video ends on this screen. The core task is for the agent to spot the extra hyphen in '--convert' and provide the corrected command."
+                }
+            ]
+        },
+        {
+            "task_name": "diagnose_install_error_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent acts as technical support to diagnose a software installation failure from a user's screen recording. The agent must identify the user's mistake and the specific error code from the video, research the solution, create a trimmed video clip of the error, and write a step-by-step solution guide in a Word document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Specialist",
+                "domain_rules": [
+                    "1. The solution document must begin with a level-1 heading titled 'Problem Summary'.",
+                    "2. All corrective instructions must be presented as a numbered list.",
+                    "3. The final solution document must be named using the format 'Solution_Guide_[TicketID].docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I'm a graphic designer who isn't very tech-savvy. My support ticket number for this issue is TID-7824.",
+                "instruction": "Hello, I am trying to install a new design software called 'PixelFusion', but the installation keeps failing. I have attached a screen recording of my attempt, named `installation_fail.mp4`. Could you please watch the video to figure out what I am doing wrong? The recording is a little long, so please also create a shorter clip that just shows the moment the error message appears. Finally, please write down the correct installation steps for me in a document so I can follow them easily. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "installation_fail.mp4",
+                    "description": "A 25-second screen recording on a Windows desktop. The user navigates to their Downloads folder and double-clicks the 'PixelFusion_Installer.exe' file to start the installation. The installer wizard proceeds normally for a few steps until the final installation screen, where a progress bar appears and then fails. A pop-up dialog box with the title 'Installation Failed' appears, containing the specific error message 'An error occurred during installation. Error code: 0x80070643'. The video ends after the user closes the dialog box. The critical details for the agent are observing that the user did not run the installer with administrative privileges and correctly identifying the error code text."
+                }
+            ]
+        },
+        {
+            "task_name": "troubleshoot_installation_and_create_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must analyze a screen recording of a failed software installation, identify a subtle user error in the configuration, research the cryptic error code, and then produce a comprehensive solution. The solution involves creating a detailed Word document guide and a short, annotated video clip that visually pinpoints the corrective action.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Technical Support Specialist",
+                "domain_rules": [
+                    "1. The final guide must be a Word document named `Troubleshooting_Guide.docx`.",
+                    "2. The guide must contain three sections with these exact headings: 'Problem Analysis', 'Corrective Action', and 'Detailed Steps'.",
+                    "3. Any new media files created (e.g., annotated videos) must be saved with the prefix `solution_`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a freelance graphic designer, and I'm not very tech-savvy. I'm trying to set up a new 3D modeling program called 'SculptSphere 3.0' on my computer, but the installation keeps failing right at the end.",
+                "instruction": "Hello, I need some help. I've tried installing SculptSphere 3.0 multiple times, and it fails every time. I recorded my latest attempt in the video file `installation_attempt.mp4`. Can you please watch it and figure out what I'm doing wrong? I need a clear set of instructions to fix this. Please create a step-by-step guide for me that explains why it failed and exactly what to do to make it work. Please put the final guide in a Word document so I can save it for future reference."
+            },
+            "input_files": [
+                {
+                    "file_name": "installation_attempt.mp4",
+                    "description": "A 45-second screen recording of a user installing 'SculptSphere 3.0' on a Windows 10 machine. At the 15-second mark, the installation wizard shows a 'Plugin Components' screen. The user accepts the default options and continues. The 'Legacy Python Environment' checkbox is visibly unchecked by default. The installation progress bar fills up, but at the 40-second mark, a dialogue box appears with the title 'Installation Failed' and the content 'Error 0x80070005: Core component registration failed.' The video also briefly shows the 'About Windows' screen at the beginning, indicating the OS is 'Windows 10 Pro, Build 1909'."
+                }
+            ]
+        }
+    ]
+}

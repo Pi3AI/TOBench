@@ -1,0 +1,97 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Generating Ad Creatives for A/B Testing",
+        "description": "A performance marketer wants to test different ad styles for a new skincare product. They provide a single, high-quality photo of the product bottle. The agent's role is a creative director, who must generate two distinct banner ads from the photo: one with a clean, minimalist aesthetic and another with a vibrant, nature-inspired background to see which performs better.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_ab_test_ad_banners",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Based on a single product photo, the agent needs to generate two distinct ad banner images for A/B testing: one with a minimalist style and another with a nature-inspired theme.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Marketing Assistant",
+                "domain_rules": "1. All generated ad banners must be in a 16:9 aspect ratio. 2. Final images must be saved in a new directory named 'ad_creatives'."
+            },
+            "user_request": {
+                "user_intro": "I'm a performance marketer for a new skincare brand called 'Aura Glow'. We're launching a new 'Hydrating Serum' and need to create some ads for our social media campaigns.",
+                "instruction": "Hi, I need your help creating a couple of ad banners for A/B testing. I've uploaded a photo of our product bottle, which is called `product.png`. Could you please create two different versions from this photo? For the first one, I want a clean, minimalist style with a simple, light-colored background. For the second one, let's try something more vibrant, maybe with a lush, nature-inspired background like leaves or flowers. Please put the final images in a folder for me when you're done."
+            },
+            "input_files": [
+                {
+                    "file_name": "product.png",
+                    "description": "A high-quality studio photograph of a skincare product bottle ('Aura Glow Hydrating Serum'). The bottle is centered against a neutral, plain background, making it easy to use as a base for image generation. The agent's task is to preserve the product bottle while changing the background style according to the user's instructions."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_ab_test_ad_creatives",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Based on a single product photo and ad copy, the agent must generate two distinct banner ads for an A/B test—one minimalist and one nature-inspired—and add the specified branding text.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Ad Designer",
+                "domain_rules": [
+                    "1. All final ad creatives must be saved in a new directory named `final_ads`.",
+                    "2. The provided ad copy 'Glow & Renew' must be placed at the top-right corner of each ad.",
+                    "3. All final banner ads must be in a 16:9 aspect ratio and saved as PNG files."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a marketing manager for a new skincare brand called 'Aura Cosmetics'. We're launching a new 'Hydrating Serum' and need to create some digital ads for an A/B test campaign.",
+                "instruction": "Hello, I need your help creating two different banner ads for our new product. I've provided a photo of the product bottle, `serum_bottle.png`. For the first ad, I want a clean, minimalist style with a simple, light-colored studio background. For the second ad, I'd like something more vibrant and natural, maybe with the bottle placed among fresh leaves and morning dew. Please make sure both ads are suitable for a horizontal banner format. Also, can you add our slogan, 'Glow & Renew', to both images? Please place the slogan in the top-right corner. When you're done, please put the final ads in a separate folder for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "serum_bottle.png",
+                    "description": "A high-quality studio photograph of a single skincare serum bottle. The bottle is professionally lit and stands against a plain, neutral background, making it easy to isolate or use as a base for image generation. The bottle itself has a simple, elegant design."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_multi_style_ad_campaign",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "As a creative director, generate two distinct, production-ready ad creatives from a single product photo for A/B testing. This multi-step task involves complex image generation to replace the background, targeted post-processing for different aesthetics, adding a brand watermark, resizing for a specific ad format, and organizing final files into a designated directory.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Creative Director",
+                "domain_rules": [
+                    "1. Final ad creatives must be resized to 1080x1920 pixels for vertical story format.",
+                    "2. The product's brand name 'Aura' must be added as a watermark in the bottom-right corner of both final images.",
+                    "3. All final assets must be placed in a new directory named `ad_campaign_final`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for a new skincare brand called 'Aura'. We're launching our flagship 'Aura Bloom Serum' and need to run some A/B tests on social media.",
+                "instruction": "Hello, I need your help creating two different ad styles for our new serum. I've provided a clean shot of the product in the file `product_photo.png`. For the first version, please create an ad that places the product on a clean, minimalist background with soft, pastel pink and beige tones. The lighting for this version should feel bright and airy. For the second version, I want something completely different. This version should feature the product in a lush, natural setting, as if it's resting on a mossy stone in a misty forest. This one needs to feel vibrant and organic, so after creating it, please make the colors pop a bit more. Both final images need to be formatted for a vertical social media story. Also, please add our brand name, 'Aura', somewhere subtly on both images. Finally, please organize the two final ads into a new folder for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_photo.png",
+                    "description": "A high-resolution, professionally shot studio photo of a skincare product bottle named 'Aura Bloom Serum'. The bottle is centered against a plain, neutral grey background with professional lighting. The core challenge is for the agent to use this image as a base to generate new scenes around the bottle, changing only the background while preserving the product's original appearance, branding, and lighting quality."
+                }
+            ]
+        }
+    ]
+}

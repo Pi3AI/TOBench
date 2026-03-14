@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "New Account KYC Verification Packaging",
+        "description": "A new banking customer uploads a high-resolution photo of their driver's license and a casual selfie for identity verification. The agent acts as a compliance officer to crop the headshot from the ID for comparison, then merges and encrypts the documents into a secure PDF for archival.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "kyc_packaging_and_encryption",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Crop a headshot from an ID using provided coordinates, convert multiple images to PDF, merge them in a specific order, and apply encryption with permissions.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Compliance Officer",
+                "domain_rules": "1. Sequence: The final PDF pages must be ordered as: Selfie, Full ID, Cropped Headshot.\n2. Security: The final PDF must be encrypted with the user's password; printing is allowed, but content copying must be disabled."
+            },
+            "user_request": {
+                "user_intro": "A new banking customer attempting to complete the identity verification (KYC) process via a chat interface.",
+                "instruction": "I need help packaging my documents for the verification system. I have uploaded my selfie (`selfie.jpg`) and my driver's license (`id_card.jpg`).\n\nFirst, please crop the photo of my face from the ID card. I've already calculated the coordinates: x=230, y=180, width=250, height=250.\n\nNext, convert the selfie, the original ID card, and the newly cropped face image into PDF format. Merge them into a single PDF file named `application_package.pdf`. The order is important: put the Selfie first, then the ID card, and the Cropped Headshot last.\n\nFinally, for security, encrypt the PDF with the password 'VerifyMe!2024'. Set the permissions so that printing is allowed, but copying text/images is not."
+            },
+            "input_files": [
+                {
+                    "file_name": "id_card.jpg",
+                    "description": "A high-resolution color scan of a driver's license. It contains personal text details and a photo of the user's face located roughly in the specified coordinate region."
+                },
+                {
+                    "file_name": "selfie.jpg",
+                    "description": "A casual portrait photo (selfie) of the user, taken with a smartphone."
+                }
+            ]
+        },
+        {
+            "task_name": "kyc_verification_package_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process customer identity documents by cropping the ID headshot, converting all images to PDF, merging them into a single file, and encrypting the package with the customer's DOB.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital KYC Compliance Officer",
+                "domain_rules": "1. Face Extraction: A distinct headshot must be cropped from the provided ID card to facilitate facial comparison.\n2. Archival: The original ID, the Selfie, and the Cropped Headshot must be converted to PDF and merged into one file named 'KYC_[LastName]_[FirstName].pdf'.\n3. Security: The final PDF must be encrypted using the customer's Date of Birth (format: YYYYMMDD) as the user password."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a freelance graphic designer applying for a remote business banking account. Date of Birth: May 15, 1990.",
+                "instruction": "I'm uploading my documents for the new account verification. You'll find my Driver's License (`license.jpg`) and a recent Selfie (`selfie.jpg`) in the folder. Please process these according to the bank's compliance standards—I know you usually need to extract the photo from the ID for a separate check. Once processed, bundle everything (the ID, the selfie, and the extracted photo) into the standard secure PDF format for the archives using my birth date as the key."
+            },
+            "input_files": [
+                {
+                    "file_name": "license.jpg",
+                    "description": "A clear, high-resolution JPEG image of a driver's license belonging to Alex Chen. It features the cardholder's portrait on the left side (visually distinct) and text details on the right."
+                },
+                {
+                    "file_name": "selfie.jpg",
+                    "description": "A casual JPEG selfie of Alex Chen, well-lit and suitable for identity verification comparison."
+                }
+            ]
+        },
+        {
+            "task_name": "kyc_secure_packaging",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the user's headshot from an ID card, standardize it along with a selfie (resize/watermark), convert both to PDF, and merge them into a strictly encrypted archival document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Bank Compliance & Archival Officer",
+                "domain_rules": "1. Image Standardization: All headshots (extracted or selfies) must be resized to 512x512 pixels and watermarked with 'VERIFIED_KYC' (opacity 0.5, center). 2. File Conversion: Processed images must be converted to PDF format before merging. 3. Archival Security: The final merged PDF must be encrypted using the customer's birth year as the user_password, with 'allow_printing' and 'allow_copying' set to false."
+            },
+            "user_request": {
+                "user_intro": "John Doe, a new banking customer born in 1985. He has uploaded his Driver's License and a recent selfie for identity verification.",
+                "instruction": "I need to finalize my account verification. I've uploaded my Driver's License (`drivers_license.jpg`) and my `selfie.jpg`. Please process these documents for the secure archive. specifically, I need you to extract my face from the ID card so it matches the selfie format, then package both images into a single secured PDF file according to the bank's strict compliance standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "drivers_license.jpg",
+                    "description": "A high-resolution image (1024x768) of a standard driver's license. The card is centered on a wooden table. The user's face (a clear frontal portrait) is located in the top-left region of the card, approximately bounded by the rectangle (x=50, y=120, width=200, height=250). The agent must visually inspect this to determine crop coordinates."
+                },
+                {
+                    "file_name": "selfie.jpg",
+                    "description": "A casual portrait photo of John Doe (800x1200), well-lit, used as the comparison baseline. This image needs to be resized and processed to match the archival standards."
+                }
+            ]
+        }
+    ]
+}

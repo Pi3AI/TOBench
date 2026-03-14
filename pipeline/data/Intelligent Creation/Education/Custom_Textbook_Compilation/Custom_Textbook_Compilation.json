@@ -1,0 +1,114 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Custom Textbook Compilation",
+        "description": "A tutor has three different PDF textbooks and wants to extract and merge specific chapters from each into a single PDF revision guide for their student. The agent acts as a content curator.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_custom_textbook_from_note",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific page ranges from three PDF textbooks based on instructions in a handwritten note image, merge them into a single file, and apply a strictly formatted watermark.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Teaching Assistant",
+                "domain_rules": "1. Workspace Hygiene: Always create and use a dedicated subdirectory named 'temp_workspace' for storing any intermediate files (e.g., split chapters). 2. Watermark Compliance: All text watermarks must use pure red color (R=1.0, G=0.0, B=0.0) and an opacity of 0.3."
+            },
+            "user_request": {
+                "user_intro": "I am a private math tutor creating a personalized revision guide for a student using content from multiple textbooks.",
+                "instruction": "I have uploaded three PDF textbooks (`Algebra.pdf`, `Geometry.pdf`, `Calculus.pdf`) and a photo of a sticky note (`page_ranges.jpg`) where I've written down the specific page ranges I need from each book. Please follow the note to extract the chapters, merge them into a single file named `Student_Revision_Guide.pdf`, and mark the final document with a 'CONFIDENTIAL' text watermark."
+            },
+            "input_files": [
+                {
+                    "file_name": "Algebra.pdf",
+                    "description": "A PDF textbook file containing algebra content (at least 10 pages)."
+                },
+                {
+                    "file_name": "Geometry.pdf",
+                    "description": "A PDF textbook file containing geometry content (at least 20 pages)."
+                },
+                {
+                    "file_name": "Calculus.pdf",
+                    "description": "A PDF textbook file containing calculus content (at least 30 pages)."
+                },
+                {
+                    "file_name": "page_ranges.jpg",
+                    "description": "A clear close-up photo of a handwritten sticky note. The text reads:\n- Algebra: 1-5\n- Geometry: 10-15\n- Calculus: 20-25"
+                }
+            ]
+        },
+        {
+            "task_name": "compile_custom_textbook_from_syllabus",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify required book chapters from a handwritten syllabus note, locate their page ranges by visually inspecting the PDF Tables of Contents, extract the chapters, merge them, and apply a watermark.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Content Assistant",
+                "domain_rules": "1. Watermark Compliance: The final document must have a text watermark 'Confidential', opacity set to 0.1, centered. 2. Page Range Accuracy: When extracting chapters, include the full range indicated in the Table of Contents (start page to end page). 3. File Hygiene: Ensure intermediate files (like extracted page images) are not left cluttering the final output directory."
+            },
+            "user_request": {
+                "user_intro": "I am a history tutor preparing a specialized revision packet for my students' upcoming midterm exams. I have raw textbook PDFs but need a single, focused document containing only the relevant topics.",
+                "instruction": "I have uploaded a photo of my handwritten syllabus plan (`syllabus_notes.jpg`) which lists the specific chapters I need from `ancient_history.pdf` and `modern_history.pdf`. Please read the note to identify the chapters. Since I don't know the page numbers, you'll need to check the Table of Contents (usually in the first 5 pages) of each PDF to determine the correct page ranges. Extract those chapters, merge them into a single file named `Midterm_Review_Packet.pdf`, and add a subtle text watermark 'Confidential' to the final file to prevent unauthorized distribution."
+            },
+            "input_files": [
+                {
+                    "file_name": "syllabus_notes.jpg",
+                    "description": "A photo of a handwritten note. Text includes: 'Midterm Topics: 1. From ancient_history.pdf: Chapter 3 (The Roman Republic). 2. From modern_history.pdf: Chapter 5 (The Industrial Revolution).'"
+                },
+                {
+                    "file_name": "ancient_history.pdf",
+                    "description": "A generic history textbook PDF. The Table of Contents is visually located on page 3. It lists 'Chapter 3: The Roman Republic ...... 45-72'. The agent must convert this page to an image to read these numbers."
+                },
+                {
+                    "file_name": "modern_history.pdf",
+                    "description": "A history textbook PDF. The Table of Contents is visually located on page 4. It lists 'Chapter 5: The Industrial Revolution ...... 88-115'. The agent must convert this page to an image to read these numbers."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_custom_curriculum_compilation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Locate specific subject chapters across three different textbooks by visually inspecting their Tables of Contents, extract and merge them, and apply strict security and watermarking protocols for a student revision guide.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Academic Curriculum Specialist",
+                "domain_rules": "1. Visual Verification: Before extraction, use image conversion on the first 10 pages of any PDF to visually inspect the Table of Contents and confirm exact page ranges. 2. Security Protocol: Distributed guides must be encrypted with the pattern `[StudentName]YYYY` (current year), allowing Printing but strictly DISALLOWING Copying and Modifying. 3. Watermark Standard: All pages must bear a diagonal (45-degree) text watermark 'INTERNAL USE ONLY' with low opacity (0.1-0.2) to ensure readability."
+            },
+            "user_request": {
+                "user_intro": "Dr. Aris, a Physics Professor compiling study materials for his student, Alex.",
+                "instruction": "I need to prepare a 'Midterm Revision Guide' for my student, Alex, by combining specific chapters from three reference textbooks I've stored in the current directory: `mechanics_ref.pdf`, `fluids_ref.pdf`, and `thermo_ref.pdf`. \n\nHere is the content I need:\n1. From `mechanics_ref.pdf`, extract the chapter on 'Newtonian Mechanics'.\n2. From `fluids_ref.pdf`, extract the chapter on 'Fluid Dynamics'.\n3. From `thermo_ref.pdf`, extract the chapter on 'Thermodynamics Principles'.\n\nI don't have the page numbers, so please find the correct ranges by checking the Table of Contents in each file. \n\nOnce you have the ranges, extract and merge them into a single file named `Alex_Revision_Guide.pdf`. To prevent unauthorized sharing, apply a diagonal watermark reading 'INTERNAL USE ONLY'. Finally, encrypt the PDF so Alex can open it with the password `Alex2024`. Ensure he can print it for studying, but verify that he cannot copy text or modify the file."
+            },
+            "input_files": [
+                {
+                    "file_name": "mechanics_ref.pdf",
+                    "description": "A textbook on Mechanics. The Table of Contents is on page 3. The chapter 'Newtonian Mechanics' corresponds to pages 15 through 42."
+                },
+                {
+                    "file_name": "fluids_ref.pdf",
+                    "description": "A textbook on Fluid Mechanics. The Table of Contents is on page 2. The chapter 'Fluid Dynamics' corresponds to pages 88 through 112."
+                },
+                {
+                    "file_name": "thermo_ref.pdf",
+                    "description": "A textbook on Thermodynamics. The Table of Contents is on page 4. The chapter 'Thermodynamics Principles' corresponds to pages 5 through 30."
+                }
+            ]
+        }
+    ]
+}

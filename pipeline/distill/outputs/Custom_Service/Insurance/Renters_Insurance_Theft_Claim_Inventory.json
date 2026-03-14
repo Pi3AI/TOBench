@@ -1,0 +1,137 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Renter's Insurance Theft Claim Inventory",
+        "description": "A student's apartment was burglarized, and several electronics were stolen. The student has photos of the stolen items and scanned PDF receipts. The agent acts as a contents insurance advisor, creating an itemized inventory in a Word document, embedding the photos of the items, and extracting purchase details from the receipts to complete the claim.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_theft_claim_inventory",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as an insurance claim assistant to create a Word document inventorying stolen items. It must extract purchase details from PDF receipts and embed corresponding item photos.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claim Assistant",
+                "domain_rules": [
+                    "1. The final Word document must be named 'Theft_Claim_Inventory_Alex_Chen.docx'.",
+                    "2. For each item, list the purchase price and purchase date extracted from its receipt.",
+                    "3. Each item's photo must be inserted immediately after its description and purchase details."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and I am a university student. My apartment was broken into yesterday, and I need to file a claim with my renter's insurance.",
+                "instruction": "Hello, I need help creating a formal inventory of my stolen electronics for an insurance claim. I have photos of the two items that were stolen: my laptop and my headphones. I also have the PDF receipts for both purchases. Could you please create a Word document for me? For each item, please state what the item is, then pull the purchase price and date from its receipt and list them. After the text details for each item, please include the photo of that item in the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "laptop_photo.jpg",
+                    "description": "A clear photo of a silver laptop sitting on a wooden desk."
+                },
+                {
+                    "file_name": "laptop_receipt.pdf",
+                    "description": "A one-page PDF receipt for a laptop. The document contains the following key information: 'Item: MacBook Pro 14-inch', 'Purchase Price: $1999.00', 'Purchase Date: 2023-08-15'."
+                },
+                {
+                    "file_name": "headphones_photo.jpg",
+                    "description": "A clear photo of a pair of black over-ear wireless headphones."
+                },
+                {
+                    "file_name": "headphones_receipt.pdf",
+                    "description": "A one-page PDF receipt for headphones. The document contains the following key information: 'Item: Sony WH-1000XM5 Headphones', 'Purchase Price: $399.99', 'Purchase Date: 2023-09-01'."
+                }
+            ]
+        },
+        {
+            "task_name": "renters_insurance_theft_claim",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as an insurance advisor, processes photos and PDF receipts of stolen items to create a formatted Word document inventory for an insurance claim.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Advisor",
+                "domain_rules": [
+                    "1. The final document must be named `Theft_Claim_Inventory.docx`.",
+                    "2. For each stolen item, create a 'Heading 2' with the item's name. Directly below the heading, insert the corresponding photo with a width set to 4 inches.",
+                    "3. Below the photo, add a single paragraph containing the purchase date and price, formatted as 'Purchased on [Date] for [Price]'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, a college student living off-campus. My apartment was broken into yesterday, and I need to file a claim with my renter's insurance. My policy number is RN-55-987-234B. I'm a bit overwhelmed and need help organizing the documents for the claim.",
+                "instruction": "Hello, I need to create a formal inventory of the items that were stolen. I have photos of the two main items, a laptop and a camera, which are named `laptop.jpg` and `camera.jpg`. I also have a PDF file called `receipts.pdf` which contains the scans of the receipts for both items. Could you please create a Word document for me? In the document, I need a separate section for each item. Each section should have the item's name as a title, followed by its picture. Under the picture, please add the purchase date and the price from the receipts. Please make sure the final document is clear and organized for the insurance company."
+            },
+            "input_files": [
+                {
+                    "file_name": "laptop.jpg",
+                    "description": "A clear photo of a silver laptop on a wooden desk. The brand name 'Dell' is visible on the lid. This image should be associated with the 'Dell XPS 13 Laptop' receipt."
+                },
+                {
+                    "file_name": "camera.jpg",
+                    "description": "A photo of a black DSLR camera with a lens attached, sitting on a shelf. The brand name 'Canon' is visible on the body. This image should be associated with the 'Canon EOS R6 Camera Body' receipt."
+                },
+                {
+                    "file_name": "receipts.pdf",
+                    "description": "A two-page PDF document. Page 1 is a scanned receipt from 'Best Buy' for a 'Dell XPS 13 Laptop' purchased on 'June 15, 2023' for '$1,249.99'. Page 2 is a scanned receipt from 'B&H Photo' for a 'Canon EOS R6 Camera Body' purchased on 'August 22, 2023' for '$2,199.00'. The agent must extract the item name, date, and price for each item from the correct page."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_insurance_claim_from_mixed_sources",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An agent acting as a claims specialist must process a user's photos and a multi-page PDF containing mixed receipts to create a detailed, formatted, and password-protected Word document for a theft insurance claim. This involves redacting personal info from an image, extracting specific data from the PDF, correlating items, and building a structured report.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Contents Insurance Claims Specialist",
+                "domain_rules": [
+                    "1. Data Privacy: Any personally identifiable information (e.g., ID cards, addresses) visible in photos must be pixelated before inclusion in the final document.",
+                    "2. Table Formatting: The inventory table's header row must be bold with a light grey background shading ('D3D3D3').",
+                    "3. Document Security: The final Word document must be password-protected using the client's policy number."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my insurance policy number is 789123. I'm a university student and my apartment was unfortunately burglarized last week. I need to file a claim for the electronics that were stolen.",
+                "instruction": "Hello, I need your help creating an inventory of my stolen electronics for my renter's insurance claim. I have gathered photos of the three main items that were taken: `laptop.jpg`, `camera.jpg`, and `headphones.jpg`. I also found and scanned all my recent purchase documents into a single PDF file named `receipts_and_docs.pdf`. Please create a professional inventory in a Word document. For each of the three stolen items, the document should list the item, its purchase details from the correct receipt, and include the corresponding photo. Please name the final report `Claim_Inventory_Alex_Chen.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "laptop.jpg",
+                    "description": "A photo of a silver 'StellarBook Pro' laptop on a wooden desk. The image is slightly underexposed and dark, potentially requiring brightness adjustment for clarity in a formal report."
+                },
+                {
+                    "file_name": "camera.jpg",
+                    "description": "A photo of a black 'Photonix R5' camera sitting on a bookshelf. In the background, a wallet is visible with a student ID card partially sticking out. The name 'Alex Chen' and a small portrait photo are clearly visible on the ID card and must be redacted."
+                },
+                {
+                    "file_name": "headphones.jpg",
+                    "description": "A clear, well-lit photo of a pair of 'AcousticPro X' over-ear headphones."
+                },
+                {
+                    "file_name": "receipts_and_docs.pdf",
+                    "description": "A 5-page PDF document containing a mix of relevant and irrelevant information. Page 1 is a receipt for a 'StellarBook Pro' for $1899.00. Page 2 is an unrelated electricity bill. Page 3 is a receipt for a 'Photonix R5 Camera' for $1250.00. Page 4 is an old food delivery receipt. Page 5 is a receipt for 'AcousticPro X Headphones' for $349.99. The agent must parse this document to find and extract the details only for the three stolen items."
+                }
+            ]
+        }
+    ]
+}

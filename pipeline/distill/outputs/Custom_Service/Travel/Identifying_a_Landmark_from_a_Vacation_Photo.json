@@ -1,0 +1,105 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Identifying a Landmark from a Vacation Photo",
+        "description": "A user found an old family vacation photo featuring an unfamiliar European cathedral. They want to identify the landmark and find out a few key facts about it to add to their digital photo album. The agent acts as a travel guide, using the image to identify the location and gathering relevant historical information.",
+        "candidate_mcp": [
+            "google-image-search",
+            "google-search",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "identify_landmark_and_create_album_entry",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a landmark from a user-provided photo, search for key facts about it, and compile the image and information into a simple Word document.",
+            "required_mcp": [
+                "google-image-search",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Travel Archivist",
+                "domain_rules": [
+                    "1. The final Word document must be named '[LandmarkName]_Album_Entry.docx'.",
+                    "2. The document must start with the landmark's name as a 'Title' style heading.",
+                    "3. The document must contain the provided photo and at least two key facts: its location (city, country) and its architectural style."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm an amateur family historian, and I've been scanning and organizing my grandparents' old travel photos from the 1980s.",
+                "instruction": "Hello, I'm working on a digital archive of my family's old vacation photos. I found this beautiful picture of a cathedral, but there are no notes on the back, and I have no idea where it is. I have uploaded the image as `cathedral_photo.jpg`. Could you please identify this landmark for me? Once you know what it is, please create a simple information sheet in a Word document. The document should have the name of the place as a title, then the photo itself, and finally a short paragraph with key facts like its location and architectural style. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "cathedral_photo.jpg",
+                    "description": "A clear, daytime photograph of the Cologne Cathedral in Germany, viewed from the front. The two iconic, massive spires and the intricate Gothic facade are the central focus of the image, making it easily identifiable."
+                }
+            ]
+        },
+        {
+            "task_name": "landmark_identification_and_documentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a landmark from a user-provided photo by generating a descriptive search query, research key facts about it, and compile the photo and facts into a formatted Word document.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "AI Research Assistant and Document Specialist",
+                "domain_rules": [
+                    "1. The document's main heading must be the official name of the landmark.",
+                    "2. The provided photo must be inserted directly below the main heading.",
+                    "3. The researched facts (start date, style, interesting fact) must be presented as a numbered list."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a family historian. I am currently digitizing my family's old photo albums from the 1980s and am trying to add context to each picture to create a digital archive.",
+                "instruction": "Hi, I need some help with a photo I'm archiving. I've uploaded an image named `cathedral_photo.jpg` from one of my parents' trips to Europe, but I have no idea what building it is. Could you please identify the landmark and find out its location? After that, I need you to research a few specific details: the year construction began, its primary architectural style, and one interesting fact about its history. Finally, please put all of this together for me in a Word document. The document should have the landmark's name as a title, the photo right below it, and then the facts you found listed out. Please name the final file `Landmark_Info.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "cathedral_photo.jpg",
+                    "description": "A color photograph from the 1980s showing the exterior of a large, ornate Gothic cathedral with two prominent spires. The photo is taken from a slightly low angle, capturing the full height of the facade. The lighting suggests it was taken during the day. The agent must use this image to generate a descriptive text query to identify the specific landmark, which is the Cologne Cathedral in Germany."
+                }
+            ]
+        },
+        {
+            "task_name": "landmark_identification_and_report_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must identify a landmark from an image by describing its features for a search, research specific historical and architectural details, and compile the findings into a structured, cited Word document.",
+            "required_mcp": [
+                "google-image-search",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Archivist and Historical Researcher",
+                "domain_rules": [
+                    "1. The final Word document must be structured with a 'Heading 1' title, the original image, a 'Key Facts' section ('Heading 2'), and a 'Historical Note' section ('Heading 2').",
+                    "2. Information must be gathered from reputable sources like encyclopedias, museum websites, or official tourism sites.",
+                    "3. A specific 'Fun Fact' about the landmark must be included in the 'Historical Note' section and cited with a footnote indicating its source URL."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a genealogy enthusiast compiling my family's history. I'm digitizing old photos and adding detailed descriptions to create a digital family archive.",
+                "instruction": "Hi there, I'm working on my family archive and found this old photo, `cathedral_photo.jpg`, from my grandparents' trip to Europe in the 80s. I have no idea what this building is. Could you please help me? I need you to first identify the cathedral's name and the city it's in. Then, please find out its main architectural style, the century its construction began, and one major historical event that took place there. Also, please find one interesting or lesser-known 'fun fact' about it. Please compile all this information into a new Word document named `Landmark_Archive_Entry.docx`. The document should start with the cathedral's name as the main title. Right after the title, please insert the original photo. Then, create a 'Key Facts' section with the location, style, and construction date. After that, add a 'Historical Note' section containing the significant event and the fun fact. Please make sure to add a small note at the bottom of the document citing the source for the fun fact."
+            },
+            "input_files": [
+                {
+                    "file_name": "cathedral_photo.jpg",
+                    "description": "A color photograph of the Cologne Cathedral (Kölner Dom) in Germany, taken from a slightly low, side angle. The iconic twin spires are the most prominent feature. The image clearly shows High Gothic architectural details like flying buttresses, tall stained-glass windows, and numerous pinnacles. The agent must analyze these visual cues to form an effective text-based query for an image search, as it cannot upload the image directly."
+                }
+            ]
+        }
+    ]
+}

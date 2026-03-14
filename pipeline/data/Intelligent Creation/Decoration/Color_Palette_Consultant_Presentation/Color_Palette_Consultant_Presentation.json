@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Color Palette Consultant Presentation",
+        "description": "A designer has a reference photo of a sunset provided by a client and needs to create a PowerPoint presentation proposing a room color scheme derived from that image, complete with specific paint codes found via search. The agent acts as a color consultant who bridges artistic inspiration with commercial products.",
+        "candidate_mcp": [
+            "pptx",
+            "google-search",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "sunset_palette_presentation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a sunset photo to derive a 3-color palette, find matching commercial paint codes via search, resize the image, and create a PowerPoint slide displaying the image and labeled color swatches.",
+            "required_mcp": [
+                "pptx",
+                "google-search",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Interior Design Color Consultant",
+                "domain_rules": "1. Slide Composition: The presentation must have one slide containing the resized inspiration image (width 500px) and three distinct shapes acting as color swatches. 2. Paint Data: Each swatch must be text-labeled with a specific real-world paint brand, name, and code (e.g., 'Sherwin-Williams - Coral Reef SW 6606')."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner planning to redecorate my living room. I want to base the color scheme on a beautiful sunset photo I took on vacation.",
+                "instruction": "I have uploaded a photo named `sunset_inspiration.jpg`. I need you to create a simple design proposal for me. First, resize this image to a width of 500px to make it suitable for the slide. Then, look at the image and identify 3 dominant colors to form a palette, and search for real commercial paint names (from brands like Sherwin-Williams or Benjamin Moore) that match these colors. Finally, create a PowerPoint presentation named `color_proposal.pptx` with a single slide that displays the resized photo alongside 3 color swatches (shapes filled with the colors) and their corresponding paint names."
+            },
+            "input_files": [
+                {
+                    "file_name": "sunset_inspiration.jpg",
+                    "description": "A high-resolution photograph of a sunset over the ocean. Visually, it features a gradient of colors including a vibrant warm orange near the horizon, a soft pinkish-purple in the middle clouds, and a deep navy blue at the top of the sky. The agent must visually analyze these colors to generate the search queries."
+                }
+            ]
+        },
+        {
+            "task_name": "sunset_palette_pitch_deck",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a reference photo's dimensions and colors, perform a calculated crop, search for matching commercial paint codes, and generate a styled PowerPoint presentation.",
+            "required_mcp": [
+                "pptx",
+                "google-search",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Color Strategy Consultant",
+                "domain_rules": "1. Typography Standards: All slide titles must use the font 'Arial', size 44, and be Bold. 2. Visual Consistency: Reference images must be cropped to a strict 1000x1000 pixel square before insertion. 3. Data Structure: Paint recommendations must be displayed in a table with columns: 'Paint Name', 'Brand', and 'Color Code'."
+            },
+            "user_request": {
+                "user_intro": "I am an interior designer putting together a 'Golden Hour' concept board for a high-end client. I need a presentation that translates a specific atmospheric photo into actionable interior paint choices.",
+                "instruction": "I have uploaded the inspiration photo `sunset_ref.jpg`. Please create a presentation file named `Golden_Hour_Pitch.pptx` following these steps:\n\nFirst, determine the dimensions of the photo and crop it into a 1000x1000 pixel square, centered exactly in the middle of the original image, to serve as our visual anchor.\n\nNext, generate three slides:\n1. A Title Slide with the text 'Golden Hour Living Room'.\n2. An Inspiration Slide containing the cropped square image.\n3. A Palette Slide. Search for three real-world commercial paint colors (specifically looking for a warm orange, a deep violet, and a soft neutral cream) from major brands like Sherwin-Williams or Benjamin Moore that match the photo's mood. Present these findings in a table."
+            },
+            "input_files": [
+                {
+                    "file_name": "sunset_ref.jpg",
+                    "description": "A high-resolution (1920x1280) jpeg photo of a sunset. The image features a vibrant sky gradient fading from deep purple at the top to bright orange at the horizon, with dark hills at the bottom. The dimensions allow for a central 1000x1000 crop."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_sunset_paint_palette_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a sunset photo to identify dominant colors, search for matching real-world paint codes, process the image for slide dimensions, and generate a PowerPoint presentation containing a title slide, a detailed specification table, and a distribution chart.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Color Consultant & Presentation Designer",
+                "domain_rules": "1. Paint Code Verification: All paint names and codes must be real, verifiable Sherwin-Williams products found via search (e.g., 'SW 6244 Naval'). 2. Image Specifications: The title slide image must be processed to exactly 1920x1080 pixels to ensure a perfect fit. 3. Data Consistency: The colors listed in the table on Slide 2 must match the categories visualized in the chart on Slide 3."
+            },
+            "user_request": {
+                "user_intro": "I am the interior design lead pitching a renovation concept to the 'Grand Horizon' resort owners. They want the new lobby color palette to strictly reflect the mood of the sunset view from their penthouse.",
+                "instruction": "I have uploaded the reference photo as `penthouse_sunset.jpg`. Please prepare the concept presentation `Horizon_Palette.pptx` following these steps:\n\n1. **Image Preparation**: I need a specific 'digital zoom' for the title slide. Check the image dimensions, then crop exactly the central 1920x1080 pixel area. After cropping, increase the saturation by 30% (factor 1.3) to make the colors pop. Save this processed image as `slide_bg.jpg`.\n\n2. **Color Analysis**: Analyze the original photo to identify three distinct dominant tones: the Darkest Shadow, the Primary Mid-tone, and the Brightest Highlight. Use Google Search to find the closest matching **Sherwin-Williams** paint name and code for each tone.\n\n3. **Presentation Creation**:\n   - **Slide 1**: Title Slide with the text 'Grand Horizon Palette'. Insert your processed `slide_bg.jpg` prominently.\n   - **Slide 2**: Insert a **Table** detailing your selection. It should have columns for 'Tone' (Shadow/Mid/Highlight), 'Paint Name', and 'SW Code'.\n   - **Slide 3**: Insert a **Pie Chart** titled 'Color Distribution' showing the approximate visual percentage of each tone in the scene."
+            },
+            "input_files": [
+                {
+                    "file_name": "penthouse_sunset.jpg",
+                    "description": "A high-resolution (3840x2160) landscape photo of a dramatic ocean sunset. Visually, the image is composed of deep indigo/purple storm clouds at the top (representing shadows, ~40%), vibrant magenta and coral skies in the middle (representing mid-tones, ~40%), and a bright golden yellow sun reflection on the water at the bottom (representing highlights, ~20%)."
+                }
+            ]
+        }
+    ]
+}

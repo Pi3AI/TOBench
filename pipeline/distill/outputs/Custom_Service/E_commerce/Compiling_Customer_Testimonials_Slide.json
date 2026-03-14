@@ -1,0 +1,118 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Compiling Customer Testimonials Slide",
+        "description": "An e-commerce manager has screenshots of positive customer reviews from social media. They want to create a visually appealing slide for a marketing presentation. The agent acts as a marketing content creator, cropping the screenshots to highlight the praise and arranging them neatly on a PowerPoint slide with a title.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_testimonial_slide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a marketing assistant to create a PowerPoint slide. It needs to crop positive review text from two social media screenshots and place them on a slide with a specific title.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Marketing Content Creator",
+                "domain_rules": [
+                    "1. The final presentation must be saved as 'Customer_Testimonials.pptx'.",
+                    "2. The slide title must be exactly 'What Our Customers Say'.",
+                    "3. The cropped review images must be placed side-by-side on the slide."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, the e-commerce manager for a small online boutique. I am preparing a quick marketing update for our weekly team meeting and need to showcase some positive feedback we've received.",
+                "instruction": "Hello, I need your help with a small task. I have two screenshots of great customer reviews from our social media page, named `review_1.png` and `review_2.png`. Could you please create a simple PowerPoint slide for me? The slide should have a title. Then, for each screenshot, please cut out just the part with the customer's comment and put those cutouts onto the slide. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "review_1.png",
+                    "description": "A screenshot of a social media post. It includes a user profile picture, a username, the post timestamp, the review text 'I absolutely love the new summer dress! The fabric is so light and comfortable. Will definitely be buying again!', and UI buttons for 'Like', 'Comment', and 'Share' below the text. The agent must crop the image to isolate only the review text."
+                },
+                {
+                    "file_name": "review_2.png",
+                    "description": "A screenshot of another social media post. This one contains a different user's profile icon and name, and the review text 'My order arrived so quickly! The packaging was beautiful and the quality is top-notch. 5 stars!'. It is also surrounded by standard social media UI elements. The agent needs to crop this image to show only the review text."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_testimonials_slide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will process four social media review screenshots by cropping out user information and UI elements, then compile the cleaned-up testimonial images into a single PowerPoint slide with a title and a 2x2 grid layout.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Marketing Content Creator",
+                "domain_rules": "1. The presentation slide must have the title 'What Our Customers Say'.\n2. Crop each review to only show the main text content, excluding user avatars and names.\n3. Arrange the cropped testimonials in a 2x2 grid on the slide."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the e-commerce manager for a new online-first clothing brand. We're preparing for our quarterly marketing meeting and need to showcase our recent positive customer feedback.",
+                "instruction": "Hi there. I'm putting together a presentation and need a slide that shows off some great customer reviews. I have saved four screenshots of these reviews from our social media channels in the current directory. For each screenshot, please trim the image so that only the actual review text is visible. I want to remove the profile pictures, usernames, and any other distracting UI elements. Once you have the clean review images, please create a new PowerPoint presentation. On a single slide, add the required title and then place the four cleaned-up reviews neatly on the slide. A two-by-two layout would look great. Please save the final presentation as `testimonials.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "review_1.png",
+                    "description": "A screenshot of a customer review on a light-themed social media app. It includes a circular user avatar and a username at the top, the main review text in the middle ('The fabric on this t-shirt is incredibly soft! Best purchase I've made all year.'), and engagement icons (like, reply, share) at the bottom."
+                },
+                {
+                    "file_name": "review_2.png",
+                    "description": "A screenshot of a customer review from a different, dark-themed platform. A square profile picture and username are on the top left. The review text ('Absolutely in love with my new jacket. It's stylish and keeps me warm. 10/10 would recommend.') is centrally located. A timestamp is visible to the right of the username."
+                },
+                {
+                    "file_name": "review_3.png",
+                    "description": "A screenshot of a review. The user's name and a 'Verified Purchase' badge are above the review text. The text itself says: 'I was hesitant to buy shoes online, but these fit perfectly and are so comfortable. The quality is amazing for the price.' Below the text are helpfulness voting buttons."
+                },
+                {
+                    "file_name": "review_4.png",
+                    "description": "A screenshot of a customer review posted as a comment. The commenter's avatar and name appear to the left of a text bubble containing the review: 'My order arrived a day early, and the packaging was beautiful. The dress is even prettier in person!'. Other comments and UI elements are visible below the bubble."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_testimonial_slide_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process three social media review screenshots by first anonymizing personal information (avatars, usernames) with a mosaic effect, then cropping to isolate the review text. It then needs to analyze the text length of the reviews to arrange them in a specific order (longest in the center) on a new PowerPoint slide, and finally save the presentation with a specific filename format.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Marketing Designer",
+                "domain_rules": "1. Anonymization: All user avatars and usernames in review screenshots must be pixelated before use. 2. Layout: On the testimonial slide, all review images must be aligned to the same top margin with uniform horizontal spacing between them. 3. Naming Convention: The final presentation must be named 'Testimonials_Q4_2024.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the marketing manager for our online store. I'm putting together a presentation for our quarterly review and I need a slide that showcases some of our best recent customer feedback.",
+                "instruction": "Hello, I need your help turning some review screenshots into a professional-looking PowerPoint slide. I have saved three screenshots of positive reviews from our social media pages in the `raw_reviews` directory. First, it is very important to protect our customers' privacy. Please find any profile pictures and usernames in the screenshots and blur them out so they are unreadable. After that, please trim each screenshot so that only the main review text is visible; we don't need the surrounding parts of the app interface. Once you have the cleaned-up review snippets, create a new PowerPoint presentation. The first slide should just have the title 'What Our Customers Are Saying'. On the second slide, please arrange the three review snippets. I'd like the longest review to be in the middle, and the two shorter ones placed on its left and right sides. Please make sure they are all neatly lined up at the top. Finally, save the complete presentation in the main project directory for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_reviews/review_1.png",
+                    "description": "A screenshot of a social media post. At the top left, it features a user's circular avatar and a username 'user_a'. The main content is a short, two-line positive review text: 'This product is amazing! Works even better than advertised. Will definitely buy again from this store.'"
+                },
+                {
+                    "file_name": "raw_reviews/review_2.png",
+                    "description": "A screenshot of a social media post from 'user_b' with their square profile picture. This screenshot contains the longest review of the three, spanning multiple lines: 'I was skeptical at first, but this is a game-changer. The build quality is excellent, customer service was very responsive to my questions, and it has genuinely improved my daily workflow. I would recommend this to anyone on the fence. Five stars!'"
+                },
+                {
+                    "file_name": "raw_reviews/review_3.png",
+                    "description": "A screenshot of a social media post. It includes a user avatar and the username 'user_c'. The review text is short and positive, similar in length to the first review: 'Incredible value for the price. The package arrived two days early and the item was in perfect condition. A++ experience.'"
+                }
+            ]
+        }
+    ]
+}

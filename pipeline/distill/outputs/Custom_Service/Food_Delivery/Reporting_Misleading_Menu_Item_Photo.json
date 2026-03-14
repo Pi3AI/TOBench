@@ -1,0 +1,92 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Reporting Misleading Menu Item Photo",
+        "description": "A customer is upset because the gourmet burger they received looks nothing like the promotional photo in the app. They've sent a single image showing the app's photo and their actual burger side-by-side. The agent acts as a Restaurant Partner Liaison, analyzing the visual discrepancy to report misleading advertising to the restaurant.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "word",
+            "notion"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "report_misleading_burger_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a customer's photo comparing an advertised burger to the actual product, and create a formal Word document reporting the visual discrepancies.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Restaurant Partner Liaison",
+                "domain_rules": "1. All reports must be named `Complaint_[RestaurantName]_[Date].docx`. 2. The report must contain a summary of the visual discrepancies. 3. The original evidence image must be embedded in the document."
+            },
+            "user_request": {
+                "user_intro": "I am a customer service manager at a food delivery company. I handle initial customer complaints and escalate quality control issues to the appropriate department.",
+                "instruction": "Hi, we've received a complaint about 'The Burger Joint' regarding their 'Gourmet Truffle Burger'. The customer sent a single photo, `burger_comparison.png`, showing what was advertised versus what they received. Could you please create a formal incident report in a Word document for our records? Please analyze the photo, write a brief summary of the differences, and make sure to include the customer's photo in the report as evidence. The complaint was filed today."
+            },
+            "input_files": [
+                {
+                    "file_name": "burger_comparison.png",
+                    "description": "A side-by-side comparison image. The left side, labeled 'Advertised,' shows a plump, juicy burger with fresh lettuce, melted cheese, and a perfectly toasted bun. The right side, labeled 'Received,' shows a flattened burger with a smaller patty, wilted lettuce, no visible cheese, and a soggy bun. The difference in quality and ingredients is stark and immediately obvious."
+                }
+            ]
+        },
+        {
+            "task_name": "report_misleading_burger_photo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a customer's photo comparing a promotional burger to the received one, create a formal Word report detailing the discrepancies with cropped images, and log the incident in a Notion database.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Restaurant Partner Liaison",
+                "domain_rules": "1. Create a Word report named `Complaint_Report_[RestaurantName]_[OrderID].docx` (e.g., Complaint_Report_Gourmet-Burger-Kitchen_G45-8B2.docx). 2. The report must contain three Level 1 Headings: 'Complaint Summary', 'Visual Evidence', and 'Detailed Analysis'. Under 'Visual Evidence', insert the cropped promotional photo and the cropped customer photo. 3. Log the incident in the 'Partner Complaints' Notion database. The entry's 'Title' must be the report filename, and the 'Status' property must be set to 'Pending Review'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a Customer Support Manager at a food delivery company. I handle escalations for our restaurant partners.",
+                "instruction": "Hi, I need your help with a customer complaint. The customer, Jane Doe, placed an order (ID: G45-8B2) from 'Gourmet Burger Kitchen' and is very unhappy. She sent a photo, `burger_comparison.jpg`, showing that the 'Ultimate Truffle Burger' she received looks nothing like the one in our app. Can you please prepare a formal incident report in a Word document that we can send to the restaurant? The report should clearly show the difference between the advertised product and what was delivered. After creating the report, please also log this case in our internal tracking system for follow-up."
+            },
+            "input_files": [
+                {
+                    "file_name": "burger_comparison.jpg",
+                    "description": "A side-by-side image. On the left, labeled 'Menu Photo', is a professionally shot, tall, juicy burger with multiple patties, melted cheese, fresh lettuce, and visible truffle aioli sauce on a glossy brioche bun. On the right, labeled 'What I Got', is a flattened, sad-looking burger with a single dry patty, an unmelted cheese slice, wilted lettuce, and no visible sauce on a standard sesame seed bun. The agent needs to identify these specific visual discrepancies (e.g., bun type, patty count, ingredient freshness, sauce presence) to generate the textual analysis for the report."
+                }
+            ]
+        },
+        {
+            "task_name": "misleading_burger_ad_report_and_log",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a composite image comparing an advertised burger to a received one. Crop the two burgers into separate images, generate a formal Word report detailing the discrepancies with a comparison table and embedded images, and log the complaint in a Notion database.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "word",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Restaurant Partner Quality Liaison",
+                "domain_rules": "1. Word Report Structure: The report must contain three sections with these exact headings: 'Complaint Summary', 'Discrepancy Analysis', and 'Visual Evidence'.\n2. Discrepancy Table: The 'Discrepancy Analysis' section must include a 2-column table comparing 'Advertised Feature' vs. 'Actual Item'.\n3. Notion Log: New complaints in the 'Partner Compliance Tracker' database must be logged with the 'Status' property set to 'Pending Review'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a regular user of your food delivery app. My order number is #A87C-55B1 from 'Gourmet Burger Kitchen' placed today, June 10, 2024. I am very disappointed with my latest order.",
+                "instruction": "Hello, I need to file a formal complaint. The 'Ultimate Cheeseburger' I received looks nothing like the picture in your app. I've put a photo from the app next to the burger I got in this single image I'm sending you, called `burger_complaint.png`. Please analyze the differences and create an official report document for this issue, using case number `C-2024-06-10-001`. The report should clearly document the problem for 'Gourmet Burger Kitchen'. After creating the report, please also make sure this incident is officially logged in our internal tracking system."
+            },
+            "input_files": [
+                {
+                    "file_name": "burger_complaint.png",
+                    "description": "A single composite image, split vertically. The left side shows a professional, glossy promotional photo of a large, juicy cheeseburger with two beef patties, perfectly melted cheese, crisp green lettuce, a slice of red tomato, and a fluffy, seeded brioche bun. The right side shows a photo of the actual burger received by the customer. This burger has only one thin patty, the bun is flat and squashed, there is no visible lettuce or tomato, and the cheese is congealed and minimal. The agent must visually identify these specific discrepancies to create an accurate report."
+                }
+            ]
+        }
+    ]
+}

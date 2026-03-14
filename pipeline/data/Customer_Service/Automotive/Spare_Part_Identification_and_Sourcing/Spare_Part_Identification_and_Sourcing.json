@@ -1,0 +1,97 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Spare Part Identification and Sourcing",
+        "description": "A DIY mechanic needs to replace a specific broken part but only has a photo of it without a part number. The agent acts as a parts specialist, identifying the component, searching for compatible replacements online, and creating an Excel spreadsheet with suppliers and price comparisons.",
+        "candidate_mcp": [
+            "google-image-search",
+            "google-search",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "source_dishwasher_replacement_part",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a broken dishwasher wheel from a user-provided photo, find three compatible replacement options online, and compile the findings into an Excel spreadsheet.",
+            "required_mcp": [
+                "google-search",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Spare Parts Procurement Specialist",
+                "domain_rules": "1. Excel Structure: The output file must have exactly four columns with the headers 'Part Name', 'Supplier', 'Price', and 'URL'.\n2. Sourcing Diversity: You must include purchasing options from at least three different suppliers."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner attempting a DIY repair on my kitchen appliances to save money on service calls.",
+                "instruction": "The bottom rack of my Whirlpool dishwasher keeps derailing because one of the wheels broke off. I've attached a photo of the broken part (`broken_wheel.jpg`), but I don't know the specific part number. Please identify what this part is called, find 3 online stores selling a compatible replacement, and create an Excel spreadsheet named `replacement_options.xlsx` listing the Part Name, Supplier, Price, and the direct URL for each."
+            },
+            "input_files": [
+                {
+                    "file_name": "broken_wheel.jpg",
+                    "description": "A clear close-up photo of a grey plastic dishwasher wheel assembly detached from the rack. The specific mounting clip mechanism is visible, allowing the agent to distinguish it as a standard Whirlpool bottom rack wheel (e.g., part W10195417) versus other brands or top-rack variations."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_and_source_washing_machine_part",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a broken washing machine component from a photo using visual search, find three valid suppliers with pricing, and compile the results into a formatted Excel spreadsheet.",
+            "required_mcp": [
+                "google-image-search",
+                "google-search",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Appliance Parts Sourcing Specialist",
+                "domain_rules": "1. Data Integrity: The Excel sheet must contain exactly four columns with headers: 'Part Name', 'Supplier', 'Price', and 'Link'.\n2. Formatting: The 'Price' column range must be explicitly formatted as currency (e.g., '$#,##0.00').\n3. Variety: Include at least 3 distinct suppliers to ensure availability."
+            },
+            "user_request": {
+                "user_intro": "A homeowner attempting a DIY repair on a Whirlpool top-loading washing machine. The user is handy but lacks technical knowledge of specific part names.",
+                "instruction": "I was trying to fix my washing machine because the lid wouldn't lock, and I found this broken plastic piece inside the casing. I have no idea what it is called or what the part number is. I took a picture of it (`broken_part.jpg`). Could you please figure out exactly what this part is? Once you've identified it, find me at least three different online stores where I can buy a replacement. I need you to create an Excel file named `part_options.xlsx` summarizing your findings. Please make sure to include columns for the part name, the store name, the price, and the direct link. Also, please apply proper currency formatting to the price column so it looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "broken_part.jpg",
+                    "description": "A close-up, well-lit photo of a white plastic washing machine lid strike (a hook-shaped latch component). The part is clearly broken at the stem. No serial numbers are visible on the plastic, requiring visual recognition to identify it as a 'Whirlpool Washer Lid Strike' or similar compatible part."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_and_compare_auto_part",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific automotive component from photos of the unit and its connector, find three compatible market replacements, and generate a formatted Excel spreadsheet comparing costs with formulas and conditional highlighting.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "google-search",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Senior Auto Parts Sourcing Specialist",
+                "domain_rules": "1. Compatibility Verification: All sourced parts must be explicitly compatible with the user's specific vehicle year/make/model and visually match the connector pin configuration. 2. Excel Logic: The 'Total Cost' column must be calculated using active formulas (e.g., `=C2+D2`), not hardcoded values. 3. Professional Formatting: The header row must be Bold with a Gray background, and the cell containing the Supplier name for the lowest total cost option must be highlighted in Green."
+            },
+            "user_request": {
+                "user_intro": "I am a DIY mechanic restoring a 2004 Land Rover Discovery II. I'm trying to fix a rough idle issue and removed a broken sensor from the air intake duct.",
+                "instruction": "I have a broken part but the label has worn off, so I don't have the part number. I've uploaded `sensor_body.jpg` showing the whole unit and `connector_pins.jpg` showing the electrical connection. Please identify exactly what this part is. Once identified, search online for 3 different 'New' condition replacements (try to find a mix of OEM and reputable aftermarket). \n\nCreate an Excel file named `sourcing_comparison.xlsx` to present your findings. The sheet should have columns for: 'Supplier', 'Brand', 'Part Price', 'Shipping Cost', and 'Total Cost'. Ensure 'Total Cost' is calculated automatically. Style the table professionally with bold headers on a gray background. Finally, to help me decide quickly, highlight the Supplier name of the cheapest overall option in green."
+            },
+            "input_files": [
+                {
+                    "file_name": "sensor_body.jpg",
+                    "description": "A photo of a Mass Air Flow (MAF) sensor housing removed from a 2004 Land Rover Discovery II. It is a black cylindrical plastic tube with a mesh screen on one end and a rectangular sensor housing protruding from the side. The visual context suggests it fits into an air intake assembly."
+                },
+                {
+                    "file_name": "connector_pins.jpg",
+                    "description": "A high-resolution close-up of the electrical socket on the sensor. It shows a specific 5-pin configuration arranged in a single flat row. This visual detail is critical for distinguishing between similar-looking parts for different engine types."
+                }
+            ]
+        }
+    ]
+}

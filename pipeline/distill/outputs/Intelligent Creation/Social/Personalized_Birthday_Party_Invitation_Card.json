@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Personalized Birthday Party Invitation Card",
+        "description": "A parent is planning their child's birthday party and wants to create a unique digital invitation. They provide a favorite photo of their child and key event details (date, time, location). The agent acts as an Event Invitation Designer, creating a visually appealing invitation in a PowerPoint slide, incorporating the photo and text, which can then be saved as an image to be shared with guests.",
+        "candidate_mcp": [
+            "pptx",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_birthday_invitation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a single-slide PowerPoint birthday invitation using a provided photo and party details. The task involves basic image enhancement and text formatting according to specific design rules.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Event Invitation Designer",
+                "domain_rules": "1. All text must use the 'Comic Sans MS' font. 2. The main title ('You're Invited!') font size must be 48pt. 3. The final invitation must be a single slide."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a parent planning a birthday party for my son, Leo.",
+                "instruction": "Hi, I need your help creating a digital invitation for my son Leo's 5th birthday party. I've attached a photo of him called `leo_photo.jpg`. The photo is a bit dark, so could you please make it a little brighter before you use it? Please create a fun invitation with the following details: a main title that says 'You're Invited!', and then include that it's for Leo's 5th Birthday Party. The party is on December 25th, 2024, from 2:00 PM to 4:00 PM at 123 Fun Street, Playtown. Please also add a line that says 'RSVP to Sarah at 555-1234'. Please save the final invitation as `Leos_Invitation.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_photo.jpg",
+                    "description": "A portrait photo of a young boy, Leo. The lighting in the photo is somewhat dim, making it appear slightly dark. This justifies the user's request to brighten the image for the invitation card."
+                }
+            ]
+        },
+        {
+            "task_name": "create_birthday_invitation_card",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a personalized birthday party invitation slide in PowerPoint. This involves enhancing a provided photo, arranging it on the slide with text details, and adding a decorative border around the image as per the user's request.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Event Invitation Designer",
+                "domain_rules": [
+                    "1. Main Title: Use a large, playful font with a size of at least 44pt.",
+                    "2. Image Placement: The primary photo should be placed on the right half of the slide.",
+                    "3. Final Deliverable: Save the final design as a PowerPoint file named 'Leo_Invitation.pptx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a busy parent trying to organize a birthday party for my son, Leo. I'm not very good with design software and need help creating a digital invitation.",
+                "instruction": "Hi there! I need your help to create a birthday invitation for my son, Leo. He's turning 5! I've uploaded a favorite photo of him, `leo_photo.jpg`. Could you make the photo a bit brighter and more vibrant? The party will be on Saturday, July 20th, 2024, from 2:00 PM to 4:00 PM at 'Fun Zone Playland, 123 Party Lane'. For the invitation slide, please put the photo on the right side and add a simple, blue frame around it. For the text, I'd like a big, fun title like 'You're Invited to a Super Fun 5th Birthday Party!'. Below that, please list the party details. And at the bottom, can you put 'Please RSVP to Sarah by July 15th at 555-0101'. Please create this for me in a presentation file that I can review."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_photo.jpg",
+                    "description": "A portrait photo of a young boy, Leo. The lighting in the photo is slightly dim, and the colors are a little muted. The user's request to make it 'brighter and more vibrant' requires the agent to apply appropriate image adjustments before using it in the invitation."
+                }
+            ]
+        },
+        {
+            "task_name": "themed_birthday_invitation_with_photo_editing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a themed birthday party invitation by analyzing a main photo to determine the theme, cropping the child from a group shot, arranging a photo collage, and designing a PowerPoint slide with matching colors and text, finally delivering the design as a PPTX file.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Event Invitation Designer",
+                "domain_rules": "1. The final deliverable must be a single-slide PowerPoint file named `invitation_design.pptx`. 2. The main invitation text (Who, When, Where, RSVP) must be placed inside a single colored rectangular shape for emphasis and readability. 3. The invitation's background and the text box's color scheme must be thematically derived from the dominant colors of the child's costume in the main photo (e.g., red, black, or gold from the pirate outfit)."
+            },
+            "user_request": {
+                "user_intro": "I'm a parent, Alex, planning a birthday party for my son, Leo, who is turning 7.",
+                "instruction": "Hi, I need help creating a digital invitation for my son Leo's 7th birthday. I have a main photo, `leo_and_friends.png`, where Leo is dressed as a pirate. He's the one in the middle with the pirate hat. Could you please make an invitation that focuses just on him from that picture? I want the whole invitation to have a cool pirate theme that matches his costume. I've also included a couple of other pictures of him (`leo_action_1.jpg`, `leo_action_2.jpg`) that I'd like included somewhere on the card, perhaps smaller, like a little gallery. Please add the following party details: 'Ahoy, Mateys! You're Invited to Captain Leo's 7th Birthday Bash!', 'When: Saturday, October 26th, from 2 PM to 5 PM', 'Where: The Pirate's Cove (Our Backyard), 123 Treasure Map Lane', and 'RSVP to Alex by October 20th'. Please create the final invitation in a PowerPoint file named `invitation_design.pptx` so I can review it and save it as an image myself to send to our friends."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_and_friends.png",
+                    "description": "A group photo of three children outdoors. The child in the center, Leo, is wearing a pirate costume (black hat with a skull, red bandana, striped shirt). The other two children are in regular clothes. To fulfill the user's request, the agent must identify and crop the image to isolate Leo, who is the central figure."
+                },
+                {
+                    "file_name": "leo_action_1.jpg",
+                    "description": "A photo of the same child (Leo) in the pirate costume, pretending to sword fight with a toy sword. This image should be used as a smaller, secondary photo on the invitation."
+                },
+                {
+                    "file_name": "leo_action_2.jpg",
+                    "description": "A close-up photo of the same child (Leo) in the pirate costume, smiling at the camera. This image should also be used as a smaller, secondary photo on the invitation."
+                }
+            ]
+        }
+    ]
+}

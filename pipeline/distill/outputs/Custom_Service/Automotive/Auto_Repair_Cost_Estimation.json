@@ -1,0 +1,118 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Auto Repair Cost Estimation",
+        "description": "A car owner has a noticeable scratch on their car's door and wants a preliminary repair estimate. They provide a photo of the scratch and another photo of the car's VIN sticker. The agent acts as a virtual service advisor, assessing the damage severity from the image, identifying the vehicle's make and model from the VIN, and preparing a cost estimate in a spreadsheet.",
+        "candidate_mcp": [
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "excel",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "estimate_car_scratch_repair_cost",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a virtual auto service advisor to provide a preliminary repair cost estimate. It must analyze a photo of a car scratch and a photo of a VIN sticker, identify the vehicle and damage severity, research typical repair costs, and compile the findings into a simple Excel spreadsheet.",
+            "required_mcp": [
+                "filesystem",
+                "google-search",
+                "excel",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Virtual Auto Service Advisor",
+                "domain_rules": [
+                    "1. The final output must be an Excel file named `repair_estimate.xlsx`.",
+                    "2. The spreadsheet must contain the following columns in order: 'Item', 'Estimated Cost', 'Notes'.",
+                    "3. The estimate must include separate line items for 'Panel Repair' and 'Painting'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex. I'm a car owner and I recently got a scratch on my car. I'm not very familiar with car repairs and I'm hoping to get a rough idea of the cost before I visit a mechanic.",
+                "instruction": "Hello, I'd like to get a preliminary estimate for a repair. I've uploaded a picture of the scratch on my car's door, which is named `car_scratch.jpg`. I've also provided a photo of my car's VIN sticker, `vin_sticker.jpg`, so you know the exact model. Could you please look at these files, figure out what car I have, and then create a simple spreadsheet that breaks down the potential costs for fixing this kind of damage? I just need a basic estimate to know what to expect."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_scratch.jpg",
+                    "description": "A clear, well-lit photo of a white car's passenger-side door. There is a noticeable black scratch, approximately 10-15 cm long, that appears to have gone through the paint but not deeply dented the metal. The scratch is located in the middle of the door panel."
+                },
+                {
+                    "file_name": "vin_sticker.jpg",
+                    "description": "A close-up photo of a standard vehicle identification number (VIN) sticker, typically found inside the driver's side door jamb. The 17-character VIN '1G1YY2E49F5123456' is clearly legible and occupies most of the frame. Other non-essential text and barcodes are also visible but less prominent."
+                }
+            ]
+        },
+        {
+            "task_name": "auto_scratch_repair_estimate",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "As a virtual auto service advisor, analyze images of car damage and a VIN sticker to identify the vehicle, research repair costs, and create a detailed cost estimate in a formatted Excel sheet.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Virtual Auto Service Advisor",
+                "domain_rules": [
+                    "1. The cost estimate in the Excel sheet must be itemized with separate rows for 'Labor', 'Parts', and 'Paint'.",
+                    "2. All monetary values in the Excel sheet must be formatted as currency (e.g., '$1,234.56').",
+                    "3. The final Excel file must be named 'Repair_Estimate_for_[CarModel].xlsx', where [CarModel] is the specific model identified from the VIN."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and I recently discovered a nasty scratch on my car door while it was parked. I'm not sure how it happened, but I need to get an idea of how much it will cost to fix before I contact my insurance company.",
+                "instruction": "Hello, I need a preliminary estimate for a scratch on my car's passenger-side door. I have provided a picture of the scratch, which is in the file named `car_scratch.jpg`. I have also taken a photo of the VIN sticker from the driver's side door jamb, `vin_sticker.png`, so you know the exact model of my car. Could you please assess the damage, figure out my car's make and model, and then prepare a detailed cost estimate for the repair? Please put the estimate into a new Excel spreadsheet. The estimate should break down the costs clearly. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_scratch.jpg",
+                    "description": "A clear, close-up photograph of a metallic gray car door. There is a deep, 10-inch long horizontal scratch across the main door panel. The scratch has visibly penetrated the clear coat and the gray paint, exposing the white primer layer underneath, indicating it is not a surface-level scuff."
+                },
+                {
+                    "file_name": "vin_sticker.png",
+                    "description": "A clear, well-lit photograph of a standard white vehicle information sticker on a car's door jamb. The 17-character Vehicle Identification Number (VIN) is clearly legible and reads '4T1BF1FK6LU123456'. Other manufacturing details like tire pressure and barcodes are also present, but the VIN is the most prominent text."
+                }
+            ]
+        },
+        {
+            "task_name": "detailed_auto_repair_cost_analysis",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "As a senior service advisor, the agent must analyze an underexposed photo of a deep car scratch and a VIN sticker. This involves enhancing the damage photo for better assessment, decoding the VIN, researching location-specific labor rates and model-specific paint costs online, and generating a detailed, itemized cost estimate in an Excel spreadsheet, including calculations for parts markup and sales tax.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Senior Auto Service Advisor",
+                "domain_rules": [
+                    "1. Cost Structure: Apply a 20% markup on all researched material/paint costs before calculating subtotals.",
+                    "2. Estimate Format: The final Excel estimate must be named 'Estimate_[VIN].xlsx' and contain columns: 'Item', 'Description', 'Unit Cost', 'Quantity', and 'Subtotal'.",
+                    "3. Tax Calculation: A final 'Total with Tax' row must be calculated using a 7.5% sales tax rate applied to the grand total of all items."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I am a software engineer living in San Jose, California. My schedule is very busy, so I want to get a preliminary idea of repair costs before committing time to visit a body shop. My car's VIN is 1G1YY2D5XF7123456.",
+                "instruction": "Hello, I'm Alex. I recently discovered a nasty scratch on my driver-side door, and I am hoping you can provide a detailed cost estimate. I have attached two pictures for your review. The first file, 'car_damage.jpg', shows the scratch. The lighting in my garage was not ideal, so the picture might be a bit dark. I can feel the scratch with my fingernail, which makes me think it is quite deep. The second file, 'vin_sticker.jpg', is a photo of the VIN sticker from the door jamb. Could you please analyze the damage, identify my vehicle's specific model and year, and create a professional, itemized estimate in an Excel file? The estimate should break down the costs for both labor and materials. I live in San Jose, California, so please use local labor rates in your calculations."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_damage.jpg",
+                    "description": "An image of a dark blue car door with a visible, deep scratch. The photo is intentionally underexposed with low contrast, making the full extent and depth of the scratch difficult to see clearly. The agent must use image processing tools to enhance the image for a proper assessment."
+                },
+                {
+                    "file_name": "vin_sticker.jpg",
+                    "description": "A clear photo of a standard vehicle VIN sticker. The sticker displays the 17-digit VIN '1G1YY2D5XF7123456'. The agent must extract this VIN to identify the vehicle's exact make, model, and year to research accurate costs for parts and materials."
+                }
+            ]
+        }
+    ]
+}

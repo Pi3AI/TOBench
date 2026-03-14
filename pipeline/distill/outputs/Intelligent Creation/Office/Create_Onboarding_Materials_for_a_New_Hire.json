@@ -1,0 +1,120 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Create Onboarding Materials for a New Hire",
+        "description": "An HR manager needs to personalize an onboarding presentation for a new employee. They have the standard company PowerPoint template, the new hire's professional headshot, and an introductory audio message from the team manager. The agent acts as an onboarding coordinator, inserting the headshot and name into the title slide and adding the audio clip to the 'Welcome' slide.",
+        "candidate_mcp": [
+            "pptx",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "edge-tts-mcp"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "personalize_onboarding_presentation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An HR manager asks an assistant to personalize a company onboarding presentation for a new hire by adjusting their headshot and adding their name and photo to the title slide.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "HR Onboarding Coordinator",
+                "domain_rules": "1. The new hire's full name must be placed in the main title placeholder of the first slide. 2. The final presentation file must be saved with the name format 'Welcome_[NewHireName].pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am an HR Manager at a tech company, and I am preparing the welcome materials for a new software engineer named Jane Doe, who is starting next week.",
+                "instruction": "Hello, I need your help with a quick task. I'm preparing the onboarding presentation for our new hire, Jane Doe. I have our company's standard `Onboarding_Template.pptx` and her headshot, `jane_doe_photo.jpg`. The photo she sent is a little dark, so could you please brighten it a bit before using it? After that, please open the template, add her full name and the corrected photo to the first slide, and then save the final version for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "Onboarding_Template.pptx",
+                    "description": "A standard two-slide company PowerPoint template. The first slide is a title slide with a large placeholder for a name and a designated area for an image. The second slide contains general welcome text."
+                },
+                {
+                    "file_name": "jane_doe_photo.jpg",
+                    "description": "A professional headshot of Jane Doe. The overall lighting of the image is slightly dim and requires a brightness adjustment to look clear and vibrant on the presentation slide."
+                }
+            ]
+        },
+        {
+            "task_name": "personalize_multi_slide_onboarding_deck",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Personalize a standard PowerPoint onboarding template for a new hire by reading their details from a text file, processing their headshot (cropping and sharpening), and inserting the information and photo into the appropriate slides.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Onboarding Coordinator",
+                "domain_rules": "1. All new presentations must be saved as `<FullName>_Onboarding.pptx` in the `output/` directory.\n2. Headshots on title slides must be cropped to a 1:1 aspect ratio before insertion.\n3. All placeholder text (e.g., '[Text]') must be located and replaced with the correct information."
+            },
+            "user_request": {
+                "user_intro": "I am an HR Manager responsible for creating personalized orientation materials for new employees.",
+                "instruction": "Hello, I need your help preparing the onboarding presentation for a new hire. I have placed all the necessary files in the `materials/` folder. The new hire's information is in `materials/new_hire_info.txt`. Please start by opening the presentation template located at `materials/company_onboarding_template.pptx`. Next, take the new hire's photo, `materials/jane_doe_photo.jpg`, crop the image into a perfect square that is centered on her face, and apply a gentle sharpening effect to it. After processing the photo, please use the information from the text file to fill out the presentation. On the first slide, replace the `[New Hire Name]` and `[Job Title]` placeholders with her details and then insert the processed photo into the picture placeholder. Then, please navigate to the third slide, 'Your Team', and replace the `[Manager Name]` placeholder with the correct name. Finally, please save the completed presentation to the `output/` folder, following our standard naming convention."
+            },
+            "input_files": [
+                {
+                    "file_name": "materials/company_onboarding_template.pptx",
+                    "description": "A standard PowerPoint template. The first slide contains text placeholders for '[New Hire Name]' and '[Job Title]', and a picture placeholder. The third slide is titled 'Your Team' and contains a text placeholder for '[Manager Name]'."
+                },
+                {
+                    "file_name": "materials/jane_doe_photo.jpg",
+                    "description": "A professional headshot of a woman. The image has a portrait aspect ratio and the subject is slightly off-center, requiring a 1:1 square crop. The image focus is slightly soft and needs sharpening."
+                },
+                {
+                    "file_name": "materials/new_hire_info.txt",
+                    "description": "A plain text file containing the new hire's details, formatted as key-value pairs. It includes the lines: `Name: Jane Doe`, `Title: Senior Software Engineer`, and `Manager: Alex Chen`. The agent must parse this file to extract the correct values."
+                }
+            ]
+        },
+        {
+            "task_name": "personalize_onboarding_package",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Personalize a new hire's onboarding materials by processing a headshot, extracting details from a text file to populate a PowerPoint template, and generating a welcome audio message from a script, adhering to strict styling and formatting rules.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "edge-tts-mcp"
+            ],
+            "agent_config": {
+                "role": "Onboarding Experience Specialist",
+                "domain_rules": [
+                    "1. Image Style: The employee headshot must be cropped to a 1:1 aspect ratio, resized to 300x300 pixels, converted to grayscale, and inserted at position (left=7.5 inches, top=1.5 inches) on the title slide.",
+                    "2. Audio Generation: The welcome audio must use the 'en-US-JennyNeural' voice with a rate of '-5%' to sound more personal and welcoming.",
+                    "3. Presentation Integrity: Only modify slides 1 and 3 of the presentation. All other slides, their content, and their formatting must remain untouched."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the HR Manager at Innovate Inc. We have a new Senior Data Scientist, Dr. Evelyn Reed, starting next week, and I'm swamped with preparations. I've gathered all the raw materials in a directory for you to assemble.",
+                "instruction": "Hello, I need you to prepare the onboarding presentation for our new hire, Evelyn. Please start with our standard company template, `Innovate_Onboarding_Template.pptx`. You will find all of Evelyn's key details in the `evelyn_reed_details.txt` file; please use this information to correctly fill in the title slide (which is the first slide) and the 'Your First Week' slide (the third slide). I've also provided her professional headshot, `evelyn_reed_photo.jpg`. This photo needs some styling, so please process the image before you add it to the title slide. Additionally, our CEO wrote a personal welcome message, which is in the `welcome_message.txt` file. Please convert this text into a high-quality audio file and name it `evelyn_welcome.mp3`. Finally, please save the completed presentation as `Evelyn_Reed_Onboarding.pptx` in the same directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "Innovate_Onboarding_Template.pptx",
+                    "description": "A PowerPoint template. Slide 1 is a 'Title' layout with placeholders for a name ('[New Hire Name]') and a title ('[Job Title]'). It does NOT have a dedicated image placeholder. Slide 3 is a 'Title and Content' layout with placeholders for '[Start Date]' and '[Reporting Manager]' within the body text."
+                },
+                {
+                    "file_name": "evelyn_reed_photo.jpg",
+                    "description": "A professional, rectangular (800x1200 pixels), full-color headshot of a woman against a neutral studio background. The agent must crop and style this image according to the domain rules before insertion."
+                },
+                {
+                    "file_name": "evelyn_reed_details.txt",
+                    "description": "A plain text file containing key-value pairs with the new hire's information. Content:\nName: Dr. Evelyn Reed\nTitle: Senior Data Scientist\nStart Date: 2024-08-19\nReporting Manager: Anya Sharma"
+                },
+                {
+                    "file_name": "welcome_message.txt",
+                    "description": "A plain text file containing the exact text for the welcome audio message. Content: 'Welcome to Innovate Inc., Evelyn! We are absolutely thrilled to have you join our Data Science team. Your expertise will be invaluable as we tackle the next generation of challenges. We look forward to achieving great things together.'"
+                }
+            ]
+        }
+    ]
+}

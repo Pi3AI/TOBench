@@ -1,0 +1,114 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Automated Product Catalog Builder",
+        "description": "A store manager has a folder of product images and an Excel sheet containing prices and SKUs. They need a professional Word catalog formatted with product photos alongside their details. The agent acts as a catalog designer who automates the layout and formatting process.",
+        "candidate_mcp": [
+            "excel",
+            "word",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "basic_catalog_generation_from_excel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read product details from an Excel file, resize corresponding images for file size optimization, and compile a structured Word document catalog.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Catalog Production Assistant",
+                "domain_rules": "1. Image Optimization: To keep the file size manageable, use the image toolkit to resize every product image to a width of 300px (maintaining aspect ratio) before inserting it into the document. 2. Layout Structure: For each product, the content must follow this strict order: Product Name (Heading 1) -> Resized Image -> Description -> Price. 3. Price Style: The price line must be formatted explicitly as 'Price: $[Value]' (e.g., 'Price: $25.00')."
+            },
+            "user_request": {
+                "user_intro": "I am a boutique store manager creating a 'New Arrivals' flyer to email to our VIP customers.",
+                "instruction": "I have listed our newest items in `products.xlsx` and placed their high-res photos in the `images` folder. Please create a Word document named `New_Arrivals_Catalog.docx` for me. For each item in the spreadsheet, I need you to create a section with its name, its photo, its description, and its price. Since I need to email this, please make sure the photos are resized to be smaller before you put them in the Word doc."
+            },
+            "input_files": [
+                {
+                    "file_name": "products.xlsx",
+                    "description": "An Excel spreadsheet containing a table with headers: 'Product Name', 'Description', 'Price', and 'Image Filename'. It contains data for two products: 'Vintage Sun Hat' (Price: 25.50, Image: hat.jpg) and 'Floral Silk Scarf' (Price: 18.00, Image: scarf.jpg)."
+                },
+                {
+                    "file_name": "images/hat.jpg",
+                    "description": "A high-resolution product image of a sun hat (approx. 2000px width) located in the images subdirectory."
+                },
+                {
+                    "file_name": "images/scarf.jpg",
+                    "description": "A high-resolution product image of a floral scarf (approx. 2000px width) located in the images subdirectory."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_furniture_catalog",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read product data from an Excel sheet, resize raw product images for consistency, and generate a formatted Word catalog containing product names, images, descriptions, and bolded prices.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Professional Catalog Designer",
+                "domain_rules": "1. Image Consistency: All product images must be resized to a width of 300 pixels (maintaining aspect ratio) before being inserted into the document to ensure a uniform look. 2. Layout Structure: Each product must start with its Name as a 'Heading 2', followed immediately by the product image, then the Description, and finally the Price. 3. Price Formatting: The price line must be distinct (e.g., 'Price: $XXX') and the entire line must be bolded for emphasis."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a boutique furniture store manager preparing a handout for a weekend sale.",
+                "instruction": "I have a list of our new arrivals in `products.xlsx` and the corresponding high-res photos in the `raw_images` folder. I need you to create a Word document named `Fall_Collection.docx` that I can print out for customers. Since the raw photos are huge and different sizes, please process them so they look uniform and fit well on the page. For the layout, I want the product name clearly at the top of each section, followed by the photo, then the description and the price. Please make sure the price stands out so customers notice it immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "products.xlsx",
+                    "description": "An Excel spreadsheet containing product data with columns: 'Name', 'Description', 'Price', and 'ImageFilename'. Example rows include a 'Velvet Armchair' priced at 450 with image 'armchair.jpg', and a 'Oak Coffee Table' priced at 300 with image 'table.jpg'."
+                },
+                {
+                    "file_name": "raw_images/armchair.jpg",
+                    "description": "A high-resolution image of a velvet armchair (e.g., 2000x3000px). Needs resizing before insertion."
+                },
+                {
+                    "file_name": "raw_images/table.jpg",
+                    "description": "A high-resolution image of an oak coffee table (e.g., 2500x1800px). Needs resizing before insertion."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_seasonal_sale_catalog",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a Word catalog from an Excel inventory by filtering specific categories, calculating discounts, processing product images (resize/watermark), and applying conditional formatting for low stock items.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Catalog Automation Specialist",
+                "domain_rules": "1. Image Standardization: Every product image inserted must first be resized to 400px width and have 'WINTER SALE' watermarked in the bottom-right corner. 2. Price Formatting: Calculate a 20% discount for the sale price. The text segment 'NOW: $<price>' must be formatted in Red color. 3. Low Stock Alert: For items with Stock_Qty < 5, a bold '*** LOW STOCK ***' line must appear immediately after the product details."
+            },
+            "user_request": {
+                "user_intro": "I am the store manager of 'Nordic Nest', a boutique preparing for our annual winter clearance.",
+                "instruction": "I have my product list in `inventory.xlsx` and the raw photos in the `images` folder. Please create a professional Word catalog named `Winter_Clearance.docx` for me. \n\nFirst, filter the inventory to only include items in the 'Winter' category. For each of these items, I need a section in the document containing:\n1. The Product Name as a heading.\n2. The product image. Note: The raw files are too big, so please resize them to 400px width and add a text watermark 'WINTER SALE' (bottom-right) before putting them in the doc.\n3. A description paragraph containing the SKU and Description.\n4. The pricing line. Since this is a clearance, please calculate a 20% discount off the Unit_Price. The line should read 'Price: $<Original> | NOW: $<Calculated>'. Make the 'NOW: ...' part stand out in Red.\n5. Finally, check the Stock_Qty. If it's less than 5, add a warning line '*** LOW STOCK ***' in bold to urge customers to buy quickly.\n\nKeep the layout clean and sequential."
+            },
+            "input_files": [
+                {
+                    "file_name": "inventory.xlsx",
+                    "description": "Excel file with columns: [SKU, Product_Name, Category, Unit_Price, Stock_Qty, Description, Image_Filename]. Contains mixed categories (Winter, Home, Accessories) and varying stock levels to test filtering and conditional logic."
+                },
+                {
+                    "file_name": "images/",
+                    "description": "Directory containing high-resolution product images (e.g., `wool_coat.jpg`, `ceramic_mug.png`) matching the filenames listed in the Excel sheet."
+                }
+            ]
+        }
+    ]
+}

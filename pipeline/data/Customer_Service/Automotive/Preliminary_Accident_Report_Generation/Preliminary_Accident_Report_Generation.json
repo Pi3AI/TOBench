@@ -1,0 +1,105 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Preliminary Accident Report Generation",
+        "description": "A car owner involved in a minor fender bender uploads photos of the vehicle damage. The agent acts as an insurance claims assistant, cropping the images to highlight specific damage points and compiling them into a formatted Word document with a preliminary damage description.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_preliminary_accident_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a vehicle damage photo by resizing it for document standards, then generate a Word report containing the user's details, the processed image, and a current timestamp.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Documentation Specialist",
+                "domain_rules": "1. Document Structure: The file must start with the title 'Preliminary Accident Report' using Heading 1 style. 2. Image Standardization: To ensure portability, any inserted damage photos must be resized to a width of 400 pixels (maintaining aspect ratio). 3. Timestamping: The document must end with a paragraph stating 'Report Generated: <YYYY-MM-DD>' using the current system time."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a car owner who was just involved in a minor fender bender in a parking lot.",
+                "instruction": "I need to create a simple record for my insurance file. I've uploaded a photo of the damage named `bumper_scratch.jpg`, but it's a high-resolution file that is too big for the document. Please resize it to 400 pixels wide first. Then, create a Word document named `Claim_Draft.docx`. It should include the title, my name 'Sarah Jenkins', and the description: 'Scratched the rear bumper against a concrete pillar while reversing.' Insert the resized photo below the text, and add the report generation date at the bottom."
+            },
+            "input_files": [
+                {
+                    "file_name": "bumper_scratch.jpg",
+                    "description": "A high-resolution raw photo of a car's rear bumper showing visible scratches and a small dent. The file size is large, requiring resizing before insertion into a report."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_accident_claim_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a vehicle damage photo and incident details into a formatted insurance claim Word document. The agent must interpret image metadata to crop/resize the photo correctly, organize text data into a table, and name the file dynamically based on the current date.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Processing Assistant",
+                "domain_rules": "1. Document Standards: The report must have a main title 'Accident Claim Report' (Heading 1) and contain the text details in a formatted table.\n2. Visual Evidence: All inserted images must be strictly resized to 400x400 pixels to fit the template.\n3. File Naming: The final document must be named using the pattern `Claim_[LastName]_[YYYYMMDD].docx`, where the date is the current processing date."
+            },
+            "user_request": {
+                "user_intro": "John Doe, a vehicle owner filing a claim after a minor parking lot incident.",
+                "instruction": "I need to generate a formal accident report for my insurance company. I've written the incident details in `incident_notes.txt` and taken a photo of the damage (`bumper.jpg`). Please create a Word document for me. Put the text details into a table so it looks professional. For the photo, the insurance portal is strict: they need a square (1:1) crop focusing on the damage, resized to 400x400 pixels. Please process the image accordingly and insert it below the table."
+            },
+            "input_files": [
+                {
+                    "file_name": "incident_notes.txt",
+                    "description": "A text file containing:\nName: John Doe\nDate of Incident: 2024-05-20\nLocation: Westside Mall Parking Lot\nDescription: Scraped rear bumper against a concrete pillar while backing out."
+                },
+                {
+                    "file_name": "bumper.jpg",
+                    "description": "A high-resolution (1920x1080) photo of a car's rear bumper. The damage (scratches and paint transfer) is clearly visible in the center of the frame, surrounded by undamaged parts of the car and the parking lot background."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_anonymized_accident_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process accident scene photos by applying privacy masking (mosaic) to license plates and enhancing damage details (crop/contrast), then compile them into a structured Word report alongside text notes.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Documentation Specialist",
+                "domain_rules": "1. Privacy Protocol: Any visible license plate in scene photos must be obscured using the mosaic tool (block_size ≥ 15). 2. Evidence Standards: Damage detail photos must be cropped to focus tightly on the impact area and have contrast increased (factor 1.3) to improve visibility. 3. Final Formatting: All inserted images must be resized to a width of 400px to maintain document size; the report must include a metadata table and a dedicated 'Evidence' section."
+            },
+            "user_request": {
+                "user_intro": "I am a field investigator for Apex Insurance, currently at a collision site. I need to submit a preliminary report immediately via my mobile device, but I lack the tools to edit photos or format documents manually.",
+                "instruction": "I've uploaded the raw materials for Case #8821. Please generate the official claim report (Word doc) for me. I have a scene overview photo (`scene_full.jpg`) where the license plate is visible—please anonymize that for privacy. There is also a close-up of the scratch (`damage_detail.jpg`) which is too wide and faint; please process it to highlight the damage clearly according to our evidence standards. Combine these with the details in `incident_notes.txt` into a professional report."
+            },
+            "input_files": [
+                {
+                    "file_name": "incident_notes.txt",
+                    "description": "A text file containing case metadata: 'Date: 2024-05-21', 'Location: 4th St & Main', 'Policy Holder: John Doe', 'Description: Rear bumper scratch'."
+                },
+                {
+                    "file_name": "scene_full.jpg",
+                    "description": "A 1024x768 photo of the rear of a silver sedan. The license plate is clearly visible in the lower center region (approx coordinates x=412, y=500, w=200, h=100). The agent must visually identify this region to apply the mosaic."
+                },
+                {
+                    "file_name": "damage_detail.jpg",
+                    "description": "A 1920x1080 photo of the bumper. The actual scratch is small and low-contrast, located centrally (approx region x=700, y=400, w=500, h=300). The agent must crop to this area and apply contrast adjustment."
+                }
+            ]
+        }
+    ]
+}

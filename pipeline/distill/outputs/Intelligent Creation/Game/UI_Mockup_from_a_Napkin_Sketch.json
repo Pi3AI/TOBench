@@ -1,0 +1,95 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "UI Mockup from a Napkin Sketch",
+        "description": "A game jam participant has sketched the layout for their game's main menu on a napkin and photographed it. They need a clean digital mockup to guide implementation. The agent acts as a UI/UX assistant, interpreting the sketch to create a formal layout document, generating clean button icons, and adding annotations for functionality.",
+        "candidate_mcp": [
+            "pptx",
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "game_menu_mockup_from_sketch",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent needs to interpret a hand-drawn game menu sketch, generate simple digital icons for the buttons, and assemble them into a basic PowerPoint mockup.",
+            "required_mcp": [
+                "pptx",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "UI/UX Design Assistant",
+                "domain_rules": "1. All generated icons must be square (1:1 aspect ratio). 2. The final mockup file must be saved as `MainMenu_Mockup.pptx`. 3. The presentation must have a single slide with the title 'Game Main Menu'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a solo developer participating in a weekend game jam. I'm short on time and need to get a basic UI design to my programmer friend quickly.",
+                "instruction": "Hi, I'm Alex, a solo dev in a game jam. I have sketched out the main menu for our game on a napkin and took a photo of it, which I've attached as `napkin_sketch.jpg`. Can you help me turn this into a clean digital mockup? I need you to create a simple presentation slide. The slide should have the title from my sketch. Please also create clean, simple digital icons for each of the buttons shown. Finally, arrange the title and the new icons on the slide to match the layout in my drawing, and add the button text as labels."
+            },
+            "input_files": [
+                {
+                    "file_name": "napkin_sketch.jpg",
+                    "description": "A clear, well-lit photo of a hand-drawn sketch on a napkin. The sketch shows a title at the top that reads 'Game Main Menu'. Below the title, arranged vertically, are three simple rectangular boxes with text inside them. The top box says 'Start', the middle one says 'Options', and the bottom one says 'Exit'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_game_menu_mockup_from_sketch",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a UI/UX assistant to interpret a hand-drawn game menu sketch, generate clean icons for the buttons, and assemble a digital mockup in a PowerPoint slide with annotations.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "UI/UX Design Assistant",
+                "domain_rules": [
+                    "1. Asset Management: All generated image assets must be saved in a dedicated 'assets' directory before being used.",
+                    "2. Layout & Naming: The final presentation must be named 'game_menu_mockup.pptx'. All UI elements should be centered horizontally on the slide.",
+                    "3. Icon Style: All generated button icons must be in a 'minimalist, flat design' style and have a 1:1 aspect ratio."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm an indie game developer participating in a 48-hour game jam. I'm short on time and need to move from concept to code quickly.",
+                "instruction": "Hi, I'm in a game jam and I've sketched out the main menu on a napkin. I need your help turning this into a clean digital mockup for my programmer. I've attached the photo as `game_menu_sketch.jpg`. First, please create a new presentation file. The title of the game is 'Cosmic Drift', and this title should be at the top of the menu. As you can see in the sketch, there are four buttons: 'Start Game', 'Options', 'Credits', and 'Quit Game'. I need you to create clean, simple icons for each of these buttons. For 'Start Game', a 'play' symbol would be great. For 'Options', a gear icon. For 'Credits', maybe a little person icon. For 'Quit Game', a power-off symbol. Please place these icons and their text labels on the slide, following the vertical layout from my sketch. Finally, add a small annotation box next to the 'Options' button with the text: 'Opens the audio and graphics settings menu.'"
+            },
+            "input_files": [
+                {
+                    "file_name": "game_menu_sketch.jpg",
+                    "description": "A black-and-white photo of a hand-drawn sketch on a napkin. The sketch shows a centered title at the top, labeled 'GAME TITLE'. Below the title, four crudely drawn rectangular buttons are arranged vertically. From top to bottom, the buttons are labeled with handwritten text: 'Start Game', 'Options', 'Credits', and 'Quit Game'. The drawing is slightly askew, requiring the agent to interpret the intended centered and vertical layout."
+                }
+            ]
+        },
+        {
+            "task_name": "game-jam-ui-mockup-creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a hand-drawn, multi-screen UI sketch for a game, generate thematic pixel-art icons for its buttons, and assemble a two-slide digital mockup in a presentation file with specific color schemes and functional annotations.",
+            "required_mcp": [
+                "pptx",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior UI/UX Designer",
+                "domain_rules": "1. Thematic Consistency: All generated icons must be in a 'pixel-art' style, and all text/highlight elements in the mockup must use a neon cyan color (RGB: 0, 255, 255).\n2. Layout Replication: The relative positioning and approximate scale of UI elements from the napkin sketch must be preserved in the digital mockup.\n3. Annotation Standard: All functional descriptions must be placed in callout shapes pointing to the relevant UI element."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an indie game developer participating in a 48-hour game jam. I'm running on coffee and adrenaline and need some quick help turning my game's UI concept into something my programmer can work with.",
+                "instruction": "Hi, I've got a rough sketch of the main menu and settings screen for my game, 'Cosmic Echoes'. I took a photo of the sketch on a napkin, which is in the file `napkin_sketch.jpg`. The game's theme is retro pixel-art sci-fi. Could you create a clean digital mockup in a presentation file for me? For the color scheme, I want dark blues and purples for the background, with bright neon cyan for all the text and important highlights. Please create clean, pixel-art style icons for all the buttons shown in the sketch. Also, please add little notes on the main menu slide explaining what each button does: 'New Game' starts a fresh adventure, 'Load Game' opens the save file list, 'Settings' navigates to the settings screen, and 'Quit' closes the application. Please save the final file as `CosmicEchoes_UI_Mockup.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "napkin_sketch.jpg",
+                    "description": "A photograph of a hand-drawn sketch on a napkin. The sketch depicts two screens for a game UI. The first screen is labeled 'Main Menu' and contains a game title 'Cosmic Echoes' at the top. Below the title are four rectangular buttons, each with a label and a simple icon drawing: 'New Game' (rocket icon), 'Load Game' (floppy disk icon), 'Settings' (gear icon), and 'Quit' (power-off symbol icon). An arrow points from the 'Settings' button to a second screen layout. This second screen is labeled 'Settings' and contains two horizontal sliders labeled 'Music Volume' and 'SFX Volume', a toggle switch labeled 'Subtitles', and a 'Back' button with a return arrow icon."
+                }
+            ]
+        }
+    ]
+}

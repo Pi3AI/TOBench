@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Credit Card Dispute Evidence Organization",
+        "description": "A customer disputes a transaction and provides screenshots of a chat log with the merchant containing sensitive UI elements. The agent acts as a dispute resolution specialist to crop out irrelevant UI bars from the images and insert the clean evidence into a Word dispute form.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_credit_dispute_doc",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process two chat screenshots by cropping out specific UI bars and compile them into a formatted Word document for a credit card dispute claim.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Dispute Resolution Specialist",
+                "domain_rules": "1. Image Hygiene: Screenshots must be cropped as requested to remove non-relevant UI elements before insertion. 2. Document Structure: The Word file must start with a standard Heading 1 containing the Case ID."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a bank customer trying to file a dispute for a double charge. I have the chat logs with the merchant, but the screenshots look unprofessional with my phone's status bars showing.",
+                "instruction": "I need to prepare a formal evidence document for my claim. I have two screenshots (`chat_part1.png` and `chat_part2.png`) showing the merchant promising a refund. First, please crop both images to remove the phone interface: cut off exactly 150 pixels from the top and 150 pixels from the bottom of each image (keep the full width). Then, create a new Word document named `Dispute_Evidence_Case_4402.docx`. Inside, add a Heading 1 titled 'Evidence for Case 4402', followed by a paragraph stating 'The following chat logs confirm the merchant agreed to refund the transaction on Nov 12th.', and finally insert the two cropped images."
+            },
+            "input_files": [
+                {
+                    "file_name": "chat_part1.png",
+                    "description": "A 1080x1920 pixel screenshot of a chat interface. The top 150px contains the status bar and app header; the bottom 150px contains the phone navigation bar. The middle section contains the relevant text evidence."
+                },
+                {
+                    "file_name": "chat_part2.png",
+                    "description": "A 1080x1920 pixel screenshot continuing the conversation. Similar to the first image, the top 150px and bottom 150px are system UI elements that need to be removed."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_dispute_evidence_document",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw chat screenshots by cropping out system UI and obfuscating sensitive financial data, then compile them into a formal Word document for a credit card dispute.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Dispute Evidence Specialist",
+                "domain_rules": "1. Privacy Protection: Any sensitive financial numbers (e.g., credit card numbers) visible in evidence images must be obscured using a mosaic/pixelation effect. 2. Visual Clarity: Screenshots must be cropped to remove irrelevant system UI elements (e.g., top status bars, bottom navigation bars) before insertion. 3. Document Structure: The final output must be a .docx file starting with a 'Heading 1' title, followed by the processed images labeled sequentially (e.g., 'Exhibit A')."
+            },
+            "user_request": {
+                "user_intro": "Alex, a college student who was scammed by an online merchant and is now filing a chargeback dispute with the bank.",
+                "instruction": "I need your help preparing an evidence document for my bank dispute. I have two screenshots: `chat_agreement.png` (where the seller promised a refund) and `transaction_slip.png` (the payment confirmation). \n\nFirst, `transaction_slip.png` shows my full credit card number in the center; please apply a mosaic effect to hide those digits so my data is safe. \nSecond, both screenshots expose my phone's top status bar (time/battery) and the bottom gesture bar. Please crop the top and bottom of both images to remove these distractions.\n\nFinally, create a new Word document named `Dispute_Evidence.docx`. Add the title 'Chargeback Evidence' at the top, then insert the two cleaned-up images in order. Label them 'Exhibit A' and 'Exhibit B' respectively."
+            },
+            "input_files": [
+                {
+                    "file_name": "chat_agreement.png",
+                    "description": "A mobile screenshot (1080x1920) showing a chat conversation. The top 100 pixels contain the phone status bar, and the bottom 100 pixels contain the navigation bar. The middle content shows the merchant promising a refund."
+                },
+                {
+                    "file_name": "transaction_slip.png",
+                    "description": "A mobile screenshot (1080x1920) of a digital receipt. Like the first image, it has system bars at the top and bottom. In the center region (approx. y=800 to y=900), the user's 16-digit credit card number is clearly visible and requires obfuscation."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_chat_log_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw chat screenshots for a legal dispute by removing system UI bars, redacting sensitive coordinates on specific images, resizing to a standard width, and compiling them into a specific Word template.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Forensic Evidence Specialist",
+                "domain_rules": "1. UI Cleaning Standard: For all mobile screenshots, the top 150px (status bar) and bottom 150px (navigation bar) must be cropped out to isolate the conversation. 2. Standardization: All evidence images must be resized to a width of 500px (maintaining aspect ratio) before insertion into documents. 3. Order of Operations: Redaction of sensitive data must always be performed on the original image coordinate space before any cropping or resizing to ensure accuracy."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a freelance contractor filing a payment dispute against a client who refused to pay for completed work.",
+                "instruction": "I need to submit my chat logs as evidence for Case #8824. I have two raw screenshots, `chat_start.png` and `chat_sensitive.png`, and a document template `Evidence_Template.docx`. \n\nPlease process the images according to standard evidence rules (cleaning up the messy phone UI bars). \n\nCrucially, `chat_sensitive.png` contains the client's personal address which I must obscure for privacy. Please apply a mosaic pixelation to that specific image at the region x=100, y=1200 with a width of 800 and height of 200 *before* you process the rest of it. \n\nOnce both images are cleaned, redacted (where needed), and resized, create a new evidence file named `Evidence_Submission_Case_8824.docx` based on the template, and insert the two images into it."
+            },
+            "input_files": [
+                {
+                    "file_name": "chat_start.png",
+                    "description": "A 1000x2000 pixel mobile screenshot showing the beginning of a chat agreement. The top 150px is the phone status bar and the bottom 150px is the navigation bar."
+                },
+                {
+                    "file_name": "chat_sensitive.png",
+                    "description": "A 1000x2000 pixel mobile screenshot showing the client sending their address. The sensitive area is located at exactly x=100, y=1200, w=800, h=200 in the original image coordinates. Top and bottom bars match the first image."
+                },
+                {
+                    "file_name": "Evidence_Template.docx",
+                    "description": "A Word document containing the standard header and legal disclaimer for evidence submission. The agent must append the processed images to this document."
+                }
+            ]
+        }
+    ]
+}

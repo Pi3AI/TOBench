@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Automated Error Resolution Guide Creation",
+        "description": "A remote worker encounters a critical system error and sends a screenshot of the error dialog to IT support. The agent acts as an L1 Support Specialist who identifies the error code from the visual input, searches for the official solution, and compiles a step-by-step troubleshooting guide in a Word document.",
+        "candidate_mcp": [
+            "google-search",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_dll_error_fix_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a missing DLL error from a screenshot, find the standard solution using Google Search, and create a simple step-by-step troubleshooting guide in a Word document.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "L1 IT Support Specialist",
+                "domain_rules": "1. Document Structure: The Word document must start with a 'Heading 1' titled 'Error Resolution Guide'. 2. Formatting: The solution steps must be formatted as a numbered list for clarity."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, an HR coordinator who is not very technical. I need to access the payroll software urgently, but it won't start.",
+                "instruction": "I'm trying to open the payroll application, but this error box keeps popping up. I've attached the screenshot as `error_popup.png`. Could you please look up what this error means and how to fix it? Once you have the solution, please create a Word document named `fix_guide.docx` for me. It needs to have a clear title and a numbered list of steps so I can follow them easily to get this fixed."
+            },
+            "input_files": [
+                {
+                    "file_name": "error_popup.png",
+                    "description": "A clear screenshot of a Windows System Error dialog box against a desktop background. The dialog message reads: 'The code execution cannot proceed because VCRUNTIME140.dll was not found. Reinstalling the program may fix this problem.' The title bar says 'System Error'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_error_resolution_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an error screenshot to identify the error code, search for official troubleshooting steps, and compile a formatted resolution guide in a Word document.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "L1 IT Support Specialist",
+                "domain_rules": "1. File Naming: The output filename must be strictly formatted as 'Fix_<ErrorCode>.docx' (e.g., Fix_0x80244018.docx). 2. Document Structure: Must include a Title using 'Heading 1' style, and sections 'Issue Analysis' and 'Resolution Steps' using 'Heading 2' style. 3. Content Formatting: The 'Resolution Steps' section must use a numbered list for the instructions."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, an HR coordinator working remotely. I am not very technical, and I encountered a system error while trying to update the payroll application.",
+                "instruction": "I'm blocked by this error message on my screen. I took a screenshot named `payroll_error.png`. Please help me figure out what this specific error code means and find the official way to fix it. Once you have the solution, create a Word document guide for me. I need to share this with my team, so please make sure it's neatly formatted with clear headers and a numbered list of steps to follow."
+            },
+            "input_files": [
+                {
+                    "file_name": "payroll_error.png",
+                    "description": "A clear screenshot of a Windows error dialog box. The window title reads 'Windows Update Standalone Installer'. The message body says: 'The installer encountered an error: 0x80244018. WU_E_PT_HTTP_STATUS_FORBIDDEN.' There is an 'OK' button at the bottom."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_technical_incident_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a system crash screenshot to identify the error code, research its root cause and solution, and generate a strictly formatted technical incident report in Word containing a metadata table and styled sections.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "L3 Technical Support Lead",
+                "domain_rules": "1. Report Structure: The document must start with a 2-column Metadata Table (fields: 'Error Code', 'Analysis Date', 'Risk Level'), followed by sections for 'Technical Root Cause' and 'Step-by-Step Resolution'.\n2. Visual Standard: Section titles must be strictly formatted as Dark Blue (#00008B) and Bold to distinguish them from body text.\n3. Safety Protocol: If the resolution requires modifying system drivers, registry, or BIOS, a distinct 'WARNING' paragraph must be inserted before the steps."
+            },
+            "user_request": {
+                "user_intro": "Alex, the IT Manager at a high-frequency trading firm. He is currently dealing with a critical workstation failure and needs documentation for the compliance team immediately.",
+                "instruction": "I have a critical situation here. One of our trader's terminals just crashed with the blue screen in the attached photo. I need you to handle the documentation while I get the hardware swapped. \n\nPlease identify the exact stop code from the image and research what actually causes this specific error and how to fix it permanently. Then, generate a formal incident report named `Incident_Report_Terminal_04.docx`. It needs to follow our strict internal format: start with a summary table of the error details, then explain the technical cause, and finally list the fix steps. Make sure the headers follow the corporate color scheme (Dark Blue) so it looks professional. If the fix is risky, flag it."
+            },
+            "input_files": [
+                {
+                    "file_name": "crash_screen.jpg",
+                    "description": "A photograph of a monitor displaying a Windows Blue Screen of Death (BSOD). The text on the screen indicates a critical system failure. At the bottom, the specific Stop Code is visible: 'DPC_WATCHDOG_VIOLATION' along with the hex code '0x00000133'. The image clearly implies a driver or hardware conflict issue."
+                }
+            ]
+        }
+    ]
+}

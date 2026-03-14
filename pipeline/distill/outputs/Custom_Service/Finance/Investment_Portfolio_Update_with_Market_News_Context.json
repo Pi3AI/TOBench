@@ -1,0 +1,105 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Investment Portfolio Update with Market News Context",
+        "description": "An investor sends a voice message asking for an update on their portfolio, specifically mentioning a stock they saw in a news clip (provided as an image). The agent acts as a junior financial analyst, transcribing the audio, identifying the stock from the news clip image, pulling the latest performance data for the entire portfolio, and creating a PowerPoint presentation with performance charts and a summary.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "yfinance-mcp-server",
+            "excel",
+            "pptx"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "portfolio_update_from_voicemail",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a junior financial analyst, processing a client's voice message and a news clip image. The task involves identifying stocks, fetching their recent performance data, and summarizing the findings in a simple PowerPoint presentation.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Junior Financial Analyst",
+                "domain_rules": [
+                    "1. All stock charts must display price data for the past 30 days.",
+                    "2. The presentation title slide must include the client's name, 'Portfolio Update', and the current date.",
+                    "3. Each stock must be presented on a separate slide containing a title with the company name and a line chart of its performance."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is John Miller. My current investment portfolio consists of Apple (AAPL), Microsoft (MSFT), and Amazon (AMZN).",
+                "instruction": "Hi, this is John Miller calling. I need a quick update on my investment portfolio which holds Apple, Microsoft, and Amazon stock. Could you please pull the performance data for these stocks over the last month? Also, I saw a news clip about another company that looked promising. I've sent a screenshot of the broadcast as `news_clip.png`. Please identify that company's stock symbol from the image, add it to the analysis, and then create a simple PowerPoint presentation for me. The presentation should have a title page and then one slide for each stock with a chart showing its performance. Please name the final file `Portfolio_Update_John_Miller.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "news_clip.png",
+                    "description": "A screenshot of a financial news TV broadcast. The lower third of the screen (the chyron) clearly displays the text: 'QuantumLeap Inc. sees major gains' directly next to its stock ticker symbol 'QLI'. The rest of the image shows a news anchor and generic market graphics."
+                }
+            ]
+        },
+        {
+            "task_name": "portfolio_update_with_news_context",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a financial analyst, will process a client's audio request and a news clip image to compile a stock portfolio, fetch performance data, and generate a summary PowerPoint presentation with charts.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "yfinance-mcp-server",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Junior Financial Analyst",
+                "domain_rules": "1. Presentation Title Slide: Must include the title 'Client Portfolio Review' and today's date. 2. Stock Charts: Use a line chart to show the last 3 months' closing price for each stock. The chart title must be the stock's ticker symbol. 3. Confidentiality: Do not include the client's name or any personal information in the final presentation."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I am a moderately experienced investor who needs assistance tracking my personal portfolio.",
+                "instruction": "Hi there, it's Alex Chen. I need a quick update on my portfolio. I have provided a voice message listing the stocks that I currently hold. Also, I saw a news report today that seemed interesting, and I have attached a picture of the television screen. Could you please identify the company being discussed in the picture and add it to my portfolio review? Please pull the performance data for all these stocks over the last three months and put together a simple PowerPoint presentation for me. I need one chart for each stock showing its price trend, as well as a title slide. Please name the final file Portfolio_Review.pptx."
+            },
+            "input_files": [
+                {
+                    "file_name": "client_request.mp3",
+                    "description": "An audio recording of a user speaking clearly. The user's voice message states: 'Hi, thanks for helping me out. My current holdings are in Apple (AAPL), Microsoft (MSFT), and Amazon (AMZN). Please prepare the report on these.'"
+                },
+                {
+                    "file_name": "news_clip.png",
+                    "description": "An image of a financial news broadcast on a TV screen. A lower-third graphic (chyron) is clearly visible and legible, with the text: 'BREAKING NEWS: NVIDIA (NVDA) stock surges after announcing new AI chip.' The agent must identify the company and its stock ticker from this image."
+                }
+            ]
+        },
+        {
+            "task_name": "investment_portfolio_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a junior financial analyst, must process a client's voice message and a news clip image. The agent needs to identify all stocks from both sources, fetch their 3-month performance data, compile it into an Excel sheet, and then generate a multi-slide PowerPoint presentation with performance charts and a summary table.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Junior Financial Analyst",
+                "domain_rules": "1. All presentations must start with a title slide containing the text 'Quarterly Performance Review' and the client's full name. 2. Each stock's performance must be visualized as a line chart showing closing prices over the last 3 months. 3. The final slide must contain a summary table listing each stock and its calculated percentage price change over the 3-month period."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I'm a retail investor managing my personal portfolio. My current holdings are in Apple, Google, and Microsoft.",
+                "instruction": "Hi, this is Alex Chen. Could you please prepare a performance update for my portfolio? I hold shares in Apple, Google, and Microsoft. Also, I saw a news report today that was really positive about another company; I've sent you a picture of the screen. Can you add that one to the report as well? I'd like to see how they've all performed over the last three months. Please put everything into a PowerPoint presentation for me. I'll need it for a review this evening. Thanks."
+            },
+            "input_files": [
+                {
+                    "file_name": "request.m4a",
+                    "description": "An audio file of a male voice speaking the user instruction clearly. The voice states the user's name is 'Alex Chen' and his portfolio holdings are 'Apple, Google, and Microsoft'. The user requests a 3-month performance review and refers to a picture of another stock to be included. The final output must be a PowerPoint presentation."
+                },
+                {
+                    "file_name": "news_clip.png",
+                    "description": "A screenshot of a financial news broadcast. The image prominently features the NVIDIA company logo and its stock ticker 'NVDA' on a chyron graphic. The headline reads 'NVIDIA Shares Surge on AI Chip Demand'. The agent must correctly identify NVIDIA (NVDA) as the stock to add to the analysis."
+                }
+            ]
+        }
+    ]
+}

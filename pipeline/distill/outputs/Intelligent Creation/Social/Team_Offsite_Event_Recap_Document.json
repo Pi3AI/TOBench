@@ -1,0 +1,140 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Team Offsite Event Recap Document",
+        "description": "A project manager wants to create a fun, informal recap of a recent team-building event to share internally. They have a folder of photos and a few short video clips. The agent's role is an Internal Communications Assistant, tasked with creating a Word document that includes a written summary, a selection of the best photos, and a key photo from one of the videos.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_team_offsite_recap_document",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as an Internal Communications Assistant, creates a simple Word document to recap a team offsite event. The task involves adding a title, a paragraph of text, and inserting specific photos provided by the user.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Internal Communications Assistant",
+                "domain_rules": "1. Document Title: The main title must be 'Team Offsite Recap' and styled as a Level 1 Heading. 2. Image Sizing: All photos inserted into the document must be set to a width of 5 inches."
+            },
+            "user_request": {
+                "user_intro": "I am a project manager at our company. We just had a fantastic team-building offsite last week, and I have a bunch of photos and a short video clip from the event. I need to put together a quick, informal recap to share with the team.",
+                "instruction": "Hello, I need your help creating a simple recap document for our recent team offsite. Could you please create a new Word document for me named 'Team_Event_Recap.docx'? The document should start with a main title. After the title, please add this short paragraph: 'What a fantastic day! A huge thank you to everyone who joined and made our offsite event a memorable one. It was great to see everyone connect and have fun outside of the office. Let's keep the positive energy going!'. Following the paragraph, I'd like to include a few pictures. Please add the following photos from the event folder: `team_photo_1.jpg`, `activity_photo_1.jpg`, and `dinner_photo_1.jpg`. Also, I pulled a great screenshot from one of our videos, please add `highlight_moment.jpg` at the end. That's all I need for now."
+            },
+            "input_files": [
+                {
+                    "file_name": "team_photo_1.jpg",
+                    "description": "A wide-angle group photo of about 15 team members outdoors, smiling and waving at the camera."
+                },
+                {
+                    "file_name": "activity_photo_1.jpg",
+                    "description": "A candid action shot of two team members helping each other during a rock-climbing activity."
+                },
+                {
+                    "file_name": "dinner_photo_1.jpg",
+                    "description": "A photo of the team gathered around a large table during a celebratory dinner, with food and drinks visible."
+                },
+                {
+                    "file_name": "highlight_moment.jpg",
+                    "description": "A clear, well-composed image showing one team member crossing a finish line and cheering, captured as a key moment from an event video."
+                }
+            ]
+        },
+        {
+            "task_name": "create_team_event_recap_document",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a Word document summarizing a team offsite event. The task involves selecting the best photos from a given folder, correcting a dark image, extracting a key quote from the audio of a video file, and assembling these elements into a formatted document according to specific rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Internal Communications Assistant",
+                "domain_rules": "1. Document Title: The document must be titled 'Team Offsite Highlights'. 2. CEO Quote: The extracted quote must be formatted in italics. 3. Photo Captions: All inserted photos must have a simple, descriptive caption below them."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the project manager for the engineering team. We just had our annual offsite event and it was a great success. I've gathered some media from the event.",
+                "instruction": "Hi, I need your help creating a fun recap document of our team offsite to share internally. I've put all the materials in a workspace for you. In the `event_photos` folder, there are a bunch of pictures from the day. Please pick out two of the best ones to include—avoid any that are blurry. If you find a good photo that is just a little dark, please brighten it up before adding it. Also, in the `assets` folder, there's a video of our CEO's closing speech (`final_speech.mp4`). I want you to pull the audio from that video, find the inspirational closing line she said, and add it as a quote in the document. Please put everything together in a new Word document named `Team_Offsite_Recap.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "event_photos/group_photo.jpg",
+                    "description": "A clear, well-lit, high-quality photo of the entire team smiling together outdoors. This is a perfect image for the recap."
+                },
+                {
+                    "file_name": "event_photos/blurry_action.jpg",
+                    "description": "A blurry photo of team members playing tug-of-war. The motion blur is significant, making the subjects indistinct. This photo should not be used."
+                },
+                {
+                    "file_name": "event_photos/winning_team.jpg",
+                    "description": "A well-composed photo of a small group holding a trophy, but it was taken indoors and is noticeably dark. The subjects' faces are visible but shadowed. This photo is a good candidate for brightness adjustment."
+                },
+                {
+                    "file_name": "assets/final_speech.mp4",
+                    "description": "A 30-second video clip of the company CEO giving a speech on a stage. The audio track is clear. At the 25-second mark, the CEO says the line: 'Let's take this energy and build the future, together!'. This is the key quote that needs to be transcribed and included in the recap document."
+                }
+            ]
+        },
+        {
+            "task_name": "create_offsite_recap_package",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must create a multi-part event recap: a highlight video compiled from clips with edits (transitions, slow-motion, text overlay) and a Word document. The document requires selecting, processing (sharpening, brightening), and resizing specific photos based on their content, then arranging them with styled text.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Internal Communications Assistant",
+                "domain_rules": "1. All photos in the Word document must be resized to a width of 400 pixels, maintaining aspect ratio.\n2. The document's main title must use the 'Title' style; section headers must use the 'Heading 2' style.\n3. The final highlight video must be named `Offsite_Highlights.mp4` and the Word document `Team_Offsite_Recap.docx`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a Project Manager at our company. We just had a fantastic team offsite event, and I have a bunch of photos and video clips from the day.",
+                "instruction": "Hi, I need your help creating a recap package to share internally. I've put all the media files in the `/event_media/` directory. First, please create a short highlight video. The video should start with the `ropes_course_action.mp4` clip, followed by the `awards_speech.mp4` clip, joined by a dissolve effect. Please make the awards speech part play in slow-motion at half speed. Also, add a title overlay at the very beginning that says 'Q3 Offsite Highlights!'. Next, please create a Word document. The document's author should be 'Alex Chen' and the title should be 'Q3 2024 Team Offsite: A Great Success!'. Inside the document, create three sections. The first section's title is 'Morning Brainstorm', and under it, please select the clearest photo of our team brainstorming and insert the picture. The second section's title is 'Afternoon Challenge: Ropes Course', and for this one, please find the best group photo on the course and a dynamic action shot. Sharpen the action shot to make the image pop before you add both pictures. The third section's title is 'Evening Celebration'. Please find the photo where we are all toasting at dinner, brighten the image up a bit since it's dark, and then add the picture to the document. Please just write a placeholder sentence under each section header for now."
+            },
+            "input_files": [
+                {
+                    "file_name": "event_media/brainstorm_01.jpg",
+                    "description": "A clear, well-lit photo of 5 team members around a whiteboard with sticky notes. This is the 'clearest' brainstorming photo."
+                },
+                {
+                    "file_name": "event_media/brainstorm_02.jpg",
+                    "description": "A slightly blurry photo of the brainstorming session."
+                },
+                {
+                    "file_name": "event_media/ropes_course_group.jpg",
+                    "description": "A wide shot of the entire team (10 people) posing and smiling in front of the ropes course structure. This is the 'best group photo'."
+                },
+                {
+                    "file_name": "event_media/ropes_course_action.jpg",
+                    "description": "A photo of one team member mid-air on a zip-line element of the ropes course. This is the 'dynamic action shot'."
+                },
+                {
+                    "file_name": "event_media/dinner_toast.jpg",
+                    "description": "A photo of the team sitting at a dinner table, raising their glasses for a toast. The lighting is dim, making it the correct target for 'brighten'."
+                },
+                {
+                    "file_name": "event_media/ropes_course_action.mp4",
+                    "description": "A 10-second video clip showing various team members navigating the ropes course. This should be the first clip in the highlight reel."
+                },
+                {
+                    "file_name": "event_media/awards_speech.mp4",
+                    "description": "A 15-second video clip of the manager giving a speech and handing out joke awards. This should be the second, slow-motion clip."
+                }
+            ]
+        }
+    ]
+}

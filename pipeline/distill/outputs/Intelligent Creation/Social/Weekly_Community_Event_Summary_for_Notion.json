@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Weekly Community Event Summary for Notion",
+        "description": "A community manager for a tech startup has a video recording of their latest online webinar. They need to create a summary post for their public Notion page, including key takeaways, speaker quotes, and a few screenshots of important slides. The agent acts as a Community Manager's Assistant, analyzing the video to extract this information and draft the Notion page.",
+        "candidate_mcp": [
+            "notion",
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_webinar_summary_in_notion",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent needs to watch a short webinar video, extract the title, speaker's name, and three key takeaways, and then create a new summary page in a specific Notion database according to formatting rules.",
+            "required_mcp": [
+                "notion",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Community Manager's Assistant",
+                "domain_rules": [
+                    "1. The Notion page title must follow the format: '[Webinar Summary] Title of the Talk - Speaker Name'.",
+                    "2. The body of the Notion page must contain a bulleted list with exactly three key takeaways from the video."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am the community manager for a tech startup called 'InnovateAI'. I regularly host webinars and need help summarizing them for our community members who couldn't attend live.",
+                "instruction": "Hello, I need your help creating a summary of our latest webinar for our public Notion page. I have uploaded the video recording, which is named `innovateai_webinar.mp4`. Please watch the video to identify the talk's title and the speaker's full name. Then, please create a new page in our 'Community Events' Notion database. The title for this new page should clearly state it's a webinar summary and include both the talk's title and the speaker's name. For the content of the page, please just write a bulleted list of the three main points discussed in the presentation."
+            },
+            "input_files": [
+                {
+                    "file_name": "innovateai_webinar.mp4",
+                    "description": "A short 2-minute webinar recording. The video starts with a title slide that shows the title as 'The Future of AI Assistants' and the speaker as 'Dr. Aris Thorne'. In the video, Dr. Thorne speaks and explicitly outlines three key points for the future: first, the importance of robust multi-modal understanding; second, the challenge of developing reliable long-term memory; and third, the trend towards hyper-personalization for users. The agent must extract the title, speaker name, and these three key points to complete the task."
+                }
+            ]
+        },
+        {
+            "task_name": "webinar_summary_and_clips_for_notion",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a community manager's assistant to process a webinar video. It needs to extract key takeaways and a specific speaker quote, create short video clips of important slides, and compile all of this into a structured Notion page.",
+            "required_mcp": [
+                "notion",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Community Manager's Assistant",
+                "domain_rules": "1. Notion Page Title Format: The title must be '[Event Type] Summary: [Video Title]'. For this task, the event type is 'Webinar'.\n2. Content Structure: The Notion page must have three sections with H2 headings: 'Key Takeaways', 'Insightful Quotes', and 'Highlight Clips'.\n3. Clip Naming Convention: All generated video clips must be saved to a new 'clips' directory and named using the format 'clip_[timestamp_in_seconds].mp4'."
+            },
+            "user_request": {
+                "user_intro": "I am a Community Manager for a tech startup called Innovate AI. I am responsible for hosting webinars and sharing the content with our community afterward.",
+                "instruction": "Hi there, I need your help creating a summary for our public Notion page. I've uploaded the full recording of our latest webinar as `InnovateAI_Webinar_Q3_Roadmap.mp4`. Could you please watch the video and draft a summary page in our 'Community Events' database? The page should include the main points discussed in the presentation. I remember the speaker, Dr. Aris, said something very insightful about 'decentralized learning' around the 15-minute mark—please pull that specific quote out. Also, there were two really important slides I want to feature. The first one was about our Q3 product timeline, which appeared around the 5-minute 30-second mark. The second was the final 'Thank You' slide with our contact information at the very end of the video. Please create short 5-10 second video snippets of those moments to embed in the post. Please put everything together in a new, nicely formatted Notion page. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "InnovateAI_Webinar_Q3_Roadmap.mp4",
+                    "description": "A 25-minute video recording of a tech webinar titled 'InnovateAI Q3 Roadmap'. The video features a speaker, Dr. Aris, presenting slides. Key moments are: at timestamp 00:05:30, a slide titled 'Q3 Product Timeline' is shown. At timestamp 00:15:02, Dr. Aris says, 'The future of AI isn't just about bigger models, but about the power of decentralized learning to bring intelligence to the edge.' The video ends at 00:25:00 with a 'Thank You & Contact Us' slide."
+                }
+            ]
+        },
+        {
+            "task_name": "webinar_summary_with_video_highlights",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a webinar video to create a comprehensive summary in Notion. The task involves inferring the title and speaker, extracting key takeaways and quotes, and creating two specific 5-second video clips of key moments (a diagram explanation and a code demo) to be included in the summary.",
+            "required_mcp": [
+                "notion",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Community Assistant",
+                "domain_rules": "1. The final Notion page title must be 'Weekly Webinar Summary: [Webinar Topic]', where the topic is inferred from the video's content. 2. All created video highlight clips must be exactly 5 seconds long and saved into a new directory named '/output/clips/'. 3. Speaker quotes must be placed in Notion's 'quote' block format and attributed to the speaker by name, which must also be inferred from the video."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the Community Manager for 'Innovate AI'. I've just finished hosting our weekly webinar and I'm swamped with other tasks. The recording is ready to go. Our community content Notion database has the ID `f1c1f5e5-1234-5678-9abc-def012345678`.",
+                "instruction": "Hi there, I need your help creating a summary of our latest webinar. I've uploaded the full recording as `webinar_innovate_ai.mp4`. Please watch the video and create a new summary page in our community Notion database. The page should have a catchy title based on the presentation topic. I need a section with the main key takeaways, maybe 3-4 bullet points. Also, please pull out two powerful quotes from our speaker. I want to highlight the most engaging parts visually. Could you create a short video clip of the moment she explains the architecture diagram? And another clip showing the live coding demo part. I think both clips should be punchy, so make them short. Please organize all of this neatly on the Notion page. Thanks a bunch!"
+            },
+            "input_files": [
+                {
+                    "file_name": "webinar_innovate_ai.mp4",
+                    "description": "A 15-minute video recording of a tech webinar. The video starts with a title slide: 'Innovate AI Weekly: Demystifying Attention Mechanisms'. The speaker, Dr. Evelyn Reed, introduces herself at 00:30. From 05:15 to 05:45, she explains a complex architecture diagram on a slide. At 11:00, she begins a live coding demonstration that lasts until 11:50. Two notable quotes are: 'The beauty of this model lies not in its complexity, but its elegance' at 03:20, and 'Data is the new oil, but refinement is the key' at 13:45. The agent needs to identify these events and timestamps to fulfill the user's request."
+                }
+            ]
+        }
+    ]
+}

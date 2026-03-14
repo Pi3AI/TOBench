@@ -1,0 +1,106 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "YouTube Educational Content Repurposing",
+        "description": "A student is using a popular educational YouTube video to study for an exam. They need a summary of the video's content, including key visual aids like diagrams shown on screen. The agent acts as a research assistant, fetching the video's transcript, summarizing the content, and capturing screenshots of important visuals to create a study sheet in Word.",
+        "candidate_mcp": [
+            "youtube",
+            "video_audio_editor_toolkits",
+            "word",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_youtube_study_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a Word document study guide by summarizing the transcript of a given YouTube educational video and inserting user-provided images at relevant points in the summary.",
+            "required_mcp": [
+                "youtube",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Academic Assistant",
+                "domain_rules": "1. The document's main title must be the title of the YouTube video. 2. Each provided image must be inserted immediately following the paragraph that discusses its content. 3. The final filename must be '[Video_Title]_Study_Guide.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am a high school student preparing for my biology exam next week.",
+                "instruction": "Hello, I need help creating a study guide. I've been watching a video titled 'The Krebs Cycle' to understand the topic better, and the link is https://www.youtube.com/watch?v=008d-f_a-w-E. Could you please create a Word document for me? I need a summary of the video's main points based on what the speaker says. I also have two important diagrams, `krebs_cycle_diagram.png` and `atp_molecule.png`, that I saved. Please insert the `krebs_cycle_diagram.png` image right after you summarize the main stages of the cycle. Then, insert the `atp_molecule.png` image after the part of the summary that explains how ATP is produced. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "krebs_cycle_diagram.png",
+                    "description": "A clear, labeled scientific diagram illustrating the full Krebs Cycle, showing key molecules like Citrate, Isocitrate, and Oxaloacetate, and the flow of the reaction. This image should be placed after the text describing the cycle's stages."
+                },
+                {
+                    "file_name": "atp_molecule.png",
+                    "description": "A simple diagram showing the molecular structure of Adenosine triphosphate (ATP), highlighting the adenine, ribose, and triphosphate groups. This image should be placed after the text explaining ATP's role or production."
+                }
+            ]
+        },
+        {
+            "task_name": "create_video_study_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a Word document study guide from a YouTube educational video. The task involves fetching the video's transcript, summarizing its content, sharpening a provided diagram image, and assembling the summary and diagrams into a structured document.",
+            "required_mcp": [
+                "youtube",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Academic Assistant",
+                "domain_rules": [
+                    "1. The final document filename must be `Neural_Networks_Study_Guide.docx`.",
+                    "2. The main summary section must begin with a 'Key Concepts Summary' heading (style: Heading 1).",
+                    "3. Each diagram must be inserted under a descriptive heading (style: Heading 2), for example: 'Diagram: The Structure of a Neuron'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a college freshman taking an introductory course on Artificial Intelligence. I am preparing for an upcoming exam and find video lectures very helpful for studying.",
+                "instruction": "Hello, I need your help creating a study guide. I've been watching an educational YouTube video about the basics of neural networks, and its video ID is `H3l_p2dE3k`. Could you please create a Word document for me? I need a concise summary of the key concepts from the video. Also, please include two important diagrams. I have the screenshots for them, named `neuron_structure.png` and `feedforward_network.png`. The `neuron_structure.png` image is a bit blurry, so could you please sharpen it before adding it to the document? Thank you for your assistance."
+            },
+            "input_files": [
+                {
+                    "file_name": "neuron_structure.png",
+                    "description": "A slightly blurry diagram illustrating the basic structure of a biological neuron. The diagram includes labels for the soma (cell body), dendrites, axon, and synapse. This image needs to be sharpened before insertion into the document."
+                },
+                {
+                    "file_name": "feedforward_network.png",
+                    "description": "A clear diagram showing a simple feedforward neural network architecture. It visually represents an input layer, one hidden layer, and an output layer, with nodes and connecting arrows to illustrate the flow of information."
+                }
+            ]
+        },
+        {
+            "task_name": "youtube_deep_dive_study_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must find a YouTube video on a specified topic, extract its transcript, and create a multi-part study guide in a Word document. This guide includes a summary, a detailed explanation of a key concept, and a glossary table. The agent must also correct the rotation of a user-provided image before inserting it and other visuals into the document, following specific formatting rules.",
+            "required_mcp": [
+                "youtube",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Academic Research Assistant",
+                "domain_rules": "1. All study guides must begin with a Level 1 Heading containing the video title.\n2. The glossary of key terms must be presented in a two-column table with headers 'Term' and 'Definition'.\n3. The source video must be cited in a footnote at the end of the main summary."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a computer science student preparing for my final exams on Artificial Intelligence. I need assistance in creating detailed study notes from online educational videos.",
+                "instruction": "Hello, I need your help creating a study guide. I am studying the 'Attention Is All You Need' paper and want to base my notes on a good explanatory YouTube video. First, please find a popular and clear video on YouTube that explains this topic. After selecting a suitable video, please create a new Word document for me named 'Attention_Mechanism_Study_Guide.docx'. The document should begin with the video's title as the main heading. Following the title, please write a comprehensive summary of the entire video. Immediately after this summary, I want you to insert the first image I've provided, which is named `transformer_architecture.png`. Next, please add a new section with a heading for a detailed explanation of the 'Scaled Dot-Product Attention' mechanism, as this is a critical concept. After this detailed explanation, please insert the second image I've provided, `attention_formula.png`. This second image is a bit crooked from my screenshot, so please straighten the image before you place it in the document. Finally, please conclude the document with a glossary of key technical terms mentioned in the video, such as 'Transformer', 'Encoder', 'Decoder', and 'Positional Encoding'. This glossary should be formatted as a table. Also, please add a small note at the end of the main summary to cite the video you used."
+            },
+            "input_files": [
+                {
+                    "file_name": "transformer_architecture.png",
+                    "description": "An image displaying the overall architecture of the Transformer model, featuring distinct blocks for 'Inputs', 'Encoder', 'Decoder', and 'Outputs'. This image is meant to be placed directly after the main video summary in the Word document."
+                },
+                {
+                    "file_name": "attention_formula.png",
+                    "description": "An image showing the mathematical formula for Scaled Dot-Product Attention: Attention(Q, K, V) = softmax((QK^T)/sqrt(d_k))V. The image is visibly tilted a few degrees counter-clockwise. The agent must detect this and correct the rotation to make it level before inserting it into the study guide."
+                }
+            ]
+        }
+    ]
+}

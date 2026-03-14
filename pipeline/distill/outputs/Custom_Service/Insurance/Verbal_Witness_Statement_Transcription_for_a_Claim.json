@@ -1,0 +1,89 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Verbal Witness Statement Transcription for a Claim",
+        "description": "Following a workplace incident, a manager has an audio recording of a witness's verbal statement. They need this statement transcribed and formally documented. The agent acts as a claims intake processor, transcribing the audio recording and formatting it into an official witness statement document, ready to be attached to the insurance claim.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "transcribe_witness_audio_to_doc",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a witness's audio statement about a workplace incident and format it into a formal Word document according to specific company guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Claims Intake Processor",
+                "domain_rules": "1. The document title must be 'Official Witness Statement'. 2. The document must contain headings for 'Claim Number', 'Witness Name', and 'Statement Transcript'. 3. The final filename must follow the format 'Claim_[ClaimNumber]_Witness_Statement.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am David Lee, the warehouse manager for QuickShip Logistics. We need to document a witness statement for a recent incident to attach to our insurance claim file. The claim number is QS-2024-815, and the witness's name is John Miller.",
+                "instruction": "Hello, I am the manager handling claim QS-2024-815. I have an audio recording of a statement from our employee, John Miller. I need you to listen to this audio file, `witness_statement.mp3`, and create a formal Word document. Please transcribe the statement accurately and organize the document for our official records."
+            },
+            "input_files": [
+                {
+                    "file_name": "witness_statement.mp3",
+                    "description": "A short, clear audio recording (MP3 format). A male voice states: 'My name is John Miller. On December 10th, around 2 PM, I was in the loading bay. I saw a stack of boxes fall from the top shelf. It looked like they weren't secured properly. Nobody was directly underneath, but it was a close call.' The speech is slow and clear with minimal background noise, making it easy to transcribe."
+                }
+            ]
+        },
+        {
+            "task_name": "transcribe_and_format_witness_statement",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a manager, provides an audio recording of a witness's statement and a rough transcript. The agent must create a formal Word document, structure the key details in a table, and format the statement according to specific rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Claims Intake Processor",
+                "domain_rules": "1. The document title must be 'OFFICIAL WITNESS STATEMENT'. 2. Create a header table with the following rows: 'Case Number', 'Witness Name', 'Date of Incident', 'Date of Statement'. 3. The document must end with the exact declaration: 'I declare that the foregoing is true and correct to the best of my knowledge.'"
+            },
+            "user_request": {
+                "user_intro": "My name is David Chen, and I am the warehouse manager at Sterling Logistics. We had a minor incident yesterday, and I need to get the formal paperwork started for our insurance claim. I have all the details ready.",
+                "instruction": "Hello, I need your help creating a formal witness statement document. I've recorded the statement from our employee, Sarah Jenkins, which I've attached as `witness_statement.wav`. For the claim, the Case Number is WX-2024-8592, and the incident happened on December 5, 2024. Please use today's date for the statement date. Can you create a Word document for this? At the top, please clearly list all those key details: the case number, witness's name, incident date, and statement date. Below that, please add the text of her statement. I've written it out here: 'I was in aisle 4 around 2:15 PM. I saw the yellow forklift, driven by Mark, reverse without its backup alarm sounding. It bumped into a pallet of boxes, causing a few to fall. No one was hurt, but it was a close call.' Please make sure the final document looks official and save it as `Witness_Statement_WX-2024-8592.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "witness_statement.wav",
+                    "description": "A clear, 25-second audio recording of a female voice (Sarah Jenkins) speaking. The content of the audio perfectly matches the transcript provided in the user's instruction: 'I was in aisle 4 around 2:15 PM. I saw the yellow forklift, driven by Mark, reverse without its backup alarm sounding. It bumped into a pallet of boxes, causing a few to fall. No one was hurt, but it was a close call.'"
+                }
+            ]
+        },
+        {
+            "task_name": "transcribe_and_format_witness_video_statement",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a video-recorded witness interview, transcribe the conversation, and format the full statement into a structured, official Word document including a summary table and a confidentiality notice, according to specific claims processing rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Claims Intake Processor",
+                "domain_rules": "1. The document must begin with a 2-column summary table containing the 'Case ID', 'Witness Name', 'Date of Incident', and 'Location of Incident'. 2. The main body must be a verbatim transcript of the conversation, with each speaker's turn prefixed (e.g., 'Interviewer:', 'Witness:'). 3. The document must have a confidentiality footer reading 'CONFIDENTIAL - FOR INTERNAL USE ONLY'."
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, a Warehouse Shift Manager. I am responsible for initial incident reporting for our company's insurance and internal records.",
+                "instruction": "Hi, I'm the shift manager at the warehouse. We had a minor incident yesterday, and I recorded an interview with the witness, Sarah Jenkins. I need this turned into a formal witness statement for our insurance claim, case number 734. The video file I took on my phone is `witness_interview.mp4`. Please extract the full conversation and format it into an official Word document. It needs to look professional and include all the key details for the claim file. Please name the final document using the case number, like 'Witness_Statement_Case_734.docx'."
+            },
+            "input_files": [
+                {
+                    "file_name": "witness_interview.mp4",
+                    "description": "A short video file of a workplace interview. The agent must process the audio track, which contains a conversation between the manager (interviewer) and an employee (witness). The audio content is: [Interviewer: 'Okay, recording is on. It's October 25th, 2023, around 3:15 PM. I'm here with Sarah Jenkins. Sarah, can you please state your full name and job title for the record?'] [Witness: 'Sure. My name is Sarah Jenkins, and I'm a forklift operator.'] [Interviewer: 'Great. Can you walk me through what you saw regarding the incident in Aisle 5 this afternoon?'] [Witness: 'Yeah, so... I was moving a pallet. It was around 2:30 PM. I saw Tom Parker trying to reach a box on the top shelf without using the safety ladder. He was standing on the lower shelf, which is against the rules. The stack was unstable, and a few boxes fell and hit him on the shoulder. He seemed okay, just startled, but we have to report everything.'] [Interviewer: 'Okay, so you're confirming he wasn't using proper equipment. The incident happened in Aisle 5 at approximately 2:30 PM today, October 25th. Is that correct?'] [Witness: 'Yes, that's right.'] [Interviewer: 'Thank you, Sarah. That's all I need.'] The agent must extract all key details (names, dates, location, and the full sequence of events) from this audio to populate the formal document."
+                }
+            ]
+        }
+    ]
+}

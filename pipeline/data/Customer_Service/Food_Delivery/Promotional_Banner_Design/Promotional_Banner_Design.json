@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Promotional Banner Design",
+        "description": "A burger joint provides a raw photo of their new signature burger and needs a promotional banner for the app. The agent acts as a Marketing Designer who removes the background, adds a festive background, and resizes it for the app's banner slot.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_app_promo_banner",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a themed promotional image based on a product photo and resize it to specific dimensions for an app banner.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Marketing Designer",
+                "domain_rules": "1. Dimensions Compliance: The final banner must be resized to exactly 1024x512 pixels. 2. File Naming: The final output must be saved as 'festive_banner.png'. 3. Theme Consistency: The generated image must reflect the requested 'summer beach party' theme while retaining the burger as the focal point."
+            },
+            "user_request": {
+                "user_intro": "I am the owner of 'Burger Bliss', a fast-food joint launching a 'Summer Fiesta' campaign. I have a raw photo of our new signature burger but no design skills.",
+                "instruction": "I need a promotional banner for our mobile app. Please take the raw photo `raw_burger.jpg` and use it to generate a new image where the burger is placed in a festive 'summer beach party' setting (think sunny, sand, maybe some tropical drinks in the background). After generating the image, resize it to exactly 1024x512 pixels to fit our banner slot and save the final file as `festive_banner.png`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_burger.jpg",
+                    "description": "A clear, high-resolution photo of a burger sitting on a stainless steel kitchen counter. The lighting is neutral, and the burger is centered, making it suitable as a reference for image-to-image generation."
+                }
+            ]
+        },
+        {
+            "task_name": "festive_burger_banner_design",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a raw product photo into a festive app banner by generating a thematic background, resizing to specific app dimensions, and adding a promotional watermark.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Marketing Designer",
+                "domain_rules": "1. Banner Dimensions: The final delivery app banner must be exactly 1024x300 pixels. 2. Visual Theme: The image must feature a festive, holiday-themed background (e.g., warm lighting, decorations) while keeping the burger as the main subject. 3. Promotion Tag: The final asset must include the text 'Limited Time' in the bottom-right corner."
+            },
+            "user_request": {
+                "user_intro": "I am the owner of 'Big Bite Burgers', a local fast-food joint. I am currently updating our store page on a food delivery app for the upcoming holiday season but I lack graphic design skills.",
+                "instruction": "I have uploaded a photo of our new signature burger, `raw_burger.jpg`. Currently, it's just sitting on a metal kitchen counter, which looks quite boring. Please help me create a promotional banner. First, use your design tools to give this burger a festive, holiday-themed background (like Christmas lights or a warm party vibe) to make it look appetizing. Once the look is right, resize the image to exactly 1024x300 pixels as required by the delivery app. Finally, add the text 'Limited Time' to the bottom-right corner so customers know it's a special offer."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_burger.jpg",
+                    "description": "A high-resolution photo of a double cheeseburger on a stainless steel commercial kitchen counter. The lighting is bright but clinical. The burger is centered in the frame."
+                }
+            ]
+        },
+        {
+            "task_name": "festive_burger_banner_design",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw product photo by cropping out clutter, restyling the background using GenAI, resizing to exact banner dimensions, and adding a promotional overlay text.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Processing_Toolkits",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Senior Visual Marketing Designer",
+                "domain_rules": "1. Workspace Hygiene: Create a '_workspace' directory for all intermediate files (crops, generations); only the final output file should remain in the root directory. 2. Strict Dimensions: The final banner MUST be exactly 1200x300 pixels (PNG format). If the generated aspect ratio differs, intelligently crop/resize to fit without distorting the burger. 3. Text Visibility: Promo overlays must be fully opaque (opacity=1.0) and legible (font_size >= 40)."
+            },
+            "user_request": {
+                "user_intro": "Owner of 'Burger Bliss', a local burger joint. I have a great product but zero design skills and a messy kitchen.",
+                "instruction": "I need your help creating a banner for our mobile app's holiday update. I've uploaded a raw photo of our signature burger, `raw_burger.jpg`. It was taken on our prep counter, so the edges are cluttered with kitchen tools—please crop those out first to focus tight on the burger. \n\nNext, use your AI tools to reimagine the scene: keep the burger but change the background to a warm, cozy Christmas dinner setting with festive lighting. \n\nThe app requires the banner to be exactly 1200 pixels wide by 300 pixels tall. Please ensure the final image fits these dimensions perfectly. \n\nFinally, add the text 'SANTA20' in the bottom-right corner so customers can see the discount code clearly. Save the final result as `holiday_banner.png`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_burger.jpg",
+                    "description": "A high-resolution (3000x4000) photo of a burger sitting on a stainless steel commercial kitchen counter. The burger is roughly centered, but the outer 20% of the frame contains distracting elements like knife handles, a dirty rag, and blurred kitchen equipment. The agent must visually identify the clean center region to crop effectively."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Social Media Analytics Report",
+        "description": "A freelance social media manager has collected several screenshots of analytics dashboards from Instagram and LinkedIn. They need to compile these images into a single Word report with headers and analysis notes for their client. The agent acts as a Data Analyst and Report Writer.",
+        "candidate_mcp": [
+            "word",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "social_media_report_compilation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Compile a social media report by cropping a browser screenshot, inserting analytics images into a Word document with specific formatting, and extracting a metric from an image to add as text.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Reporting Specialist",
+                "domain_rules": "1. Formatting: Use 'Heading 1' style for the platform names (Instagram, LinkedIn). 2. Image Layout: Ensure all images inserted into the Word document are set to a width of 400 points to maintain a clean layout."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance social media manager creating a monthly performance summary for a client.",
+                "instruction": "I have two analytics screenshots: `instagram_dashboard.png` (1200x1000) and `linkedin_dashboard.png`. The Instagram screenshot includes a distracting browser bar at the top, so please crop the image to remove the top 150 pixels (keep the full width). Then, create a Word document named `Social_Media_Report.docx`. Add a main title 'Monthly Analytics', followed by sections for 'Instagram' and 'LinkedIn' using the correct header style. Insert the cropped Instagram image and the original LinkedIn image into their respective sections. Finally, look at the LinkedIn screenshot, read the number labeled 'Total Followers', and add a sentence below that image: 'Total Followers: [number]'."
+            },
+            "input_files": [
+                {
+                    "file_name": "instagram_dashboard.png",
+                    "description": "A 1200x1000 screenshot of an Instagram analytics dashboard. The top 150 pixels contain a browser address bar and tabs. The content below displays graphs of reach and engagement."
+                },
+                {
+                    "file_name": "linkedin_dashboard.png",
+                    "description": "A clean screenshot of a LinkedIn analytics page. It prominently displays a metric card titled 'Total Followers' with the value '4,520' clearly visible."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_social_analytics_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw analytics screenshots (cropping a status bar and resizing) and compile them into a structured Word report with data summary tables.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Data Reporting Analyst",
+                "domain_rules": "1. Visual Consistency: All images inserted into the report must be resized to a width of 500 pixels (calculate height to maintain aspect ratio). 2. Data Extraction: Immediately following each image, insert a table with columns 'Metric' and 'Value' summarizing the visible data. 3. Sectioning: Use 'Heading 1' for each social platform section."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelance social media manager for the client 'GreenGrowth', who needs to report monthly performance metrics but lacks time for manual formatting.",
+                "instruction": "I've uploaded this month's analytics screenshots. Please create a professional report named `GreenGrowth_Analytics.docx` for me. First, process `instagram_mobile.png`: crop out the top 80 pixels (the phone status bar) to clean it up. Then, include both the processed Instagram image and the `linkedin_desktop.png` in the document. Don't forget to extract the visible numbers from the screenshots into tables under each image so the client can read the data clearly."
+            },
+            "input_files": [
+                {
+                    "file_name": "instagram_mobile.png",
+                    "description": "A 1080x1920 mobile screenshot of Instagram Insights. The top 80 pixels show the phone's status bar (battery, time) which must be cropped. The dashboard shows: 'Accounts Reached: 12,400', 'Accounts Engaged: 3,200', 'Total Followers: 5,600'."
+                },
+                {
+                    "file_name": "linkedin_desktop.png",
+                    "description": "A 1200x800 desktop screenshot of LinkedIn Analytics. Shows a line chart and key metrics: 'Search appearances: 340', 'Unique visitors: 1,200', 'New followers: 45'."
+                }
+            ]
+        },
+        {
+            "task_name": "social_media_analytics_compilation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze social media dashboard screenshots to extract metrics, anonymize the images by cropping headers and watermarking, and compile a structured Word report with a comparative data table.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Social Media Analyst & Compliance Officer",
+                "domain_rules": "1. Privacy Compliance: All interface screenshots must be anonymized by cropping out the top navigation bar (top 200 pixels) before insertion into the report. 2. Data Integrity: The report must include a comparison table where the numerical data (Followers, Engagement) exactly matches the values visible in the source images. 3. Asset Protection: All included images must bear a 'CONFIDENTIAL' watermark to prevent unauthorized sharing."
+            },
+            "user_request": {
+                "user_intro": "Jamie, a freelance social media manager working for the client 'EcoLife'. You are currently on the road and need to generate a formal monthly report from raw screenshots on your phone.",
+                "instruction": "I need you to create the December Performance Report for EcoLife using the two screenshots in the current directory (`instagram_dash.jpg` and `linkedin_dash.jpg`).\n\nFirst, analyze the images to read the 'Total Followers' and 'Engagement Rate' for each platform. Create a new Word document named `EcoLife_Dec_Report.docx` with a professional title. Write a brief executive summary comparing the performance of the two platforms based on the numbers you see, followed by a data table summarizing these metrics.\n\nNext, process the images for the 'Appendix' section. To protect client admin details, please crop out the top system bar (starts at y=0, height=200px) from both screenshots. After cropping, apply a 'CONFIDENTIAL' watermark to them. Insert these processed images into the Word document under an 'Appendix: Visual Proof' header."
+            },
+            "input_files": [
+                {
+                    "file_name": "instagram_dash.jpg",
+                    "description": "A screenshot of an Instagram Professional Dashboard (1080x1920). The top 200 pixels show the phone's status bar and the account name 'EcoLife_Main'. The main body displays a graph and large metrics: '15,400 Total Followers' and '3.8% Engagement Rate'."
+                },
+                {
+                    "file_name": "linkedin_dash.jpg",
+                    "description": "A screenshot of a LinkedIn Analytics view (1080x1920). The top 200 pixels contain the browser address bar and 'Admin Mode' banner. The main content area shows metrics: '8,250 Total Followers' and '5.1% Engagement Rate'."
+                }
+            ]
+        }
+    ]
+}

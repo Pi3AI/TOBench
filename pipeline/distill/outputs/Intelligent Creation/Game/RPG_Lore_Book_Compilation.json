@@ -1,0 +1,109 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "RPG Lore Book Compilation",
+        "description": "A dungeon master for a tabletop RPG has written extensive lore and has a hand-drawn map of their world. They want to compile this into an immersive lore book for their players. The agent acts as a world-building assistant, stylizing the map, generating illustrations for key locations described in the text, and formatting it all into a rich document.",
+        "candidate_mcp": [
+            "word",
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_rpg_lore_book_title_page",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will create a title page for an RPG lore book by stylizing a hand-drawn map and combining it with introductory text into a formatted Word document.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "World-Building Assistant",
+                "domain_rules": [
+                    "1. The main title of any new document must use the 'Title' style.",
+                    "2. All generated maps must be saved in PNG format.",
+                    "3. The author metadata for any new document must be set to 'The World-Builder'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a dungeon master for a homebrew Dungeons & Dragons campaign. I've spent a lot of time creating my world, 'Aethelgard,' and I want to start compiling my notes into a nice-looking lore book for my players.",
+                "instruction": "Hello! I'm trying to create a lore book for my D&D game. I've attached a simple hand-drawn map of my world, which is in the file `world_map.jpg`, and a short introduction in `lore_intro.txt`. Could you please help me create a title page for this book? The book's title is 'The Chronicles of Aethelgard'. Please make my hand-drawn map look more like a professional, ancient fantasy map and place it on the title page. Then, please add the introductory text from the file below the map. Please save the final document as `Aethelgard_Chronicles.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "world_map.jpg",
+                    "description": "A simple, black-and-white, hand-drawn map on plain paper. It shows basic geographical features like a mountain range, a forest, a river, and a few labeled towns ('Silverwood', 'Dragon's Peak'). The agent must use this as a base image to generate a stylized, colored fantasy map suitable for a lore book cover."
+                },
+                {
+                    "file_name": "lore_intro.txt",
+                    "description": "A plain text file containing a few paragraphs of introductory lore. The text is: 'Welcome to Aethelgard, a land of ancient magic and looming shadows. For centuries, the kingdom of Eldoria has stood as a beacon of civilization, but the whispers of a forgotten evil are growing louder from the dark forests of the north. Heroes are needed now more than ever.'"
+                }
+            ]
+        },
+        {
+            "task_name": "compile_rpg_lore_book",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a world-building assistant to compile an RPG lore book. This involves stylizing a hand-drawn map, generating an illustration for a key location described in the lore text, and assembling these elements with the text into a formatted Word document.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "World-Building Assistant",
+                "domain_rules": "1. Document Title: The final document must have a main title 'The Chronicles of Eldoria' using a 'Title' style. 2. Map Style: The provided map must be processed to have an 'ancient parchment' look before being inserted. 3. Illustrations: All generated images for locations must be inserted directly after the paragraph describing that location."
+            },
+            "user_request": {
+                "user_intro": "I'm a Dungeon Master for a tabletop role-playing game I've been creating called 'Eldoria'. I've spent a lot of time writing the history and sketching out the world, but I'm not great with graphic design or document formatting.",
+                "instruction": "Hello, I need your help putting together a lore book for my players. I have a Word document, `Eldoria_Lore.docx`, that contains the text for the first chapter. I also have a hand-drawn map of the world, `world_map.jpg`. For the map, I want it to look more professional and ancient, like something you'd find in a fantasy novel. Can you enhance the map to have that kind of style? The lore text describes a key location, the 'Whispering Spire'. I would love to have an atmospheric illustration of this spire to make the book more immersive. Please create one based on its description in the text. Once you have the styled map and the new illustration, please create a new document. The new document should start with the styled map. After the map, please add all the text from my lore document. Finally, please place the illustration of the Whispering Spire in the right spot, right after the spire is described in the text. Please name the final book `Eldoria_Lore_Book_v1.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "Eldoria_Lore.docx",
+                    "description": "A Word document containing the lore for the world of Eldoria. It includes a section describing a key location: 'The Whispering Spire is a tall, crooked tower of dark, glistening stone, perpetually shrouded in an ethereal mist at its base. A single, faint light glows from its peak.' This description is critical for the agent to generate the correct image."
+                },
+                {
+                    "file_name": "world_map.jpg",
+                    "description": "A clear, but simple, hand-drawn black and white line-art map on a plain white background. The drawing style is amateur, making it a good candidate for stylistic enhancement (e.g., applying a parchment texture, increasing contrast, or using a filter to make it look 'ancient')."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_illustrated_rpg_lore_book",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw text lore and a hand-drawn map into a formatted Word document. This involves stylizing the map, generating unique illustrations for multiple key locations based on their descriptions, and assembling all content according to strict formatting rules.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Fantasy World-Building Assistant & Book Formatter",
+                "domain_rules": "1. Document Structure: The final document must start with a main title using 'Heading 1', followed by chapter titles using 'Heading 2'. 2. Image Placement: All illustrations must be inserted on a new line immediately following the paragraph that describes the location. 3. Artistic Style: All generated illustrations must maintain a consistent 'epic fantasy oil painting' style."
+            },
+            "user_request": {
+                "user_intro": "I am a dungeon master for a tabletop RPG named 'Chronicles of Aerthos'. I have spent years writing the lore for my world and have finally finished a rough draft of the text and a hand-drawn map. I need help compiling this into a beautiful lore book for my players.",
+                "instruction": "Hello, I need your help creating a lore book for my RPG world, 'Aerthos'. I have provided my raw lore notes in `aerthos_lore.txt` and a scan of my hand-drawn map in `aerthos_map.jpg`. Please create a new Word document named `Aerthos_Lore_Book.docx`. The book's main title should be 'The Chronicles of Aerthos'. First, please take my map image and give it an ancient, weathered parchment look. After stylizing it, please add the world's name, 'Aerthos', as a subtle watermark in the bottom-right corner. This stylized map should be the first thing in the document after the main title. Next, please read through my lore notes. The notes file contains section titles. Please use these titles as chapter headers in the book. For the two specific locations described in the text, 'The Sunken City of Ly'ssar' and 'The Obsidian Citadel', I need you to create an illustration for each one based on its description in the text. Please place each illustration right after its descriptive paragraph. Finally, please put all the text from the notes into the document under the correct chapter headers. Thank you for helping bring my world to life!"
+            },
+            "input_files": [
+                {
+                    "file_name": "aerthos_lore.txt",
+                    "description": "A plain text file containing the lore. It includes section titles like '== The Sunken City of Ly'ssar ==' and '== The Obsidian Citadel =='. The text under these titles contains rich visual descriptions needed for generating images. For Ly'ssar: '...a ruined city of white marble spires, now submerged under a turquoise sea, with bioluminescent coral clinging to the buildings and schools of glowing fish swimming through its silent streets.' For the Citadel: '...a fortress of jagged black volcanic glass that pierces the clouds, built on a desolate mountain peak. A single, shimmering magical bridge of red light is its only entrance.'"
+                },
+                {
+                    "file_name": "aerthos_map.jpg",
+                    "description": "A black-and-white, hand-drawn line art map of a fantasy continent. It shows coastlines, mountain ranges, forests, and the approximate locations of key cities marked with simple symbols and handwritten labels. The agent needs to understand this is a map to apply the correct stylization."
+                }
+            ]
+        }
+    ]
+}

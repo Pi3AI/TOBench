@@ -1,0 +1,94 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Dashboard Warning Light Diagnosis",
+        "description": "A driver is concerned about an unfamiliar warning light that has appeared on their dashboard. They take a clear photo of the illuminated symbol. The agent acts as a virtual technician, identifying the symbol from the image, explaining its meaning and urgency, and suggesting nearby certified repair shops.",
+        "candidate_mcp": [
+            "filesystem",
+            "google-image-search",
+            "google_map",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "diagnose_dashboard_warning_light",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must identify a car's dashboard warning light from an image, research its meaning and urgency, find two nearby repair shops, and compile all the information into a simple Word document.",
+            "required_mcp": [
+                "google-image-search",
+                "google_map",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Automotive Assistant",
+                "domain_rules": "1. Urgency Level: Always classify the warning light's urgency as either LOW, MEDIUM, or HIGH. 2. Recommendations: Suggest exactly two certified repair shops. 3. Report Structure: The final report must contain two sections under the headings 'Diagnosis Summary' and 'Nearby Repair Shops'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I'm a driver currently on a road trip. I'm not familiar with my current location, which is near '1600 Amphitheatre Parkway, Mountain View, CA'.",
+                "instruction": "Hi, I was just driving when a warning light I've never seen before turned on. I've pulled over because I'm a bit concerned. I have attached a photo of the light as `dashboard_light.png`. Could you please look at the picture, tell me what this symbol means, and explain how serious the issue is? Also, please find a couple of good car repair places near me. I would like all this information compiled into a simple document named `Car_Diagnosis_Report.docx` so I can review it easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashboard_light.png",
+                    "description": "A clear, close-up photo of a car's dashboard display. The only illuminated symbol is the Tire Pressure Monitoring System (TPMS) warning light. The symbol is amber-yellow and depicts a cross-section of a tire with an exclamation mark in the center. No other lights are on."
+                }
+            ]
+        },
+        {
+            "task_name": "diagnose_dashboard_warning_light",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must identify a car dashboard warning light from a user's photo, research its meaning and urgency, find highly-rated local repair shops, and compile all findings into a structured Word document.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "google_map",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Virtual Automotive Assistant",
+                "domain_rules": "1. Urgency Assessment: Classify the warning as 'Low', 'Medium', or 'High' priority. 2. Shop Criteria: Recommend at least two certified auto repair shops with a Google rating of 4.0 stars or higher. 3. Report Structure: The final document must contain four sections: 'Warning Light Identification', 'Meaning and Urgency', 'Recommended Actions', and 'Nearby Repair Shops'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a sales representative on a business trip, currently driving through Austin, Texas. I'm not very familiar with car mechanics.",
+                "instruction": "Hi, I'm driving to a client meeting and this strange symbol just lit up on my dashboard. I've attached a picture of it called `warning_light.jpg`. I'm a bit concerned and don't know what it is. Could you please identify this light for me, explain what it means, and tell me how urgently I need to deal with it? Since I'm in Austin, Texas, can you also find a couple of well-regarded repair shops near me just in case I need to get it checked out? Please summarize everything in a Word document named `Vehicle_Diagnostics_Report.docx` so I can easily reference it."
+            },
+            "input_files": [
+                {
+                    "file_name": "warning_light.jpg",
+                    "description": "A clear, close-up smartphone photograph of a car's instrument panel. The 'Tire Pressure Monitoring System (TPMS)' warning light is prominently illuminated. The symbol is an amber-colored exclamation point inside a shape resembling a cross-section of a tire."
+                }
+            ]
+        },
+        {
+            "task_name": "emergency_roadside_diagnosis_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user is stranded on a road trip with multiple dashboard warning lights on. The agent must identify the lights from an image, assess the combined urgency, find suitable nearby repair shops based on specific criteria, and compile a comprehensive diagnostic report in a Word document.",
+            "required_mcp": [
+                "google-image-search",
+                "google_map",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Automotive Diagnostic and Referral Specialist",
+                "domain_rules": "1. Severity Scale: Classify warnings as 'Critical' (Red lights, indicates immediate stop) or 'Serious' (Amber/Yellow lights, requires prompt attention). 2. Shop Criteria: Recommend only shops with a Google rating of 4.0 or higher that are explicitly described as 'certified' or specialize in 'auto electric' or 'engine diagnostics'. 3. Report Structure: The final .docx report must contain: a main title 'Vehicle Diagnostic Report', a table for 'Warning Light Analysis' with columns 'Symbol', 'Meaning', and 'Severity', and a section titled 'Recommended Service Centers'."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, currently on a road trip from San Francisco to Los Angeles. I'm not familiar with this area and I've had to pull over because some warning lights suddenly came on my dashboard.",
+                "instruction": "Hello, I need some urgent help. I was driving on the I-5 South and these two lights just lit up. I've attached a picture of my dashboard named `dashboard_warnings.jpg`. I'm currently pulled over near Lebec, California, 93243. I need to know what these lights mean, how serious this situation is, and what I should do. Since I'm stranded, please find the top 2-3 best-certified repair shops near my current location. Could you compile all this information into a clear report for me? I'd like a Word document named `diagnostic_report.docx` that I can easily read. Please include the picture I sent in the report, a table explaining the lights, and a list of the shops you recommend. Thank you, I'm a bit stressed about this."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashboard_warnings.jpg",
+                    "description": "A clear, close-up photograph of a modern car's dashboard. Two warning lights are brightly illuminated against the dark background of the instrument cluster: a red battery symbol and an amber/yellow engine outline symbol (the 'Check Engine Light'). The agent must correctly identify both symbols and their standard colors to assess the situation's severity."
+                }
+            ]
+        }
+    ]
+}

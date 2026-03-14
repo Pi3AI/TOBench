@@ -1,0 +1,137 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Game Idea Pitch Deck Assembly",
+        "description": "A game design student has several pieces of concept art for a sci-fi exploration game and a text outline of its core features. They need to create a professional 5-slide pitch deck to present their idea. The agent acts as a pitch deck specialist, organizing the content and art into a compelling narrative flow within a presentation.",
+        "candidate_mcp": [
+            "pptx",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_game_pitch_deck",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a simple 3-slide pitch deck for a sci-fi game using provided text and concept art images, following specific formatting rules.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Pitch Deck Specialist",
+                "domain_rules": "1. All slides must have a solid dark gray background (RGB: 50, 50, 50). 2. The main title on the first slide must be 44pt font size. 3. All images added to slides must be centered horizontally."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a game design student. I'm preparing a pitch for my final project, a sci-fi exploration game named 'Stellar Echoes'.",
+                "instruction": "Hi, I need your help creating a short, professional-looking pitch deck for my game. I have all the materials ready for you. I've provided a text file called `game_outline.txt` that contains the game's title, its tagline, and the core gameplay features. I also have two images: `title_art.png` for the main title slide, and `character_art.png` for the character introduction. Please create a 3-slide presentation. The first slide should be the title slide, using the title art, the game title, and the tagline. The second slide should introduce the protagonist using the character art and the title 'Meet the Protagonist'. The third slide should list the key features from my text file under the heading 'Core Gameplay Features'. Please save the final presentation as `Stellar_Echoes_Pitch.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "game_outline.txt",
+                    "description": "A plain text file containing the content for the presentation. It is structured with clear labels: 'Game Title:', 'Tagline:', and 'Key Features:'. The features are listed as a bulleted list that the agent must correctly transfer into the presentation."
+                },
+                {
+                    "file_name": "title_art.png",
+                    "description": "A high-quality, landscape-orientation digital painting showing a futuristic spaceship flying towards a colorful nebula. This image is intended to be the primary visual for the title slide to establish the game's sci-fi theme."
+                },
+                {
+                    "file_name": "character_art.png",
+                    "description": "A portrait-orientation concept art of the game's protagonist, an explorer in a detailed spacesuit. This image should be placed on the second slide to introduce the main character."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_game_pitch_deck",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a 5-slide game pitch deck by combining a text outline with concept art images, including cropping and sharpening specific images before insertion.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Pitch Deck Specialist",
+                "domain_rules": "1. Each slide must have a title and at least one visual element (image). 2. All images inserted into the presentation must fit within the slide boundaries without being stretched or distorted. 3. The final presentation file must be named 'Starlight_Odyssey_Pitch.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a final-year game design student. I'm preparing for my capstone project presentation and I've developed a sci-fi game concept called 'Starlight Odyssey'. I have the core ideas written down and some concept art I commissioned.",
+                "instruction": "Hi, I need your help creating a professional-looking pitch deck for my game idea, 'Starlight Odyssey'. I've put everything in a folder for you. There's a text file, `pitch_outline.txt`, that has the content for a 5-slide presentation. I also have a folder named `concept_art` with the images. Could you please assemble this into a PowerPoint presentation? For the slide titled 'A Living Galaxy', please use the `planet_scape.png` image but crop it to focus more on the giant ringed planet on the right side. For the final 'Join the Odyssey' slide, please use the `main_character.png` image and apply a sharpening filter to it. Please follow the outline for the text and choose the other images from the `concept_art` folder that you think fit best for the remaining slides."
+            },
+            "input_files": [
+                {
+                    "file_name": "pitch_outline.txt",
+                    "description": "A text file containing the content for a 5-slide presentation. Each slide's content is separated by '---', and includes a 'Title:' line and a 'Body:' or 'Subtitle:' line. The agent must parse this structure to populate the slides correctly."
+                },
+                {
+                    "file_name": "concept_art/title_screen.png",
+                    "description": "Concept art showing a sleek spaceship flying towards a vibrant nebula. Suitable for the main title slide of 'Starlight Odyssey'."
+                },
+                {
+                    "file_name": "concept_art/ship_interior.png",
+                    "description": "An image depicting the view from a spaceship's cockpit, showing complex controls and a view of stars outside. Suitable for a slide about gameplay or the 'core loop'."
+                },
+                {
+                    "file_name": "concept_art/planet_scape.png",
+                    "description": "A wide, cinematic landscape of an alien solar system with several planets. A large, ringed gas giant is prominently featured on the right half of the image. The user has requested this image be cropped to focus on the ringed planet for the 'A Living Galaxy' slide."
+                },
+                {
+                    "file_name": "concept_art/upgrade_menu_mockup.png",
+                    "description": "A UI design mockup showing a menu for customizing and upgrading ship components. Ideal for the 'Customization' slide."
+                },
+                {
+                    "file_name": "concept_art/main_character.png",
+                    "description": "A portrait of the game's main character, a space explorer in a futuristic suit. The user has requested this image be sharpened before use on the final slide."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_sci-fi_pitch_deck_with_image_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 5-slide game pitch deck by synthesizing a text outline, identifying and processing multiple concept art images with specific stylistic adjustments (cropping, color correction, watermarking), and assembling them into a cohesive presentation.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Professional Pitch Deck Specialist",
+                "domain_rules": "1. All slides must have a title. 2. Use a dark, space-themed design for the presentation. 3. The final presentation file must be named after the project name specified in the watermark request."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a game design student at the Digital Arts University. I'm preparing for my final year project presentation and I need to pitch my game idea, 'Aethelgard', to the faculty.",
+                "instruction": "Hi, I need your help creating a professional 5-slide pitch deck for my sci-fi exploration game. I've put all my materials in a folder. Inside, you'll find a text file, `game_outline.txt`, with all the key information about the game. There is also a subfolder called `concept_art` which contains all the visuals. Here is the plan:\nFirst, please create a title slide. The title should be 'Aethelgard: Echoes of the Void'. For the visual on this slide, please take the two character images, `character_alpha.png` and `character_beta.png`, crop out just the characters themselves from their plain backgrounds, and place them side-by-side.\nSecond, for the three environment images (`env_planet.png`, `env_station.png`, `env_nebula.png`), I want them to look darker and more mysterious to fit the game's mood. Please adjust them accordingly before you use them.\nThird, before placing any image into the presentation, please add a watermark with the text 'Project: Aethelgard' in the bottom-right corner of each image. Please create a new subfolder called `processed_art` to store all these modified images.\nFourth, please use the information from `game_outline.txt` and the processed art to create the remaining four slides, organizing the content logically to cover the story, gameplay, unique features, and target audience.\nFinally, please save the completed 5-slide presentation in the main folder."
+            },
+            "input_files": [
+                {
+                    "file_name": "game_outline.txt",
+                    "description": "A text file containing the game's title, logline, a summary of the story, core gameplay mechanics (exploration, resource gathering, narrative choices), unique selling points (procedurally generated galaxy, branching story), and target audience (fans of hard sci-fi and exploration games). The agent must parse this text to structure the content of the presentation slides."
+                },
+                {
+                    "file_name": "concept_art/character_alpha.png",
+                    "description": "Concept art of a female protagonist in a spacesuit, standing against a plain, solid light-gray background. The character is centered and can be easily isolated with a rectangular crop."
+                },
+                {
+                    "file_name": "concept_art/character_beta.png",
+                    "description": "Concept art of a male protagonist with cybernetic enhancements, standing against a plain, solid light-gray background. The character is centered and can be easily isolated with a rectangular crop."
+                },
+                {
+                    "file_name": "concept_art/env_planet.png",
+                    "description": "A brightly lit digital painting of an alien planet with vibrant, colorful flora and two suns in the sky. The image has a generally optimistic and high-key lighting tone that needs to be adjusted to a darker, more mysterious mood."
+                },
+                {
+                    "file_name": "concept_art/env_station.png",
+                    "description": "A clean, well-lit digital painting of the interior of a futuristic space station, with white walls and bright panel lights. The image feels sterile and bright, requiring adjustments to feel more atmospheric and mysterious."
+                },
+                {
+                    "file_name": "concept_art/env_nebula.png",
+                    "description": "A digital painting of a vibrant pink and purple nebula in space. The colors are extremely bright and saturated, needing to be toned down to fit a darker, more serious sci-fi theme."
+                }
+            ]
+        }
+    ]
+}

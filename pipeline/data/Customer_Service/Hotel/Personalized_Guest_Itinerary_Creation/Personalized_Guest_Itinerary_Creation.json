@@ -1,0 +1,107 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Personalized Guest Itinerary Creation",
+        "description": "A guest sends a photo of a handwritten list of local attractions they wish to visit and a screenshot of a map area. They need a neatly formatted Word document itinerary that includes travel times between these locations and the weather forecast for their stay dates. The agent acts as a Concierge planner.",
+        "candidate_mcp": [
+            "google_map",
+            "weather",
+            "word",
+            "google-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_seattle_day_trip_itinerary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a Word document itinerary based on a handwritten list of attractions and a hotel map screenshot. The document must include current weather and a travel time table.",
+            "required_mcp": [
+                "filesystem",
+                "weather",
+                "google_map",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Luxury Hotel Concierge",
+                "domain_rules": "1. Document Structure: Must strictly follow the order: 'Current Weather' section first, followed by a 'Travel Logistics' section.\n2. Formatting: Travel routes and times must be presented in a Word table (columns: Origin, Destination, Driving Time).\n3. Precision: Use the specific hotel name identified from the map and the exact attraction names from the handwritten note."
+            },
+            "user_request": {
+                "user_intro": "I am a tourist visiting Seattle for the first time. I have a rough plan scribbled on a notepad and a screenshot of where my hotel is located.",
+                "instruction": "I need a neat itinerary for my trip today. I've uploaded a photo of the places I want to visit (`attractions_list.jpg`) and a map screenshot showing my hotel (`hotel_map.png`). Please create a Word document named `Seattle_Itinerary.docx`. First, check the **current weather** in Seattle and put that at the top of the document. Then, calculate the **driving times** starting from my Hotel to the first spot on my list, then from the first spot to the second, and so on. Please format these travel times into a table so it's easy to read."
+            },
+            "input_files": [
+                {
+                    "file_name": "attractions_list.jpg",
+                    "description": "A clear photo of a handwritten note on a yellow legal pad. The text is written in legible block letters and reads:\n1. Space Needle\n2. Pike Place Market\n3. Museum of Pop Culture"
+                },
+                {
+                    "file_name": "hotel_map.png",
+                    "description": "A screenshot of a Google Map view of downtown Seattle. A red location pin is dropped clearly on a building labeled 'The Westin Seattle'. The surrounding street names (5th Ave, Stewart St) are visible to confirm the location."
+                }
+            ]
+        },
+        {
+            "task_name": "create_travel_itinerary_from_handwritten_notes",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a handwritten list of attractions and a map screenshot of a hotel location to create a comprehensive Word document itinerary. The document must include a weather forecast for specific dates and a table of driving times from the hotel to each attraction.",
+            "required_mcp": [
+                "google_map",
+                "weather",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Luxury Hotel Concierge",
+                "domain_rules": "1. Document Structure: The final Word document must contain a 'Weather Forecast' section and a 'Travel Logistics' section containing a table.\n2. Data Accuracy: Travel times must be calculated using 'driving' mode from the hotel identified in the map image to each specific attraction.\n3. Completeness: The weather forecast must cover the exact dates specified by the guest."
+            },
+            "user_request": {
+                "user_intro": "I am a guest staying at the Fairmont San Francisco for a business trip mixed with leisure. I prefer handwriting my plans but need a digital copy to share with my assistant.",
+                "instruction": "I'm staying in San Francisco from December 15th to December 17th, 2024. I scribbled down the places I definitely want to visit on this piece of paper (`attractions_list.jpg`), and here is a map screenshot showing exactly where my hotel is (`hotel_map.png`). Please create a Word document named `SF_Itinerary.docx` for me. First, check the weather for those specific dates so I know if I need an umbrella. Second, create a neat table showing the driving time from my hotel to each of these attractions. I need to know how long the commute is for each spot."
+            },
+            "input_files": [
+                {
+                    "file_name": "attractions_list.jpg",
+                    "description": "A high-quality photo of a handwritten note on lined paper. The text clearly reads:\n- Golden Gate Bridge\n- Palace of Fine Arts\n- Pier 39\n- Lombard Street"
+                },
+                {
+                    "file_name": "hotel_map.png",
+                    "description": "A screenshot of a Google Maps view centered on the 'Nob Hill' area. A red pin clearly marks 'Fairmont San Francisco' at 950 Mason St. The image context confirms this is the starting point for travel calculations."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_itinerary_from_handwriting_and_map",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a structured Word document itinerary by interpreting a handwritten list of attractions and a map screenshot of a hotel. The agent must optimize the route order, calculate travel times, and integrate a specific weather forecast.",
+            "required_mcp": [
+                "filesystem",
+                "google_map",
+                "weather",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Luxury Concierge & Travel Coordinator",
+                "domain_rules": "1. **Document Structure**: The itinerary must be formatted as a Word document with a summary header followed by a **table** containing columns for 'Activity/Location', 'Travel Time to Next Stop', and 'Notes'.\n2. **Weather Integration**: The summary header must explicitly state the weather forecast for the specified date and provide a concrete **clothing recommendation** based on the conditions (e.g., 'Bring a raincoat', 'Wear layers').\n3. **Route Logic**: The schedule must be ordered geographically to minimize total travel time, strictly **starting and ending** at the hotel identified in the provided map image."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a detail-oriented executive assistant planning a day trip in London for her elderly parents who are visiting on November 15, 2025.",
+                "instruction": "I need your help finalizing a day trip plan for my parents in London for November 15, 2025. I have attached two files: a photo of their handwritten wishlist (`handwritten_list.jpg`) and a screenshot showing the location of their hotel (`hotel_map_context.png`). \n\nPlease create a professional itinerary saved as `London_Itinerary_Nov15.docx`. \nFirst, identify the hotel from the map pin and decipher the attractions from the handwritten note. \nThen, arrange the stops in a logical geographical loop (starting and finishing at the hotel) to minimize their travel effort. \nCheck the weather for that specific date to give them advice on what to wear in the document header. \nFinally, present the schedule in a table, including the estimated travel time between each stop (choose walking or driving based on what is most efficient)."
+            },
+            "input_files": [
+                {
+                    "file_name": "handwritten_list.jpg",
+                    "description": "A close-up photo of a lined notebook page. Handwritten in cursive blue ink is the header 'London - Nov 15'. Below it is a bulleted list of attractions: 'The British Museum', 'Borough Market (lunch)', 'Tower of London', and 'Sky Garden'. The handwriting is slightly messy but legible."
+                },
+                {
+                    "file_name": "hotel_map_context.png",
+                    "description": "A screenshot of a Google Maps view of Central London (The Strand area). A distinct red location pin is dropped specifically on 'The Savoy' hotel. Surrounding landmarks like 'Savoy Theatre' and 'Victoria Embankment Gardens' are visible to confirm the location context."
+                }
+            ]
+        }
+    ]
+}

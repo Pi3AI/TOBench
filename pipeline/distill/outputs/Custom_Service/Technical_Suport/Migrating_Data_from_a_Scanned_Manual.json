@@ -1,0 +1,102 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Migrating Data from a Scanned Manual",
+        "description": "A technician needs to update a maintenance log using a new Word template, but the required specifications are in a scanned, non-searchable PDF of an old manual. They provide both files. The agent acts as a data entry specialist, using its visual understanding to interpret the table from the scanned PDF and accurately populate the Word document template.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "populate_word_template_from_scanned_pdf",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent needs to extract tabular data from a scanned, non-searchable PDF page and accurately fill it into a pre-existing Word document template.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Entry Specialist",
+                "domain_rules": "1. All data extracted from the PDF must be entered into the corresponding fields in the Word template without any modification or summarization. 2. The final output file must be named 'Maintenance_Log_Completed.docx'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a field service technician for an industrial machinery company. I'm responsible for updating our internal maintenance logs to a new digital format, but our source data comes from old paper manuals that have been scanned.",
+                "instruction": "Hi there, I need some help with a data transfer task. I have a new standard Word template for our equipment maintenance logs, which is the file named 'Maintenance_Log_Template.docx'. The technical specifications that I need to enter are located on a page from an old equipment manual. I've provided this page to you as a scanned file named 'Manual_Page_34.pdf'. Could you please look at the specifications table in the PDF file and copy all the information from it into the table in the Word document? Please make sure the values for 'Part Number', 'Specification', and 'Tolerance' are filled in correctly. After you finish, please save the completed document for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "Maintenance_Log_Template.docx",
+                    "description": "A Word document template. It contains a title 'Equipment Maintenance Log' and an empty 3-column table with the headers: 'Part Number', 'Specification', and 'Tolerance'. The agent needs to populate the rows of this table with the data from the PDF."
+                },
+                {
+                    "file_name": "Manual_Page_34.pdf",
+                    "description": "A single-page, non-searchable PDF file that is a scan of an old technical manual. The page contains a clear, simple table with three columns ('Part Number', 'Specification', 'Tolerance') and three rows of data. The data is visually clear but cannot be extracted using standard text-scraping, requiring the agent to use its visual understanding to read the content."
+                }
+            ]
+        },
+        {
+            "task_name": "populate_work_order_from_scan",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extracts specific part specifications from a scanned, non-searchable PDF table and populates a Word document template by replacing placeholders.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Data Specialist",
+                "domain_rules": "1. The final document must be saved as `WO-FHA-3491.docx`. 2. After filling in the specs, add a new section at the end titled 'Verification'. 3. Under 'Verification', add the text 'Data extracted from manual v2.1'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a maintenance technician preparing a work order for a component replacement.",
+                "instruction": "Hello, I need your help. I am preparing a work order to replace the 'Forward Hydraulic Actuator'. I have the standard Word document template, which is `work_order_template.docx`, and I also have a scanned page from our old equipment manual, which is `manual_scan.pdf`. Please find all the necessary specifications for the 'Forward Hydraulic Actuator' in the scanned manual. Then, you need to use those specifications to fill out the corresponding placeholder fields in the Word template. Finally, please save the completed document with the new name `WO-FHA-3491.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "work_order_template.docx",
+                    "description": "A standard Word document for a work order. It contains a section with text and placeholders like: 'Part Name: [PART_NAME]', 'Part Number: [PART_NUMBER]', 'Required Torque: [TORQUE_SPEC]', and 'Lubricant Type: [LUBRICANT_TYPE]'. The agent needs to replace these bracketed placeholders."
+                },
+                {
+                    "file_name": "manual_scan.pdf",
+                    "description": "A single-page, non-searchable PDF file containing a scanned image of a technical specifications table. The table includes columns for 'Part Name', 'Part Number', 'Torque (Nm)', and 'Lubricant'. One of the rows is for the 'Forward Hydraulic Actuator' and contains the values 'FHA-3491-B', '120 Nm', and 'AeroShell Grease 64'. The agent must visually locate this row and extract these values to complete the task."
+                }
+            ]
+        },
+        {
+            "task_name": "migrate_complex_scanned_table_to_word",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must visually parse a complex table with merged cells from a scanned PDF, filter the data based on a specific condition, replicate the structure in a Word template, and apply specific formatting rules, including adding a footnote for special data points.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Documentation Specialist",
+                "domain_rules": "1. All migrated tables must have a header row with a '4472C4' (dark blue) background color and 'FFFFFF' (white), bold text. 2. Column widths in the final table must be set to auto-fit the content for readability. 3. Any data points marked with an asterisk (*) in the source must be accompanied by a footnote in the final document stating 'Value represents a peak measurement under stress test conditions.'"
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an engineering archivist responsible for digitizing our company's old equipment records. We're moving everything to a new digital system, and I'm dealing with some really old, scanned manuals.",
+                "instruction": "Hello, I need your help with a data migration task. I have a scanned PDF of an old generator manual called `manual_scan.pdf`. On page 4, there's a 'Performance Specifications' table that I need you to transfer into our new standard Word template, `maintenance_log_template.docx`. First, please make a copy of the template and name the new file `Generator_Specs_G-800.docx`. Inside this new document, find the text '[[INSERT TABLE HERE]]' and replace it with the table from the PDF. However, I only need you to include the rows for models where the 'Efficiency Rating' is 'A' or 'B'. Also, please notice that the table in the PDF has some merged cells for the model series; you must replicate this structure exactly in the new Word document. Please ensure the final table looks professional and is easy to read."
+            },
+            "input_files": [
+                {
+                    "file_name": "manual_scan.pdf",
+                    "description": "A 5-page, low-quality scanned PDF of a technical manual that is not text-searchable. On page 4, there is a 'Performance Specifications' table for 'G-800 Series Generators'. The table has 4 columns: 'Model Number', 'Power Output (kW)', 'Efficiency Rating', and 'Operating Temperature (°C)'. The 'Model Number' column contains merged cells; for example, the cell 'G-850' spans two rows for sub-models 'G-850A' and 'G-850B'. The table contains data for models with efficiency ratings from 'A' to 'D'. One of the temperature values for a high-efficiency model is '125* C', which includes an asterisk that the agent must notice and handle according to its domain rules."
+                },
+                {
+                    "file_name": "maintenance_log_template.docx",
+                    "description": "A standard Word document template. It includes a title 'Equipment Maintenance Log', a placeholder for the equipment name, and a section titled 'Technical Specifications'. Below this section header, there is a single paragraph with the exact placeholder text '[[INSERT TABLE HERE]]'. The agent must replace this placeholder with the newly created and formatted table."
+                }
+            ]
+        }
+    ]
+}

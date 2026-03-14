@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Campus Maintenance Ticket Creation",
+        "description": "A student reports a broken laboratory instrument by uploading a photo via the helpdesk chat. The agent acts as a Facilities Helpdesk Agent who processes the image (resizing for the database) and creates a formal maintenance work order in a Word document with the image embedded.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_lab_maintenance_ticket",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a damage report photo by resizing it to standard dimensions and generating a formal Word maintenance ticket containing the report details and the processed image.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Campus Facilities Helpdesk Coordinator",
+                "domain_rules": "1. Image Standard: To save database space, all evidence photos must be resized to exactly 400x300 pixels (ignoring aspect ratio if necessary) before being inserted into documents.\n2. Filename Protocol: Maintenance tickets must be saved as `Ticket_<RoomNumber>_<YYYYMMDD>.docx`.\n3. Formatting: The document must begin with a Heading 1 titled \"Maintenance Request\" and clearly state \"Priority: High\" in the body text."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a graduate student researcher working in Chemistry Lab 304.",
+                "instruction": "Hi, I need to report a broken centrifuge casing in Lab 304. It happened this morning, October 27, 2023. I've uploaded a photo of the damage (`damage_photo.jpg`). Please process this according to your standard filing protocols and generate the official maintenance ticket document so the repair crew can come fix it."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_photo.jpg",
+                    "description": "A high-resolution (e.g., 1920x1080) photo showing a cracked plastic casing on a piece of laboratory equipment. The agent must resize this specific file to 400x300 pixels before inserting it into the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "maintenance_ticket_with_image_prep",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a high-resolution raw image of a broken device into a compliant format (resized & converted) and generate a structured Word maintenance report containing specific details and the embedded evidence.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Facilities Helpdesk Coordinator",
+                "domain_rules": "1. Image Compliance: All evidence photos must be resized to a width of 600px (maintaining aspect ratio) and converted to JPEG format to optimize database storage. 2. Report Structure: The Word document must be named 'Work_Order_[Date].docx' and include a 2-column table with rows for 'Reporter', 'Location', 'Device', and 'Issue Description'. 3. Evidence Placement: The processed image must be inserted into the document immediately following the details table."
+            },
+            "user_request": {
+                "user_intro": "Jordan Lee, Lab Manager for the Physics Department.",
+                "instruction": "I need to file a maintenance request for a malfunctioning centrifuge in Lab 3B. The display screen is shattered. I've uploaded a raw photo (`centrifuge_damage.tiff`), but it's a huge uncompressed file. Please process the image according to standard facility storage guidelines (size and format) and then create a formal work order document. Include my name, today's date (2024-11-05), the location, and the description 'Screen shattered, device unresponsive'. Make sure the photo is included in the file for the technicians."
+            },
+            "input_files": [
+                {
+                    "file_name": "centrifuge_damage.tiff",
+                    "description": "A high-resolution, uncompressed TIFF image (e.g., 4000x3000 pixels) showing a laboratory centrifuge with a cracked LCD screen. The large file size and format require processing (resizing and format conversion) before it is suitable for embedding in a standard Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_lab_incident_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a sensitive lab accident photo by redacting privacy info, adding safety warnings, and resizing, then generating a formal maintenance work order Word document with a structured table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Campus Facilities Safety Coordinator",
+                "domain_rules": "1. Privacy Protocol: If a Student ID or personal badge is visible in evidence photos, use 'apply_mosaic' to permanently redact that specific region before any other processing.\n2. Evidence Standards: All incident photos must be resized to exactly 600px width and stamped with a 'HAZARD' watermark if the report mentions broken glass or chemical spills.\n3. Document Format: The Work Order must use the filename format 'Ticket_[Date]_[Location].docx' and include a status table with columns [Date, Location, Incident Type] followed by the processed evidence image."
+            },
+            "user_request": {
+                "user_intro": "Dr. Chen, Lab Director for the Bio-Chemistry Department (Room 304).",
+                "instruction": "We had a serious incident in Lab 304 today (2025-05-20). A centrifuge malfunctioned and exploded, scattering glass shards everywhere. I've taken a photo `lab_accident.jpg` for the records. However, I noticed my research assistant's Student ID card is clearly visible on the bench in the bottom-left area of the photo—please obscure that ID completely to protect her privacy. Since there is sharp glass involved, ensure the image is marked as a hazard according to safety protocols. Please process this image and generate the official maintenance ticket document for me so I can submit it immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "lab_accident.jpg",
+                    "description": "A high-resolution (1200x800) photo of a damaged lab bench. In the center, a centrifuge is shattered with glass debris visible. In the bottom-left corner (coordinates: x=50, y=650, width=200, height=100), a Student ID card is lying face-up on the table."
+                }
+            ]
+        }
+    ]
+}

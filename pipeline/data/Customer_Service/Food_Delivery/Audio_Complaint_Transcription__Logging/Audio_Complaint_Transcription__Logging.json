@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Audio Complaint Transcription & Logging",
+        "description": "A frustrated customer leaves a voicemail complaining about a late delivery. The agent acts as a Service Quality Analyst who listens to the audio, transcribes the complaint into a Word document, and flags the driver involved.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "log_delivery_complaint",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Listen to a customer service voicemail, transcribe key details into a structured Word document, and convert the audio file format for archiving.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Service Quality Analyst",
+                "domain_rules": "1. Document Structure: The Word document must start with a Level 1 Heading titled 'Incident Report'.\n2. Content Requirements: The report must explicitly list 'Customer Name', 'Order ID', and 'Issue Summary' derived from the audio."
+            },
+            "user_request": {
+                "user_intro": "I am the Customer Support Manager at a logistics company. I handle escalations and ensure all VIP complaints are properly documented and archived.",
+                "instruction": "I received a voicemail complaint from a client, which is saved as `voicemail_raw.mp3`. I need you to process this for our records. First, listen to the audio and create a Word document named `complaint_log.docx`. In this document, capture the customer's name, their specific order ID, and a summary of their complaint. Second, our archival system only accepts WAV files, so please convert the original MP3 file to `voicemail_archive.wav`."
+            },
+            "input_files": [
+                {
+                    "file_name": "voicemail_raw.mp3",
+                    "description": "An audio recording of a customer named 'Sarah Jenkins' leaving a voicemail. She is angry because her package, Order ID 'LGT-8842', was delivered to the wrong address and left in the rain. The audio is clear but contains background street noise."
+                }
+            ]
+        },
+        {
+            "task_name": "process_complaint_voicemail",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract key details (Order ID) from a customer voicemail to correctly name and archive the audio file, then create a structured Word report summarizing the complaint.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Customer Experience Operations Specialist",
+                "domain_rules": "1. Naming Convention: All output files (both audio and document) must be strictly named using the format `Order_[OrderNumber]_Complaint.[ext]`. 2. Audio Archive Standard: Audio files must be archived in 'mp3' format with a bitrate of '128k'. 3. Report Structure: The Word document must contain a 'Summary' section and a 'Customer Details' section."
+            },
+            "user_request": {
+                "user_intro": "I am a Customer Support Supervisor dealing with a backlog of escalated voicemails. I need to organize these files for the investigation team.",
+                "instruction": "I have a raw voicemail file `voicemail_raw.wav` from a frustrated customer. Please process this for our records. First, I need the audio converted to our standard MP3 archive format (128k bitrate). Then, create a Word document report summarizing what happened. \n\nCrucially, you need to listen to the audio to find the Order Number the customer mentions, because both the new MP3 file and the Word report must be named using that Order Number to keep them linked in our system."
+            },
+            "input_files": [
+                {
+                    "file_name": "voicemail_raw.wav",
+                    "description": "A 45-second audio recording (WAV). The speaker is a customer named **Mrs. Sarah Jenkins**. She is calling about **Order #8821**. She complains that her package was left in the rain by the driver and the contents are water-damaged. She sounds very annoyed and requests an immediate replacement."
+                }
+            ]
+        },
+        {
+            "task_name": "process_video_complaint_and_secure_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a customer's video complaint by extracting and cleaning the audio evidence, then generating a password-protected Word incident report with specific metadata formatting and footnotes.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Quality Assurance & Compliance Specialist",
+                "domain_rules": "1. Evidence Protocol: Extract audio from video inputs, remove silence using a threshold of -40dB to ensure clarity, and save the result as `[original_filename]_evidence.mp3`. 2. Report Structure: The Word report must start with a summary table (Columns: Customer Name, Order ID, Driver Name) followed by the transcript. 3. Verification & Security: Add a footnote to the 'Order ID' in the transcript text stating \"Visual damage verified\". The final document must be password protected with \"QA_Secure\"."
+            },
+            "user_request": {
+                "user_intro": "I am the Senior Support Manager at a logistics company, dealing with an escalated VIP complaint on a busy Monday morning.",
+                "instruction": "I've received a furious video message from our customer, Alice Chen, regarding a botched delivery. I need to file a formal QA incident report immediately. The video file is `complaint_v8.mp4`. Please process the audio evidence strictly according to our QA evidence protocols (extract and clean it up for the archives). Then, generate the formal Word report named `incident_report_v8.docx`. The report needs to clearly present the case metadata in a table and include the full transcription of her message. Since I've personally watched the video and confirmed the condition of the package, verify the Order ID in the text with a footnote and secure the file so only authorized staff can open it."
+            },
+            "input_files": [
+                {
+                    "file_name": "complaint_v8.mp4",
+                    "description": "A video file showing a customer, Alice Chen, holding a soaked cardboard box. In the audio, she speaks angrily: \"This is Alice Chen. I am reporting Order #9921-AC. Your driver, Mike, threw this package into a puddle! The contents are soaked. I want a full refund.\" The video visually confirms the water damage on the box labeled '9921-AC'."
+                }
+            ]
+        }
+    ]
+}

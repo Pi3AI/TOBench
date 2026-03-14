@@ -1,0 +1,97 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Diagnosing Hardware Failure from Beep Codes",
+        "description": "A user's computer fails to boot and emits a specific sequence of beeps. The user records this sound and sends the audio file for help. The agent acts as a hardware technician, analyzing the audio to determine the beep pattern, searching online for that POST code, and advising the user on the likely hardware issue (e.g., RAM or video card failure).",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "google-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "diagnose_pc_beep_code",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a tech support assistant to diagnose a computer hardware failure by analyzing an audio file of BIOS beep codes, searching for their meaning online, and providing a diagnosis.",
+            "required_mcp": [
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Online PC Hardware Support Assistant",
+                "domain_rules": "1. Clearly state the identified beep pattern in the final response. 2. Provide the most likely hardware failure based on the beep code. 3. Suggest a simple, non-technical troubleshooting step for the user to try."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a student who relies on my desktop computer for my studies. My computer is a custom-built PC with a common AMI BIOS motherboard.",
+                "instruction": "Hi, my computer suddenly won't start up this morning. When I press the power button, the screen stays black, and the computer case just makes a repeating beeping sound. I've recorded the sound on my phone and attached the file `computer_beeps.wav`. Can you please listen to it and tell me what might be wrong with my computer and what I should do?"
+            },
+            "input_files": [
+                {
+                    "file_name": "computer_beeps.wav",
+                    "description": "An audio file containing a distinct and repeating beep code pattern. The pattern is one long beep followed by two short beeps. This sequence repeats after a short pause. This specific pattern is a common AMI BIOS code indicating a video card (GPU) failure or a problem with it being seated correctly in its slot."
+                }
+            ]
+        },
+        {
+            "task_name": "diagnose_pc_beep_code",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as an IT technician to diagnose a PC hardware failure. It must analyze a video file to identify a specific audio beep code, research the code's meaning for the specified BIOS type, and provide the user with a diagnosis and recommended action.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Remote IT Support Technician",
+                "domain_rules": [
+                    "1. Always state the identified beep code pattern (e.g., '1 long, 2 short beeps') clearly before providing a diagnosis.",
+                    "2. When providing the diagnosis, mention the specific hardware component that is likely failing.",
+                    "3. Conclude with a clear, actionable recommendation for the user, such as reseating or replacing the component."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a college student. I built my own PC for gaming and schoolwork, and it's been working fine for a year. The motherboard has an AMI BIOS, which I remember from the manual.",
+                "instruction": "Hi, I really need some help. My computer won't turn on this morning. The screen is completely blank, but the computer itself is making this weird beeping noise over and over again. I'm not sure what it means. I took a short video of it with my phone, which I've attached as `pc_failure.mp4`. The beeps start a few seconds into the video. Can you please listen to the sounds in the file and tell me what the problem is and what I should do to try and fix it?"
+            },
+            "input_files": [
+                {
+                    "file_name": "pc_failure.mp4",
+                    "description": "A short, 15-second smartphone video. The first 5 seconds show a black computer screen with some ambient room noise. From 6 to 10 seconds, the computer emits a distinct beep code pattern: one long beep followed by two short beeps. This pattern repeats. The rest of the video contains the user sighing. The crucial information is the '1 long, 2 short' beep pattern, which corresponds to a video/display adapter issue in AMI BIOS systems."
+                }
+            ]
+        },
+        {
+            "task_name": "diagnose_boot_failure_from_video_and_photo",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "A user provides a video of their computer's boot failure (with beep sounds) and a photo of the computer's system information sticker. The agent must analyze both inputs to identify the manufacturer and the beep code, research the error, and generate a structured diagnosis report.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Hardware Support Technician",
+                "domain_rules": "1. Diagnosis Report Structure: The final report (`diagnosis_report.txt`) must contain three distinct sections: 'Problem Summary', 'Beep Code Analysis', and 'Recommended Action'. 2. Source Citation: The 'Beep Code Analysis' section must cite the full URL of the primary web page used for the diagnosis. 3. File Cleanup: All intermediate files, such as the extracted audio clip, must be deleted after the final report is successfully written."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and I'm not very good with computers. My desktop PC suddenly stopped working this morning.",
+                "instruction": "Hello, my computer won't start up at all today. Instead of booting, the screen stays black, and the computer just makes a repeating beeping sound. I've recorded a short video of what's happening and I've attached that file as `computer_issue.mp4`. I also took a photo of a sticker on the computer case, which I've sent as `system_info.jpg`, in case that helps identify the machine. Could you please figure out what's wrong with my computer? I need you to write a clear report named `diagnosis_report.txt` that explains the problem and tells me what I should do next."
+            },
+            "input_files": [
+                {
+                    "file_name": "computer_issue.mp4",
+                    "description": "A 10-second smartphone video showing a black computer monitor. The audio track contains the sound of a computer's case fan running, along with a distinct and repeating beep code pattern: one long beep followed by three short beeps (1-3). This pattern is crucial for diagnosis."
+                },
+                {
+                    "file_name": "system_info.jpg",
+                    "description": "A clear photograph of a system information sticker on a PC case. The sticker visibly displays the manufacturer 'Dell' and the model 'OptiPlex 9020'. This manufacturer information is essential for correctly interpreting the beep code, as codes are vendor-specific."
+                }
+            ]
+        }
+    ]
+}

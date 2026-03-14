@@ -1,0 +1,86 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Voicemail Log Format Conversion",
+        "description": "A support ticketing system receives a user's voicemail as a large, uncompressed WAV file. The agent acts as a Helpdesk Coordinator who converts the audio to a compressed MP3 format and ensures standard bitrate settings so it can be easily attached to the ticket and played by support staff.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "voicemail_to_mp3_standardization",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a large raw voicemail WAV file into a compressed MP3 format with a specific bitrate to meet support ticket system requirements.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Helpdesk Operations Specialist",
+                "domain_rules": "1. Audio Format Standard: All voice logs must be converted to MP3 to ensure compatibility across support tools.\n2. Compression Standard: Set audio bitrate to '64k' to optimize storage usage for voice recordings."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Junior Customer Support Representative handling a high volume of tickets.",
+                "instruction": "I received a customer voicemail via email, but the file `voicemail_raw.wav` is massive, and the ticketing system is rejecting the upload due to file size limits. Please process this file according to our standard voice log archiving guidelines so I can attach it to the ticket."
+            },
+            "input_files": [
+                {
+                    "file_name": "voicemail_raw.wav",
+                    "description": "A 50MB uncompressed WAV audio file containing a customer voice message. The high fidelity is unnecessary for a voice log and consumes too much storage space."
+                }
+            ]
+        },
+        {
+            "task_name": "standardize_voicemail_for_ticket",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a high-fidelity raw voicemail recording into a highly compressed, standardized MP3 format suitable for a legacy ticketing system, adhering to strict naming and encoding rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Helpdesk Systems Administrator",
+                "domain_rules": "1. Archive Standards: To conserve server storage, all voicemail logs must be converted to MP3 format with a bitrate of '64k', a sample rate of '22050' Hz, and mixed down to 1 channel (Mono). 2. Naming Convention: The processed file must be named strictly as `ticket_[TicketID]_log.mp3`."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Junior Support Specialist dealing with a high volume of customer tickets.",
+                "instruction": "I have a raw customer voicemail file named `incoming_call_rec.wav` regarding Ticket #9204. I need to attach it to the ticket log, but the file is too large and the wrong format for our legacy system. Please process this audio file according to our internal Archive Standards and save the result into the `upload_queue` directory so I can attach it immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "incoming_call_rec.wav",
+                    "description": "A high-quality, uncompressed stereo WAV recording (44.1kHz, 16-bit) of a customer's voicemail. It is currently too large for the ticketing system and does not match the required compression standards."
+                }
+            ]
+        },
+        {
+            "task_name": "process_incident_video_log",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a user-submitted screen recording to identify a specific reported bug, trim the video to that event with a safety buffer, apply a standardized ticket watermark, resize for compatibility, and extract the audio track for transcription.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Level 2 Technical Support Specialist",
+                "domain_rules": "1. Evidence Focus: Incident clips must be trimmed to the event window with a 5-second buffer before and after the visible issue. 2. Chain of Custody: All processed video evidence must have the Ticket ID (e.g., INC-XXXX) overlaid in red at the top-left corner. 3. System Compatibility: Final video attachments must be standardized to 720p height."
+            },
+            "user_request": {
+                "user_intro": "I am a Triage Manager for a SaaS platform. Customers upload raw screen recordings of bugs, and I need to prepare them for the engineering team.",
+                "instruction": "I have a raw screen recording named `checkout_glitch_raw.mp4` from a customer reporting that the 'Pay Now' button disappears. The customer rambles a lot, but the issue is clearly visible in the middle of the video. Please process this for the dev team: watch the video to find exactly when the button disappears, then trim the video to isolate just that moment (following our standard buffer rules). Ensure the resulting video is watermarked with the ticket number 'INC-4096' according to our evidence protocols and formatted correctly for the legacy bug tracker. Finally, extract the audio from this trimmed clip into a separate MP3 file named `incident_audio.mp3` so we can transcribe the user's verbal comments during the glitch."
+            },
+            "input_files": [
+                {
+                    "file_name": "checkout_glitch_raw.mp4",
+                    "description": "A 1-minute 30-second screen recording (1080p). The video shows a user clicking through a shopping cart. From 00:00 to 00:40, nothing unusual happens. At 00:42, the user's mouse hovers over the 'Pay Now' button. At 00:45, the 'Pay Now' button abruptly vanishes from the screen. The user moves the mouse around the empty space until 00:55. The video ends at 01:30."
+                }
+            ]
+        }
+    ]
+}

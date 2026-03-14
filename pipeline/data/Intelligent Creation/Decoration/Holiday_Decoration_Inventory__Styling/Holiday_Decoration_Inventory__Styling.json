@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Holiday Decoration Inventory & Styling",
+        "description": "A user has photos of their existing Christmas decorations spread on the floor and wants to organize them into an Excel inventory list and generate a text-to-image concept of how to style them on their fireplace mantle. The agent acts as a professional home organizer and stylist.",
+        "candidate_mcp": [
+            "excel",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "organize_and_visualize_decorations",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a photo of scattered holiday decorations to create a structured Excel inventory list and generate a conceptual image of how they would look styled on a mantle.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Professional Holiday Decorator & Organizer",
+                "domain_rules": "1. Inventory Structure: The Excel file must use the first row for headers: 'Item Name', 'Quantity', and 'Color'. 2. Visualization Context: The generated image prompt must explicitly include 'wooden fireplace mantle' as the setting while incorporating the specific items identified in the inventory."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner trying to organize my holiday decor early this year, but everything is currently just a pile on the floor.",
+                "instruction": "I've taken a picture of my decorations spread out on the floor, named `decorations.jpg`. I need your professional help to organize this. First, please analyze the photo and create an Excel file named `inventory.xlsx` that lists exactly what items I have, how many of each, and their colors. Once you know what I have, generate a concept image named `mantle_setup.png` that shows how these specific decorations would look tastefully arranged on a fireplace mantle."
+            },
+            "input_files": [
+                {
+                    "file_name": "decorations.jpg",
+                    "description": "A high-angle photo of holiday items scattered on a floor. Visible items: 4 red velvet stockings with white cuffs, 1 long green pine garland (approx 6ft), 2 tall gold candle holders, and a box of mixed red and gold baubles. The lighting is natural indoor light."
+                }
+            ]
+        },
+        {
+            "task_name": "holiday_decor_inventory_and_concept",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an image of scattered holiday decorations to create a structured Excel inventory, then generate a visualization of those specific items styled on a mantle.",
+            "required_mcp": [
+                "excel",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Professional Home Organizer & Holiday Stylist",
+                "domain_rules": "1. Inventory Standards: The inventory Excel sheet must include headers for 'Item Name', 'Color', 'Quantity', and 'Condition' (assume 'Good' unless visible damage). 2. Concept Consistency: The prompt for the generated image must explicitly describe the specific items and color palette found in the inventory to ensure the visualization uses the client's actual stock."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a homeowner preparing to host a family Christmas dinner in two days. She has boxes of decorations mixed together and needs to know what she has and how to use it.",
+                "instruction": "I'm feeling completely overwhelmed. I dumped all my decorations out on the floor and took a photo named `decorations_dump.jpg`. Please look at the photo and count exactly what I have, then put it into an Excel spreadsheet named `inventory.xlsx` so I can track everything. Once that's done, I need some inspiration—generate a concept image showing how these specific decorations could be arranged elegantly on a fireplace mantle."
+            },
+            "input_files": [
+                {
+                    "file_name": "decorations_dump.jpg",
+                    "description": "A high-angle photo of a hardwood floor with holiday decorations scattered about. Clearly visible items include: 2 green pine garlands (approx 6ft each), 12 glossy red ball ornaments, 6 matte gold star ornaments, 3 white stockings with red trim, and 2 silver tall candle holders. The lighting is bright and natural."
+                }
+            ]
+        },
+        {
+            "task_name": "holiday_inventory_and_styling",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze photos of mixed decoration items to create a categorized Excel inventory, highlighting damaged items. Then, generate a styling concept image for a fireplace mantel using only the colors and types of the 'Good' condition items identified.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Professional Home Organizer & Interior Stylist",
+                "domain_rules": "1. Inventory Formatting: The Excel file must contain a table with headers 'Item', 'Category', 'Color', 'Quantity', and 'Condition'. Rows containing 'Damaged' items must have their text color set to Red (#FF0000); all other rows must be Black. 2. Design Consistency: The concept image prompt must strictly utilize the color palette and item types found in the inventory marked as 'Good' condition (exclude damaged items). 3. File Organization: Save the inventory as 'Decoration_Inventory.xlsx' and the image as 'Mantel_Concept.png'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a meticulous event planner organizing a client's leftover holiday decor.",
+                "instruction": "I have two boxes of mixed decorations spread out on the floor, and I need to organize them before I start decorating the fireplace. I've taken two photos: `decor_group_A.jpg` and `decor_group_B.jpg`. \n\nPlease look at these photos and create an Excel inventory list for me. Categorize everything clearly and count them. Important: If you see any smashed or broken items, mark their condition as 'Damaged' and ensure those entries stand out in red text in the file so I know to throw them away. \n\nOnce the list is done, I need a visual reference. Generate a photorealistic image of a fireplace mantel styled using *only* the usable (good condition) items and colors you found in the photos. I want to see how these specific leftover elements can look together."
+            },
+            "input_files": [
+                {
+                    "file_name": "decor_group_A.jpg",
+                    "description": "A high-angle photo showing a collection of holiday items on a wooden floor. Visibly present are: 4 intact Silver Tinsel Garlands, 2 pristine White Knit Stockings, and a pile of shattered Red Glass Baubles (clearly broken/unusable)."
+                },
+                {
+                    "file_name": "decor_group_B.jpg",
+                    "description": "A photo of the second group of items. Visibly present are: 6 intact Silver Bell Ornaments and 3 intact White Pillar Candles. There are no damaged items in this photo."
+                }
+            ]
+        }
+    ]
+}

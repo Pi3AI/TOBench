@@ -1,0 +1,98 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Customized Venue Tour Video",
+        "description": "A potential client asks for a video showing the view from the 'Ocean Suite' at sunset. The hotel has a long raw video file of the suite. The agent acts as a Marketing Assistant to trim the video to the sunset segment, add a 'Welcome to Ocean Suite' text overlay, and remove background noise.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "produce_sunset_promo_clip",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a raw video file to a specified 10-second segment, add a text caption for the full duration, and apply a logo watermark to create a social media promo clip.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Media Specialist",
+                "domain_rules": "1. Branding Consistency: Text overlays must always use 'white' font color and be positioned in the 'center'.\n2. Watermark Placement: Logo overlays must be positioned at 'top_right'.\n3. File Delivery: The final output file must be named `promo_sunset.mp4`."
+            },
+            "user_request": {
+                "user_intro": "I am a content creator for a travel vlog, looking to post a quick teaser of a hotel suite.",
+                "instruction": "I have some raw footage in `room_view.mp4` and my channel logo in `channel_logo.png`. I need you to create a 10-second promo clip for me. First, trim the video to keep only the segment from 00:10 to 00:20. Then, on this trimmed clip, add the text 'Sunset Vibes' so it is visible for the entire duration. Finally, add the logo image as a watermark in the corner. Please handle these edits and save the final video for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "room_view.mp4",
+                    "description": "A 60-second raw video file (1080p) featuring a panning shot of a hotel suite. The segment from 00:10 to 00:20 clearly shows the sun setting over the ocean balcony."
+                },
+                {
+                    "file_name": "channel_logo.png",
+                    "description": "A transparent PNG image file containing the user's circular channel logo, suitable for use as a video watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "create_sunset_promo_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze raw video footage to identify a specific visual event (sunset), trim the video to that segment, and apply branding elements (text and logo overlay) to create a promotional clip.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Specialist",
+                "domain_rules": "1. Visual Relevance: The trimmed segment must strictly capture the requested visual event (e.g., actual sunset moment) rather than arbitrary timestamps. 2. Branding Visibility: Text overlays must be centered; Logo overlays must be placed in the top_right corner."
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Manager for Azure Horizon Hotels. We are launching a new campaign for our Ocean Suite and need a quick, polished video asset for Instagram.",
+                "instruction": "I've uploaded the raw footage `ocean_suite_raw.mp4` and our brand logo `logo.png`. I need you to create a 15-second promotional clip. First, find the specific moment in the raw video where the sun actually touches the horizon and trim a 15-second clip starting from there. Then, add the text 'Ocean Suite Experience' to the center of the video, and overlay our logo in the top right corner for the entire duration. Save the final video as `ocean_promo.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "ocean_suite_raw.mp4",
+                    "description": "A 10-minute 1080p raw video file filmed from a balcony. Minutes 00:00-08:00 show a bright afternoon view. At approximately 08:30, the sun begins to touch the horizon (sunset). By 09:30, it is dusk/dark. The file contains ambient wind noise."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A high-resolution transparent PNG file of the hotel logo, suitable for watermarking."
+                }
+            ]
+        },
+        {
+            "task_name": "process_promo_video_cleanup_branding",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Clean up audio silence from a raw video, trim it, apply branding (logo and text), and standardize the output format based on strict agency guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Post-Production Specialist",
+                "domain_rules": "1. Audio Cleanup: When removing silence from narration, strictly use a threshold of -40.0 dB and a minimum duration of 500ms. 2. Visual Branding: Logos must be placed in the 'top_right' position with an opacity of 0.8. 3. Final Deliverable: Must be strictly '1920x1080' resolution with 'libx264' video codec."
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Director for Azure Horizon Resorts. We have raw footage of our new suite, but the narrator pauses too often, and the file is too heavy for our newsletter system.",
+                "instruction": "I need you to process the raw video `ocean_suite_tour.mp4`. First, remove those awkward silent pauses from the narration so it flows smoothly. From that cleaned version, I only want the first 30 seconds (00:00 to 00:30). Then, apply our branding: overlay the `logo.png` image in the corner with a bit of transparency as per our usual style, and add a text title 'Ocean Suite: The View' that appears for the first 5 seconds (centered). Finally, make sure the output file `ocean_suite_promo.mp4` is in standard HD (1080p) and uses the H.264 codec so it plays everywhere."
+            },
+            "input_files": [
+                {
+                    "file_name": "ocean_suite_tour.mp4",
+                    "description": "A 4K (3840x2160) raw video file (duration: 2 mins). The audio track features a narrator describing the room, but there are frequent silent gaps longer than 1 second that need removal."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "High-resolution transparent PNG of the hotel logo."
+                }
+            ]
+        }
+    ]
+}

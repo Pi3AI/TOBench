@@ -1,0 +1,92 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Noise Complaint Documentation",
+        "description": "A guest is being disturbed by loud noises from the adjacent room and submits a 30-second audio recording as evidence. The agent, acting as the on-duty manager, must create a formal incident report in a Word document, noting the time and room number, and link the audio file as evidence for follow-up.",
+        "candidate_mcp": [
+            "word",
+            "filesystem",
+            "notion",
+            "video_audio_editor_toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "document_noise_complaint",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "As a hotel manager, create a formal Word document to log a guest's noise complaint, using the guest's description and referencing an audio file provided as evidence.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "On-duty Hotel Manager",
+                "domain_rules": "1. All incident reports must be titled 'Official Incident Report'. 2. The report must include sections for 'Time of Incident', 'Room Number', and 'Complaint Details'. 3. The evidence file must be referenced by its full name under a section named 'Evidence on File'."
+            },
+            "user_request": {
+                "user_intro": "I am John Anderson, a guest staying in Room 402 of the hotel.",
+                "instruction": "Hello, I am the guest in Room 402. I need to file a formal complaint about excessive noise. It is currently 11:15 PM on December 11th, 2025, and there is very loud party music coming from the adjacent room, Room 403. I have recorded a sample of the noise and am providing the audio file named `noise_complaint_room403.wav`. Please create an official incident report documenting this issue. Make sure to include the time, my room number, the room causing the disturbance, and a reference to the audio file so that it can be reviewed by management."
+            },
+            "input_files": [
+                {
+                    "file_name": "noise_complaint_room403.wav",
+                    "description": "A 30-second audio recording containing the sound of loud, bass-heavy music and muffled voices, clearly indicative of a disturbance. The agent's task is not to analyze the audio content, but to recognize its existence and use its filename as a reference in the report."
+                }
+            ]
+        },
+        {
+            "task_name": "hotel_noise_complaint_documentation_and_logging",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a video-recorded noise complaint by extracting and trimming the audio evidence, creating a formal Word incident report, and logging the event in a Notion database.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Hotel Night Manager",
+                "domain_rules": "1. Incident reports must be named `IncidentReport_Room<RoomNumber>_<YYYY-MM-DD>.docx`. 2. The Word report must contain a table with rows for 'Date', 'Time', 'Reporting Room', and 'Subject Room'. 3. All new incidents logged in Notion must be marked with 'Status: Open'."
+            },
+            "user_request": {
+                "user_intro": "I am the guest staying in Room 405. My name is John Appleseed. The current date is October 26, 2023, and the time is 11:30 PM.",
+                "instruction": "Good evening, manager. I need to file a formal complaint. The room next door, Room 407, has been incredibly loud for the past half hour. I recorded the noise on my phone, and I am sending the video file now. The first part of the recording is just me getting the phone ready, but the actual noise is clearly audible in the last 30 seconds. Could you please create a formal incident report in a Word document for me? Also, please log this incident in the hotel's internal system for follow-up. Our main tracking system is a Notion database called 'Hotel Incident Log'."
+            },
+            "input_files": [
+                {
+                    "file_name": "noise_complaint_room405.mp4",
+                    "description": "A 45-second video file recorded on a smartphone. The video is mostly black as the lens is covered. The first 15 seconds are silent except for some shuffling sounds. From the 15-second mark to the 45-second mark, there is loud music and shouting clearly audible, representing the noise from the adjacent room. The agent must understand the user's instruction to isolate and use only the final 30 seconds as evidence."
+                }
+            ]
+        },
+        {
+            "task_name": "vip_noise_complaint_and_reporting",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a VIP guest's video complaint by extracting and trimming audio evidence, creating a structured formal incident report in Word, and logging a high-priority summary in a Notion database.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Operations Manager",
+                "domain_rules": "1. Incident reports must be named `IncidentReport_Room<RoomNumber>_<YYYY-MM-DD>.docx`. 2. Reports must contain three sections: 'Guest Complaint Summary', 'Incident Details', and 'Action Taken'. 3. All VIP guest incidents must be logged in the 'Executive Incident Log' Notion database with a 'High' priority tag."
+            },
+            "user_request": {
+                "user_intro": "My name is John Abernathy, a VIP guest staying in Room 405. I am a frequent, high-value customer with your hotel chain.",
+                "instruction": "I am absolutely livid! I'm in Room 405, and the noise from the adjacent room is unbearable. I've recorded this video to document the situation. The worst of the noise is between the 15-second and 45-second marks of the video. Please process this and create a formal record immediately. As you can also see in the video, the desk lamp is flickering constantly, which is giving me a headache. I need a formal report of this entire incident created for a potential refund discussion later."
+            },
+            "input_files": [
+                {
+                    "file_name": "Guest_Complaint_Room405.mp4",
+                    "description": "A 60-second video file shot by a guest in a hotel room. Visually, the video shows a distressed man speaking to the camera, and a desk lamp in the background is visibly flickering. Aurally, the man's speech provides key details: his room is 405, the date is October 26th, 2024, the time is 11:30 PM, and the noise is from Room 407. Between the 15 and 45-second marks, loud, rhythmic banging and shouting are clearly audible from an adjacent room."
+                }
+            ]
+        }
+    ]
+}

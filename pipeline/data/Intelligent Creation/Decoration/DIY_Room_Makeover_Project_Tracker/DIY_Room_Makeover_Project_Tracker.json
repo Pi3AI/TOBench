@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "DIY Room Makeover Project Tracker",
+        "description": "A DIY enthusiast has a video walkthrough of a room explaining their renovation vision and needs a Notion database set up with tasks, timeline, and inspiration images found online. The agent acts as a renovation project manager who organizes multimedia inputs into an actionable plan.",
+        "candidate_mcp": [
+            "notion",
+            "video_audio_editor_toolkits",
+            "google-image-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_renovation_materials",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a raw room tour video to remove unusable footage and populate a Notion database with found inspiration images for a specific design style.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-image-search",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Renovation Digital Assistant",
+                "domain_rules": "1. File Naming: Processed media files must be saved using the exact filename requested by the user. 2. Notion Content: When adding external resources (like image URLs), they must be included as content blocks (children) within the page body to ensure visibility."
+            },
+            "user_request": {
+                "user_intro": "I am Jamie, a homeowner looking to convert my basement into a home theater. I have some raw footage and a clear design vision but need help organizing the digital assets.",
+                "instruction": "I have a video file `basement_raw.mp4`. The first 20 seconds are too dark to be useful, so please trim the video to start from 00:00:20 and end at 00:03:00, saving the result as `basement_final.mp4`. Next, I need inspiration for a 'Modern Art Deco Theater' style. Please search for 2 high-quality images of this style online. Finally, find my 'Home Projects' Notion database and create a new page in it titled 'Theater Mood Board', and add the links to those 2 images into the page content."
+            },
+            "input_files": [
+                {
+                    "file_name": "basement_raw.mp4",
+                    "description": "A 3-minute video file. The initial 20 seconds are visually dark (lens cap was on), followed by a handheld walkthrough of an unfinished basement space."
+                }
+            ]
+        },
+        {
+            "task_name": "renovation_video_to_notion_plan",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a room tour video for user records, identify renovation tasks mentioned in the video, search for inspiration images, and add entries to a specific Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "notion",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Renovation Project Assistant",
+                "domain_rules": "1. Audio Extraction: Must extract audio from the source video to 'audio_notes.mp3' before processing tasks. 2. Database Integration: Locate and use the specific database named 'Renovation 2024' (verify the ID using search). 3. Visual Content: Each created Notion page must include a relevant inspiration image block sourced from online search results."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a DIY enthusiast preparing to renovate her new apartment. She relies on audio notes while driving and visual boards for planning.",
+                "instruction": "I've uploaded a video `apartment_tour.mp4` where I walk through the rooms and describe what needs fixing. First, please extract the audio track and save it as `audio_notes.mp3` so I can listen to it on my commute. Then, identify the distinct tasks I mentioned in the video. For each task, find a stylish inspiration image online (e.g., 'modern' style) and create a new page in my 'Renovation 2024' Notion database. The page title should be the task name, and the body must include the inspiration image."
+            },
+            "input_files": [
+                {
+                    "file_name": "apartment_tour.mp4",
+                    "description": "A 45-second video file (MP4). Visuals: Shows a kitchen with peeling paint and a living room with an old carpet. Audio/Transcript: The user says, 'First item on the list: Repaint the kitchen cabinets in white.' (0:05-0:15) and later, 'Second item: Replace this old living room carpet with oak flooring.' (0:25-0:35)."
+                }
+            ]
+        },
+        {
+            "task_name": "renovation_fast_forward_visualizer",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw room tour video into a speed-adjusted 'vision board' video by sourcing inspiration images, overlaying them at mathematically adjusted timestamps to match the new playback speed, and logging the items into Notion.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-image-search",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Creative Renovation Project Manager",
+                "domain_rules": "1. Time Dilation Sync: When applying video speed changes, all overlay timestamps must be recalculated (Original Timestamp / Speed Factor) to ensure images appear in sync with the visual content. 2. Visual Layout: Image overlays must be positioned in the 'top_right' to avoid obscuring the center of the room. 3. Data Consistency: The exact item names searched for must be used when creating entries in the Notion database."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a DIY home improvement influencer who needs to create a snappy 'Coming Soon' teaser video for her next renovation series.",
+                "instruction": "I've uploaded a raw video clip `room_tour.mp4` where I walk through my living room and point out where I want new furniture. At **00:06**, I point to the corner for a 'Cognac Leather Sectional', and at **00:14**, I point to the ceiling for a 'Sputnik Chandelier'. \n\nPlease handle the following project management and media tasks:\n1. Search online for a representative image for each of these two items and save them locally.\n2. Create a dynamic teaser video by speeding up my original clip by **2.0x**. \n3. On this new fast version, overlay the images you found. They need to appear exactly when I'm pointing to the spots in the video (so you'll need to adjust the timing for the 2x speed!) and stay on screen for 2 seconds each.\n4. Add a text overlay 'Renovation Loading...' at the very start of the video.\n5. Finally, log these two furniture items into my 'Project Tracker' Notion database so I can track the budget later."
+            },
+            "input_files": [
+                {
+                    "file_name": "room_tour.mp4",
+                    "description": "A 20-second video file (1920x1080). Visual Content: A handheld shot walking through a living room. Audio: The user narrates, 'The sofa goes here' at 00:06 and 'The light goes up there' at 00:14."
+                }
+            ]
+        }
+    ]
+}

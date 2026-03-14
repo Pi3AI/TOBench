@@ -1,0 +1,114 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Populating a Rental Application with Tenant Documents",
+        "description": "A property manager has a standard rental application in a Word template. A prospective tenant has submitted their photo for the file and their latest pay stub as a PDF. The agent acts as an administrative assistant, extracting income details from the PDF to fill in the application form and inserting the tenant's photo in the designated placeholder.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "populate_rental_application_from_pdf",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract tenant information from a PDF pay stub and user instructions to populate a Word rental application template, including inserting a tenant photo.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Property Management Administrative Assistant",
+                "domain_rules": "1. The final application document must be named using the format 'TenantName_Application.docx'. 2. All placeholders in the template (e.g., '[FIELD]') must be replaced with the correct information. 3. The tenant's photo must be inserted at the top of the document."
+            },
+            "user_request": {
+                "user_intro": "I am a busy property manager for a large apartment complex. I handle dozens of applications a week and need help with the administrative data entry for a new prospective tenant.",
+                "instruction": "Hi, I need your help preparing a rental application for a new tenant. Her name is Jane Doe and her current address is 123 Main St, Anytown, USA. I have our standard application template in the file `Rental_Application_Template.docx`. I've also attached her latest pay stub, `Jane_Doe_Paystub.pdf`, to get her employment and income details. Please fill out the application template with all the necessary information you can find. Also, please add her photo, `Jane_Doe_Photo.jpg`, to the top of the file. When you're finished, please save the completed application for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "Rental_Application_Template.docx",
+                    "description": "A standard one-page rental application in Microsoft Word format. It contains text fields with clear placeholders in brackets, such as '[TENANT_NAME]', '[CURRENT_ADDRESS]', '[EMPLOYER_NAME]', and '[GROSS_INCOME_PER_PERIOD]'. The agent must find and replace these placeholders."
+                },
+                {
+                    "file_name": "Jane_Doe_Paystub.pdf",
+                    "description": "A single-page PDF document of a standard pay stub for Jane Doe. The document is text-based (not a scanned image) and clearly lists 'Employee Name: Jane Doe', 'Employer: Global Tech Inc.', and 'Gross Pay: $2,500.00'. This information is required to fill the Word template."
+                },
+                {
+                    "file_name": "Jane_Doe_Photo.jpg",
+                    "description": "A simple, clear headshot-style color photograph of a woman. This image needs to be inserted into the final Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "populate_rental_application",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An administrative assistant must populate a Word rental application template by extracting information from a tenant's PDF pay stub, calculating their monthly income from bi-weekly pay, and inserting their photo.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Administrative Assistant for a Property Management Firm",
+                "domain_rules": "1. Always work on a copy of the template; the final file must be named 'Application_LastName_FirstName.docx'. 2. If a pay stub is not monthly, calculate the monthly income by annualizing the pay period amount and dividing by 12. 3. Ensure all text placeholders in the format '[PLACEHOLDER]' are filled."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a property manager for a large residential complex. I'm handling a new application for a prospective tenant, Jane Doe.",
+                "instruction": "Hi, I need your help processing a new rental application for Jane Doe. I have uploaded the standard `rental_template.docx`, the applicant's photo `jane_doe.png`, and her latest pay stub `paystub_doe.pdf`. Could you please prepare the application form for me? You will need to extract her name, employer, and income details from her pay stub and insert them into the correct fields in the Word template. Her pay stub shows her bi-weekly pay, so you must calculate her estimated monthly income to put on the form. Finally, please add her photo to the document. Once you are finished, save the completed file."
+            },
+            "input_files": [
+                {
+                    "file_name": "rental_template.docx",
+                    "description": "A standard one-page rental application form in a Word document. It contains text fields with bracketed placeholders that must be filled, including `[APPLICANT_NAME]`, `[CURRENT_EMPLOYER]`, and `[MONTHLY_INCOME]`."
+                },
+                {
+                    "file_name": "paystub_doe.pdf",
+                    "description": "A single-page, text-based PDF pay stub for Jane Doe. The document clearly lists the 'Employer: Innovate Inc.', a bi-weekly 'Pay Period: 03/01/2024 - 03/14/2024', and the 'Gross Pay for Period: $2,500.00'. The agent must use this information to calculate the monthly income."
+                },
+                {
+                    "file_name": "jane_doe.png",
+                    "description": "A standard color headshot photograph of the applicant, Jane Doe, which needs to be inserted into the final application document."
+                }
+            ]
+        },
+        {
+            "task_name": "populate_complex_rental_application",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a rental application by extracting data from a multi-page PDF, calculating average monthly income, filling a Word template, adding a verification section, and appending a photo, while adhering to strict file naming and content rules.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Property Management Administrator",
+                "domain_rules": "1. File Naming Convention: The final document must be named 'LastName_Application_YYYYMMDD.docx', using the tenant's last name and the current date. 2. Income Calculation: Calculate the tenant's average monthly gross income based on the Year-To-Date (YTD) gross pay from the pay stub. The number of months must be inferred from the pay period date on the stub. 3. Document Structure: The 'Administrative Verification Summary' section must be added after all application fields are filled but before the tenant's photo is appended at the very end."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a property manager for a large apartment complex. I'm swamped with new applications for the fall season and need help processing an application for a new tenant, Jane Doe. Her personal details are: full name Jane Doe, address is 123 Maple St, Anytown, USA, and phone number is 555-867-5309.",
+                "instruction": "Hi, I'm Alex Chen. I need your help processing a rental application for Jane Doe. I have the standard application template in the file `Rental_Application_Template.docx`, her photo in `Jane_Doe_Photo.jpg`, and her latest pay stub, which is a two-page document called `Doe_Pay_Stub.pdf`. Please fill out the application template with her personal information. The most important part is the income verification. Please look at her pay stub, find her year-to-date earnings, calculate her average monthly gross income, and put that number in the 'Monthly Gross Income' field. After you've filled everything out, please add a new section at the end of the application titled 'Administrative Verification Summary' and add a short note under it saying 'Income and identity verified on [Current Date].'. Finally, please add her photo to the very end of the document. Please handle all the file naming for the final document correctly."
+            },
+            "input_files": [
+                {
+                    "file_name": "Rental_Application_Template.docx",
+                    "description": "A standard Word document for a rental application. It contains text fields marked with placeholders like `[FULL_NAME]`, `[ADDRESS]`, `[PHONE_NUMBER]`, and `[MONTHLY_GROSS_INCOME]`. The document structure is a series of labeled fields."
+                },
+                {
+                    "file_name": "Doe_Pay_Stub.pdf",
+                    "description": "A two-page PDF document. Page 1 shows pay details for the most recent pay period. Page 2 contains the crucial year-to-date (YTD) summary. The YTD summary includes a line item 'YTD Gross Pay: $36,000.00' and the pay period end date is specified as 'Pay Period Ending: 06/30/2024'. The agent must use this date to infer that 6 months of the year have passed to correctly calculate the average monthly income ($36,000 / 6 = $6,000)."
+                },
+                {
+                    "file_name": "Jane_Doe_Photo.jpg",
+                    "description": "A clear, front-facing portrait photograph of the tenant, Jane Doe. Standard JPEG image."
+                }
+            ]
+        }
+    ]
+}

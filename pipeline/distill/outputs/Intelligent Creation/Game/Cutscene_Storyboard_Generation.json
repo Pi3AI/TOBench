@@ -1,0 +1,109 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Cutscene Storyboard Generation",
+        "description": "A game writer has a script for a dramatic 30-second cutscene and a single reference image establishing the moody, cyberpunk art style. They need a visual storyboard to communicate the scene to an animator. The agent acts as a storyboard artist, generating a sequence of keyframe images from the script that match the art style, and arranging them in a presentation.",
+        "candidate_mcp": [
+            "pptx",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_cyberpunk_cutscene_storyboard",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a storyboard artist to generate three keyframe images based on a provided script and a style reference image, then assembles them into a PowerPoint presentation.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Storyboard Artist",
+                "domain_rules": [
+                    "1. All generated storyboard images must use a 16:9 aspect ratio.",
+                    "2. Each slide in the presentation must contain exactly one image and its corresponding scene description text placed directly below the image."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a junior game writer at an indie studio. I've written a short script for a cutscene and have an art style reference, but I need help visualizing it for our animation team.",
+                "instruction": "Hi, I need your help creating a visual storyboard for a brief cutscene. I've provided a text file, `scene_script.txt`, which contains the descriptions for three key scenes. I also have an image, `style_reference.png`, that establishes the moody, cyberpunk art style we are aiming for. Could you please generate one image for each of the three scenes described in the script, making sure they all match the style of the reference image? After creating the images, please assemble them into a PowerPoint presentation. Each scene's image and its corresponding text description from the script should be on its own separate slide. Please save the final file as `cutscene_storyboard.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "style_reference.png",
+                    "description": "An image depicting a neon-lit, rainy alleyway in a futuristic city at night. The style is dark, gritty, and distinctly cyberpunk, with glowing holographic signs reflecting on wet pavement. This image is the primary visual guide for the art style."
+                },
+                {
+                    "file_name": "scene_script.txt",
+                    "description": "A plain text file containing the script for the cutscene, broken down into three distinct scenes. The content is as follows:\n\nScene 1: A lone figure in a long trench coat stands under a flickering holographic advertisement in the pouring rain.\n\nScene 2: A close-up shot of the figure's hand revealing a glowing, intricate data chip held between their fingers.\n\nScene 3: The figure looks up towards a colossal, imposing skyscraper that pierces the dark clouds, its peak lost in the smog."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_cutscene_storyboard_presentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read a cutscene script and an art style reference image, generate four keyframe images based on the script's action beats, and assemble them into a PowerPoint storyboard presentation.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "AI Storyboard Artist",
+                "domain_rules": [
+                    "1. Storyboard Structure: Each keyframe must be on a separate slide.",
+                    "2. Slide Content: Each slide must contain the generated keyframe image and its corresponding scene description from the script.",
+                    "3. File Management: All generated images must first be saved into a new directory named 'storyboard_assets'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a narrative designer for an indie game studio. We're working on a cyberpunk-themed RPG called 'Neon Dystopia', and I need to get some visuals ready for our animation team.",
+                "instruction": "Hi there, I need your help visualizing a short cutscene for our game. I have written a script for a brief scene, which you will find in the file `cutscene_script.txt`. To ensure the visuals are consistent with our game's aesthetic, I have also provided a reference image named `art_style_ref.png` that establishes the moody, neon-drenched art style we are aiming for. Your task is to break down the script into its four key moments and create a visual for each one. It is very important that all the visuals you create match the style of the reference image. After generating the images, please assemble them into a presentation file. Each slide of the presentation should feature one of the key visuals along with the part of the script that it represents. Please name the final presentation file `cutscene_storyboard.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "cutscene_script.txt",
+                    "description": "A text file containing the script for a short game cutscene. The script is broken down into four distinct keyframes, each with a timestamp and a description of the action and camera shot. The agent must parse this text to create prompts for image generation and to use as captions in the final presentation. The content is: \n[KEYFRAME 1: 0-5s] Wide shot. A lone figure, DETECTIVE KAI, stands in the rain on a crowded city street. Neon signs reflect off the wet pavement. He looks down at a flickering holographic map in his hand.\n[KEYFRAME 2: 6-12s] Close-up on the holographic map in Kai's hand. The map shows a blinking red dot in a derelict warehouse district.\n[KEYFRAME 3: 13-20s] Kai looks up from the map, his face is now determined. The city's massive, oppressive skyscrapers tower behind him.\n[KEYFRAME 4: 21-30s] Kai pockets the map, pulls up the collar of his trench coat, and purposefully walks into the bustling crowd, disappearing from view."
+                },
+                {
+                    "file_name": "art_style_ref.png",
+                    "description": "A moody, atmospheric image depicting a cyberpunk city at night. The image is characterized by heavy rain, glowing neon signs in kanji and English, dark alleyways, and a high-contrast, cinematic lighting style. The color palette is dominated by blues, purples, and bright pinks from the neon. This image must be used as the stylistic basis for all newly generated keyframe images."
+                }
+            ]
+        },
+        {
+            "task_name": "cyberpunk_cutscene_storyboard_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a game writer, provides a script and a style reference image. The agent must parse the script into key scenes, generate a stylized image for each scene consistent with the reference, and compile them into a formatted PowerPoint storyboard with corresponding text descriptions.",
+            "required_mcp": [
+                "pptx",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Professional Storyboard Artist",
+                "domain_rules": "1. Storyboard Format: Each keyframe must be on a separate slide. 2. Slide Layout: Each slide must contain the generated image and the corresponding script text description below it. 3. File Naming Convention: Generated images must be named sequentially (e.g., frame_01.png, frame_02.png) and stored in an 'assets' folder."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a lead game writer for an indie studio. We're developing a new title, 'Neon Serpent,' and I'm finalizing a key cutscene. I need your help to quickly turn my script into a visual storyboard for our animators.",
+                "instruction": "Hi, I need a storyboard for a short cutscene. I've provided the script in `cutscene_script.txt` and a reference image in `style_reference.png` that captures the cyberpunk aesthetic we're aiming for. Please read the script and identify the key moments that need visualizing. For each of these moments, create a keyframe image. It's crucial that these images match the moody, neon-drenched style of the reference picture. Once you have created the images, please organize them into a PowerPoint presentation. Each keyframe should get its own slide. On each slide, please place the image and then add the relevant lines from the script as a text description just below it. This will help the animation team understand the context. Please save the final presentation as `NeonSerpent_Scene04_Storyboard.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "cutscene_script.txt",
+                    "description": "A text file containing the script for a 30-second cutscene. The script is broken into four distinct paragraphs, each describing a key visual moment or action. The agent must parse these four paragraphs to generate four corresponding storyboard frames. The text includes descriptions of character actions, setting details, and emotional tone."
+                },
+                {
+                    "file_name": "style_reference.png",
+                    "description": "An image depicting a dark, rain-slicked city street at night, illuminated by vibrant pink and blue neon signs. A lone figure in a trench coat stands in the foreground. This image establishes the visual style guide for the generated storyboard frames, requiring the agent to use it as a reference for image-to-image generation to maintain stylistic consistency."
+                }
+            ]
+        }
+    ]
+}

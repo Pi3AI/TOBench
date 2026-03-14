@@ -1,0 +1,122 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Creating a Social Media Teaser Video from Clips",
+        "description": "An agent wants to post a short teaser for a new property on Instagram. They have several 2-3 second video clips of the home's best features (e.g., the modern kitchen, the backyard view). The agent acts as a social media content creator, combining these clips into a single, fast-paced video, adding the property address as a text overlay, and setting it to trendy background music.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_property_teaser_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Combine several short video clips of a property into a single video, and add the property's address as a text overlay for the entire duration.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Creator",
+                "domain_rules": "1. The final video must be named `teaser_video.mp4`. 2. The text overlay must be white and positioned at the bottom-center of the screen. 3. The video clips must be combined in the order: kitchen, living_room, backyard."
+            },
+            "user_request": {
+                "user_intro": "A real estate agent who wants a quick promotional video for a new listing.",
+                "instruction": "Hi, I'm a real estate agent and I need some help creating a short video for a new property I'm listing. I have a few short clips of the house saved. I need you to stitch them together into one video. Please combine them in this specific order: start with the kitchen clip, then the living room clip, and end with the backyard view clip. Also, I need the property address, '123 Maple Lane', to be displayed on the screen throughout the entire video. Can you make the text white and place it near the bottom so it's easy to read? Please save the final video as `teaser_video.mp4` when you are done."
+            },
+            "input_files": [
+                {
+                    "file_name": "kitchen.mp4",
+                    "description": "A 2-second video clip showing a modern kitchen with stainless steel appliances."
+                },
+                {
+                    "file_name": "living_room.mp4",
+                    "description": "A 3-second video clip panning across a spacious living room with large windows."
+                },
+                {
+                    "file_name": "backyard.mp4",
+                    "description": "A 2-second video clip of a green backyard with a wooden deck."
+                }
+            ]
+        },
+        {
+            "task_name": "create_property_teaser_from_walkthrough",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a short, fast-paced teaser video for a property by trimming specific scenes from a longer walkthrough video, concatenating them with transitions, changing the aspect ratio for social media, and adding a text overlay with the property address.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": [
+                    "1. The final video's aspect ratio must be 9:16 for social media reels.",
+                    "2. A 0.5-second 'dissolve' transition must be added between each video clip.",
+                    "3. The final output file must be named 'property_teaser.mp4'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a real estate agent who just filmed a walkthrough of a new property. I have the full video and need a quick, professional-looking teaser for my Instagram page, but I don't know how to edit videos.",
+                "instruction": "Hello, I need your help creating a teaser video. I have a file named `walkthrough.mp4` which is the full tour. From this video, I need you to extract three specific clips. The first clip is the shot of the modern kitchen, which is from the 10-second mark to the 13-second mark. The second clip is the view of the spacious living room, from 25 seconds to 28 seconds. The third clip is the beautiful backyard shot, from 45 seconds to 48 seconds. Please stitch these three clips together in that specific order. Finally, please add the property address '123 Maple Street, Dreamville' as text at the bottom center of the video, and make sure the text is visible for the entire duration. Please prepare the final video for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "walkthrough.mp4",
+                    "description": "A 60-second, 16:9 aspect ratio video file showcasing a house. The video contains the following key scenes required for the task: a modern kitchen (visible from 00:10 to 00:13), a spacious living room (visible from 00:25 to 00:28), and a backyard with a garden (visible from 00:45 to 00:48). The video has some low-volume ambient background noise."
+                }
+            ]
+        },
+        {
+            "task_name": "create_complex_property_teaser_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a fast-paced, 15-second real estate teaser video for Instagram. This involves combining multiple clips in a user-specified order, applying speed changes and transitions, formatting the video to a 9:16 aspect ratio, and adding both a styled text overlay and a timed logo watermark.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Specialist",
+                "domain_rules": [
+                    "1. All Instagram Reels must be in 9:16 format; use padding if necessary to avoid cropping important content.",
+                    "2. All videos must end with the company logo (`logo.png`) visible for the last 2 seconds.",
+                    "3. The final video's total duration must not exceed 15 seconds to maximize engagement."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a real estate agent. I'm trying to create a quick promotional video for a new property to post on our company's Instagram page. I have all the raw files ready.",
+                "instruction": "Hi there. I need your help creating a short teaser video for a new listing. I've uploaded four video clips and our company logo. I want the final video to be really dynamic and eye-catching. Please assemble the clips in this specific order: start with the entryway, then the living room, followed by the kitchen, and finish with the backyard shot. To make it more fast-paced, please double the speed of the living room clip. I'd also like smooth 'dissolve' transitions between each of the clips to make it flow nicely. For the text, please add an overlay that says '123 Maple Lane | Now Available' in a clean, white font at the bottom of the screen; this text should be visible for the entire duration of the video. Finally, please use the provided audio file as the background music for the whole thing. The final video should be named `property_teaser_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1_kitchen.mp4",
+                    "description": "A 3-second, high-definition video clip showing a modern kitchen with a slow pan across marble countertops and stainless steel appliances. The original aspect ratio is 16:9."
+                },
+                {
+                    "file_name": "clip2_livingroom.mp4",
+                    "description": "A 4-second, high-definition video clip that shows a spacious, sunlit living room with large windows. The original aspect ratio is 16:9."
+                },
+                {
+                    "file_name": "clip3_backyard.mp4",
+                    "description": "A 3-second, high-definition video clip displaying a green backyard with a swimming pool and patio furniture. The original aspect ratio is 16:9."
+                },
+                {
+                    "file_name": "clip4_entryway.mp4",
+                    "description": "A 2-second, high-definition video clip of a welcoming front door opening into a clean, modern entryway. The original aspect ratio is 16:9."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The real estate company's logo. It is a square image with a transparent background, suitable for use as a watermark."
+                },
+                {
+                    "file_name": "background_music.mp3",
+                    "description": "An upbeat, trendy instrumental audio track that is 20 seconds long. The agent is expected to use this as background music, but will find that the available tools do not support adding a separate audio track to a video, presenting a key challenge."
+                }
+            ]
+        }
+    ]
+}

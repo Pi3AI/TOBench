@@ -1,0 +1,104 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Vehicle Window Sticker Comparison",
+        "description": "A car buyer at a dealership takes photos of the window stickers (Monroney labels) of two different vehicles. The agent acts as a purchasing consultant, extracting the specifications and pricing from the images to build a side-by-side comparison table in Excel.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "filesystem",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "vehicle_sticker_excel_comparison",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific vehicle specifications (Model, Price, MPG, Safety) from photos of two window stickers and organize them into a simple Excel comparison table.",
+            "required_mcp": [
+                "filesystem",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Automotive Purchase Consultant",
+                "domain_rules": "1. Table Structure: The first row must be headers: ['Attribute', 'Vehicle A', 'Vehicle B'].\n2. Data Extraction: Extract 'Model Name', 'Total MSRP', 'Combined MPG', and 'Overall Vehicle Score' exactly as shown on the stickers.\n3. Output Format: The final file must be a valid Excel workbook named 'sticker_comparison.xlsx'."
+            },
+            "user_request": {
+                "user_intro": "I am a first-time car buyer standing at a dealership. I've narrowed my choice down to two SUVs, but I'm having trouble keeping the numbers straight in my head.",
+                "instruction": "I've taken photos of the window stickers (Monroney labels) for the two cars I'm interested in. They are saved as `sticker_A.jpg` and `sticker_B.jpg`. Please look at these images and create an Excel file for me named `sticker_comparison.xlsx`. I need a side-by-side table comparing their Model Name, Total MSRP, Combined MPG, and the Overall Vehicle Score (Safety Rating) so I can make a decision."
+            },
+            "input_files": [
+                {
+                    "file_name": "sticker_A.jpg",
+                    "description": "A clear, high-resolution photo of a window sticker for a '2024 Explorer SUV'. Visible text includes: Total MSRP: $42,995, Combined MPG: 24, Overall Vehicle Score: 5-Star Safety Rating."
+                },
+                {
+                    "file_name": "sticker_B.jpg",
+                    "description": "A clear, high-resolution photo of a window sticker for a '2024 Pathfinder SUV'. Visible text includes: Total MSRP: $41,500, Combined MPG: 23, Overall Vehicle Score: 4-Star Safety Rating."
+                }
+            ]
+        },
+        {
+            "task_name": "vehicle_sticker_comparison",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specifications from two vehicle window sticker photos, augment data with safety ratings found via search, create a formatted Excel comparison table, and crop specific sections of the images.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Automotive Purchase Consultant",
+                "domain_rules": "1. Excel Presentation: The comparison table must use a professional layout with bold headers, and all monetary values must be formatted as Currency. 2. Data Completeness: You must search for the latest NHTSA Safety Rating for each vehicle and include it as a row in the table. 3. Image Deliverables: When cropping the Fuel Economy box, ensure the cut is precise and saved as '[Model_Name]_MPG.jpg'."
+            },
+            "user_request": {
+                "user_intro": "A family car buyer currently at a dealership, trying to decide between a SUV and a Sedan based on value and safety.",
+                "instruction": "I'm at the dealer looking at these two cars and I need to make a quick decision. I've taken photos of their window stickers (`vehicle_a.jpg` and `vehicle_b.jpg`). \n\nPlease create an Excel spreadsheet (`comparison.xlsx`) that compares them side-by-side. Include the Model Name, MSRP, Engine, and City/Highway MPG extracted from the photos. Since safety is a priority, please also search online for their NHTSA Safety Ratings and add that to the table. \n\nAdditionally, calculate the price difference between the two cars using an Excel formula. \n\nFinally, I need to show just the gas mileage info to my partner, so please crop out the 'Fuel Economy and Environment' box from each photo and save them as separate image files named with the model name (e.g. `Camry_MPG.jpg`)."
+            },
+            "input_files": [
+                {
+                    "file_name": "vehicle_a.jpg",
+                    "description": "A photo of a window sticker for a '2024 Mountain SUV'. The text is legible, showing an MSRP of $42,500, a 2.5L Turbo engine, and fuel economy ratings of 22 City / 29 Hwy. The 'Fuel Economy and Environment' box is located in the bottom left quadrant."
+                },
+                {
+                    "file_name": "vehicle_b.jpg",
+                    "description": "A photo of a window sticker for a '2024 City Sedan'. The text is legible, showing an MSRP of $28,900, a 2.0L 4-Cyl engine, and fuel economy ratings of 32 City / 41 Hwy. The 'Fuel Economy and Environment' box is located in the bottom right quadrant."
+                }
+            ]
+        },
+        {
+            "task_name": "vehicle_sticker_comparison_and_warranty_analysis",
+            "task_difficulty": "hard",
+            "turn_mode": "multi_turn",
+            "task_description": "Process a rotated vehicle window sticker image, extract specifications from multiple sticker images, research missing warranty data via Google, and generate a formatted Excel comparison table with formulas.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Automotive Procurement Analyst",
+                "domain_rules": "1. Data Accuracy: Pricing and MPG figures in the Excel sheet must match the visual evidence on the stickers exactly. 2. Excel Professionalism: All monetary values must be formatted as Currency ($), headers must be bold, and the final table must include a calculated formula for price difference. 3. Source Verification: Warranty information retrieved via search must explicitly match the Model Year and Make shown on the stickers."
+            },
+            "user_request": {
+                "user_intro": "Marcus, a fleet manager for a logistics company, evaluating two pickup trucks for purchase.",
+                "instruction": "I'm deciding between two trucks for our new fleet. I have photos of their window stickers: `ford_sticker.jpg` and `chevy_sticker.jpg`. \n\nFirst, the `ford_sticker.jpg` was taken sideways (90 degrees clockwise). Please rotate it back to normal orientation and save the fixed version as `ford_sticker_fixed.jpg` so I can read it easily later.\n\nNext, I need a detailed comparison in an Excel file named `fleet_comparison.xlsx`. \n1. Create a table comparing the two trucks with columns: 'Specification', 'Ford F-150', and 'Chevy Silverado'.\n2. Extract the 'Total MSRP', 'Combined MPG', and 'Engine' details from the sticker images into the table.\n3. Since stickers don't list warranty details, use Google Search to find the standard 'Bumper-to-Bumper' and 'Powertrain' warranty mileage limits for these specific 2024 models and add them as rows.\n4. Finally, add a 'Price Difference' row at the bottom that uses an Excel formula to calculate the Ford's price minus the Chevy's price. Ensure the headers are bold and price cells are formatted as currency."
+            },
+            "input_files": [
+                {
+                    "file_name": "ford_sticker.jpg",
+                    "description": "A high-resolution photo of a 2024 Ford F-150 Monroney label. The image is rotated 90 degrees clockwise. It clearly lists: Total MSRP ($55,400), Engine (3.5L V6 EcoBoost), and Combined MPG (20). It does NOT list warranty information."
+                },
+                {
+                    "file_name": "chevy_sticker.jpg",
+                    "description": "A clear, upright photo of a 2024 Chevrolet Silverado 1500 Monroney label. It lists: Total MSRP ($52,100), Engine (5.3L EcoTec3 V8), and Combined MPG (18). It does NOT list warranty information."
+                }
+            ]
+        }
+    ]
+}

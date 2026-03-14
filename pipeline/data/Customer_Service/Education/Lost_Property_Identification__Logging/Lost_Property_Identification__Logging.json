@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Lost Property Identification & Logging",
+        "description": "A campus visitor uploads a photo of a high-end calculator found in the cafeteria. The agent acts as a Campus Security Officer who performs a visual search to identify the exact brand and model, then logs the item details into a standardized Word report.",
+        "candidate_mcp": [
+            "google-image-search",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "lost_calculator_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific calculator model from a user-uploaded photo and create a standardized Word report containing the item details and location found.",
+            "required_mcp": [
+                "word",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Campus Security Officer",
+                "domain_rules": "1. Filename Convention: The report must be saved strictly as 'Lost_Property_Log.docx'.\n2. Report Structure: The document must start with a 'Heading 1' titled 'Lost Property Report', followed by a paragraph detailing the Brand, Model, and Location.\n3. Accuracy: The specific model number (e.g., fx-something) must be correctly identified from the visual evidence."
+            },
+            "user_request": {
+                "user_intro": "Alex, a student who found a lost item at the Central Campus Cafeteria.",
+                "instruction": "I found a calculator left on a table in the Central Campus Cafeteria just now. I need to leave a report for the security team. I've uploaded a picture of it named `found_calc.jpg`. Could you identify the exact brand and model number for me? Then, please generate a Word document with the item details and where I found it so I can submit it."
+            },
+            "input_files": [
+                {
+                    "file_name": "found_calc.jpg",
+                    "description": "A clear, overhead photograph of a scientific calculator on a cafeteria table. The brand 'Casio' and the specific model number 'fx-991EX ClassWiz' are clearly legible on the faceplate. The calculator is black with white and metallic keys."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_lost_calculator_and_log",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify the exact model of a found calculator from a photo, potentially using search to verify details, and generate a standardized Word report with a data table and the embedded image.",
+            "required_mcp": [
+                "google-image-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Campus Security Administrator",
+                "domain_rules": "1. File Naming: The report must be named using the format `Log_[YYYYMMDD]_[ItemName].docx` (e.g., `Log_20231027_Watch.docx`).\n2. Document Structure: Must begin with a 'Heading 1' title 'Lost Property Report', followed immediately by a table detailing: Date, Location, Brand, and Model.\n3. Visual Evidence: The original photo of the item must be inserted at the bottom of the document."
+            },
+            "user_request": {
+                "user_intro": "A cleaning staff member at the University Main Library who found a personal item during the morning shift.",
+                "instruction": "I found a calculator left on a desk in Quiet Study Area 3 this morning (October 27, 2023). I took a picture of it, which I've saved as `calculator.jpg`. I'm not sure of the exact model name. Please identify the specific brand and model (search online if you need to confirm the exact series). Once identified, create a formal report in the `security_logs` directory. The report must include a table with the date, location, brand, and model, and please insert the photo I took at the end of the file."
+            },
+            "input_files": [
+                {
+                    "file_name": "calculator.jpg",
+                    "description": "A photo of a Casio FX-991EX ClassWiz scientific calculator lying on a desk. The branding 'CASIO' and model 'fx-991EX' are visible but may require careful visual inspection or search verification to distinguish from similar ClassWiz models."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_and_log_high_value_lost_property",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a lost high-end calculator from a photo (correcting the user's misidentification), determine its market value, and generate a secure, strictly formatted Word report.",
+            "required_mcp": [
+                "google-image-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Campus Security Officer",
+                "domain_rules": "1. **Verification & Correction**: Never rely solely on the reporter's description; visually verify the item model and correct it in the report if necessary.\n2. **Formatting Protocol**: Data must be presented in a table. The table header must be Dark Blue (Hex: 4472C4) with White text, and rows must use alternating colors for readability.\n3. **Security Policy**: Any item with a market value exceeding $100 must have the final report password-protected with 'CampusSec#2025'."
+            },
+            "user_request": {
+                "user_intro": "Alex Mercer, a busy cafeteria manager who found a lost item. He is helpful but often guesses technical details incorrectly and expects the security officer to handle the official protocols.",
+                "instruction": "I found a calculator left behind in the North Cafeteria seating area. I think it's just a standard TI-84 Plus, but it looks a bit fancy. I've attached a photo of it (`found_item.jpg`).\n\nPlease handle the official logging for me. Create a Word document named `Case_882_Log.docx`. Inside, I need the actual Brand/Model (check the photo to be sure), the location (North Cafeteria), the current date, and the estimated market value based on a quick search. Make sure to include the photo in the document so the owner can identify it. Since this might be pricey, please ensure you follow all the standard high-value formatting and security rules for the file."
+            },
+            "input_files": [
+                {
+                    "file_name": "found_item.jpg",
+                    "description": "A clear, high-resolution photo of a 'TI-Nspire CX II CAS' graphing calculator. The model name is visible on the device faceplate, distinguishing it from the 'TI-84 Plus' mentioned by the user. The visual features (color screen area, specific keyboard layout) confirm it is the Nspire series, which typically retails for over $140."
+                }
+            ]
+        }
+    ]
+}

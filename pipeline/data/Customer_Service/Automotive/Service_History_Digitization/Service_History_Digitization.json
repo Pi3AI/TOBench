@@ -1,0 +1,104 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Service History Digitization",
+        "description": "A vehicle owner wants to organize their maintenance records and uploads photos of various paper service receipts. The agent acts as a service record administrator, processing the images for clarity and logging the dates, services performed, and costs into a Notion database.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "notion",
+            "time",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_and_log_receipt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Correct the orientation of a vehicle service receipt image, extract key details (date, service, cost), and log them into a specific Notion database.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Administrative Assistant",
+                "domain_rules": "1. Date Standard: All dates must be recorded in YYYY-MM-DD format. 2. Database Consistency: Ensure data is logged strictly into the database named 'Service History'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a car owner organizing maintenance records from a cluttered glovebox.",
+                "instruction": "I found this receipt `receipt_001.jpg` from my last mechanic visit, but I took the photo sideways. Please rotate the image so it is upright and save the corrected version as `receipt_001_upright.jpg`. Then, read the date, service description, and total cost from the receipt and add a new entry with these details to my 'Service History' Notion database."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_001.jpg",
+                    "description": "A high-quality photo of a paper receipt, rotated 90 degrees clockwise. The text is legible and reads: 'Bob's Auto Repair', Date: 'May 20, 2024', Service: 'Front and Rear Brake Pad Replacement', and Total: '$250.00'."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_vehicle_maintenance_records",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process receipt images by correcting orientation and lighting issues, then extract service details (service name, date, cost) to populate a Notion database.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Digital Archivist",
+                "domain_rules": "1. Visual Quality Control: Any receipt image that is rotated or has poor visibility (low brightness/contrast) must be corrected using image tools before data entry. 2. Database Integrity: Entries must be logged into the 'Car Maintenance' database with the Service Name as the title, 'Date' in ISO format (YYYY-MM-DD), and 'Cost' as a number."
+            },
+            "user_request": {
+                "user_intro": "Alex, a busy commuter who wants to digitize a pile of paper car service receipts to track expenses.",
+                "instruction": "I'm finally organizing my car's paperwork. I have uploaded two receipt photos (`receipt_oil.jpg` and `receipt_brakes.jpg`). The oil change receipt (`receipt_oil.jpg`) is messy—I took it sideways and it came out really dark. Please fix that image so it's upright and bright enough to read, and save the fixed version to the disk. The other one is fine. Once the images are ready, please read the service details (Service Name, Date, and Total Cost) from both receipts and add them as new entries in my 'Car Maintenance' Notion database."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_oil.jpg",
+                    "description": "A photograph of an oil change receipt. Visual Attributes: The image is rotated 90 degrees clockwise (needs -90/270 rotation to be upright) and is significantly underexposed (dark). Content Text: 'Service: Full Synthetic Oil Change', 'Date: 2023-10-15', 'Total: $89.99'."
+                },
+                {
+                    "file_name": "receipt_brakes.jpg",
+                    "description": "A clear, upright, properly exposed photograph of a mechanic's receipt. Content Text: 'Service: Front Brake Pad Replacement', 'Date: 2023-11-02', 'Total: $245.50'."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_and_audit_vehicle_receipts",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a set of raw, imperfect receipt photos (cropping, rotating, enhancing) to archive them, log the extracted service data into a Notion database, and generate a summary report page with the calculated total cost and current date.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "notion",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Digital Archivist & Data Auditor",
+                "domain_rules": "1. Image Quality Standards: Before archiving or reading, all images must be processed to be upright, individually cropped to the receipt borders, and high-contrast. 2. Data Integrity: Database entries must use ISO 8601 date format (YYYY-MM-DD) and numeric cost values. 3. Reporting: The final summary page must include the dynamic current date in its title and a calculation of the total cost."
+            },
+            "user_request": {
+                "user_intro": "I am a vehicle owner preparing to sell my 2018 Sedan. I need to digitize my paper service history to show potential buyers, but my photos are messy and need organizing.",
+                "instruction": "I have uploaded a folder `raw_receipts` containing photos of my service records. Some are messy: `receipt_batch.jpg` has two receipts side-by-side that need to be separated; `oil_invoice.jpg` is upside down; and `tire_service.jpg` is too faded to read clearly. \n\nPlease handle this in three steps:\n1. Use image tools to fix these photos (crop, rotate, contrast) and save the clean, readable versions into a new folder named `processed_archive`.\n2. Extract the Date, Service Description, and Cost from each clean receipt and add them as items to my Notion database named 'Vehicle History'.\n3. Calculate the total cost of these specific services and create a new Notion page titled 'Audit Report: [Current Date]' containing the total sum."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_receipts/receipt_batch.jpg",
+                    "description": "A high-resolution photo showing two distinct receipts lying side-by-side on a dark table. Left Receipt: 'Speedy Brakes', Date: 2023-05-20, Cost: $350. Right Receipt: 'AutoZone Battery', Date: 2023-11-15, Cost: $180. The agent must crop this into two separate images."
+                },
+                {
+                    "file_name": "raw_receipts/oil_invoice.jpg",
+                    "description": "A photo of a 'Jiffy Lube' invoice (Date: 2024-01-10, Cost: $95) that is rotated 180 degrees (upside down). The text is legible only if the image is rotated upright."
+                },
+                {
+                    "file_name": "raw_receipts/tire_service.jpg",
+                    "description": "A photo of a 'Discount Tire' receipt (Date: 2022-09-01, Cost: $800) with very low contrast and faded ink. The agent needs to enhance the contrast to reliably read the text."
+                }
+            ]
+        }
+    ]
+}

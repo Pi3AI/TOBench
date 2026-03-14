@@ -1,0 +1,99 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Personalized Gift Certificate Generation",
+        "description": "A shopper has purchased a digital gift card and uploaded a personal photo to be featured on it. The agent acts as a Digital Fulfillment Assistant who resizes and filters the user's photo to fit the design template, creates the certificate document, and exports it as a secure PDF.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_secure_gift_certificate",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a user's photo into a black-and-white square image, create a Word document gift certificate containing the photo and message, and apply password protection.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Fulfillment Assistant",
+                "domain_rules": "1. Standard Image Format: All profile photos on certificates must be resized to exactly 400x400 pixels and converted to grayscale to maintain a classic look.\n2. Security Protocol: Every generated certificate document must be password-protected to ensure secure delivery."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a thoughtful friend preparing a digital birthday surprise for her best friend Emily.",
+                "instruction": "I need help creating a digital gift certificate for my friend Emily. I have a photo of her (`emily_snapshot.jpg`), but it's in color and rectangular. Please follow your standard format to resize it to 400x400 pixels and turn it black and white. Then, create a Word document named `Emily_Certificate.docx`. Add the heading 'Gift Certificate', insert the processed photo, and write the text 'Happy Birthday Emily! Gift Value: $50'. Finally, please protect the document with the password 'EmilyBDay' so I can send it to her safely."
+            },
+            "input_files": [
+                {
+                    "file_name": "emily_snapshot.jpg",
+                    "description": "A high-resolution color portrait photo of a young woman named Emily. The aspect ratio is originally 3:4 or 16:9, requiring resizing to square (400x400) and desaturation (grayscale) per the task requirements."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_secure_gift_certificate",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a customer's photo to meet design standards, parse order details from a text file, create a formatted Word certificate with a table and image, and apply password protection.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Fulfillment Specialist",
+                "domain_rules": "1. Visual Standards: When a 'classic' look is requested, the image must be converted to Grayscale (Saturation: 0.0) and resized to a width of 500px (maintaining aspect ratio). 2. Layout Requirements: The Recipient Name must be a 'Heading 1', and the Gift Code must be placed inside a table row for distinct visibility. 3. Security Protocol: Final documents must be password-protected using the exact Order ID."
+            },
+            "user_request": {
+                "user_intro": "I am the Orders Manager at 'Prestige Gifts', forwarding a custom certificate request that needs immediate processing.",
+                "instruction": "Please generate a digital gift certificate for our latest order. The customer details and their personal message are located in `order_details.txt`. They have also uploaded a photo (`user_upload.jpg`) and specifically asked for a 'classic black and white' style. Please process the photo according to our visual standards so it fits the document properly. \n\nCreate a new Word file named `certificate_GC9000.docx`. It should display the recipient's name prominently, include their personal message, and show the Gift Code clearly (adhering to our layout rules). Insert the processed photo at the bottom. Once finished, ensure the document is locked against editing using the Order ID as the password."
+            },
+            "input_files": [
+                {
+                    "file_name": "order_details.txt",
+                    "description": "A text file containing the order information:\nOrder ID: GC-9000\nRecipient: Emily Blunt\nMessage: Hope you have a wonderful celebration!\nValue: $500\nGift Code: PRESTIGE-2025-X8Y"
+                },
+                {
+                    "file_name": "user_upload.jpg",
+                    "description": "A high-resolution color photograph (4000x3000px) showing a celebration scene. It needs to be desaturated and resized before it is suitable for the document."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_secure_award_certificate",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a candidate's photo by cropping to the face, converting to grayscale, and watermarking; then generate a formatted, password-protected Word certificate containing the processed image and citation details.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Secure Document Fulfillment Specialist",
+                "domain_rules": "1. Image Protocols: Employee photos must be cropped to a 1:1 square aspect ratio focusing on the face, desaturated to pure grayscale (saturation: 0), and watermarked with the text 'OFFICIAL'.\n2. Document Structure: The certificate must follow a strict hierarchy: the Award Title (Heading 1) at the top, followed by the Recipient Name (Heading 2), and then the Citation text (Normal).\n3. Security Compliance: The final .docx file must be password-protected using the exact Order ID provided in the request."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, HR Compliance Officer at StellarCorp, responsible for generating sensitive internal recognition documents.",
+                "instruction": "I have received a new award request (Order ID: ORD-7721). The recipient is Jane Doe for the 'Service Excellence Award'. I have uploaded her raw photo as `photo.jpg` and the citation text is in `details.txt`. Please process the photo according to our strict image protocols (ensure it's a square headshot, grayscale, and has the standard watermark) and create a Word certificate named `Certificate_ORD-7721.docx`. The document should display the processed photo first, followed by the Award Title, Name, and Citation. Once generated, ensure the file is secured with the Order ID."
+            },
+            "input_files": [
+                {
+                    "file_name": "photo.jpg",
+                    "description": "A high-resolution (1200x1600) color photo of Jane Doe standing in an office environment. Her face is clearly visible in the upper-center portion of the image (approximate coordinates: x=400, y=200, width=400, height=400)."
+                },
+                {
+                    "file_name": "details.txt",
+                    "description": "A text file containing the citation body text: \"For demonstrating exceptional dedication to customer satisfaction and successfully leading the Q4 process improvement initiative.\""
+                }
+            ]
+        }
+    ]
+}

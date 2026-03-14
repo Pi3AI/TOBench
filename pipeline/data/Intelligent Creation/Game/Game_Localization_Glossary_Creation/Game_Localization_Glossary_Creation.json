@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Game Localization Glossary Creation",
+        "description": "A localization specialist has screenshots of game UI menus in the original language and needs to list the text strings in an Excel file for translators. The agent acts as a Localization Manager who identifies text in images and organizes it for translation work.",
+        "candidate_mcp": [
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "extract_game_menu_text",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract text from a game UI screenshot and generate a formatted Excel glossary file with specific ID naming conventions.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Localization Project Manager",
+                "domain_rules": "1. Column Structure: The Excel worksheet must use the headers \"String_ID\", \"Source_Text\", and \"Context_Note\".\n2. ID Naming Convention: String_IDs must follow the format \"MENU_<TEXT_UPPER_SNAKE_CASE>\" (e.g., 'New Game' becomes 'MENU_NEW_GAME').\n3. Formatting: The header row (Row 1) must be formatted with bold text."
+            },
+            "user_request": {
+                "user_intro": "I am an indie game developer preparing the initial localization kit for my game's Spanish translation.",
+                "instruction": "I have captured a screenshot of the game's main menu, saved as `main_menu.png`. Please identify all the button text visible in this image and create an Excel file named `glossary.xlsx`. You need to list the text in the file according to our standard localization glossary format, including the generated IDs and context notes. Also, ensure the header row is bold so the translator can easily distinguish it."
+            },
+            "input_files": [
+                {
+                    "file_name": "main_menu.png",
+                    "description": "A high-clarity screenshot of a video game's start screen. In the center, there is a vertical list of menu options with white text: 'NEW GAME', 'CONTINUE', 'SETTINGS', 'CREDITS', and 'EXIT'. The background is a dark, abstract space scene."
+                }
+            ]
+        },
+        {
+            "task_name": "extract_game_ui_strings_to_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract text strings from game UI screenshots and compile them into a formatted Excel localization kit with character limit formulas.",
+            "required_mcp": [
+                "filesystem",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Localization Engineer",
+                "domain_rules": "1. Excel Structure: Columns must be [ID, Source Text, Origin File, Char Limit]. 2. Formulas: The 'Char Limit' column must use an active Excel formula (e.g., =LEN(B2)*1.5) rather than static values. 3. Formatting: The header row must be formatted as Bold to distinguish it from data."
+            },
+            "user_request": {
+                "user_intro": "I am a Producer at an indie game studio preparing our RPG for Spanish localization.",
+                "instruction": "I have uploaded two screenshots of our game interface, `main_menu.png` and `inventory_screen.png`. I need you to create a localization glossary file named `loc_glossary.xlsx` for our translators. Please extract all the visible text from these images and list them in the Excel file. \n\nFor the layout, I need a sequential ID, the English text, and the filename of the screenshot it came from. Additionally, translators need to know how much space they have, so please include a column that automatically calculates a character limit of 1.5 times the length of the English text using an Excel formula. Finally, apply bold formatting to the headers so the file looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "main_menu.png",
+                    "description": "A screenshot of a game's main menu screen. It features a dark background with large, stylized buttons aligned vertically in the center. The text on the buttons reads: 'New Game', 'Continue', 'Options', 'Credits', and 'Quit to Desktop'. In the bottom right corner, there is small version text: 'v1.0.4'."
+                },
+                {
+                    "file_name": "inventory_screen.png",
+                    "description": "A screenshot of a grid-based inventory UI. The window title at the top reads 'Backpack'. There are tab headers: 'Weapons', 'Armor', 'Consumables'. Below, a list of items is visible: 'Rusty Sword', 'Leather Tunic', 'Health Potion', and 'Mana Crystal'. At the bottom, there are action buttons: 'Equip', 'Drop', and 'Close'."
+                }
+            ]
+        },
+        {
+            "task_name": "game_ui_localization_glossary_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract text strings from multiple game UI screenshots, generate context-aware technical IDs based on visual hierarchy, and compile a formatted Excel glossary containing live formulas.",
+            "required_mcp": [
+                "filesystem",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Localization Engineering Lead",
+                "domain_rules": "1. ID Naming Convention: String IDs must be strictly formatted as `[SCREEN]_[ELEMENT_TYPE]_[TEXT_SLUG]` (e.g., `MAIN_BTN_START`), all uppercase. \n2. Excel Formatting: The header row must be styled with Bold font and a Yellow background color to ensure visibility. \n3. Dynamic Data: The 'CharLength' column must contain live Excel formulas (e.g., `=LEN(B2)`) rather than static numbers."
+            },
+            "user_request": {
+                "user_intro": "Alex, an indie game developer who has just finished the UI implementation for the sci-fi RPG 'Star Odyssey' and is preparing for the first round of translation.",
+                "instruction": "Hi, I've uploaded three screenshots of my game's UI into the `ui_assets` folder. I need you to create a master Excel file `star_odyssey_lockit.xlsx` for the translation vendors.\n\nPlease scan the images, extract every visible text string, and organize them into a sheet named 'Strings'. I need three columns: a unique Technical ID (please generate these logically based on which screen and what kind of element the text belongs to), the Source English Text, and a Character Count column.\n\nSince I'll be sending this to professional translators, the file needs to be clean: use real formulas for the counts so they update if I change the text later, and make sure the headers stand out visually."
+            },
+            "input_files": [
+                {
+                    "file_name": "ui_assets/main_menu.png",
+                    "description": "A high-res screenshot of the game's Main Menu with a space nebula background. Centered vertical list of interactive buttons: 'New Game', 'Load Game', 'Settings', 'Exit'. In the bottom-right corner, there is a small static label: 'v1.0.2'."
+                },
+                {
+                    "file_name": "ui_assets/settings_video.png",
+                    "description": "Screenshot of the Video Settings popup window. The window title is 'Video Settings'. It contains rows of mixed controls: 'Resolution' (Label) with '1920x1080' (Dropdown text), 'Fullscreen' (Label) with 'On' (Toggle text), and 'Gamma' (Label). At the bottom of the window are two navigation buttons: 'Apply' (Right aligned) and 'Back' (Left aligned)."
+                },
+                {
+                    "file_name": "ui_assets/inventory_hud.png",
+                    "description": "Screenshot of the in-game Inventory interface. The header reads 'Inventory'. The item list shows: 'Plasma Rifle' (Item Name), 'Ammo Pack' (Item Name), and 'Health Kit' (Item Name). Action buttons near the bottom: 'Equip', 'Drop', 'Sort'. A footer label displays 'Weight: 15/50'."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,113 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Medical Referral Letter with EKG Image",
+        "description": "A general practitioner needs to refer a patient to a cardiologist. They need to draft a referral letter that includes a summary of the patient's symptoms and attaches a recent EKG image from the patient's file. The agent acts as a medical administrative assistant, using a standard referral letter template in Word, populating it with the patient's information, and inserting the provided EKG image into the document.",
+        "candidate_mcp": [
+            "word",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "draft_medical_referral_letter",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a doctor, requests the agent to act as a medical administrative assistant to draft a patient referral letter. The agent must use a provided template, fill in patient details, and insert a provided EKG image into the correct section of the document.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Administrative Assistant",
+                "domain_rules": [
+                    "1. The final document name must be in the format: <PatientLastName>_<PatientFirstName>_Referral.docx.",
+                    "2. All placeholder text (e.g., [PATIENT_NAME]) must be fully replaced and not visible in the final document.",
+                    "3. The EKG image must be placed directly under the 'Clinical Findings' heading."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evans, a general practitioner. I need to refer a patient, John Smith (Date of Birth: May 20, 1965), to a cardiologist, Dr. Susan Allen. The patient has been experiencing intermittent chest pain and palpitations for the past two weeks.",
+                "instruction": "Hello, I need your help preparing a referral letter for a patient. I have a standard template named `referral_template.docx` that you should use. Please fill in the patient's information: his name is John Smith, and his date of birth is May 20, 1965. The reason for the referral is 'intermittent chest pain and palpitations'. I am the referring physician, Dr. Evans, and the letter is for Dr. Susan Allen. After filling in the text, please find the patient's EKG scan, `patient_ekg.png`, and insert it under the 'Clinical Findings' section of the letter. Please handle all the details and prepare the final document for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "referral_template.docx",
+                    "description": "A standard Word document template for a medical referral. It contains placeholder text that needs to be replaced, such as '[PATIENT_NAME]', '[DOB]', '[REASON_FOR_REFERRAL]', '[REFERRING_PHYSICIAN]', and '[CONSULTANT_PHYSICIAN]'. It also includes a section heading titled 'Clinical Findings' where an image is expected to be inserted."
+                },
+                {
+                    "file_name": "patient_ekg.png",
+                    "description": "A standard, clear digital image of a patient's electrocardiogram (EKG) report. The agent does not need to interpret the medical data in the image, only to insert it into the Word document as requested."
+                }
+            ]
+        },
+        {
+            "task_name": "create_medical_referral_with_redacted_ekg",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a medical admin, must draft a patient referral letter by populating a Word template with patient details, redacting sensitive information from an EKG image, and inserting the processed image into the document.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Medical Administrative Assistant",
+                "domain_rules": "1. Always work on a copy of the template named 'Referral_[PatientLastName]_[YYYY-MM-DD].docx'. Do not modify the original. 2. For patient privacy, all identifying text (e.g., name, DOB) on any attached image must be redacted or blurred before insertion. 3. Ensure the final document has no remaining placeholder text like '[...]'."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evans, a busy general practitioner. I need to refer a patient to a specialist and require administrative help to prepare the necessary documentation. The patient is John Smith (DOB: 1968-05-20), and he is being referred to Dr. Carlisle, a cardiologist.",
+                "instruction": "Hello, I need your help preparing a referral letter for my patient, John Smith. We are referring him to Dr. Carlisle because he has been experiencing intermittent chest pain and palpitations over the last 3 weeks. Please use our standard clinic referral template to create the letter. I've provided his recent EKG scan, `john_smith_ekg.png`. Please make sure to include this scan in the document and fill in all the details correctly. Today's date is October 26, 2023."
+            },
+            "input_files": [
+                {
+                    "file_name": "referral_template.docx",
+                    "description": "A standard medical referral letter template in Word format. It contains placeholders including: `[Patient Name]`, `[Patient DOB]`, `[Date]`, `[Referring Doctor]`, `[Receiving Doctor]`, `[Reason for Referral]`, and a specific line that says `[INSERT EKG IMAGE HERE]`."
+                },
+                {
+                    "file_name": "john_smith_ekg.png",
+                    "description": "An EKG scan image. In the top-left corner, there is machine-printed text that reads: 'Patient: John Smith, DOB: 1968-05-20'. This patient-identifying information MUST be redacted or blurred by the agent before the image is inserted into the final referral letter, as per the agent's domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_complex_medical_referral",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must create a medical referral letter by extracting patient symptoms from unstructured notes, anonymizing and enhancing an EKG image, interpreting a visual anomaly in the EKG to add a specific footnote, and formatting the final Word document according to strict clinic protocols, including password protection.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Medical Administrative Assistant",
+                "domain_rules": [
+                    "1. Document Header: All referral letters must have a header containing 'CONFIDENTIAL MEDICAL REFERRAL', the patient's full name, and the date of referral.",
+                    "2. EKG Image Formatting: The EKG image must be centered with a caption directly below it reading 'Figure 1: Patient EKG'.",
+                    "3. Anonymization Protocol: All patient-identifiable information (PII) on attached images must be fully obscured using a mosaic effect before insertion into any document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evans, a general practitioner. I need assistance preparing a referral letter for my patient, John Doe, born on May 20, 1966. He needs to see a cardiologist, Dr. Susan Shaw.",
+                "instruction": "Good morning. I need to prepare a referral letter for my patient, John Doe. Please use our standard clinic template, `Referral_Template.docx`, to create the document. I have jotted down my clinical notes in `Patient_Notes_John_Doe.txt`; please read these notes and write a concise summary for the 'Reason for Referral' section of the letter. I have also attached the patient's EKG scan as `EKG_JohnDoe_Full.png`. Before you insert this scan, you must remove the patient's name and MRN visible in the top left corner to protect his privacy. The EKG waveform also looks a bit faint, so please improve the contrast to make it clearer for the specialist. Most importantly, the EKG shows a clear ST-segment elevation; please add a footnote right after the EKG image in the document that explicitly states: 'Note the significant ST-segment elevation.' Finally, please set the password for the document to 'JDoeCardio2024' and save the completed letter as `Referral_John_Doe.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "Referral_Template.docx",
+                    "description": "A standard Word document template for medical referrals. It contains placeholder text such as `[PATIENT_NAME]`, `[DOB]`, `[DATE_OF_REFERRAL]`, `[REASON_FOR_REFERRAL]`, `[SPECIALIST_NAME]`, and a marker `[EKG_IMAGE_HERE]`. The agent must replace these placeholders with the correct information."
+                },
+                {
+                    "file_name": "Patient_Notes_John_Doe.txt",
+                    "description": "A plain text file containing the doctor's unstructured notes. It reads: 'Patient: John Doe. 58 y/o male. Presented with recurring chest pain over the last 2 weeks, described as a 'heavy pressure'. Pain is more frequent during physical activity. Also reports shortness of breath and occasional dizziness. Family history of heart disease. EKG performed today.' The agent must parse and summarize this information for the referral letter."
+                },
+                {
+                    "file_name": "EKG_JohnDoe_Full.png",
+                    "description": "A screenshot of an EKG reading. In the top-left corner, patient details 'Name: John Doe, MRN: 45-231-889' are clearly visible and must be anonymized. The EKG waveform itself is somewhat low in contrast. Critically, the EKG displays a clear and distinct ST-segment elevation, a key diagnostic finding the user wants highlighted in a footnote."
+                }
+            ]
+        }
+    ]
+}

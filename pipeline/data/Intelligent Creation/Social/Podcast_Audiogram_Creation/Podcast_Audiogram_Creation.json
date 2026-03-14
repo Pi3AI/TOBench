@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Podcast Audiogram Creation",
+        "description": "A podcaster has a long audio recording and a cover art image. They want to create a short 30-second teaser video for TikTok that features the audio, the static cover art as the background, and subtitles for accessibility. The agent acts as a Social Media Manager repurposing audio content for visual platforms.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "podcast_clip_repurposing",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the audio track from a raw podcast interview video for a podcast feed, and produce a 30-second vertical video teaser with a text overlay for TikTok.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Producer",
+                "domain_rules": "1. Output Files: Save the extracted full audio as `podcast_audio.mp3` and the final teaser video as `tiktok_teaser.mp4`. 2. Video Standards: The teaser video must be in vertical 9:16 aspect ratio using black padding to fit phone screens."
+            },
+            "user_request": {
+                "user_intro": "I am a lifestyle podcaster who needs to post content to Spotify and TikTok quickly after recording.",
+                "instruction": "I have a raw video recording of my latest episode, `interview_raw.mp4`. Please help me process it. First, I need the full audio track extracted so I can upload it to Spotify. Second, I need a teaser video for TikTok. Please trim the video to just the first 30 seconds, convert it to a vertical 9:16 format (use black padding), and add the text 'New Episode' to the center of the video for the entire duration."
+            },
+            "input_files": [
+                {
+                    "file_name": "interview_raw.mp4",
+                    "description": "A 1920x1080 (16:9) landscape video file of a podcast interview, approximately 10 minutes long, containing clear speech and visuals of the host."
+                }
+            ]
+        },
+        {
+            "task_name": "podcast_tiktok_teaser_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a raw landscape podcast recording into a vertical TikTok teaser by trimming a highlight segment, adding a cover art watermark, subtitles, and a title overlay.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Specialist",
+                "domain_rules": "1. Format Compliance: The final video must have a vertical 9:16 aspect ratio suitable for mobile screens.\n2. Branding Consistency: The podcast cover art must be resized to exactly 300x300 pixels and placed in the top-right corner as a watermark.\n3. Accessibility: Subtitles must be burned into the video to ensure accessibility for users watching without sound."
+            },
+            "user_request": {
+                "user_intro": "I am an indie podcaster looking to promote my latest episode on TikTok. I have the raw recording and assets but lack the video editing skills to create a polished social media clip.",
+                "instruction": "I have a raw video recording of my latest podcast episode (`zoom_recording.mp4`), and I want to turn a funny highlight from the timestamp 05:00 to 05:30 into a TikTok teaser. I've also attached the podcast cover art (`cover_art.jpg`) and a subtitle file (`segment_subs.srt`) that corresponds specifically to that 30-second clip.\n\nPlease generate the video for me with the following steps:\n1. Trim the video to the highlight segment.\n2. Convert the video to a vertical 9:16 format (padding is fine) so it fits TikTok screens.\n3. Resize my cover art to 300x300 pixels and overlay it in the top-right corner of the video.\n4. Burn the subtitles onto the clip.\n5. Add a text overlay saying \"New Episode!\" at the top center that lasts for the entire duration.\n\nSave the final result as `tiktok_teaser.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "zoom_recording.mp4",
+                    "description": "A 1080p landscape (1920x1080) video recording of a podcast interview. Total duration is 1 hour."
+                },
+                {
+                    "file_name": "cover_art.jpg",
+                    "description": "High-resolution (1000x1000) square artwork for the podcast."
+                },
+                {
+                    "file_name": "segment_subs.srt",
+                    "description": "Standard SRT subtitle file containing captions synchronized for the 30-second highlight clip (timestamps run from 00:00:00 to 00:00:30). Note: Since these timestamps start at zero, they will only match the video AFTER it has been trimmed to the highlight segment."
+                }
+            ]
+        },
+        {
+            "task_name": "podcast_vertical_teaser_production",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 30-second vertical TikTok teaser from a landscape podcast video. The task involves extracting a specific segment, converting the aspect ratio with padding, processing a raw logo image for branding, and generating/burning synchronized subtitles.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Specialist",
+                "domain_rules": "1. Platform Standards: The final video must be exactly 30 seconds long and in 9:16 vertical format (1080x1920) with black padding; do not stretch the content. 2. Accessibility: All spoken dialogue must be transcribed and burned into the video as subtitles using a high-contrast Yellow font (Arial). 3. Branding Consistency: Branding assets must be pre-processed (cropped/resized) before overlaying to ensure the visual hierarchy is maintained."
+            },
+            "user_request": {
+                "user_intro": "I am the producer of 'Future Tech', a tech news podcast. I have the raw video recording of our latest episode and a raw scan of our logo.",
+                "instruction": "I need to turn a highlight from our latest episode into a TikTok teaser. The source video `interview_raw.mp4` is in landscape mode. Please process it as follows:\n1. Extract the segment from 10:15 to 10:45 (exactly 30 seconds).\n2. Convert this clip to a vertical 9:16 format (1080x1920). Since it's a landscape video, just pad the top and bottom with black bars.\n3. I have a raw logo image `logo_scan.jpg` (1200x800). I need you to crop the central square icon from it (starting at x=300, y=100, size=600x600) and resize that crop to 150x150 pixels. Then, overlay this processed logo in the top-right corner of the video.\n4. Listen to the audio of the clip, transcribe it, and burn subtitles onto the video. Use a Yellow Arial font for the text so it pops against the video.\n5. Finally, add a text overlay at the bottom center saying 'Full Episode Link in Bio'."
+            },
+            "input_files": [
+                {
+                    "file_name": "interview_raw.mp4",
+                    "description": "A 1080p (1920x1080) landscape video recording of a podcast interview. The audio is clear and contains English dialogue."
+                },
+                {
+                    "file_name": "logo_scan.jpg",
+                    "description": "A 1200x800 JPEG image containing the podcast logo in the center, surrounded by whitespace/margins that need to be cropped out."
+                }
+            ]
+        }
+    ]
+}

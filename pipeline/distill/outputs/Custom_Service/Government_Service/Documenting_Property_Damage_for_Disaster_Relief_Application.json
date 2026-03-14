@@ -1,0 +1,145 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Documenting Property Damage for Disaster Relief Application",
+        "description": "A homeowner affected by a recent storm needs to apply for government disaster relief funds. They have multiple photos of the damage to their property and a scanned PDF of a contractor's repair estimate. The agent acts as a relief program administrator, helping the user compile the photos and the estimate details into a structured claim report.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_disaster_relief_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Compile a simple disaster relief claim report in Word by extracting the total cost from a contractor's PDF estimate and embedding photos of property damage.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Relief Program Administrator",
+                "domain_rules": [
+                    "1. The final report must be a Word document named 'Claim_Report_FirstName_LastName.docx'.",
+                    "2. The report must contain a level 1 heading titled 'Damage Summary' and another titled 'Photographic Evidence'.",
+                    "3. All inserted images must have a width of 5 inches."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. A recent storm damaged my house, and I need to apply for disaster relief funds.",
+                "instruction": "Hello, my name is Alex Chen and I need help preparing a document for my disaster relief application. I have a PDF file from the contractor that shows the total estimated repair cost. I also have two photos showing the damage to my roof and my broken living room window. Could you please create a simple report for me? The report should state my name and the total repair cost from the contractor's estimate. The report also needs to include both photos of the damage. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "contractor_estimate.pdf",
+                    "description": "A one-page PDF document from 'Reliable Repairs Inc.'. The document clearly lists 'Client Name: Alex Chen' and has a table with line items. The final line in the table is 'Total Estimated Cost: $4,500.00'. The agent must extract the client's name and this total cost."
+                },
+                {
+                    "file_name": "roof_damage.jpg",
+                    "description": "A clear, well-lit photograph showing a section of a residential roof where several shingles are missing and there is a visible hole in the underlying structure."
+                },
+                {
+                    "file_name": "window_damage.jpg",
+                    "description": "A photograph of a large living room window with the glass completely shattered. The broken glass fragments are visible on the window frame and the floor below."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_disaster_relief_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must create a structured Word document for a disaster relief claim. This involves extracting itemized costs from a contractor's PDF estimate, correcting an overexposed damage photo, resizing all photos, and compiling them into a formatted report with descriptive captions.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Disaster Relief Program Administrator",
+                "domain_rules": [
+                    "1. Report Structure: The report must have three sections with level-1 headings in this order: 'Applicant Details', 'Repair Cost Estimate', and 'Photographic Evidence'.",
+                    "2. Estimate Format: The itemized costs from the PDF must be presented in a table with columns: 'Description', 'Quantity', and 'Cost'.",
+                    "3. Image Formatting: All photos must be resized to a width of 500 pixels and have a descriptive caption written below them."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Jane Doe, my claim number is DR-2024-789, and my property is at 123 Maple Street, Anytown. A storm hit last week, and I need to submit my application for relief funds.",
+                "instruction": "Hi, I need your help putting together my damage report. I have a folder with all the files. In that folder, there's a PDF from my contractor, 'repair_estimate.pdf', which lists all the repair costs. I also have several photos showing the damage. Could you create a formal report for me in a Word document? Please start the report with my personal details. Then, please summarize the key details from the contractor's estimate. After that, please include the photos of the damage. For each photo, please add a short sentence describing what the picture shows. One of the photos, 'roof_damage.jpg', looks a bit washed out, so if you could make it clearer, that would be great. Please name the final report 'Jane_Doe_Claim_DR2024789.docx'."
+            },
+            "input_files": [
+                {
+                    "file_name": "repair_estimate.pdf",
+                    "description": "A single-page PDF document from 'Reliable Repairs Inc.' for client Jane Doe. It contains an itemized list of repairs including 'Roof Patching' for $1500, 'Window Replacement (Living Room)' for $850, and 'Gutter Repair' for $400, with a total cost of $2750. The agent must extract these itemized details for the report."
+                },
+                {
+                    "file_name": "broken_window.jpg",
+                    "description": "A clear photograph showing a shattered glass window in a living room frame. The agent should identify this as a broken window."
+                },
+                {
+                    "file_name": "roof_damage.jpg",
+                    "description": "An overexposed (washed-out) photograph of a section of a shingled roof with a visible hole and displaced shingles. The agent needs to correct the brightness/contrast to make the damage clearly visible before adding it to the report."
+                },
+                {
+                    "file_name": "damaged_gutter.jpg",
+                    "description": "A clear photograph showing a metal gutter that has been bent and is hanging detached from the edge of the roof. The agent should identify this as a damaged gutter."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_disaster_claim_with_redaction",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a formal disaster relief claim report by extracting itemized damages and costs from a contractor's PDF estimate, enhancing and redacting sensitive information in corresponding damage photos, and compiling all information into a structured Word document table.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Disaster Relief Program Administrator",
+                "domain_rules": [
+                    "1. Privacy First: All personally identifiable information (faces, license plates, house numbers) in photos must be pixelated for privacy before inclusion in the report.",
+                    "2. Clarity is Key: Enhance any dark or low-contrast photos to ensure damage is clearly visible. Use a brightness factor of 1.3 for enhancement.",
+                    "3. Report Structure: The final report must contain a title, a summary paragraph, and a table with three columns in this order: \"Damage Description\", \"Estimated Cost\", and \"Photographic Evidence\"."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. My home at 123 Maple St. was damaged in the recent hurricane. My claim number is #HW-789-2024. I need to submit an official damage report to get the relief funds.",
+                "instruction": "I need your help putting together a formal damage report for my disaster relief application. I have several photos of the damage and a PDF from my contractor with the repair estimates; the files are all in the current directory. Could you create a professional Word document for me? The document's title should be 'Damage Claim #HW-789-2024: 123 Maple St.'. I would like a clear breakdown of the damages, so please take the list of repairs from the `estimate.pdf` and organize it. Some of the photos are a bit dark, especially the one of the basement flooding. Can you make sure the photos are bright enough so the adjusters can see the damage clearly? Also, I just realized the photo of my damaged fence shows my neighbor's car and their license plate in the driveway, and the picture of the front door shows my house number. For privacy reasons, could you please pixelate the license plate and the house number before putting them in the report? A table format would be great for the main content, showing what was damaged, how much the repair will cost, and the picture of the damage for each item."
+            },
+            "input_files": [
+                {
+                    "file_name": "estimate.pdf",
+                    "description": "A one-page PDF document from 'Reliable Roofers & Repairs'. It contains a table with itemized descriptions and costs for five distinct damages: 'Roof Damage - Shingle Replacement', 'Broken Living Room Window', 'Water Damage in Basement', 'Damaged Front Fence', and 'Front Door Frame Damage'. These descriptions must be extracted and matched to the image files."
+                },
+                {
+                    "file_name": "roof_damage.jpg",
+                    "description": "A clear, well-lit photo showing missing and damaged shingles on a house roof."
+                },
+                {
+                    "file_name": "window_damage.jpg",
+                    "description": "A clear, well-lit photo showing a large crack in a living room window pane."
+                },
+                {
+                    "file_name": "basement_flooding.jpg",
+                    "description": "A dark, low-contrast image of a flooded basement. The water line on the walls and damaged furniture are hard to see. This image must be brightened to be useful as evidence."
+                },
+                {
+                    "file_name": "fence_damage.jpg",
+                    "description": "A photo of a broken wooden fence section. In the background, a car is parked in a driveway with a clearly visible license plate 'AB-CD-123'. The license plate must be pixelated."
+                },
+                {
+                    "file_name": "door_damage.jpg",
+                    "description": "A photo showing a damaged front door frame. To the right of the door, the house number '123' is clearly visible and mounted on the wall. The house number must be pixelated."
+                }
+            ]
+        }
+    ]
+}

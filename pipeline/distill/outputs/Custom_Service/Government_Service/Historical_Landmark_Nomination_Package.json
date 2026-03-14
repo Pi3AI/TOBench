@@ -1,0 +1,125 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Historical Landmark Nomination Package",
+        "description": "A local historian wants to nominate a historic building for landmark status. They have current photos of the building, a scanned copy of an old photograph of the site, and a text document with the building's history. The agent acts as a preservation committee assistant, assembling the text and images into a formal, standardized nomination package.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "pdf-tools",
+            "filesystem",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_landmark_nomination_draft",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a simple historical landmark nomination draft by combining a provided text history and two photographs into a structured Word document.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Preservation Committee Assistant",
+                "domain_rules": [
+                    "1. Document Title: The document's internal title metadata must be 'Nomination for Grand Majestic Theatre'.",
+                    "2. Structure: Use Level 1 headings for the following sections in order: 'Historical Significance', 'Current Photograph', and 'Archival Photograph'.",
+                    "3. File Naming: The final document must be saved as 'Grand_Majestic_Theatre_Nomination.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Dr. Alistair Finch, a local historian preparing a nomination package for the old Grand Majestic Theatre.",
+                "instruction": "Hello, I need your help putting together a draft nomination for the Grand Majestic Theatre. I have the historical summary in a text file named `theatre_history.txt`. I also have two pictures: a recent one called `majestic_current.jpg` and an old one from the archives, `majestic_1928.png`. Could you please combine all of these materials into a formal Word document for me?"
+            },
+            "input_files": [
+                {
+                    "file_name": "theatre_history.txt",
+                    "description": "A plain text file containing a few paragraphs detailing the history and architectural significance of the Grand Majestic Theatre. The text begins with 'The Grand Majestic Theatre, opened in 1928, is a prime example of Art Deco architecture...'"
+                },
+                {
+                    "file_name": "majestic_current.jpg",
+                    "description": "A clear, color photograph showing the front facade of the Grand Majestic Theatre as it appears today. The marquee is visible and reads 'Grand Majestic'."
+                },
+                {
+                    "file_name": "majestic_1928.png",
+                    "description": "A scanned, black-and-white historical photograph of the same theatre facade from 1928. The image has some age-related artifacts like minor scratches but clearly shows the original architecture."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_landmark_nomination_package",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a preservation committee assistant to assemble a historical landmark nomination package. This involves creating a structured Word document, processing a faded historical photograph to improve its quality, integrating historical text, and using web search to find and add a missing piece of information (the architect's dates).",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Preservation Committee Assistant",
+                "domain_rules": "1. Document Title: Use 'Nomination for [Building Name]' as the main title, Heading 1 style. 2. Image Formatting: All images must be centered and have a caption in 'Caption' style text directly below them. 3. Historical Photos: Any historical photograph must have its contrast enhanced by a factor of 1.5 before being included in the document."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Alistair Finch, a local historian for the town of Willow Creek. I'm preparing a nomination package to get the Old Mill on Willow Creek recognized as a historical landmark.",
+                "instruction": "Hello, I need your assistance. I have gathered the necessary materials to nominate the Old Mill on Willow Creek. I have the building's history in a text file named `history.txt`. I also have two photographs: a recent one called `mill_present_day.jpg` and a scanned copy of a very old, faded photo from around 1910, named `mill_1910_scan.jpg`. Please assemble these into a formal nomination package in a Word document. The document should start with the building's name. Then, include the historical text. The text mentions the architect, a certain 'Silas Croft', but I'm missing his birth and death years; please find that information online and add it in parentheses after his name in the text. After the history section, please add a section for the photos. The old photo is quite faded, so please make it clearer before you add it. You should include both the old and new photos with appropriate captions indicating when they were taken. Please name the final document `Nomination_Package_Old_Mill.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "history.txt",
+                    "description": "A plain text file. It contains a few paragraphs about the history of the Old Mill on Willow Creek. Crucially, it contains the sentence: 'The mill was designed by the renowned architect Silas Croft, who was known for his rustic industrial style.' The agent needs to find this name, search for the architect's dates, and insert them into this sentence."
+                },
+                {
+                    "file_name": "mill_present_day.jpg",
+                    "description": "A clear, modern, color photograph of an old stone mill next to a creek. This image needs no processing and should be inserted as is, but with a caption like 'The Mill, Present Day.'"
+                },
+                {
+                    "file_name": "mill_1910_scan.jpg",
+                    "description": "A scanned, black-and-white photograph of the same mill from a different angle. The image has a sepia tone and is intentionally low-contrast and washed out (faded). The agent must identify that it's 'faded' as described by the user and apply a contrast enhancement based on the domain rules. The final caption should be something like 'The Mill, circa 1910.'"
+                }
+            ]
+        },
+        {
+            "task_name": "historical_nomination_package_assembly",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a historical landmark nomination package by enhancing an old photograph, researching missing biographical details and sources online, and integrating all content into a formatted Word document template, including adding a footnote for citation.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Preservation Committee Assistant",
+                "domain_rules": "1. All externally sourced historical claims must be supported by a footnote citation. 2. Images must be captioned: historical photos with their year, modern photos with 'Present Day'. 3. The final document must be named '[Building Name]_Nomination_Package.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Alistair Finch, a local historian preparing a landmark nomination for the Blackwood Manor. I have gathered the core materials but need professional assistance in compiling the final package according to committee standards.",
+                "instruction": "Hello, I need your help finalizing a nomination package for the Blackwood Manor. I have a draft history in `blackwood_manor_history.docx`. This document mentions the architect, Elias Vance, but I need you to find a brief biography for him and insert it into the appropriate section of the final document. The draft also makes a claim about the manor's role during the 1918 pandemic that needs a credible source; please find one online and add it as a proper citation. I've also provided a scanned photo from 1890 (`manor_1890.jpg`), but the scan is a bit crooked and faded; please correct its alignment and improve its visual clarity. Once that's done, please use the official `nomination_template.docx` to assemble the final package. Populate the template with the text from my history draft, the architect's biography you found, and finally, insert both the restored 1890 photo and a recent photo (`manor_present_day.jpg`) into the 'Photographic Evidence' section."
+            },
+            "input_files": [
+                {
+                    "file_name": "blackwood_manor_history.docx",
+                    "description": "A Word document containing the historical narrative of Blackwood Manor. It includes the text 'The manor served as a temporary infirmary during the 1918 influenza pandemic.[SOURCE?]' which requires the agent to find a source and cite it. The text also mentions the architect's name, 'Elias Vance', for the agent to research."
+                },
+                {
+                    "file_name": "manor_1890.jpg",
+                    "description": "An old, sepia-toned, scanned photograph of Blackwood Manor. The image is visibly tilted by approximately 5-10 degrees and has low contrast, making the details appear faded. The agent must perceive these flaws and correct them."
+                },
+                {
+                    "file_name": "manor_present_day.jpg",
+                    "description": "A clear, modern, full-color photograph of the Blackwood Manor from a similar angle as the 1890 photo, to be used for a 'then and now' comparison."
+                },
+                {
+                    "file_name": "nomination_template.docx",
+                    "description": "An official Word document template for landmark nominations. It contains a title page and predefined section headings such as 'I. Historical Narrative', 'II. Architect Biography', and 'III. Photographic Evidence'. The agent must populate the content under these specific headings."
+                }
+            ]
+        }
+    ]
+}

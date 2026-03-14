@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Meeting Summary and Report Generation",
+        "description": "A project manager has a video recording of a team brainstorming session and a photo of the whiteboard covered in notes and diagrams. The user needs a concise summary of the meeting formatted in a Word document, with key decisions, action items, and an embedded, cleaned-up image of the whiteboard. The agent acts as an executive assistant, capable of transcribing discussions and interpreting visual notes to produce a professional report.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_simple_meeting_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a simple meeting summary Word document based on provided text, a video file, and a whiteboard photo. The task involves enhancing the photo's readability and formatting the document with specific headings, text, and the embedded image.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Executive Assistant",
+                "domain_rules": "1. The document's title must be 'Project Kick-off Summary' and the author must be 'Admin Assistant'. 2. The final document must be named 'Project_Kickoff_Minutes.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am a project manager leading a new initiative. I just wrapped up our kick-off meeting and need to formalize the notes for the team.",
+                "instruction": "Hello, I need you to prepare a formal summary of our recent kick-off meeting. I have the video recording of the session in the file `kickoff_meeting.mp4` and a picture of the whiteboard diagram we drew, which is `whiteboard_diagram.jpg`. Please create a Word document for me. Under a heading called 'Key Decisions', please add the text: 'The team has decided to proceed with the 'Agile' development methodology.' Under another heading called 'Action Items', please list the following two points: 'Sarah is responsible for setting up the project board by Friday.' and 'Tom will schedule the first sprint planning meeting.' The photo of the whiteboard is a little dark, so please increase the contrast to make the diagram clearer before you add it to the document under a final heading called 'Architecture Diagram'. Thanks for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "kickoff_meeting.mp4",
+                    "description": "A short, 15-second video showing two people discussing project plans in a meeting room. The audio is clear but serves as context; all necessary text for the report is provided in the user's instruction."
+                },
+                {
+                    "file_name": "whiteboard_diagram.jpg",
+                    "description": "An image of a whiteboard containing a simple flowchart. The image is slightly underexposed, and the diagram (e.g., boxes labeled 'Client', 'API', 'Database') would be more legible if the contrast were increased. The agent must process this image to improve its clarity before embedding it in the final report."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_meeting_report_from_video_and_image",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a meeting video, analyze a whiteboard photo, synthesize the key points and action items, clean up the whiteboard image, and compile everything into a structured Word document.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Executive Assistant",
+                "domain_rules": [
+                    "1. All reports must have a title 'Meeting Summary' followed by the date of the request.",
+                    "2. The report structure must include three H2-level headings: 'Key Decisions', 'Action Items', and 'Whiteboard Capture'.",
+                    "3. The whiteboard image must have its brightness and contrast adjusted for clarity before being inserted into the document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a project manager at a startup. We just had a fast-paced brainstorming session for our new project, 'Phoenix'. I'm swamped and need help documenting it.",
+                "instruction": "Hi, I need your help creating a summary report from a meeting we just had. I've uploaded a video of our discussion, `phoenix_brainstorm.mp4`, and a photo I snapped of our whiteboard notes, `whiteboard_notes.jpg`. Could you please go through the video and the photo to figure out the main decisions and who is responsible for what? The photo of the whiteboard is a bit dark and was taken at an angle, so please make it look clearer and more professional. Then, put everything into a clean Word document. The document should summarize the key decisions, list the action items as a numbered list, and include the cleaned-up image of the whiteboard. Please name the final report `Phoenix_Meeting_Summary.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "phoenix_brainstorm.mp4",
+                    "description": "A 5-minute video recording of a team meeting. The audio contains a discussion between three people: Alex (Project Manager), Ben (Lead Developer), and Chloe (Designer). Key decisions include finalizing the tech stack (Python with FastAPI) and setting a deadline for the initial mockups. Action items assigned are: Ben is to set up the project repository by Friday, and Chloe is to deliver the first draft of the UI mockups by next Wednesday."
+                },
+                {
+                    "file_name": "whiteboard_notes.jpg",
+                    "description": "A photograph of a whiteboard. The photo is underexposed (dark) and taken from a slight angle. The handwritten notes are messy but legible. They include a simple user flow diagram ('User Login -> Dashboard -> Create Widget'), a list under 'Tech Stack?' with 'Python?', 'FastAPI', 'React', and 'Vue' written, where 'FastAPI' is circled. Another section titled 'Next Steps' has arrows pointing to 'Repo Setup - Ben' and 'UI Mockups - Chloe'."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_structured_meeting_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a marketing director, provides a video of a kickoff meeting and a messy photo of a whiteboard. The agent must act as an executive assistant to process both inputs, extract structured information (decisions, concepts, action items), clean up the whiteboard image, and generate a professionally formatted Word report according to a specific multi-section structure and additional styling rules.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Executive Assistant",
+                "domain_rules": "1. Document Metadata: The Word document's 'author' property must be set to 'Isabella Rossi'.\n2. Report Styling: The main title must use the 'Title' style. All main section headings must use the 'Heading 1' style.\n3. Table Formatting: The header row of the 'Action Items' table must be highlighted with a blue background and white text."
+            },
+            "user_request": {
+                "user_intro": "I am Isabella Rossi, a Marketing Director at a fast-paced tech company. I just finished leading a very productive creative brainstorming session for our new product launch, 'Project Nova,' and I need to get a formal summary out to the leadership team as soon as possible.",
+                "instruction": "Hi there. I have a video recording of the 'Project Nova' kickoff meeting and a picture of our whiteboard notes. I need your help creating a professional report in Word format. Please name the final file 'Project_Nova_Meeting_Report.docx'. The report requires a very specific structure. First, the main title should be 'Project Nova: Kickoff Meeting Summary'. Then, create a section called 'Key Decisions' where you list the final decisions we made about the budget, the target audience, and the main slogan. After that, add a section called 'Creative Concepts Discussed' and list the three main campaign ideas we brainstormed: 'Urban Explorer,' 'Digital Oasis,' and 'Future Forward,' with a brief description for each. The most important part is a table for 'Action Items'. This table needs three columns: 'Task', 'Owner', and 'Deadline'. Please listen carefully to the video to identify who is responsible for each task—the owners will be either Tom, Sarah, or myself (Isabella). Finally, please create a section called 'Whiteboard Session'. The whiteboard photo I've provided is a bit tilted and the lighting is poor. Please straighten the image, improve its readability, crop it to just the board itself, and then insert the cleaned-up image into this last section. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "nova_kickoff.mp4",
+                    "description": "A 2-minute video of a meeting with three speakers (Isabella, Tom, Sarah). The dialogue contains specific, extractable information: 1. A budget decision ('Let's lock in the $50,000 budget.'). 2. A target audience decision ('Agreed, we're targeting 25-35 year old urban professionals.'). 3. A slogan choice ('Future Forward' it is. Great.'). 4. Discussions of three creative concepts. 5. Explicitly assigned action items ('Tom, can you get the competitor analysis done by next Friday?', 'Sarah, you'll draft the initial copy by the 25th.', 'I'll schedule the follow-up with the design team for Monday.')."
+                },
+                {
+                    "file_name": "whiteboard_notes.jpg",
+                    "description": "A photo of a physical whiteboard taken at a slight angle, causing perspective distortion. The lighting is uneven, with a glare on one side, making some text hard to read. The whiteboard is surrounded by the wall and a piece of a chair, which should be cropped out. The content on the board visually corresponds to the meeting's discussion, showing diagrams for the 'Urban Explorer' and 'Digital Oasis' concepts and notes on the target audience."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,118 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Quarterly Report PDF Consolidation",
+        "description": "A corporate secretary has received separate PDF sections (Financials, CEO Letter, Risk Factors) from different departments. The agent acts as a document specialist who merges these separate files into a single cohesive PDF annual report file for distribution.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "merge_ordered_report_pdfs",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Determine the correct document order from a visual guide (image) and merge three separate PDF sections into a single consolidated report file.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Document Specialist",
+                "domain_rules": "1. Sequence Compliance: You must strictly adhere to the document order shown in the visual guide (image). 2. Naming Convention: The final output file must be named exactly as requested by the user."
+            },
+            "user_request": {
+                "user_intro": "Sarah, an Executive Assistant at a busy fintech firm, is rushing to finalize the Q3 board package.",
+                "instruction": "I need help assembling the Q3 report. I have the three separate PDF sections ready: the CEO's letter, the financial statements, and the risk analysis. I can never remember the standard ordering, so I took a photo of the sticky note on my monitor where I wrote it down (`order_guide.jpg`). Please check that photo for the correct order, and then merge these three PDF files into a single document named `Q3_Combined_Report.pdf`."
+            },
+            "input_files": [
+                {
+                    "file_name": "ceo_letter.pdf",
+                    "description": "A PDF document containing the CEO's quarterly message."
+                },
+                {
+                    "file_name": "financials.pdf",
+                    "description": "A PDF document containing quarterly financial tables and data."
+                },
+                {
+                    "file_name": "risks.pdf",
+                    "description": "A PDF document outlining market and operational risk factors."
+                },
+                {
+                    "file_name": "order_guide.jpg",
+                    "description": "A close-up photo of a yellow sticky note. Handwritten text on it clearly reads: '1. CEO Letter, 2. Financials, 3. Risks'."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_report_consolidation_from_visual_specs",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a visual instruction card to determine file order, watermark text, and encryption password, then merge three PDF sections, apply the watermark, and encrypt the final document into a specific output directory.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-mcp-server"
+            ],
+            "agent_config": {
+                "role": "Senior Document Controller",
+                "domain_rules": "1. Output Isolation: All generated files must be saved within a newly created directory named 'final_assembly'. 2. Verification: Upon completion, you must list the contents of the 'final_assembly' directory to confirm the file exists."
+            },
+            "user_request": {
+                "user_intro": "I am an executive assistant at a fintech company, rushing to finalize the Q3 performance report for the board meeting.",
+                "instruction": "I have uploaded the three separate PDF sections of the report and a photo of the Chief Compliance Officer's sticky note (`instructions.jpg`) which outlines the assembly rules. Please read the note to understand the required section order, the specific watermark text to apply, and the password for encryption. Combine the files and apply the security measures exactly as written on the note."
+            },
+            "input_files": [
+                {
+                    "file_name": "instructions.jpg",
+                    "description": "A close-up photo of a yellow sticky note. Handwritten text reads: 'Assembly Order: 1. CEO Letter, 2. Financials, 3. Risks. Watermark: CONFIDENTIAL. Password: BoardAccess2025'."
+                },
+                {
+                    "file_name": "section_financials.pdf",
+                    "description": "The financial data section of the report."
+                },
+                {
+                    "file_name": "section_ceo_letter.pdf",
+                    "description": "The introductory letter from the CEO."
+                },
+                {
+                    "file_name": "section_risks.pdf",
+                    "description": "The risk factors and legal compliance section."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_quarterly_report_assembly",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a secure executive board package by visually identifying and extracting a specific document from a scanned stack, merging it with other reports, applying a complex watermark (requiring image generation and rotation), encrypting the file with a dynamic password, and generating a preview thumbnail.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Executive Operations Specialist",
+                "domain_rules": "1. Security Protocol: Board packages must be encrypted. User Password format: 'Board[Year]Q[Quarter]!' (e.g., Board2024Q1!). Owner Password: 'AdminSecret'. Permissions: Allow printing; Deny copying and modifying. 2. Watermark Standard: Final packages must carry a 'CONFIDENTIAL' watermark that is Red and Rotated 45 degrees diagonally. (Hint: Create a watermark image first if text tools lack rotation/color flexibility). 3. Organization: Save the final encrypted PDF in 'output/dist/' and a JPEG thumbnail of its cover page in 'output/previews/'."
+            },
+            "user_request": {
+                "user_intro": "I am the CEO's Chief of Staff. It is currently October 2025, and we are closing the books for Q3. The CEO has sent me raw files to assemble for the Board of Directors meeting tomorrow.",
+                "instruction": "I need you to assemble the Q3 Board Package immediately. I have uploaded three files: `financials.pdf`, `risks.pdf`, and a messy scan file called `ceo_scans.pdf`. \n\nThe CEO's letter is buried somewhere inside `ceo_scans.pdf`—look for the page with the 'From the Desk of the CEO' header and ignore the other pages (receipts/junk). \n\nPlease extract that specific letter page and make it the cover (first page) of the report, followed by the financials, and then the risk report. Apply our standard strict watermarking and security protocols for board packages. Finally, organize the files correctly and generate a cover page preview for my email."
+            },
+            "input_files": [
+                {
+                    "file_name": "ceo_scans.pdf",
+                    "description": "A 5-page PDF document. Pages 1, 2, 4, and 5 contain scanned receipts, sticky notes, and whiteboard photos. Page 3 contains a formal document with the distinct header 'From the Desk of the CEO' and a signature at the bottom. The agent must visually identify Page 3 as the target for extraction."
+                },
+                {
+                    "file_name": "financials.pdf",
+                    "description": "A standard multi-page PDF containing financial statements."
+                },
+                {
+                    "file_name": "risks.pdf",
+                    "description": "A standard multi-page PDF containing risk assessment tables."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Organizing Ad Campaign Assets in Notion",
+        "description": "A campaign manager has a folder of creative assets for a new launch, including banner ad images, video storyboards as a PDF, and ad copy variations. They need to organize all of this into a structured campaign plan in Notion for the team to review. The agent acts as a project manager assistant, creating a new Notion database and creating entries for each ad variant with its corresponding visual and copy.",
+        "candidate_mcp": [
+            "notion",
+            "filesystem",
+            "pdf-tools",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "organize_campaign_assets_in_notion",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a marketing coordinator, needs help organizing a few assets for a new campaign. The agent must read images, a text file, and a PDF from a folder, then create corresponding entries in a Notion database with the extracted information.",
+            "required_mcp": [
+                "notion",
+                "filesystem",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Marketing Project Assistant",
+                "domain_rules": "1. Notion Page Title Format: 'Campaign Name - Asset Name'.\n2. All assets must be tagged with the campaign theme extracted from the brief PDF.\n3. The file path of the visual asset must be recorded in a 'File Path' property."
+            },
+            "user_request": {
+                "user_intro": "I'm a marketing coordinator for a startup called 'FreshBloom'. We're launching a new campaign and I have all the final assets ready to go.",
+                "instruction": "Hi, I need some help organizing our new 'Summer Glow' campaign assets for the team. All the files are in the `/workspace/campaign_assets/` directory. There are two banner images, a text file with the corresponding ad copy for each banner, and a short PDF brief that just states the campaign's theme. Could you please add each banner variant as a new entry into our 'Marketing Campaigns' Notion database? For each entry, please use the banner's filename for the asset name in the title, include the ad copy for that specific banner, note the campaign theme from the brief, and also add the file path to the image itself so the design team can find it easily. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "campaign_assets/banner_A.png",
+                    "description": "A banner ad image for a summer-themed cosmetic product. It features a bright, sunny background with the text 'FreshBloom: Get Your Summer Glow!'."
+                },
+                {
+                    "file_name": "campaign_assets/banner_B.png",
+                    "description": "A second banner ad image for the same campaign. It shows a person using a FreshBloom product on a beach, with the text 'Shine On This Summer'."
+                },
+                {
+                    "file_name": "campaign_assets/ad_copy.txt",
+                    "description": "A plain text file containing ad copy variations, structured with headers. It contains: '[Banner A] Unleash your inner radiance with our new Summer Glow collection. Perfect for sunny days and warm nights. #SummerGlow #FreshBloom' and '[Banner B] Feel the sunshine, love your skin. The FreshBloom Summer Glow kit is here to make you shine. Limited time offer! #ShineOn'. The agent must correctly associate the copy with the corresponding banner file."
+                },
+                {
+                    "file_name": "campaign_assets/campaign_brief.pdf",
+                    "description": "A single-page PDF document. The only text on the page is 'Campaign Theme: Radiant Summer'. The agent must extract this exact text to use as a tag in Notion."
+                }
+            ]
+        },
+        {
+            "task_name": "organize_campaign_assets_in_notion",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Organize multi-modal ad campaign assets (images, PDF storyboard, text copy) from a local folder into a structured Notion database, creating a separate entry for each ad variant with a generated thumbnail.",
+            "required_mcp": [
+                "notion",
+                "filesystem",
+                "pdf-tools",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Project Management Assistant",
+                "domain_rules": "1. All ad variant titles in Notion must be prefixed with 'EcoGlow Launch: '. 2. Each Notion page must have a 'Status' property set to 'Pending Review'. 3. For image assets, create a 256px thumbnail and use its path for the Notion entry."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a marketing manager preparing for our new 'EcoGlow' skincare product launch. I'm short on time and need to get our creative assets organized for a team meeting tomorrow.",
+                "instruction": "Hello, I need your help. I have a folder named `campaign_assets` with all our new 'EcoGlow' campaign materials. Inside, you'll find banner ad images, a PDF file with the video storyboard, and a text file containing different ad copy variations. My goal is to organize all of this in our team's 'Marketing Campaigns' Notion database. Could you please create a new entry in that database for each ad concept? Each entry should pull together the correct ad copy, a summary from the storyboard, and the associated visual. For the large banner images, please generate smaller preview versions for the Notion page to help it load faster. Thank you for handling this!"
+            },
+            "input_files": [
+                {
+                    "file_name": "campaign_assets/ad_copy.txt",
+                    "description": "A text file containing ad copy for two distinct ad variants. The variants are separated by a delimiter. 'VARIANT A' copy is 'EcoGlow: Pure, Radiant, You.' and 'VARIANT B' copy is 'Discover Your Natural Brilliance with EcoGlow.'"
+                },
+                {
+                    "file_name": "campaign_assets/banner_A.png",
+                    "description": "A high-resolution banner ad image for Variant A, featuring a minimalist design with a picture of the EcoGlow bottle against a leafy green background."
+                },
+                {
+                    "file_name": "campaign_assets/banner_B.png",
+                    "description": "A high-resolution banner ad image for Variant B, showing a person with glowing skin using the product in a bright, sunlit bathroom."
+                },
+                {
+                    "file_name": "campaign_assets/storyboard.pdf",
+                    "description": "A two-page PDF document detailing the video ad storyboard. Page 1 describes the scene for Variant A: 'Scene 1: Close-up on the EcoGlow bottle with water droplets.' Page 2 describes the scene for Variant B: 'Scene 1: A woman smiles, her skin looking fresh and hydrated in the morning light.' The agent must extract text from the correct page for each variant."
+                }
+            ]
+        },
+        {
+            "task_name": "organize_complex_ad_campaign_assets",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process and organize a multi-format ad campaign asset collection (images, text, PDF storyboard) into a structured Notion database. This involves parsing text files for variations, extracting content from a PDF, performing image correction and watermarking, and correctly associating and categorizing all assets based on conditional logic and user instructions.",
+            "required_mcp": [
+                "notion",
+                "filesystem",
+                "pdf-tools",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Marketing Operations Assistant",
+                "domain_rules": [
+                    "1. All final image assets uploaded to Notion must be watermarked with the campaign name 'Quantum Leap' in the bottom-right corner.",
+                    "2. In the Notion database, the 'Status' for all new assets must be set to 'For Review'.",
+                    "3. Asset filenames in Notion entries must be referenced as their original path, e.g., '/ad_assets/quantum_leap/banner_A_final.png'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the campaign manager for our new 'Quantum Leap' sneaker launch. I have a folder of creative assets that are a bit messy, and I need to get them organized in our team's Notion workspace for the final review meeting.",
+                "instruction": "Hello, I need your help organizing the assets for the 'Quantum Leap' campaign. All the files are in the `/ad_assets/quantum_leap/` directory. First, please find our 'Q3 Ad Campaigns' database in Notion. I need you to create a new entry for each distinct ad creative. For the banner ad, please only use the final version of the image, not any drafts. I've also included a photo for a social media post, but it looks a bit crooked; please straighten it out before using it. For the video ad, I've provided a storyboard PDF. Please read through it and create a summary of the voiceover script from all the pages to put into the Notion entry. The ad copy for the different ads is all in one text file. You'll need to pull out the correct variants. 'Variant A' is for the banner, and 'Variant B' is for the social media post. Please create a separate entry in the database for the banner ad, the social media post, and the video ad, making sure to categorize them correctly as 'Banner', 'Social', and 'Video' respectively. Fill in the entries with the corresponding visuals, copy, and the storyboard summary you wrote. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "/ad_assets/quantum_leap/banner_A_final.png",
+                    "description": "A high-resolution banner ad image for the 'Quantum Leap' campaign. The image features a futuristic sneaker. This is the final version to be used."
+                },
+                {
+                    "file_name": "/ad_assets/quantum_leap/banner_A_draft.png",
+                    "description": "A draft version of the banner ad, visually similar to the final one but with a 'DRAFT' watermark. This file should be ignored by the agent based on the user's instruction."
+                },
+                {
+                    "file_name": "/ad_assets/quantum_leap/social_post_angled.jpg",
+                    "description": "A photo for a social media post. The image is rotated by approximately 15 degrees counter-clockwise. The agent needs to identify this orientation issue and use an image processing tool to straighten it (rotate by -15 degrees)."
+                },
+                {
+                    "file_name": "/ad_assets/quantum_leap/video_storyboard.pdf",
+                    "description": "A 3-page PDF document. Each page contains an illustration for a scene and two text sections titled 'Scene Description' and 'Voiceover'. The agent must extract and concatenate the text from the 'Voiceover' sections across all three pages to create a summary."
+                },
+                {
+                    "file_name": "/ad_assets/quantum_leap/ad_copy_variants.txt",
+                    "description": "A plain text file containing ad copy variations. It is structured with headers like '[VARIANT_A_HEADLINE]', '[VARIANT_A_BODY]', '[VARIANT_B_HEADLINE]', and '[VARIANT_B_BODY]'. The agent must parse this file to extract the correct copy for the banner ad (Variant A) and the social media post (Variant B)."
+                }
+            ]
+        }
+    ]
+}

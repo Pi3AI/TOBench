@@ -1,0 +1,113 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Creating a Video Tutorial from a Screen Recording",
+        "description": "An educator has a screen recording of themselves solving a complex problem on a digital whiteboard, but the recording has long pauses and no narration. They need to turn it into a polished tutorial. The agent acts as a video editor, trimming the silent segments, adding text overlays to highlight key steps, and generating a clear voice-over based on a provided script.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_math_tutorial_video_assets",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Edits a silent screen recording of a math problem by removing pauses, adds text overlays based on a script, and generates a separate voice-over audio file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Editing Assistant",
+                "domain_rules": "1. Create a 'final_assets' directory for all output files. 2. Final edited video must be in MP4 format. 3. Final voice-over audio must be in MP3 format."
+            },
+            "user_request": {
+                "user_intro": "I am a high school math teacher who is new to making online video content for my students.",
+                "instruction": "Hello, I need some help polishing a video for my class. I have a screen recording, `raw_recording.mp4`, where I solve a math problem. The recording is silent and has some long awkward pauses while I was thinking. Could you please edit the video to remove those pauses? I've also prepared a file, `narration_script.txt`, which has two parts. First, please use the 'Full script for voice-over' section to generate an audio narration file for me. I would prefer a standard American English female voice. Second, please use the 'Text overlays' section from that same file to add titles for each step onto the video at the times specified. Finally, please place the finished video and the new audio file into a new folder named `final_assets`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_recording.mp4",
+                    "description": "A 40-second silent screen recording. It shows a hand using a stylus to solve the quadratic equation 'x^2 - 5x + 6 = 0' on a digital whiteboard. The video contains two distinct pauses with no on-screen action: one from 00:10 to 00:14, and another from 00:25 to 00:29. These pauses need to be removed."
+                },
+                {
+                    "file_name": "narration_script.txt",
+                    "description": "A plain text file containing instructions for the agent. It is divided into two sections by headers. The first section, '# Full script for voice-over:', contains the complete text to be converted to speech. The second section, '# Text overlays to add to the video:', lists three specific text strings to be overlaid on the video, each with a corresponding start and end time (e.g., 'Time: 0:03-0:10')."
+                }
+            ]
+        },
+        {
+            "task_name": "create_video_tutorial_from_screen_recording",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Edit a raw screen recording of a math problem by removing silent pauses, adding text overlays based on a script, and generating a separate narration audio file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Editing Assistant",
+                "domain_rules": [
+                    "1. Final video files must be saved in MP4 format.",
+                    "2. Text overlays must have a semi-transparent black background box to ensure readability.",
+                    "3. All generated audio narration must use the 'en-US-JennyNeural' voice."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Anya Sharma, a university professor creating online materials for my calculus course.",
+                "instruction": "Hello, I need help polishing a screen recording for my class. I have uploaded the raw video file, `calculus_recording.mp4`, and a text file, `tutorial_script.txt`, which contains both the narration and instructions for text highlights. First, the video has long pauses where I was thinking between steps; please remove all the silent segments to make the video flow better. Next, please add the text overlays as specified in the `tutorial_script.txt` file to highlight key steps. The file details the exact text, timing, and position for each overlay. Finally, take the narration text from that same script and generate a high-quality voice-over. Please provide the edited video and the narration as two separate files. Name the final video `Calculus_Tutorial_Final.mp4` and the audio file `Calculus_Narration.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "calculus_recording.mp4",
+                    "description": "A 60-second screen recording of a digital whiteboard. The video shows the step-by-step solution to a calculus problem. The recording is silent but contains several distinct pauses of 5-10 seconds between actions, which need to be removed."
+                },
+                {
+                    "file_name": "tutorial_script.txt",
+                    "description": "A plain text file containing structured instructions. It has two sections. The 'TEXT OVERLAYS' section lists multiple entries, each specifying the start time, end time, text content, and position for an overlay (e.g., '[00:05-00:12] Text: \"Step 1: Apply the Power Rule\" Position: top_left'). The 'NARRATION SCRIPT' section contains the full paragraph of text to be converted into the voice-over. The agent must read and parse this file to get the parameters for video editing and text-to-speech generation."
+                }
+            ]
+        },
+        {
+            "task_name": "create_advanced_coding_tutorial",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Edit a raw coding screen recording by trimming mistakes, removing silences, adding multiple explanatory text overlays based on visual content, adding a persistent logo, and finally concatenating it with provided intro and outro clips to produce a polished tutorial video.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Video Production Assistant",
+                "domain_rules": "1. Logo Placement: All final videos must have the company logo (`logo.png`) placed in the top-right corner with 80% opacity, lasting the entire video duration. 2. Text Overlay Style: All text overlays must be positioned at the top-center of the screen and have a semi-transparent black background box (`black@0.5`) to ensure readability. 3. File Naming Convention: All intermediate files must be saved in a `temp/` directory. The final output file must be named `final_tutorial.mp4`."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Anya Sharma, a programming educator who creates online courses. I have recorded a coding session but lack the time for post-production and need your professional assistance to finalize it.",
+                "instruction": "Hello, I have recorded a tutorial on Python's pandas library and need your help polishing it. I've provided all the necessary files. First, please take the main recording, `raw_recording.mp4`. The initial 5 seconds are just me setting up the environment, so please cut that part out. The recording also has many silent pauses where I was thinking; please remove any silence that is longer than one second to make the video flow better. Next, I need some text overlays to highlight key steps. When my code shows me loading the CSV file, please display the text 'Step 1: Loading the Dataset' for the duration that action is on screen. Later, when I use the `.groupby()` method in the script, please add the text 'Step 2: Grouping Data by Category' for that segment. I also have a standard intro video (`intro.mp4`) and an outro video (`outro.mp4`). Please attach the intro to the beginning and the outro to the end of the edited main recording. Finally, please make sure the entire video is branded with my channel logo, `logo.png`. The logo should be visible throughout the entire final video. Please deliver the final product when you're done."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_recording.mp4",
+                    "description": "A ~2-minute silent screen recording of Python code being written. The first 5 seconds show the user opening the editor, which needs to be trimmed. The code `df = pd.read_csv('data.csv')` is visible and executed between timestamps 0:25 and 0:40; this is the visual cue for the first text overlay. The code `grouped = df.groupby('category')` is visible between 1:10 and 1:30; this is the cue for the second text overlay. The video contains several periods of inactivity and silence longer than one second that need to be removed."
+                },
+                {
+                    "file_name": "intro.mp4",
+                    "description": "A 5-second animated title card with background music and the text 'Coding with Dr. Sharma'. This clip should be the first part of the final video."
+                },
+                {
+                    "file_name": "outro.mp4",
+                    "description": "A 5-second animated screen with background music and the text 'Thanks for watching!'. This clip should be the last part of the final video."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A small logo image with a transparent background. This image must be overlaid on the entire duration of the final compiled video, as specified by the agent's domain rules."
+                }
+            ]
+        }
+    ]
+}

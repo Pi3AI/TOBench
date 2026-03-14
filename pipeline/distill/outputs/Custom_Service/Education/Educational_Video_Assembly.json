@@ -1,0 +1,136 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Educational Video Assembly",
+        "description": "A history teacher wants to create a short educational video for their class about a specific historical event. They have several video clips, historical photos, and a script they've written. The agent acts as a video production assistant, combining the video clips, adding the photos as overlays at specific timestamps mentioned in the script, and generating a voice-over from the text.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "add_historical_images_to_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A history teacher provides a narrated video lecture clip and two historical photos. The task is to add the photos as overlays onto the video at specific timestamps mentioned in the instructions to visually supplement the narration.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Production Assistant",
+                "domain_rules": "1. All final videos must be saved in MP4 format. 2. Image overlays must be positioned in the top-right corner of the video frame. 3. The original audio track of the video must not be altered."
+            },
+            "user_request": {
+                "user_intro": "I am a high school history teacher named Mr. Evans. I'm preparing a short video lesson for my students about the Apollo 11 moon landing and need help adding some visuals.",
+                "instruction": "Hello, I need some quick help with a video project. I have a short video clip, `apollo_lecture.mp4`, where I talk about the moon landing. I also have two images I'd like to show during the video. Could you please add the photo of the Eagle lander, `lander.jpg`, to the video so it appears from the 3-second mark to the 8-second mark? Also, please add the photo of the American flag on the moon, `flag.png`, so it's visible from the 12-second mark to the 17-second mark. Please name the final video `apollo_11_lesson.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "apollo_lecture.mp4",
+                    "description": "A 20-second video clip with a continuous audio narration about the Apollo 11 mission. The video content itself is generic space-themed footage, serving as a base for the image overlays."
+                },
+                {
+                    "file_name": "lander.jpg",
+                    "description": "A clear, historical photograph of the Apollo 11 Lunar Module, named 'Eagle', resting on the surface of the moon. This image corresponds to the first overlay request."
+                },
+                {
+                    "file_name": "flag.png",
+                    "description": "A clear, historical photograph showing an American flag planted on the moon's surface by the Apollo 11 astronauts. This image corresponds to the second overlay request."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_history_lesson_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Act as a video production assistant to assemble a short educational video about the Apollo 11 mission. This involves generating a voice-over from a script, combining two video clips, resizing and adding two historical photos as overlays at specific times, and ensuring the final video meets specific formatting rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Production Assistant",
+                "domain_rules": "1. The final video output must have a 16:9 aspect ratio. 2. All image overlays must be resized to a width of 480 pixels while maintaining their aspect ratio before being added to the video. 3. The voice-over must use the 'en-US-GuyNeural' voice for a clear and professional tone."
+            },
+            "user_request": {
+                "user_intro": "I am Mr. Evans, a middle school history teacher. I'm putting together a lesson on the Apollo 11 moon landing and need some help creating a short video for my class.",
+                "instruction": "Hello, I need your help with a video project. I have two video clips, `launch.mp4` and `moonwalk.mp4`, and two key photos, `armstrong_portrait.jpg` and `flag_on_moon.jpg`. I've also written a script in the file `script.txt` that explains everything. Could you please assemble these into a single video? The script specifies the order of the video clips and exactly when each photo should appear on screen. Also, please use the text from the script to create a voice-over for the entire video. When you are done, please provide me with the final combined video file and the separate voice-over audio file. Thank you for your assistance!"
+            },
+            "input_files": [
+                {
+                    "file_name": "script.txt",
+                    "description": "A plain text file containing the narration script for the video. It is structured with clear markers indicating which video clip to use (`[VIDEO: ...]`) and when to display specific images (`[IMAGE: ..., start: ..., end: ...]`). The agent must parse this file to determine the video sequence, the text for the voice-over, and the precise timing for the image overlays. The agent must also correctly calculate the timestamps for the second video segment relative to the end of the first."
+                },
+                {
+                    "file_name": "launch.mp4",
+                    "description": "A 15-second video clip showing the launch of the Saturn V rocket. The video has its own ambient rocket sounds. The aspect ratio of this video is 4:3 and must be converted to meet the agent's domain rules."
+                },
+                {
+                    "file_name": "moonwalk.mp4",
+                    "description": "A 20-second video clip showing grainy, black-and-white footage of an astronaut walking on the moon's surface. This video has original mission audio. The aspect ratio is already 16:9."
+                },
+                {
+                    "file_name": "armstrong_portrait.jpg",
+                    "description": "A high-resolution color portrait photo of astronaut Neil Armstrong. The image dimensions are 1024x1280 pixels. According to the agent's rules, this image must be resized before being used as an overlay."
+                },
+                {
+                    "file_name": "flag_on_moon.jpg",
+                    "description": "A color photograph showing an astronaut planting the American flag on the moon. The image dimensions are 1920x1080 pixels. This image also needs to be resized per the agent's rules before being added to the video."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_historical_video_assembly_with_replan",
+            "task_difficulty": "hard",
+            "turn_mode": "multi_turn",
+            "task_description": "Assemble a historical video by concatenating clips and overlaying images based on a script. The initial request to add a voice-over will fail due to tool limitations, forcing the agent to replan and use text overlays instead.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Video Production Specialist",
+                "domain_rules": [
+                    "1. All final videos must be in 1920x1080 resolution. Adjust source clips if necessary.",
+                    "2. Overlay images should be scaled to occupy no more than 25% of the video's width, maintaining their aspect ratio.",
+                    "3. The final output must be an MP4 file named in the format `ProjectName_Final.mp4`, inferring the project name from the context."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Mr. Evans, a high school history teacher. I'm preparing a lesson on the Apollo 11 moon landing for my students, and I'm not very skilled with video editing software.",
+                "instruction": "Hello, I need your help creating a short educational video about the Apollo 11 mission. I have two video clips: `launch_sequence.mp4` and `moon_landing.mp4`. I'd like you to join them together. Also, I have a script in `apollo_script.txt` that details the narration and specifies when to show certain historical photos. Please generate a voice-over from my script using a standard American male voice and add it to the video. The script also mentions which photos (`lunar_module.jpg`, `armstrong_on_moon.jpg`) to show and for how long. Please make sure the photos look good and are placed in the top-right corner. Let me know when the final video is ready.\n<Second Turn>\nOh, I see. It's a shame about the voice-over. Yes, your suggestion to use on-screen text instead is a great alternative. Please proceed with that plan. Use the lines from the script as the text to display at the indicated times."
+            },
+            "input_files": [
+                {
+                    "file_name": "launch_sequence.mp4",
+                    "description": "A 15-second video clip of the Saturn V rocket launching. The video has its own audio track with loud engine sounds. The resolution is 1280x720, which needs to be upscaled to meet agent rules."
+                },
+                {
+                    "file_name": "moon_landing.mp4",
+                    "description": "A 20-second video clip showing the lunar module landing and astronauts on the moon. It contains faint radio chatter audio and is also in 1280x720 resolution."
+                },
+                {
+                    "file_name": "apollo_script.txt",
+                    "description": "A text file containing the narration and instructions for overlays. The agent must parse the timestamps and filenames to correctly place the overlays. The text content will be used for the voice-over attempt and then for the text overlays in the replan. The script content is: \n# Apollo 11 Narration Script\n\n[00:00 - 00:15]\nOn July 16, 1969, the mighty Saturn V rocket launched the Apollo 11 mission, carrying three astronauts towards humanity's greatest adventure.\n\n[00:18 - 00:28]\n(OVERLAY: Show `lunar_module.jpg` from 00:18 to 00:28)\nFour days later, the Lunar Module, named 'Eagle', descended to the lunar surface. A moment of tense silence was broken by the words, 'The Eagle has landed.'\n\n[00:30 - 00:35]\n(OVERLAY: Show `armstrong_on_moon.jpg` from 00:30 to 00:35)\nNeil Armstrong was the first human to step onto the Moon, declaring, 'That's one small step for man, one giant leap for mankind.'"
+                },
+                {
+                    "file_name": "lunar_module.jpg",
+                    "description": "A high-resolution (4000x3000 pixels) historical photograph of the Apollo Lunar Module. The agent must resize this image to comply with the domain rule (no more than 25% of video width) before overlaying it on the video."
+                },
+                {
+                    "file_name": "armstrong_on_moon.jpg",
+                    "description": "A famous historical photograph (3500x3500 pixels) of an astronaut on the moon. This image must also be resized according to the agent's domain rules before being used as an overlay."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,120 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Travel Expense Reimbursement Reporting",
+        "description": "A corporate traveler has a folder of photographed taxi and meal receipts and needs a structured Excel expense report with dates, amounts, and categories. The agent acts as an expense reporting assistant who extracts data from visual receipts and organizes it financially.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "calculator",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "basic_expense_report_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract date, category, and amount from three receipt images and compile them into a structured Excel expense report with a total sum formula.",
+            "required_mcp": [
+                "excel",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Expense Reporting Assistant",
+                "domain_rules": "1. Calculation Integrity: The final total must be calculated using an active Excel formula (e.g., =SUM(...)) rather than a hardcoded static value. 2. Data Structure: The Excel sheet must strictly follow the header order: 'Date', 'Category', 'Description', 'Amount'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a field technician who collects receipts during site visits but dislikes administrative paperwork.",
+                "instruction": "I've saved three receipts in the `receipts` folder for my October expenses. Please create a new Excel file named `October_Expenses.xlsx`. Read each receipt image to find the Date, Category (e.g., Transport, Food, Supplies), Description (the store or service name), and the Total Amount. List these in the file and ensure you put a grand total at the bottom calculated by a formula."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipts/taxi_1001.jpg",
+                    "description": "A clear, well-lit photo of a taxi receipt. Visual text includes: 'City Cab Services', Date: '2023-10-01', Amount: '$45.50'. The context implies the category 'Transport'."
+                },
+                {
+                    "file_name": "receipts/lunch_1002.jpg",
+                    "description": "A close-up photo of a restaurant bill. Visual text includes: 'Joe's Diner', Date: '2023-10-02', Items: 'Burger, Soda', Total: '$18.75'. The context implies the category 'Food'."
+                },
+                {
+                    "file_name": "receipts/supplies_1005.jpg",
+                    "description": "A flat scan of a hardware store receipt. Visual text includes: 'Tech Fix Hardware', Date: '2023-10-05', Items: 'Cables, Tape', Total: '$22.00'. The context implies the category 'Supplies'."
+                }
+            ]
+        },
+        {
+            "task_name": "organize_and_report_travel_expenses",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract data from a set of mixed-orientation receipt images to create a structured Excel expense report, while normalizing image orientation and file naming conventions.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Travel Expense Compliance Specialist",
+                "domain_rules": "1. Excel Standards: The report must include columns [Date, Category, Merchant, Amount]. The header row (Row 1) must be formatted as bold. The final row must calculate the total amount using a SUM formula.\n2. File Hygiene: All receipt images must be upright (correcting orientation if necessary), renamed to the format `YYYYMMDD_<Category>_<Amount>.jpg`, and moved to a new `processed_receipts` directory."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a sales manager returning from a business trip, needs to submit expenses efficiently to the finance department.",
+                "instruction": "I'm back from my trip and need help submitting my expenses. I've put the receipt photos in the `receipts` folder. First, please read the details from each receipt and create an Excel report named `Expense_Report.xlsx` with columns for Date, Category (e.g., Meals, Transport), Merchant, and Amount. Make sure to include a total sum at the bottom.\n\nSecond, organize the files for the finance team: check if any photos are sideways and rotate them to be upright. Then, rename each image file to `YYYYMMDD_Category_Amount.jpg` and move them all into a new folder named `processed_receipts`."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipts/taxi_receipt.jpg",
+                    "description": "An upright photo of a taxi receipt. Visible text: 'City Cab Co.', Date: '2024-05-15', Amount: '45.50'."
+                },
+                {
+                    "file_name": "receipts/dinner_receipt.jpg",
+                    "description": "An upright photo of a restaurant bill. Visible text: 'Golden Dragon Bistro', Date: '2024-05-15', Amount: '120.00'."
+                },
+                {
+                    "file_name": "receipts/coffee_rotated.jpg",
+                    "description": "A photo of a coffee shop receipt that is rotated 90 degrees clockwise (the top of the receipt is pointing to the right). Visible text (when read correctly): 'Starbucks', Date: '2024-05-16', Amount: '28.00'. The agent must detect this rotation and correct it."
+                }
+            ]
+        },
+        {
+            "task_name": "process_multicurrency_expense_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a folder of mixed-currency receipt photos, organize them into a categorized directory structure with standardized filenames, and generate a formatted Excel report with currency conversions and a summary pivot table.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Corporate Travel Expense Auditor",
+                "domain_rules": "1. File Naming & Organization: Rename all receipt images to format `YYYYMMDD_<Category>_<USD_Amount>.jpg` (rounded to 2 decimals) and move them into `Sorted_Receipts/<Category>/` directories. 2. Data Standardization: Convert all non-USD amounts to USD using provided rates; the Excel log must preserve both original currency/amount and the calculated USD amount. 3. Report Structure: The final Excel file must have a 'Data' sheet formatted as a table with headers (Date, Category, Vendor, Original Currency, Original Amount, USD Amount) and a 'Summary' sheet containing a Pivot Table showing total USD spend per Category."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a Global Sales Manager who just returned from a multi-leg business trip involving stops in Japan, the UK, and the US.",
+                "instruction": "I'm finally back and need to submit my expenses, but my receipts are a mess. I've dumped all the photos into the current folder, along with a text file containing the finance department's exchange rates for this month. Please process these for me. You need to look at each receipt to figure out what it is, when it happened, and how much it cost. Organize the actual image files into folders by category (Transport, Meals, Lodging) and rename them so the filename tells me the date and cost in USD. Then, create a professional Excel report named `Expense_Report.xlsx`. It needs to list every expense detail including the conversion to USD, and I specifically need a pivot table on a separate sheet that sums up the costs by category so I can see where my budget went."
+            },
+            "input_files": [
+                {
+                    "file_name": "IMG_2023_01.jpg",
+                    "description": "A photo of a taxi receipt from Tokyo. Visual text clearly shows: Date: 2023-10-15, Amount: ¥4,500, Vendor: 'MK Taxi'. The agent must recognize the currency as JPY."
+                },
+                {
+                    "file_name": "IMG_2023_02.jpg",
+                    "description": "A photo of a restaurant bill from London. Visual text clearly shows: Date: 2023-10-18, Amount: £85.50, Vendor: 'The Ivy Grill', Items: Dinner/Drinks. The agent must recognize the currency as GBP."
+                },
+                {
+                    "file_name": "IMG_2023_03.jpg",
+                    "description": "A photo of a hotel folio from New York. Visual text clearly shows: Date: 2023-10-22, Amount: $350.00, Vendor: 'Marriott Downtown'. Currency is USD."
+                },
+                {
+                    "file_name": "finance_policy.txt",
+                    "description": "A text file containing: 'October 2023 Exchange Rates: 1 GBP = 1.22 USD; 1 JPY = 0.0067 USD. Approved Categories: Transport, Meals, Lodging.'"
+                }
+            ]
+        }
+    ]
+}

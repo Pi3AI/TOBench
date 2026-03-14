@@ -1,0 +1,137 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Tutorial from Screen Recording",
+        "description": "A software instructor has a screen recording (video) demonstrating a complex workflow. They need to create a step-by-step written tutorial in a Word document for their students. The agent acts as a technical writer, analyzing the video to capture key steps, taking screenshots at each action, and compiling them with descriptive text into a clear, sequential guide.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_recipe_from_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a short video of a smoothie being made and transcribes the recipe steps into a formatted Word document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Creation Assistant",
+                "domain_rules": [
+                    "1. The document title must be 'Simple Smoothie Recipe'.",
+                    "2. The recipe steps must be written as a numbered list.",
+                    "3. The final document must be saved as `SmoothieRecipe.docx`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a home cook who has just started a food blog. I'm trying to share some of my favorite simple recipes with my readers.",
+                "instruction": "Hello! I made a short recording of myself preparing a smoothie, and the file is `smoothie_demo.mp4`. I'd like to post the recipe on my blog, but I need the steps written out clearly. Could you please watch the video and create a Word document for me that lists the preparation steps in order? Just a basic document is fine. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "smoothie_demo.mp4",
+                    "description": "A 25-second, silent video that clearly shows the following sequence of actions: 1. A hand places sliced bananas into a blender. 2. A hand pours milk into the blender. 3. A hand adds a scoop of protein powder. 4. The blender lid is secured, and the machine is turned on for a few seconds. 5. The final smoothie is poured from the blender into a glass. The agent must identify these discrete steps to create the tutorial."
+                }
+            ]
+        },
+        {
+            "task_name": "create_tutorial_from_video_and_images",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a screen recording video to understand a multi-step software workflow. Then, organize a set of pre-existing, unordered screenshots, and compile them with descriptive text into a formatted step-by-step tutorial in a Word document, watermarking each screenshot before insertion.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Writing Assistant",
+                "domain_rules": [
+                    "1. Document Title: The main title of the document must be 'Photoshop Feather Tool Tutorial'.",
+                    "2. Step Headings: Each step's title must use the 'Heading 2' style and be formatted as 'Step X: [Action Description]'.",
+                    "3. Image Watermarking: Before inserting into the document, each screenshot must be watermarked with the 'logo.png' file in the bottom-right corner at 30% opacity."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a software instructor at 'Creative Tech Academy'. I'm creating a course on Photoshop basics and I'm short on time.",
+                "instruction": "Hello, I have recorded a short video (`photoshop_demo.mp4`) showing how to use the 'feather' selection tool in Photoshop. I also grabbed some screenshots of the key moments, but they are all jumbled up in the `screenshots` folder with random names. I need you to create a step-by-step tutorial in a Word document for me. Please watch the video to understand the process. Then, for each step, write a clear description and insert the correct screenshot that matches that action. Also, it's important that before you put the screenshots in the document, you add our company logo (`logo.png`) as a watermark to each one. Please name the final document `Photoshop_Feather_Tutorial.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "photoshop_demo.mp4",
+                    "description": "A short screen recording (approx. 45 seconds, no audio) demonstrating a 4-step process in Adobe Photoshop. The steps are visually distinct: 1. The user makes a circular selection on a canvas. 2. The user navigates through the menu to open the 'Feather Selection' dialog box. 3. The user enters '25' into the 'Feather Radius' pixel input field. 4. The user fills the selection with black color, showing the final result with soft, feathered edges."
+                },
+                {
+                    "file_name": "screenshots/screenshot_alpha.png",
+                    "description": "A screenshot showing the Photoshop interface with the 'Feather Selection' dialog box open, where the 'Feather Radius' field is populated with the value '25'. This image corresponds to the third step of the video demonstration."
+                },
+                {
+                    "file_name": "screenshots/screenshot_beta.png",
+                    "description": "A screenshot of the final result. It shows a black circle on the canvas with visibly soft, blurred edges, demonstrating the effect of the feathering. This image corresponds to the fourth and final step of the video."
+                },
+                {
+                    "file_name": "screenshots/screenshot_gamma.png",
+                    "description": "A screenshot showing the initial circular selection on the Photoshop canvas, indicated by the 'marching ants' selection outline. This image corresponds to the first step of the video."
+                },
+                {
+                    "file_name": "screenshots/screenshot_delta.png",
+                    "description": "A screenshot showing the 'Feather Selection' dialog box open, but the input field for the radius is still blank, awaiting user input. This image corresponds to the second step of the video."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A small, simple logo for the 'Creative Tech Academy'. This image needs to be applied as a watermark to the other screenshots as per the agent's domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "create_formatted_tutorial_from_raw_video_and_images",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process a raw screen recording by trimming irrelevant sections, correctly sequence a set of unordered screenshots based on the video's workflow, apply watermarks and pixelation to the images for consistency and privacy, and compile everything into a highly formatted Word document tutorial that follows strict style guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Technical Writer and Content Producer",
+                "domain_rules": "1. Document Structure: The final Word document must start with a 'Title' style heading 'Photoshop Layer Masking Tutorial', followed by a 'Normal' style introductory paragraph. Subsequent steps must use 'Heading 2' for step titles (e.g., 'Step 1: Open Image') and 'Normal' style for descriptions.\n2. Image Formatting: All screenshots inserted into the document must be resized to a uniform width of 500 pixels. A 'Creative Inc.' text watermark must be added to the bottom-right of every screenshot.\n3. Anonymization: Any visible personal usernames (e.g., 'j.doe') in screenshots must be pixelated for privacy before insertion into the document."
+            },
+            "user_request": {
+                "user_intro": "I'm a software instructor at 'Creative Inc.' I just recorded a tutorial on how to use layer masks in Photoshop, but the recording is a bit rough. I also quickly snapped some screenshots of the key moments, but they are all out of order. I need your help turning this mess into a professional tutorial for my students.",
+                "instruction": "Hi, I need you to create a step-by-step tutorial document. I've uploaded the raw screen recording, `raw_recording.mp4`. There's a part in the middle, from around timestamp 0:45 to 1:05, where I got distracted and started checking my email; please cut that part out. I've also provided the key screenshots in a folder, but they're not in the right order. You will need to watch the video to figure out the correct sequence for the screenshots. Before you put the screenshots in the document, please make sure they all look consistent by resizing them and adding our company's name, 'Creative Inc.', as a text watermark to the bottom right of each one. Also, in one of the screenshots, you can see my personal username on the screen; please blur that out. Once you have the processed images, please create a Word document that walks through the steps clearly. Each step in the document should have one of the pictures and a short explanation of what to do. Please name the final document `Photoshop_Tutorial.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_recording.mp4",
+                    "description": "A 2-minute screen recording of a Photoshop workflow. The correct workflow shows: 1. Opening a landscape photo. 2. Selecting the brush tool. 3. Creating a layer mask on the image layer. 4. Painting with black on the mask to hide parts of the image. From timestamp 0:45 to 1:05, the user navigates away from Photoshop and opens an email client, showing an inbox with messages. This segment must be removed. The audio contains narration explaining the correct steps but goes silent or has mouse-clicking sounds during the irrelevant email-checking part."
+                },
+                {
+                    "file_name": "brush_tool.png",
+                    "description": "A screenshot showing the Photoshop interface with the brush tool selected from the toolbar. The username 'j.doe' is visible in the top right corner of the application window. This username must be pixelated."
+                },
+                {
+                    "file_name": "layer_mask_created.png",
+                    "description": "A screenshot showing the 'Layers' panel in Photoshop, with the 'Add Layer Mask' button being clicked. A new, white mask thumbnail has just appeared next to the image layer."
+                },
+                {
+                    "file_name": "final_result.png",
+                    "description": "A screenshot of the final result. The landscape image is visible, but a portion of the sky has been masked out (made transparent) by painting on the layer mask."
+                },
+                {
+                    "file_name": "initial_state.png",
+                    "description": "A screenshot showing the initial state of the Photoshop project, with only the base landscape photo layer visible in the 'Layers' panel."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "History Class Presentation Assembly",
+        "description": "A high school student is creating a presentation about a historical event. They have a video documentary they want to cite and a historical map image. The agent acts as a presentation designer, tasked with creating a compelling PowerPoint, trimming a relevant clip from the video, inserting it into a slide, and integrating the map with annotations.",
+        "candidate_mcp": [
+            "pptx",
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_history_presentation_with_map_and_video_clip",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple three-slide PowerPoint presentation for a history class. The task involves creating a title slide, annotating a historical map and inserting it, and trimming a video clip and creating a placeholder slide for it.",
+            "required_mcp": [
+                "pptx",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Assistant",
+                "domain_rules": "1. All presentations must begin with a title slide. 2. Any new media files created (images, videos) should be saved in an 'assets' folder. 3. Presentation titles should use 'Arial' font, size 44."
+            },
+            "user_request": {
+                "user_intro": "I am a high school student named Alex, and I'm working on a history presentation about the Normandy Landings. I'm not great with presentation software, so I need some help putting my materials together.",
+                "instruction": "Hello! I need help creating a PowerPoint for my history class. The presentation is called 'The Normandy Landings'. Could you please create a presentation with that title? I have a map image, `normandy_map.jpg`, that shows the invasion routes. Please add the text 'Operation Overlord' to the top-left corner of the map to label it, and then put this labeled map on the second slide. I also have a documentary video, `d-day_documentary.mp4`. I need you to take a short clip from it, specifically from 1 minute 15 seconds to 1 minute 30 seconds, which shows the landing crafts approaching the shore. You do not need to put the video in the presentation itself; just create a third slide with the title 'Documentary Clip' and a short text that says 'Play the video file: assets/d-day_clip.mp4'. Please save the final presentation as `Normandy_Presentation.pptx` and the trimmed video clip as `assets/d-day_clip.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "normandy_map.jpg",
+                    "description": "A historical map of the Normandy coastline during World War II. The map shows the five landing beaches (Utah, Omaha, Gold, Juno, Sword) and the planned invasion routes for Allied forces. The top-left corner is relatively empty ocean space, suitable for adding a text label."
+                },
+                {
+                    "file_name": "d-day_documentary.mp4",
+                    "description": "A short black-and-white documentary video about the D-Day landings. The segment from 00:01:15 to 00:01:30 contains footage of Higgins boats (landing craft) moving towards the beaches, filled with soldiers. This specific 15-second segment is the target for the trim operation."
+                }
+            ]
+        },
+        {
+            "task_name": "history_presentation_assembly",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a PowerPoint presentation about the Normandy Landings. This involves creating slides with specific text, incorporating an annotated historical map, and trimming a relevant video clip from a documentary for the presentation.",
+            "required_mcp": [
+                "pptx",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Media Assistant for Students",
+                "domain_rules": [
+                    "1. Presentation titles must be in 'Arial' font, size 32pt.",
+                    "2. All images added to slides must be centered horizontally.",
+                    "3. Final output files must be placed in a new directory named 'presentation_materials'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a high school student named Alex, and I'm working on a history project about the Normandy Landings for my class.",
+                "instruction": "Hi, I need some help putting together a presentation for my history class. My project is on the Normandy Landings. I have a video documentary called `ww2_documentary.mp4` and a map of the landing beaches called `normandy_map.png`. Could you please create a new PowerPoint presentation for me named `Normandy_Presentation.pptx`? The presentation should have three slides. The first slide should be a title slide. The title should be 'The Normandy Landings: D-Day' and the subtitle should be 'By Alex'. The second slide should have the title 'Operation Overlord'. This slide needs to show the map of the landing zones. On top of the map, please add text labels pointing to 'Omaha Beach' and 'Utah Beach' to show their locations. For the third slide, I just want a title that says 'Landing Footage'. Separately, please take the documentary file `ww2_documentary.mp4` and create a short clip from the 1 minute 15 second mark to the 1 minute 45 second mark. Please save this new video file as `d-day_clip.mp4`. I will play this clip myself during my presentation. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "ww2_documentary.mp4",
+                    "description": "A short documentary video clip about World War II events. The segment from 00:01:15 to 00:01:45 contains footage of soldiers landing on beaches, which is the relevant part for the user's presentation."
+                },
+                {
+                    "file_name": "normandy_map.png",
+                    "description": "A historical map image showing the five landing beaches of the Normandy invasion. The locations for 'Omaha Beach' and 'Utah Beach' are clearly visible and labeled on the map, allowing an agent to identify their positions and place annotation labels nearby. Omaha is one of the central beaches, and Utah is the westernmost."
+                }
+            ]
+        },
+        {
+            "task_name": "history_presentation_d-day",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a presentation designer for a high school student. The task involves creating a PowerPoint presentation about the D-Day landings. It requires trimming a specific segment from a documentary video based on a content description, adding an overlay to it, cropping a historical map based on visual content, and then creating a slide with the map annotated with shapes and text to illustrate the invasion plan as described by the user.",
+            "required_mcp": [
+                "pptx",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Historical Presentation Designer",
+                "domain_rules": "1. All slide titles must be font 'Arial Black', size 32. 2. All annotation arrows on maps must be colored red with a line width of 3.0 points. 3. All generated assets (trimmed video, cropped map, final presentation) must be saved into a new directory named `presentation_assets`."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I'm a high school student working on a history project about World War II. I'm not very good with presentation software and video editing.",
+                "instruction": "Hi, I need your help to create a short PowerPoint presentation about the D-Day landings for my history class. I have a documentary video called `ww2_documentary.mp4` and a map of the Normandy beaches in `normandy_map.png`. First, please create a new directory for the project outputs. Then, create a new presentation file. The first slide should be a title slide with the title 'The D-Day Landings' and my name, 'Alex Chen', as the author. Next, please find the part in the documentary where the narrator describes the naval fleet crossing the English Channel, which starts around the 1 minute 15-second mark and ends when the landings begin at 1 minute 45 seconds. Please cut out just this segment and add a small text overlay at the bottom-left that says 'Source: History Channel Documentary'. Save this new video clip. For the second slide, please use the `normandy_map.png` image. I need you to first crop the map to focus only on the main coastal invasion area, cutting out most of the empty sea at the top and the inland area at the bottom. Then, insert this cropped map onto the slide. On top of the map, please highlight the area of 'Omaha Beach' with a semi-transparent yellow circle. Also, please draw a thick arrow pointing from the sea towards Omaha Beach to show the direction of the attack. Next to the arrow, add a text label that says 'Main US Assault Force'. Finally, please create a third slide with the title 'Naval Approach' and add a simple text body saying 'The following video clip shows the Allied fleet approaching the Normandy coast.' Please save the final presentation as `D-Day_Presentation.pptx` inside the new directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "ww2_documentary.mp4",
+                    "description": "A 5-minute video documentary about WWII. The segment from 01:15 to 01:45 contains footage of ships crossing the English Channel, with a narrator discussing the scale of the naval operation. This is the segment the user wants to be trimmed."
+                },
+                {
+                    "file_name": "normandy_map.png",
+                    "description": "A historical map image showing the coast of Normandy during WWII. The map clearly labels several landing zones, including 'Omaha Beach', 'Utah Beach', and 'Gold Beach'. 'Omaha Beach' is located roughly in the horizontal center of the map. The English Channel is the body of water to the north (top) of the coastline. The agent must visually interpret the image to crop the relevant coastal strip and locate Omaha Beach for annotations."
+                }
+            ]
+        }
+    ]
+}

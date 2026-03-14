@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Travel Insurance Claim Drafting",
+        "description": "A traveler stranded at an airport has a photo of their boarding pass and a PDF statement from the airline confirming the delay. They need to file a compensation claim. The agent acts as a Travel Claims Specialist, extracting relevant details to draft a formal claim letter in Word.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "travel_insurance_claim_drafting",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract flight details and delay reasons from a boarding pass image and an airline PDF statement to draft a formal insurance claim letter in a Word document.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Travel Claims Specialist",
+                "domain_rules": "1. Accuracy: The claim letter must explicitly state the passenger's name, flight number, and the specific reason for the delay as found in the proofs. 2. Output: The final document must be a .docx file containing a standard formal business letter structure."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Jenkins, a business traveler who recently experienced a significant flight delay that caused me to miss a scheduled conference.",
+                "instruction": "I need to file a compensation claim with my travel insurance provider. I have attached a photo of my boarding pass (`boarding_pass.jpg`) and the official delay statement from the airline (`delay_statement.pdf`). Please read these files to extract my flight details and the cause of the delay. Then, create a new Word document named `claim_letter.docx` and write a formal claim letter for me that includes these details."
+            },
+            "input_files": [
+                {
+                    "file_name": "boarding_pass.jpg",
+                    "description": "A clear smartphone photo of a printed boarding pass. It shows the Passenger Name: 'Sarah Jenkins', Flight: 'UA455', Date: '15 NOV 2024', and Route: 'Chicago (ORD) to London (LHR)'."
+                },
+                {
+                    "file_name": "delay_statement.pdf",
+                    "description": "A digital PDF document from the airline. It contains a formal statement confirming that Flight UA455 on November 15, 2024, was delayed for a total of 6 hours due to 'unscheduled aircraft maintenance'."
+                }
+            ]
+        },
+        {
+            "task_name": "draft_flight_compensation_claim",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract flight details from a PDF statement and passenger info from a boarding pass image to draft a structured compensation claim letter in Word.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Travel Insurance Claims Specialist",
+                "domain_rules": "1. Document Structure: The document must start with a 'Heading 1' titled 'Compensation Claim: Flight Delay'.\n2. Key Data Presentation: A summary table must be inserted immediately after the title with columns for 'Flight Number', 'Date', 'Delay Duration', and 'Seat Number'.\n3. Tone & Style: The body text must be professional, formal, and free of emotional outbursts, referencing the specific delay reason found in the proofs."
+            },
+            "user_request": {
+                "user_intro": "I am Emily Carter, a business consultant who recently missed a client meeting due to a significant flight delay.",
+                "instruction": "I need to file a formal complaint and compensation request for my recent travel disruption. I've attached the airline's official delay statement (`airline_statement.pdf`) and a photo of my boarding pass (`boarding_pass.jpg`). Please review these documents to extract the exact flight details, the reason for the delay, and my seat information. Create a Word document named `Claim_Carter_Nov2024.docx` for me. It should be a formal letter requesting $600 in compensation, summarizing the flight details clearly at the top and referencing the specific cause of the delay mentioned in their statement."
+            },
+            "input_files": [
+                {
+                    "file_name": "airline_statement.pdf",
+                    "description": "A text-based PDF from 'SkyHigh Airlines'. It confirms that Flight SH204 on November 15, 2024, was delayed for 4 hours and 30 minutes. The document explicitly states the reason for the delay was 'unscheduled aircraft maintenance'."
+                },
+                {
+                    "file_name": "boarding_pass.jpg",
+                    "description": "A smartphone photo of a printed boarding pass. The text is legible and shows the passenger name 'Emily Carter', Flight 'SH204', Date '15NOV', and Seat '12F'. It also confirms the gate 'B4' and boarding time."
+                }
+            ]
+        },
+        {
+            "task_name": "draft_flight_delay_claim_with_evidence",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract flight details from a boarding pass image and delay specifics from a multi-page PDF to generate a formatted Word claim letter containing a summary table and legal citations.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Travel Claims Adjuster",
+                "domain_rules": "1. Evidence Summary Table: The document must start with a 2-column table summarizing these 5 items: Passenger Name, Flight Number, Date, Route, and Confirmed Delay Duration. 2. Legal Citation: The claim body must explicitly cite 'Regulation (EC) No 261/2004' as the basis for compensation. 3. Typography: All text in the document must be strictly formatted using the 'Times New Roman' font family."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Jenkins, a freelance consultant. I recently missed a crucial client meeting due to a severe flight delay.",
+                "instruction": "I need to submit a compensation claim immediately. I have attached a photo of my boarding pass (`boarding_pass.jpg`) and the airline's delay confirmation statement (`statement.pdf`). \n\nPlease create a formal claim letter for me in a Word file named `Jenkins_Claim.docx`. I need you to read my details from the boarding pass and find the specific delay reason and duration inside the PDF statement. \n\nDraft the letter to be professional and persuasive. Please organize the key facts (who, flight, when, route, how long delayed) into a neat table at the very top of the page so the airline staff can't miss them. Also, make sure to quote the relevant EU flight compensation regulations to show I know my rights. Ensure the font used throughout the document looks traditional and formal."
+            },
+            "input_files": [
+                {
+                    "file_name": "boarding_pass.jpg",
+                    "description": "High-resolution photo of a boarding pass. Text clearly reads: Passenger: Sarah Jenkins | Flight: LH2470 | Date: 12 OCT 2024 | From: Munich (MUC) | To: London Heathrow (LHR) | Class: Business."
+                },
+                {
+                    "file_name": "statement.pdf",
+                    "description": "A 3-page PDF from the airline. Page 1 is generic letterhead. Page 2, paragraph 3 contains the crucial information: 'We sincerely apologize that flight LH2470 on 12 October 2024 was delayed by 5 hours and 45 minutes due to technical irregularities.' Page 3 is a footer."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,98 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Verifying a Posted Construction Permit",
+        "description": "A resident sees a construction permit notice on a neighboring property and wants to verify its authenticity and scope. They take a photo of the notice, which includes a QR code and a permit number. The agent acts as a municipal planning clerk, extracting the permit number from the image, looking up the details in the city's public database, and summarizing the approved work.",
+        "candidate_mcp": [
+            "playwright_with_chunk",
+            "google-search",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "verify_construction_permit_from_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a municipal clerk, must extract a permit number from a user-provided photo of a construction notice, find the city's public permit database online, verify the permit's details, and create a summary document of the findings.",
+            "required_mcp": [
+                "google-search",
+                "playwright_with_chunk",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Municipal Planning Clerk",
+                "domain_rules": "1. The summary must begin with the permit number and the full property address. 2. The report must include the permit's issue date and expiration date. 3. Name the final report `Permit_<PermitNumber>.docx`."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner concerned about new construction activity on the property adjacent to mine.",
+                "instruction": "Hello, I noticed this construction permit notice was posted next door. I took a photo of the notice, which I have attached as `permit_notice.jpg`. Could you please verify the details of this permit using the city's official records? I would like to know if it is authentic and what specific work has been approved. Please create a simple document with a summary of your findings for my reference."
+            },
+            "input_files": [
+                {
+                    "file_name": "permit_notice.jpg",
+                    "description": "A clear photograph of a 'City of Metropolis' construction permit notice. The notice visibly contains a 'Permit Number' labeled as 'CP-2024-1138'. It also lists the 'Property Address', 'Issue Date', 'Expiration Date', and a description of the 'Approved Work'. The agent must extract the permit number from the image to perform an online verification."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_construction_permit_and_summarize",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "A resident provides a photo of a construction permit. The agent, acting as a city clerk, must find the permit number in the photo, search for the official city database online, look up the permit, and generate a formal Word document summarizing the findings.",
+            "required_mcp": [
+                "google-search",
+                "playwright_with_chunk",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Municipal Planning Clerk",
+                "domain_rules": [
+                    "1. The final report must be a Word document named 'Permit_Summary_[PermitNumber].docx'.",
+                    "2. The document must start with a level 1 heading: 'Permit Verification Report: [PermitNumber]'.",
+                    "3. The report must contain sections for 'Approved Work Scope', 'Contractor Information', and 'Permit Dates'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a resident in the Metropolis city area. There's some construction starting on the property next to mine, and they've posted a permit notice on the fence. I'm a bit concerned about what's being built and want to make sure everything is legitimate.",
+                "instruction": "Hello, I've taken a photo of the construction permit notice, which I've uploaded as `permit_notice.png`. Could you please help me verify this permit? I need you to find the official city records for it. Then, please compile a formal report for me that details what work has been officially approved, who the contractor is, and the valid dates for the permit."
+            },
+            "input_files": [
+                {
+                    "file_name": "permit_notice.png",
+                    "description": "A clear, well-lit photo of a fictional 'City of Metropolis' construction permit notice posted on a wooden fence. The notice is a standard paper format. It prominently displays the text 'OFFICIAL BUILDING PERMIT'. Key information is clearly legible: a large-font **Permit Number: B-2024-7891**, a section for 'Description of Work', a 'Contractor' field, and 'Date Issued'/'Expiry Date'. The notice also contains a non-functional QR code to make it look authentic, but the primary information the agent needs to extract is the textual permit number."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_and_report_on_complex_permit",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a paralegal assistant to verify a construction permit from a photo. This involves extracting two different numbers, navigating a complex city portal, checking for specific compliance documents based on the permit type, searching for related public complaints, and compiling all findings into a structured Word report.",
+            "required_mcp": [
+                "playwright_with_chunk",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Paralegal Assistant for a Neighborhood Association",
+                "domain_rules": "1. Create a formal report named `Permit_Verification_Report.docx`. 2. The report must contain three sections with Level 1 Headings: 'Permit Details', 'Compliance Check', and 'Public Record Search'. 3. If the permit is a 'Commercial - Major Project', the 'Compliance Check' section must state whether a 'Traffic Impact Study' is listed as an associated document."
+            },
+            "user_request": {
+                "user_intro": "I'm the chairperson of the Oakwood Neighborhood Association. We're concerned about a massive new development project happening at 123 Quantum Plaza. It seems much bigger than what's usually allowed, and they've already started removing several large, old oak trees.",
+                "instruction": "Hello, I need your help with some due diligence. I've attached a photo I took of the construction permit posted at the site, it's called `permit_photo.jpg`. Could you please look up this permit and find out exactly what work has been approved? We're especially worried about the scale and its impact on traffic. Please verify all the official details. Also, could you do a quick search to see if there have been any public complaints or news articles filed about this project? Please compile all your findings into a formal document for our association's records."
+            },
+            "input_files": [
+                {
+                    "file_name": "permit_photo.jpg",
+                    "description": "A smartphone photo of a 'City of Aethelgard' official construction permit notice. The photo is slightly angled and has some glare, requiring robust OCR. It contains multiple fields. The agent must correctly identify and extract the 'Permit Number' (e.g., BLD2024-00789) for the primary lookup and the 'Case File No.' (e.g., PLN-2023-0123) for the secondary public records search. The 'Permit Type' is clearly listed as 'Commercial - Major Project'."
+                }
+            ]
+        }
+    ]
+}

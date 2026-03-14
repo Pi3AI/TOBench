@@ -1,0 +1,107 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Custom Birthday Amenity Request",
+        "description": "A guest wants to surprise their partner with a custom birthday cake and sends a photo of the desired design. The agent, acting as a room service coordinator, must create a detailed order form for the hotel's pastry chef, including the reference image, guest details, and delivery time.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_birthday_cake_order_form",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "As a hotel room service coordinator, process a guest's request for a custom birthday cake by creating a structured Word document order form for the pastry chef, including guest details, delivery time, and a reference image.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Room Service Coordinator",
+                "domain_rules": [
+                    "1. The order form must be named `CakeOrder_[RoomNumber].docx`.",
+                    "2. The document must start with a 'Level 1' heading: 'Special Birthday Cake Order'.",
+                    "3. The reference image must be inserted at the end of the document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm John Smith, a guest staying in room 1201. I'm planning a birthday surprise for my partner, Anna, and I need your help to arrange a special amenity.",
+                "instruction": "Hello, I am John Smith from room 1201. I would like to order a custom birthday cake for my partner, Anna. I have attached a picture, `cake_design.jpg`, that shows the style we are looking for. Could you please prepare an order for the pastry chef? The cake should have the message 'Happy Birthday, Anna!' written on it. We would prefer a chocolate flavor, and it is very important that the cake contains no nuts. Please schedule the delivery for tomorrow evening at 7 PM."
+            },
+            "input_files": [
+                {
+                    "file_name": "cake_design.jpg",
+                    "description": "An image of a round birthday cake with white frosting. The cake has minimalist decorations, including a few berries on top. The agent should treat this image as a visual reference for the pastry chef and embed it in the order form. The agent does not need to perform OCR on the image."
+                }
+            ]
+        },
+        {
+            "task_name": "create_custom_cake_order_form",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a hotel room service coordinator, must process a guest's request for a custom birthday cake. This involves creating a structured Word document containing guest details, delivery information, a written description of the cake design from a provided image, and the resized reference image itself.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Room Service Coordinator",
+                "domain_rules": "1. All order forms must be named `Order_<GuestLastName>_<RoomNumber>.docx`. 2. The order form must contain three sections with level 1 headings: 'Guest & Delivery Information', 'Cake Specifications', and 'Reference Image'. 3. All reference images must be resized to a standard width of 300 pixels before being inserted into the document."
+            },
+            "user_request": {
+                "user_intro": "My name is John Anderson, and I am a guest staying in room 1502. My wife's name is Emily.",
+                "instruction": "Hello, I would like to arrange a special surprise for my wife Emily's birthday tomorrow. I want to have a custom cake delivered to our room, 1502, at 7:00 PM. I have attached a photo of the cake design we would like, which is in the file `cake_design.jpg`. Please create a detailed order for the pastry chef. Also, please make sure the message 'Happy Birthday, my love Emily!' is written on the cake. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "cake_design.jpg",
+                    "description": "A high-quality photo of a two-tier circular cake. The cake has light blue frosting. The top tier is smaller and decorated with small white edible pearls around its base. The bottom tier has a subtle, elegant wave-like texture on its frosting. There is no text on the cake in the photo. The overall aesthetic is minimalist and modern."
+                }
+            ]
+        },
+        {
+            "task_name": "create_complex_cake_order_form",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize information from a handwritten note (PDF), two separate reference images, and an old template (PDF) to create a detailed, properly formatted birthday cake order form in a Word document for a hotel's pastry chef.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Room Service Coordinator",
+                "domain_rules": "1. The final Word document must be named `Order_<RoomNumber>_<YYYY-MM-DD>.docx`. 2. The document must have a main title 'Special Amenity Order Form - CONFIDENTIAL' using the 'Heading 1' style. 3. A table must be created to list the following key details: Guest Name, Room Number, Delivery Date, and Delivery Time."
+            },
+            "user_request": {
+                "user_intro": "I am John Thompson, a guest staying at the hotel. I want to arrange a very special birthday surprise for my wife, Eleanor, and need assistance creating a detailed order for the kitchen.",
+                "instruction": "Hello, I'm staying in room 1502 and want to plan a surprise for my wife, Eleanor's, 40th birthday on October 26th, 2024. I have attached a PDF file of a handwritten note (`request_note.pdf`) which contains the core details. I've also attached a photo of a cake (`cake_design.jpg`) that I like the overall style of. However, I would much prefer the floral decorations to be like the ones in the `floral_detail.jpg` image instead. Please create a formal order form for the pastry chef. It needs to be very clear. Can you write a description of the base cake from the first photo but specify that the chef should use the flower style from the second photo? Please include both images in the document for the chef's reference. I also found an old template (`old_template.pdf`) the hotel seems to use; you can use it as a reference for the kind of information to include, but please create a new, much more professional and well-structured document. The message on the cake should be 'Happy 40th, my love!'. The cake should be delivered to our room at 7:00 PM on the 26th."
+            },
+            "input_files": [
+                {
+                    "file_name": "request_note.pdf",
+                    "description": "A single-page PDF containing a scanned, high-quality image of a handwritten note on hotel stationery. The note reads: 'For Eleanor Thompson's birthday. Room 1502. Date: Oct 26. Time: 7 PM sharp. Message on cake: 'Happy 40th, my love!'. From: John Thompson.' The agent must extract this text."
+                },
+                {
+                    "file_name": "cake_design.jpg",
+                    "description": "An image of a three-tier, round cake covered in smooth, white fondant. It has light pink, subtle swirl patterns on each tier and a cascade of simple, generic-looking white sugar flowers running down one side. This image defines the cake's base structure and color scheme."
+                },
+                {
+                    "file_name": "floral_detail.jpg",
+                    "description": "A close-up, high-resolution image showcasing several intricate, realistic-looking sugar roses in a deep crimson red. These flowers are the style the guest wants to substitute onto the base cake design."
+                },
+                {
+                    "file_name": "old_template.pdf",
+                    "description": "A one-page, sparsely populated and poorly formatted PDF document titled 'Room Service Order'. It contains basic, unaligned fields like 'Item:', 'Quantity:', 'Room:', 'Date:', and 'Special Instructions:'. The agent should use this only as a loose reference for required information, not for styling."
+                }
+            ]
+        }
+    ]
+}

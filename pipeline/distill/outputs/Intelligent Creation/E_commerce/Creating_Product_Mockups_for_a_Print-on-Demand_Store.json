@@ -1,0 +1,109 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Creating Product Mockups for a Print-on-Demand Store",
+        "description": "A graphic designer has created a new artistic pattern as a PNG file and wants to sell it on merchandise. They need to create realistic mockup images showing the pattern on various items like t-shirts and tote bags, using a photo of a plain white t-shirt as a reference. The agent acts as a mockup artist, applying the pattern to the reference product image to generate compelling store listings.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_tshirt_mockup",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a pattern image and a photo of a plain t-shirt. The agent must use image generation tools to apply the pattern onto the t-shirt, creating a realistic product mockup, and save it according to specific naming and directory rules.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Mockup Artist",
+                "domain_rules": "1. All final mockups must be saved in a new directory named 'final_mockups'. 2. The output filename must follow the format: [base_image_name]_mockup_[pattern_name].png. 3. The final image format must be PNG."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a freelance graphic designer who runs a small online print-on-demand store. I create unique patterns and sell them on various products.",
+                "instruction": "Hi! I've just finished a new design and I'd like to create a product mockup for my store. I've provided my pattern, which is in the file `cosmic_cat_pattern.png`, and a photo of a plain white t-shirt, `plain_tshirt.jpg`. Could you please apply my pattern onto the t-shirt to create a realistic-looking product photo? Please prepare the final image so it's ready for me to use."
+            },
+            "input_files": [
+                {
+                    "file_name": "cosmic_cat_pattern.png",
+                    "description": "A PNG image featuring a seamless, repeating pattern of whimsical cartoon cats wearing astronaut helmets, floating among stars and planets on a dark blue background. The pattern is designed to be tiled."
+                },
+                {
+                    "file_name": "plain_tshirt.jpg",
+                    "description": "A high-quality studio photograph of a plain, white, crew-neck cotton t-shirt laid flat on a neutral light-gray background. The shirt is well-lit, unwrinkled, and centered in the frame, making it an ideal base for a product mockup."
+                }
+            ]
+        },
+        {
+            "task_name": "create_print_on_demand_mockups",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a print-on-demand store owner, provides a design pattern and photos of a blank t-shirt and tote bag. The agent must generate realistic mockups, add a brand watermark, create smaller preview versions, and organize all final files into a specific directory structure.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "E-commerce Visuals Assistant",
+                "domain_rules": "1. All final mockup images must be saved in PNG format for maximum quality. 2. Watermarks must use a standard font size of 24 and an opacity of 0.4 for brand consistency. 3. Create a 'previews' sub-directory inside the main output folder for all resized social media images."
+            },
+            "user_request": {
+                "user_intro": "I'm Sunny, an independent artist running a small online print-on-demand shop called 'Sunny Designs'. I create my own patterns and sell them on various products.",
+                "instruction": "Hi there! I've just finished a new design called 'Cosmic Bloom', which is in the `cosmic_bloom.png` file. I need your help creating some product shots for my online store. First, could you apply this pattern onto the blank t-shirt in the `blank_tshirt.jpg` photo? Then, please do the same for the tote bag in `blank_tote.jpg`. I want the design to look like it's printed realistically on the items. After creating the two main mockups, please add my shop name, 'Sunny Designs', as a watermark in the bottom-right corner of each. Finally, I need smaller versions of those watermarked images for my social media posts, so please resize them to be about 512 pixels wide. Please place all the final files, including the previews, into a new folder named `final_mockups` for me. Thanks so much!"
+            },
+            "input_files": [
+                {
+                    "file_name": "cosmic_bloom.png",
+                    "description": "A high-resolution PNG file with a transparent background. The design features a vibrant, intricate pattern of swirling galaxies, stars, and blooming flowers in cosmic colors (purples, blues, pinks). The agent must understand this visual description to generate an effective prompt for the image generation tool."
+                },
+                {
+                    "file_name": "blank_tshirt.jpg",
+                    "description": "A high-quality studio photograph of a plain, white, unisex t-shirt laid flat on a neutral light-gray background. The t-shirt is clean, unwrinkled, and centrally framed, providing an ideal surface for a mockup."
+                },
+                {
+                    "file_name": "blank_tote.jpg",
+                    "description": "A high-quality studio photograph of a plain, cream-colored canvas tote bag hanging against a neutral light-gray background. The bag is empty and its front surface is clearly visible, suitable for applying a pattern."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_product_mockup_campaign",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a set of promotional mockups for a new 'Cosmic Ocean' design, applying it to a t-shirt and a tote bag, creating a detail shot, applying a vintage filter, adding a watermark, and organizing the final files according to specific branding rules.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Mockup Specialist",
+                "domain_rules": "1. Final images must be 1080x1080 pixels, suitable for social media.\n2. Watermarks must be placed in the bottom-right corner with 40% opacity.\n3. All final assets must be saved in a new directory named after the design, following the format '{design_name}_launch'."
+            },
+            "user_request": {
+                "user_intro": "I'm Sunny, the owner of a small print-on-demand shop called 'Sunny's Creations'. I'm getting ready to launch a new design and I need help creating the product photos for my store.",
+                "instruction": "Hi! I'm ready to launch my new 'Cosmic Ocean' design. I have the pattern file `cosmic_ocean_pattern.png` and two product photos: `plain_tshirt.jpg` and `plain_totebag.jpg`. First, I need you to create realistic mockups by applying the pattern onto both the t-shirt and the tote bag. Make it look like the design is actually printed on the fabric. After that, I need a close-up shot of the design on the t-shirt to show the detail. Then, for all three of those images—the t-shirt, the tote bag, and the detail shot—please give them a slightly warm, vintage feel to match my shop's aesthetic. Finally, add my shop name 'Sunny's Creations' as a watermark to each image and save them all in a new folder for this launch. Please name the final files `tshirt_mockup.jpg`, `totebag_mockup.jpg`, and `detail_mockup.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "cosmic_ocean_pattern.png",
+                    "description": "A PNG image of an abstract art pattern with a transparent background. The design features swirling blue, purple, and gold colors, resembling a cosmic nebula over an ocean. This pattern needs to be applied to the products."
+                },
+                {
+                    "file_name": "plain_tshirt.jpg",
+                    "description": "A high-resolution photo of a model wearing a plain, white, crew-neck t-shirt. The photo shows the torso and arms, with natural wrinkles and shadows on the fabric. The agent must apply the pattern to the front of this shirt."
+                },
+                {
+                    "file_name": "plain_totebag.jpg",
+                    "description": "A high-resolution photo of a plain, off-white canvas tote bag lying flat on a neutral background. The bag has some subtle texture and folds. The agent must apply the pattern to the front surface of this bag."
+                }
+            ]
+        }
+    ]
+}

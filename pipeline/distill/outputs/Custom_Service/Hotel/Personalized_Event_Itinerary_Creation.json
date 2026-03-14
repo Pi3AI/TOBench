@@ -1,0 +1,100 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Personalized Event Itinerary Creation",
+        "description": "A couple celebrating their anniversary at the hotel provides a favorite photo of themselves and asks for a printed itinerary for their special dinner and spa day. The agent, as an event planner, designs a beautiful, single-page Word document that includes their photo, the schedule, and contact information.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_anniversary_itinerary_document",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple, personalized Word document itinerary for a couple's anniversary celebration, including their photo and a schedule of events.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Event Coordinator",
+                "domain_rules": "1. The document title must be 'Happy Anniversary, Mr. & Mrs. Davis!'. 2. The couple's photo must be placed at the very top of the document. 3. The final document must be saved as `Davis_Anniversary_Itinerary.docx`."
+            },
+            "user_request": {
+                "user_intro": "I am Mr. Davis, a guest staying at your hotel to celebrate my 10th wedding anniversary. My wife and I have a special evening planned and would like a simple, printed schedule to carry with us.",
+                "instruction": "Hello, I'm Mr. Davis. My wife and I are celebrating our anniversary and we need a simple itinerary for our evening. Could you please create a Word document for us? I've provided a favorite photo of ours, `davis_photo.jpg`, which I would like you to include. Our schedule is a dinner reservation at 7:00 PM at 'The Ocean View Restaurant', followed by a spa appointment at 9:00 PM at the 'Tranquil Spa'. Please also add a nice closing message at the bottom: 'Wishing you a memorable celebration. - The Hotel Staff'."
+            },
+            "input_files": [
+                {
+                    "file_name": "davis_photo.jpg",
+                    "description": "A color photograph of a smiling couple on a beach. The image is in landscape orientation. The agent may need to resize it to fit appropriately at the top of a standard portrait-oriented Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "create_anniversary_itinerary_document",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Crop a user-provided photo and create a personalized, single-page Word document itinerary for a couple's anniversary, following specific layout and styling rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Concierge & Event Planner",
+                "domain_rules": "1. Document Layout: The final document must be a single page, with elements ordered as: Title, Photo, Schedule Table, and finally the Note & Contact Info. 2. Styling: Use 'Times New Roman' at 18pt for the main title. All other text should be 'Calibri' at 12pt. 3. Photo Placement: The photo must be centered on the page directly below the title."
+            },
+            "user_request": {
+                "user_intro": "My name is John Smith, and my wife Jane and I are staying at your hotel to celebrate our 10th wedding anniversary. We've booked the 'Anniversary Bliss' package and are very excited.",
+                "instruction": "Hello, we would like some help creating a simple but beautiful one-page itinerary for our special day tomorrow that we can print. I have sent over our favorite photo, `couple_photo.jpg`. Could you please create a Word document for us? The title should be 'Our 10th Anniversary Celebration'. Please place our photo right under the title, but try to make it fit nicely on the page, maybe focusing more on us rather than the whole wide background. Below the photo, please add our schedule: we have a couples' spa treatment at 'Serenity Spa' at 4:00 PM, followed by a dinner reservation at 'The Skyline Restaurant' at 7:00 PM. Please organize this schedule clearly. At the very bottom of the page, please add a small note that says 'Happy Anniversary, my love!' and include the hotel concierge's number, which is (123) 456-7890. Please name the final file 'Anniversary_Itinerary.docx'."
+            },
+            "input_files": [
+                {
+                    "file_name": "couple_photo.jpg",
+                    "description": "A wide, landscape-orientation photograph showing a couple standing in the center of the frame against a scenic mountain backdrop. To fit elegantly into a standard portrait-oriented Word document, the image needs to be cropped to a portrait aspect ratio, focusing on the couple and removing the excess background from the sides."
+                }
+            ]
+        },
+        {
+            "task_name": "create_complex_anniversary_itinerary",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a personalized anniversary itinerary Word document by extracting a schedule from a PDF, enhancing a user-provided photo with rotation, brightness adjustment, and watermarking, and assembling all elements into a professionally formatted, table-based layout that follows specific branding and style rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Luxury Hotel Concierge & Event Planner",
+                "domain_rules": "1. Branding: The official hotel logo (`hotel_logo.png`) must be placed at the top-center of the document. 2. Photo Enhancement: Client photos must be brightened by a factor of 1.2 and have a 'Grand Hotel' watermark applied to the bottom-right. 3. Table Style: Itinerary tables must use alternating row colors ('FFFFFF' and 'F2F2F2') and the header row must have a dark blue background ('4472C4') with white text."
+            },
+            "user_request": {
+                "user_intro": "My name is John Smith, and my wife Jane and I are celebrating our 10th anniversary at your hotel. Our contact number is 555-0101.",
+                "instruction": "Hello, we are very excited for our special day. Could you please prepare a beautiful, single-page itinerary for us in a Word document? I have attached a PDF brochure (`anniversary_package.pdf`) for the 'Deluxe Spa & Dine' package we booked; please use the schedule from that section to create our plan. I've also included our favorite photo (`couple_photo.jpg`), but it's a bit dark and slightly crooked, so please fix that up before you use it. Lastly, please include the hotel's logo (`hotel_logo.png`) to make the document look official. The final file should be named `Smith_Anniversary_Itinerary.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "couple_photo.jpg",
+                    "description": "A digital photo of a couple. The image is slightly dark (underexposed) and tilted by about 5 degrees counter-clockwise. The agent must correct both the brightness and the rotation before using it."
+                },
+                {
+                    "file_name": "anniversary_package.pdf",
+                    "description": "A one-page PDF brochure from the 'Grand Hotel'. It lists several anniversary packages. The agent must locate the 'Deluxe Spa & Dine' section and extract the three scheduled events: 'Couples Aromatherapy Massage' at '2:00 PM' in the 'Serenity Spa', 'Private Champagne Toast' at '5:00 PM' in the 'Rooftop Lounge', and 'Chef's Tasting Dinner' at '7:00 PM' at 'The Veranda Restaurant'."
+                },
+                {
+                    "file_name": "hotel_logo.png",
+                    "description": "The official logo for the 'Grand Hotel'. It has a transparent background and is suitable for placing at the top of a document."
+                }
+            ]
+        }
+    ]
+}

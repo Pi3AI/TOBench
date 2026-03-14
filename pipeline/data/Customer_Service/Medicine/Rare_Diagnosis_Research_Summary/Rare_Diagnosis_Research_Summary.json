@@ -1,0 +1,92 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Rare Diagnosis Research Summary",
+        "description": "A patient recently diagnosed with a rare condition uploads a PDF of the diagnostic report and asks for a summary of recent research papers. The agent acts as a Medical Researcher who reads the diagnosis and searches for relevant academic literature to create a summary report.",
+        "candidate_mcp": [
+            "arxiv-mcp-server",
+            "pdf-tools",
+            "word",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "rare_disease_research_summary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific medical condition from a PDF diagnosis report, search for recent academic papers on arXiv, and create a simplified summary Word document for the patient.",
+            "required_mcp": [
+                "pdf-tools",
+                "arxiv-mcp-server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Medical Research Assistant",
+                "domain_rules": "1. Document Structure: Use 'Heading 1' for the document title and 'Heading 2' for the title of each paper summarized.\n2. Scope: Select exactly 3 papers published on or after January 1, 2023.\n3. Citation: At the end of each summary paragraph, include the paper's arXiv ID in parentheses (e.g., (arXiv:2305.12345))."
+            },
+            "user_request": {
+                "user_intro": "I am a patient who was recently diagnosed with a rare condition. I am anxious to understand the latest scientific developments, but I find raw technical abstracts difficult to digest.",
+                "instruction": "I have uploaded my diagnostic report, `diagnosis_report.pdf`. Please read it to identify the specific condition I have been diagnosed with. Then, search arXiv for the most recent research papers (from 2023 onwards) regarding this condition. Select the top 3 most relevant papers and create a Word document named `research_summary.docx`. Inside, provide a title for each paper and a brief, easy-to-understand summary of its findings."
+            },
+            "input_files": [
+                {
+                    "file_name": "diagnosis_report.pdf",
+                    "description": "A single-page scanned PDF medical report from a neurology clinic. The text is machine-readable. Under the 'Clinical Assessment' section, it clearly states: 'Primary Diagnosis: Stiff-Person Syndrome (SPS)'. The document also lists patient details (Name: John Doe) and standard medical disclaimers."
+                }
+            ]
+        },
+        {
+            "task_name": "rare_disease_treatment_summary",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a patient's medical report to identify a rare diagnosis, search for recent (post-2023) academic papers on treatments, and compile a structured Word document summary with a comparison table.",
+            "required_mcp": [
+                "pdf-tools",
+                "arxiv-mcp-server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Medical Research Consultant",
+                "domain_rules": "1. **Date Constraint**: Only include research findings from papers published on or after January 1, 2023. 2. **Table Format**: The 'Treatment Options' section must be formatted as a table with columns: [Treatment Name, Key Findings, Source]. 3. **Privacy**: Do not include the patient's name from the source PDF in the generated document; refer to them as 'the patient' if necessary."
+            },
+            "user_request": {
+                "user_intro": "I am a worried family member of a patient recently diagnosed with a rare autoimmune disorder. I have the raw medical report, but I lack the expertise to find the latest experimental or established treatments in academic literature.",
+                "instruction": "I've uploaded the diagnosis report `medical_report.pdf`. Please read it to identify the exact condition my family member has. Then, search for academic papers published since 2023 that discuss treatments for this specific condition. I need you to create a Word document named `Recent_Treatments.docx` that summarizes these findings. Please organize the specific treatments mentioned in the papers into a table so I can easily show them to our doctor."
+            },
+            "input_files": [
+                {
+                    "file_name": "medical_report.pdf",
+                    "description": "A scanned PDF clinical report (3 pages). The header contains the patient's name 'John Doe' (which must be anonymized in the output) and the date '2024-05-15'. The 'Assessment' section clearly states the diagnosis: 'Anti-NMDA receptor encephalitis'. The rest of the document details symptoms like memory deficits and seizures."
+                }
+            ]
+        },
+        {
+            "task_name": "rare_variant_literature_review",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific genetic variant information from a patient's PDF report, conduct a targeted literature search for recent papers (2023-2025), and compile a structured Word document with a clinical summary and a reference table.",
+            "required_mcp": [
+                "pdf-tools",
+                "google-search",
+                "word",
+                "arxiv-mcp-server"
+            ],
+            "agent_config": {
+                "role": "Medical Research Analyst",
+                "domain_rules": "1. Anonymity: Never include the patient's real name in the output document; use 'The Patient' or 'Proband' instead. 2. Evidence Table: The document must conclude with a table listing at least 3 relevant papers with columns: [Title, Year, Key Findings]. 3. Document Structure: Use standard Word 'Heading 1' style for the main sections: 'Clinical Context', 'Research Landscape', and 'References'."
+            },
+            "user_request": {
+                "user_intro": "I am a parent with a background in biology. My son, Leo, was recently diagnosed with a rare genetic condition, and I have his clinical report. I want to prepare a literature summary for our upcoming consultation with a specialist.",
+                "instruction": "Please read the attached report `leo_genetic_report.pdf` to identify the specific gene and amino acid change (variant). Then, search for academic literature published between 2023 and 2025 that specifically discusses this gene or variant, focusing on phenotypes and potential therapies. Compile your findings into a Word document named `Leo_Research_Update.docx`. The document should first summarize the specific diagnosis details found in the PDF (keeping the patient anonymous), then provide a synthesized review of the recent literature, and finally list the papers you found in a formatted table."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_genetic_report.pdf",
+                    "description": "A one-page PDF clinical genetic test result. The header lists 'Patient: Leo Thompson'. The results section clearly states: 'Gene: KCNQ2', 'Variant: c.812G>A (p.Gly271Asp)', 'Zygosity: Heterozygous', 'Classification: Pathogenic'. The interpretation text mentions 'KCNQ2-related neonatal epileptic encephalopathy' and recommends checking for loss-of-function vs gain-of-function effects."
+                }
+            ]
+        }
+    ]
+}

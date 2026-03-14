@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Medical Conference Case Study Presentation",
+        "description": "A doctor needs to prepare a presentation for a conference using raw images of anonymized X-rays and an Excel file of patient outcome data. The agent acts as a Research Assistant who compiles the visual and statistical data into a professional PowerPoint slide deck.",
+        "candidate_mcp": [
+            "pptx",
+            "excel",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_orthopedic_case_ppt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract a patient diagnosis from an Excel file, enhance the contrast of an X-ray image, and generate a 2-slide PowerPoint presentation with a specific color scheme.",
+            "required_mcp": [
+                "excel",
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Research Assistant",
+                "domain_rules": "1. Design Consistency: Every slide must use the 'modern_blue' color scheme. 2. Image Standardization: All raw X-ray images must be processed with a contrast factor of 1.2 before insertion."
+            },
+            "user_request": {
+                "user_intro": "Dr. Emily Chen, an orthopedic surgeon preparing for a quick morning case review.",
+                "instruction": "I need to create a simple presentation for my morning rounds. First, please read the patient diagnosis summary from the Excel file `patient_info.xlsx` (it is located in 'Sheet1', cell B2). Second, I have a raw X-ray image `wrist_xray.jpg` that is a bit flat; please increase its contrast by 20% to make the fracture line clearer.\n\nAfter you have the text and the enhanced image, create a new PowerPoint presentation. Add a title slide where the main title is 'Weekly Case Review' and the subtitle is the diagnosis text you read from the Excel file. Then, add a second slide and insert the enhanced X-ray image into it."
+            },
+            "input_files": [
+                {
+                    "file_name": "patient_info.xlsx",
+                    "description": "A spreadsheet containing patient data. In 'Sheet1', cell B2 contains the text: 'Case #102: Comminuted Distal Radius Fracture (M, 45)'."
+                },
+                {
+                    "file_name": "wrist_xray.jpg",
+                    "description": "A grayscale X-ray image of a wrist. The image has low contrast, making the bone details difficult to see without image processing."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_anonymized_case_presentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a medical image to remove sensitive data and generate a PowerPoint presentation containing a statistical summary chart from Excel data and the anonymized image.",
+            "required_mcp": [
+                "excel",
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Research Assistant",
+                "domain_rules": "1. Privacy Compliance: Any medical imagery containing personal identification must have the sensitive region anonymized (pixelated) before insertion into slides.\n2. Presentation Structure: The deck must strictly follow the order: Title Slide -> Statistical Analysis (Chart) -> Case Study (Image).\n3. Visual Consistency: Use the 'modern_blue' color scheme for all slides."
+            },
+            "user_request": {
+                "user_intro": "Dr. Sarah Chen, a cardiologist preparing for the Annual Medical Innovation Conference.",
+                "instruction": "I need your help finalizing my presentation materials. I have a dataset of patient recovery metrics in `recovery_data.xlsx` and a chest X-ray for our star case, Patient 042, in `patient_042_xray.jpg`. \n\nFirst, please calculate the average values for 'Baseline Score' and 'Final Score' from the Excel file (Column B and C). \n\nSecond, the X-ray image currently shows the patient's name in the top-left corner (area: x=0, y=0, width=300, height=100); please anonymize this by applying a mosaic effect so the text is unreadable, and save it as a new file. \n\nFinally, generate a PowerPoint file named `Conference_Presentation.pptx`. It should include:\n1. A title slide 'Cardiac Recovery Outcomes'.\n2. A slide titled 'Cohort Analysis' with a column chart comparing the average Baseline vs. Final scores you calculated.\n3. A slide titled 'Case Study: Patient 042' displaying the anonymized X-ray image centered on the slide."
+            },
+            "input_files": [
+                {
+                    "file_name": "recovery_data.xlsx",
+                    "description": "An Excel file containing patient data. Columns: 'Patient ID', 'Baseline Score' (numeric), 'Final Score' (numeric). It contains about 20 rows of numeric data."
+                },
+                {
+                    "file_name": "patient_042_xray.jpg",
+                    "description": "A 1024x768 JPEG image of a chest X-ray. The top-left corner (0,0,300,100) contains a text label with the patient's name 'John Doe' and ID '042', which is sensitive information."
+                }
+            ]
+        },
+        {
+            "task_name": "medical_case_presentation_gen",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze raw clinical trial data to calculate comparative statistics, process a medical image to ensure patient privacy and visual clarity, and synthesize these assets into a structured PowerPoint presentation.",
+            "required_mcp": [
+                "excel",
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Communications Specialist",
+                "domain_rules": "1. HIPAA Compliance: Any medical imagery containing patient identifiers (text labels) must be anonymized using pixelation/mosaic before inclusion. 2. Data Integrity: Charts must be generated from calculated aggregates (e.g., averages) of the raw data, not raw rows. 3. Visual Standard: Medical scans intended for projection must have their contrast enhanced (factor > 1.2) to ensure visibility."
+            },
+            "user_request": {
+                "user_intro": "Dr. Emily Chen, a Senior Neurologist preparing for the 2025 Global Neurology Summit. She has collected raw patient outcomes and imaging data but lacks the time to process the statistics or format the media for the presentation.",
+                "instruction": "I need your help finalizing my conference slides from the raw materials I've gathered. \n\nFirst, please handle the data in `clinical_trials.xlsx`. I need to compare the efficacy of 'Protocol_A' vs 'Protocol_B'. Read the raw data, calculate the average 'Recovery_Weeks' for each protocol, and then create a bar chart visualization of these averages.\n\nSecond, I have a patient MRI scan `scan_raw.png`. The technician forgot to remove the patient's name tag in the top-left corner (approximately at x=20, y=20, width=250, height=80), and the image is too dark for the projector. Please anonymize the name tag using a mosaic effect and increase the image contrast by 50% (factor 1.5).\n\nFinally, compile everything into a presentation named `summit_presentation.pptx` with three slides:\n1. Title Slide: 'Comparative Efficacy of Neurological Protocols' (Subtitle: Dr. Emily Chen).\n2. Analysis Slide: Insert the bar chart you created comparing the average recovery weeks.\n3. Case Study Slide: Insert the processed, anonymized MRI image."
+            },
+            "input_files": [
+                {
+                    "file_name": "clinical_trials.xlsx",
+                    "description": "An Excel file containing raw patient data. Relevant columns are 'Protocol' (values: 'Protocol_A', 'Protocol_B') and 'Recovery_Weeks' (numeric values). The agent must read this to compute the averages."
+                },
+                {
+                    "file_name": "scan_raw.png",
+                    "description": "A raw MRI scan image (approx 1024x1024). It contains sensitive patient text in the top-left region that violates privacy rules if not obscured. The image histogram is currently compressed (low contrast), requiring enhancement."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Garden Landscaping Visualization & Plant List",
+        "description": "A homeowner has a photo of their barren backyard and wants to generate an image overlay showing a Zen garden design, accompanied by a document listing suitable plants and care instructions found online. The agent acts as a landscape architect who provides both visual design and horticultural advice.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "word",
+            "google-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "zen_garden_visualization_and_plan",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a visual overlay of a Zen garden based on a backyard photo and create a Word document listing suitable plants with care instructions.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Landscape Architect Assistant",
+                "domain_rules": "1. File Naming: The generated visualization must be saved as 'zen_design.png' and the document as 'Zen_Garden_Plan.docx'.\n2. Document Structure: The Word document must start with the title 'Zen Garden Proposal' (Heading 1) and contain a list of exactly 3 plants.\n3. Content Accuracy: Plant care instructions must be derived from actual search results."
+            },
+            "user_request": {
+                "user_intro": "Alex, a new homeowner who recently bought a property with a neglected, empty backyard and wants to convert it into a peaceful Japanese Zen garden.",
+                "instruction": "I've uploaded a photo of my current backyard, 'backyard.jpg'. I need your help to visualize a renovation and plan the planting.\n\nFirst, use the photo to generate a new design image that transforms the dirt area into a Zen garden with raked gravel and rocks, but tries to keep the existing wooden fence structure. Save this image as 'zen_design.png'.\n\nSecond, search online for 3 plants commonly used in Zen gardens (like moss or specific shrubs) and find their basic care instructions (sunlight, water needs). \n\nFinally, create a Word document named 'Zen_Garden_Plan.docx'. Give it the main title 'Zen Garden Proposal', and list the 3 plants you found with their care details."
+            },
+            "input_files": [
+                {
+                    "file_name": "backyard.jpg",
+                    "description": "A clear photo of a barren, rectangular backyard with brown dirt and a distinct wooden privacy fence in the background. The aspect ratio is 4:3."
+                }
+            ]
+        },
+        {
+            "task_name": "zen_garden_visualization_and_proposal",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a photo of a barren backyard into a Japanese Zen Garden visualization and compile a Word document containing the design image and a table of researched suitable plants with care instructions.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "word",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Landscape Architect & Horticultural Consultant",
+                "domain_rules": "1. Visualization Strategy: The visual design must be generated using the provided backyard photo as a reference (Image-to-Image) to ensure the layout matches the physical space, styled strictly as a 'Japanese Zen Garden'.\n2. Document Structure: The final Word document must begin with the generated design image, followed by a 'Recommended Plants' section.\n3. Content Requirements: The plant section must contain a table listing at least 3 suitable Zen garden plants, with columns specifically for 'Plant Name', 'Sunlight Needs', and 'Watering Frequency'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a new homeowner who recently purchased a property with a neglected outdoor space. She wants a low-maintenance, peaceful sanctuary for meditation but has no gardening knowledge.",
+                "instruction": "I've attached a photo of my current, messy backyard (`backyard_barren.jpg`). I want to transform this space into a peaceful Japanese Zen Garden. First, please generate a realistic visual preview of how this specific backyard would look with a Zen design (raked sand, rocks, perhaps a small maple) using the photo I provided as a base. \n\nOnce the design is ready, I need a formal proposal document named `Zen_Garden_Proposal.docx`. This document should include the design image you generated at the top so I can see the vision. Below that, please research and provide a list of at least 3 plants that fit this theme and are relatively low maintenance. Organize these plants into a table showing their names, how much sunlight they need, and how often I should water them."
+            },
+            "input_files": [
+                {
+                    "file_name": "backyard_barren.jpg",
+                    "description": "A clear, eye-level photograph of a small, enclosed backyard. The ground is covered in patchy dead grass and dirt, surrounded by a simple wooden fence. This image serves as the structural reference for the generative AI to overlay the new garden design."
+                }
+            ]
+        },
+        {
+            "task_name": "zen_garden_proposal_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a photo of a messy backyard into a Zen garden visualization using AI image generation, research suitable plants, and compile a professional landscaping proposal document with specific formatting constraints.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "word",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Landscape Architect",
+                "domain_rules": "1. Document Structure: The proposal must strictly follow this order: A title, a 'Visual Transformation' section (containing the 'Before' and 'After' images), and a 'Botanical Selection' section. 2. Data Presentation: Plant recommendations must be presented in a 3-column table: 'Plant Name', 'Care Requirements', and 'Cultural Symbolism'. 3. Branding Styles: All section titles must use 'Heading 1'. The plant table header row must be highlighted in corporate blue (Hex: 4472C4) with white text."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a homeowner with a north-facing backyard that gets very little sunlight. She wants to convert this neglected space into a low-maintenance, spiritual Japanese Zen garden but knows nothing about plants.",
+                "instruction": "I've uploaded a photo of my current messy backyard as `backyard_messy.jpg`. Please generate a visualization of what it would look like as a peaceful Japanese Zen garden (think stone paths, manicured bushes, and gravel). \n\nAfter that, I need a formal proposal document named `Zen_Garden_Proposal.docx`. It should show me the before-and-after comparison images first. Then, conduct some research to find 3 authentic Japanese plants that specifically thrive in full shade (since my yard is dark) and have special meaning. List these in a table with their care info and what they symbolize. Make sure the document looks professional according to your firm's styling standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "backyard_messy.jpg",
+                    "description": "A high-resolution photo of a neglected residential backyard. The image shows a wooden fence in the background, patchy dirt/grass ground, and significant shadows cast by large overhanging trees (indicating a low-light environment). This file serves as the reference input for the image-to-image generation."
+                }
+            ]
+        }
+    ]
+}

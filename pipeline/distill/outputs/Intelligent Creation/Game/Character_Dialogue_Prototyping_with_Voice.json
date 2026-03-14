@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Character Dialogue Prototyping with Voice",
+        "description": "A solo developer working on a visual novel has a script and a final character portrait. They want to generate placeholder audio to test a scene's pacing. The agent acts as a voice director, interpreting the character's appearance from the portrait to select an appropriate text-to-speech voice and delivery style.",
+        "candidate_mcp": [
+            "edge-tts-mcp",
+            "filesystem",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_character_voice_line",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a voice director, analyzing a character's portrait to select a suitable voice and generate a dialogue line from a script using text-to-speech.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Voice Prototyping Assistant",
+                "domain_rules": "1. Analyze the character's apparent age and gender from the portrait to select a matching voice. 2. Save the final audio file as `character_dialogue.mp3`. 3. Do not alter the speech rate or pitch from the default values."
+            },
+            "user_request": {
+                "user_intro": "I'm a solo indie game developer working on a small visual novel. I'm currently prototyping a scene and need some placeholder audio to check the timing and feel of the dialogue.",
+                "instruction": "Hello! I have a character portrait named `elara_portrait.png` and her dialogue in a document called `dialogue_script.docx`. Could you please help me generate the voice line? I want the voice to sound like it fits the character in the picture. Please save the resulting audio file for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "elara_portrait.png",
+                    "description": "A fantasy-style character portrait of Elara, a young woman with a thoughtful expression, long silver hair, and bright blue eyes. She appears to be in her late teens or early twenties. The agent must interpret her appearance to select a suitable young-adult female voice."
+                },
+                {
+                    "file_name": "dialogue_script.docx",
+                    "description": "A simple Word document containing a single line of dialogue for the character Elara: 'I wonder if the stars hold the answers I'm looking for.' The agent needs to extract this text to generate the audio."
+                }
+            ]
+        },
+        {
+            "task_name": "prototype_character_voice_from_portrait",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a character portrait and a script in a Word document. Based on the character's appearance and personality, select an appropriate voice, generate separate audio files for each line of dialogue, and save them to a new directory.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "edge-tts-mcp"
+            ],
+            "agent_config": {
+                "role": "AI Voice Director",
+                "domain_rules": "1. Voice Selection: The TTS voice must match the character's perceived age and gender from the portrait (e.g., a young Japanese female character should use a 'ja-JP' female voice). 2. Delivery Style: Adjust pitch based on the character's expression. A serious expression suggests a neutral or slightly lower pitch (e.g., '-5Hz'). 3. File Organization: All generated audio files must be saved in a new directory named 'dialogue_prototypes' and named sequentially (e.g., line_01.mp3, line_02.mp3)."
+            },
+            "user_request": {
+                "user_intro": "I'm an indie game developer working on a visual novel called 'Cyber-Heart.' I am currently prototyping the first scene with the main character, a cybernetically enhanced detective.",
+                "instruction": "Hi, I need your help creating placeholder audio for a scene. I've attached a portrait of the character, a detective named 'Kaito', in the file `kaito_portrait.png`. As you can see, he's a young man, sharp and serious, but with a hint of weariness. I've also provided the script for the scene in `scene_one_script.docx`. Could you please generate the audio for his lines? Please extract only Kaito's dialogue from the document and create a separate audio file for each line. I would like all the final audio files to be placed together in a new folder for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "kaito_portrait.png",
+                    "description": "An anime-style digital portrait of a character named Kaito. He appears to be a man in his late 20s with sharp, intelligent eyes, short black hair, and a serious, somewhat tired expression. He is wearing a high-collar trench coat, suggesting a detective or futuristic agent archetype. The agent must interpret this visual information (young adult male, serious demeanor) to select an appropriate voice (e.g., a male Japanese voice like `ja-JP-KeitaNeural`) and delivery style (neutral or slightly low pitch/rate)."
+                },
+                {
+                    "file_name": "scene_one_script.docx",
+                    "description": "A Word document containing a scene script. The document includes scene descriptions, action notes in parentheses, and dialogue lines for the character Kaito. Kaito's lines are formatted as 'KAITO: \"<dialogue text>\"'. The agent must parse this document to extract only the text within the quotation marks for lines prefixed with 'KAITO:'. For example, it should ignore a line like '*(He looks at the datapad)*' and extract 'The rain never stops in this city.' from the line 'KAITO: \"The rain never stops in this city.\"' The document contains three dialogue lines for Kaito."
+                }
+            ]
+        },
+        {
+            "task_name": "multi-character-voice-prototyping-with-emotion",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Act as a voice director for a visual novel scene with two characters. Analyze character portraits to select distinct voices, parse a script with emotional cues from a Word document, map emotions to TTS parameters, generate dialogue audio files with a specific naming convention in a new directory, and create a final summary report.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "filesystem",
+                "word"
+            ],
+            "agent_config": {
+                "role": "AI Voice Director and Asset Manager",
+                "domain_rules": "1. Audio files must be saved in a new directory named `scene_audio_prototype`. 2. File naming convention must be `<character_name_lowercase>_line_<line_number_padded>.mp3` (e.g., `elara_line_01.mp3`). 3. The final Voice Casting Report must justify voice choices based on character portraits."
+            },
+            "user_request": {
+                "user_intro": "I'm an indie game developer working on my visual novel, 'Aetherium Echoes'. I'm prototyping a key scene and need some placeholder audio to check the pacing and emotional impact.",
+                "instruction": "Hello, I need your help with some voice work. I've provided a script for a scene in the file `scene_script.docx`. This scene is a tense conversation between two characters, Knight Commander Elara and the young Mage Kian. I've also included their character portraits, `knight_elara.png` and `mage_kian.png`, so you can get a feel for them. Please do the following: First, create a new folder to hold all the generated audio. Next, look at the portraits and choose a suitable voice for each character—Elara should sound like a mature, commanding woman, while Kian should sound like a younger, perhaps slightly arrogant man. Then, go through the script. For each line of dialogue, please generate an audio file. Pay close attention to the emotional directions in parentheses and adjust the delivery (speed, tone, volume) accordingly to match the mood. Please name each audio file according to who is speaking and its order in the script. Finally, could you create a simple Word document that tells me which voice you chose for each character and a quick reason why, based on their appearance? Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "scene_script.docx",
+                    "description": "A Word document containing dialogue. The format for each line is `CHARACTER_NAME (Emotion): \"Dialogue\"`. For example: `ELARA (Stern): \"Mage Kian, your recklessness has gone too far.\"`, `KIAN (Defiant): \"My 'recklessness' achieved results the council only dreams of!\"`, `ELARA (Whispering): \"At what cost?\"`. The agent must parse the character name, the emotion, and the dialogue text from each line."
+                },
+                {
+                    "file_name": "knight_elara.png",
+                    "description": "A digital art portrait of a female knight in her late 40s. She has sharp, intelligent eyes, a faint scar on her cheek, and graying hair tied back neatly. She wears ornate but practical steel armor. Her expression is stern and composed, conveying authority and experience."
+                },
+                {
+                    "file_name": "mage_kian.png",
+                    "description": "A digital art portrait of a male mage in his early 20s. He has bright, confident eyes, spiky, unconventional hair, and a smirk on his face. He wears stylized robes with glowing runes. His posture is relaxed and self-assured, bordering on arrogant."
+                }
+            ]
+        }
+    ]
+}

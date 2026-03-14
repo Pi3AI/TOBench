@@ -1,0 +1,105 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Enhancing a Presentation with Themed Icons",
+        "description": "A user has created a text-heavy presentation and wants to make it more engaging by adding icons. They provide the presentation and a list of keywords for each slide. The agent acts as a presentation designer, searching for stylistically consistent icons for each keyword and inserting them into the appropriate slides.",
+        "candidate_mcp": [
+            "pptx",
+            "google-image-search",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "add_icons_to_project_update_ppt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a simple project presentation and asks the agent to find and add relevant, stylistically consistent icons to specific slides to improve visual appeal.",
+            "required_mcp": [
+                "pptx",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Assistant",
+                "domain_rules": [
+                    "1. Icon Style: Use only 'flat design' icons, preferably with a transparent background.",
+                    "2. Icon Placement: Place icons on the right side of the slide's main content area.",
+                    "3. File Management: Save all downloaded icons into a new folder named `icons` before adding them to the presentation."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a project manager at a tech company, and I am preparing for a weekly internal project update meeting.",
+                "instruction": "Hi, I have a quick request. I've put together a presentation in the file `Project_Update.pptx`, but it's very text-heavy. Could you please help me make it a bit more visual? I don't need anything fancy. On slide 2, which is about our 'Project Timeline', please add an icon related to a calendar or schedule. On slide 3, which covers 'Budget Allocation', please add an icon related to money or finance. Please try to make the icons look similar in style. Just save the updated file as `Project_Update_Enhanced.pptx` when you are finished. Thanks a lot!"
+            },
+            "input_files": [
+                {
+                    "file_name": "Project_Update.pptx",
+                    "description": "A simple 3-slide PowerPoint presentation. Slide 1 is a title slide ('Project Phoenix Weekly Update'). Slide 2 has the title 'Project Timeline' and a few bullet points about milestones. Slide 3 has the title 'Budget Allocation' and some text about financial planning. The slides are plain and have ample empty space on the right side for icons to be added."
+                }
+            ]
+        },
+        {
+            "task_name": "enhance_presentation_with_icons",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a design assistant to enhance a text-heavy PowerPoint presentation by finding and inserting stylistically consistent icons based on a provided keyword list, following specific design rules for style, size, and placement.",
+            "required_mcp": [
+                "pptx",
+                "google-image-search",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Assistant",
+                "domain_rules": [
+                    "1. All icons must be in a modern, flat, monochrome (black and white) style.",
+                    "2. Icons should be resized to a consistent height of 1.0 inch before insertion.",
+                    "3. Place icons on the right side of the slide, ensuring they do not overlap with existing text boxes."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the founder of a tech startup called 'InnovateAI'. I'm preparing a pitch deck for investors, but it's very text-heavy and looks a bit dull.",
+                "instruction": "I need your help to liven up my presentation. I have the presentation file `pitch_deck.pptx` and a text file `keywords.txt` that lists the main concept for each slide that needs an icon. Could you please find suitable icons for the keywords and add them to the corresponding slides? I want the presentation to look professional and cohesive, so please make sure the icons have a consistent, modern, and simple black-and-white style. After you're done, please save the new version as `pitch_deck_enhanced.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "pitch_deck.pptx",
+                    "description": "A 4-slide PowerPoint presentation for a fictional startup. The slides are text-only and include a title slide, a 'Problem' slide, a 'Solution' slide, and a 'Market Size' slide. The agent needs to add icons to slides 2, 3, and 4."
+                },
+                {
+                    "file_name": "keywords.txt",
+                    "description": "A text file containing the keywords for which icons are needed, mapped to slide numbers. The format is 'Slide <number>: <keyword>'. One slide contains two keywords, requiring the agent to decide how to represent them. The content is:\nSlide 2: problem\nSlide 3: solution, technology\nSlide 4: market, growth"
+                }
+            ]
+        },
+        {
+            "task_name": "themed_icon_enhancement_with_layout",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Enhance a corporate presentation by finding stylistically consistent 'flat design' icons, processing them (resize, convert format), and inserting them into precise, calculated locations across multiple slides, including creating a specific horizontal arrangement of three icons on one slide.",
+            "required_mcp": [
+                "pptx",
+                "google-image-search",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Specialist",
+                "domain_rules": "1. All icons must be 'flat design' with a transparent background. 2. All downloaded icons must be converted to PNG format and resized to a standard 100x100 pixels before insertion. 3. All processed icon files must be stored in a newly created directory named 'icons'."
+            },
+            "user_request": {
+                "user_intro": "I am a marketing manager at a tech startup, preparing a critical presentation for an investor pitch. My presentation is functionally complete but lacks visual appeal.",
+                "instruction": "Hi, I'm getting ready for a big investor pitch and my presentation, `Innovate_Pitch_Deck.pptx`, is just too wordy. I need your help to make it more visually engaging. I need you to find some icons for me. I really like the 'flat design' style, and they absolutely must have transparent backgrounds so they blend into the slides. For Slide 2, which is about our 'Core Values', please add an icon representing 'Innovation' and place it to the right of that specific bullet point. For Slide 4, the 'Our Technology' slide, I have a more complex request. I want to visually represent our three key tech pillars: 'AI', 'Blockchain', and 'Cloud'. Please find a distinct icon for each of these three concepts. Then, arrange them in a single horizontal row beneath the slide's main title. Make sure they are all the same size and are spaced out evenly across the slide. Before you insert any icons into the presentation, please follow my company's guidelines: ensure every icon is resized to exactly 100 by 100 pixels and saved as a PNG file. Finally, please save all the final icon files you created into a new folder named `icons`. Thank you for your expert help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "Innovate_Pitch_Deck.pptx",
+                    "description": "A 4-slide PowerPoint presentation. Slide 1 is a title slide. Slide 2 is titled 'Core Values' and contains a bulleted list, with one bullet point explicitly mentioning 'Innovation'. The agent must identify this bullet to place an icon next to it. Slide 4 is titled 'Our Technology' and has a large blank area below the title, where the agent is expected to arrange three icons in a row. The agent will need to analyze the slide layout to calculate the correct coordinates for each of the three icons to ensure they are evenly spaced."
+                }
+            ]
+        }
+    ]
+}

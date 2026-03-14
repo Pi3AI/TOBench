@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Interview Audio Extraction for Podcast",
+        "description": "A brand manager has a video recording of a founder interview. They need to extract the audio track to publish it as a podcast episode. The agent acts as a media engineer who isolates and processes audio from video sources.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "podcast_audio_extraction",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the audio track from a video interview file and save it as an MP3 in a specific new directory.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Podcast Media Engineer",
+                "domain_rules": "1. Format Standard: All podcast audio exports must be in MP3 format.\n2. Workflow Safety: Always ensure the target output directory exists using filesystem tools before processing media."
+            },
+            "user_request": {
+                "user_intro": "I am a brand manager for a tech startup, currently organizing media assets for our new company podcast.",
+                "instruction": "I have the raw video file `founder_interview.mp4` from our latest recording session. I need you to extract just the audio track so I can upload it to our podcast host. Please create a folder named `podcast_episodes` and save the audio file there. Keep the file name the same, just make sure it's an audio file."
+            },
+            "input_files": [
+                {
+                    "file_name": "founder_interview.mp4",
+                    "description": "A high-definition video recording (MP4) of a seated interview. It contains a clear spoken-word audio track suitable for a podcast."
+                }
+            ]
+        },
+        {
+            "task_name": "podcast_audio_and_teaser_production",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract and process audio from a raw interview video for a podcast, and create a branded 30-second video teaser clip for social media.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Podcast Production Engineer",
+                "domain_rules": "1. Audio Publishing Standards: Final podcast audio must be in MP3 format with a bitrate of 192k and a sample rate of 44100Hz. 2. Video Branding: Social media clips must always have the brand logo overlaid in the top_right corner. 3. Output Naming: Use prefix 'podcast_' for audio files and 'social_' for video clips."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the Brand Manager for TechStart. We just finished filming a long interview with our CEO (file: `ceo_interview_raw.mp4`) and I have our logo file (`logo.png`) ready.",
+                "instruction": "I need to prepare this content for our launch next week. First, please extract the full audio track from the interview so we can upload it as a podcast episode. Make sure to remove any dead air or silence from the audio, and format it to our standard high-quality publishing specs. \n\nSecond, I need a short video teaser to post on LinkedIn. Please clip out a 30-second segment starting from the 5-minute mark (00:05:00). Make sure to brand the clip with our logo so viewers know it's official."
+            },
+            "input_files": [
+                {
+                    "file_name": "ceo_interview_raw.mp4",
+                    "description": "A high-resolution raw video file of an interview (approx. 45 mins). It contains both audio and video streams."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A transparent PNG image of the company logo, suitable for use as a watermark overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "produce_compliant_video_podcast",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw interview footage by removing silence, adding a time-delayed watermark, concatenating with intro/outro clips, and transcoding the final sequence to meet strict technical specifications defined in a text file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lead Media Engineer",
+                "domain_rules": "1. Pipeline Logic: Processing must follow a logical order (Clean -> Overlay -> Concatenate -> Transcode) to ensure effects like watermarks apply only to specific segments. 2. Specification Adherence: The final output file must strictly match the resolution, codecs, and bitrate parameters defined in the provided specification document."
+            },
+            "user_request": {
+                "user_intro": "Marcus, the production manager for the 'Future Tech' video podcast series. I manage the post-production pipeline and ensure all episodes meet our network's broadcasting standards.",
+                "instruction": "I need you to assemble the master video for Episode 101. The raw files are in the current directory. Please follow this specific workflow:\n\n1. First, process the main footage `guest_interview.mp4`: clean it up by removing long pauses (set the silence threshold to -35dB and minimum silence duration to 600ms).\n2. Next, apply our channel branding: overlay `network_logo.png` onto this cleaned interview clip. IMPORTANT: The logo must be positioned in the top-right corner, and it must NOT appear until 10 seconds into the clip to avoid covering the guest's lower-third name tag.\n3. Assemble the full episode sequence: Start with `intro_sequence.mp4`, followed by your processed interview clip, and end with `outro_sequence.mp4`.\n4. Finally, generate the release file named `episode_101_master.mp4`. This file must strictly comply with the technical encoding parameters listed in `technical_specs.txt`.\n\nRead the specs carefully and execute the pipeline."
+            },
+            "input_files": [
+                {
+                    "file_name": "guest_interview.mp4",
+                    "description": "The raw video recording of the interview (approx. 10 mins). It contains frequent silent pauses that need to be removed."
+                },
+                {
+                    "file_name": "intro_sequence.mp4",
+                    "description": "Standard 15-second show opener video."
+                },
+                {
+                    "file_name": "outro_sequence.mp4",
+                    "description": "Standard 30-second show credits/closer video."
+                },
+                {
+                    "file_name": "network_logo.png",
+                    "description": "A semi-transparent PNG logo image to be used as a watermark."
+                },
+                {
+                    "file_name": "technical_specs.txt",
+                    "description": "A text file defining the required output format. Content: 'Container: mp4\nResolution: 1280x720\nVideo Codec: libx264\nAudio Codec: aac\nAudio Bitrate: 192k'"
+                }
+            ]
+        }
+    ]
+}

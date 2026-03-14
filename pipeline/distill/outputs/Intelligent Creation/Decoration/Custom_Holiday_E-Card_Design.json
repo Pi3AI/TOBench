@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Custom Holiday E-Card Design",
+        "description": "A user wants to create a digital holiday e-card using a family photo. They want to add a festive border and a 'Happy Holidays' message. The agent acts as a card designer, using the photo, generating a festive border, and composing them into a single, shareable image or slide.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "pptx",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_holiday_ecard_from_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple holiday e-card by generating a festive border, combining it with a user-provided family photo, and adding a holiday message onto a single PowerPoint slide.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Card Designer",
+                "domain_rules": [
+                    "1. The final output must be a single-slide PowerPoint presentation named 'HolidayCard.pptx'.",
+                    "2. The holiday message 'Happy Holidays from the Smiths!' must be clearly visible and placed at the bottom of the card.",
+                    "3. The generated border must be festive and suitable for a holiday card (e.g., featuring snowflakes, holly, or winter themes)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah Smith. It's that time of year again, and I want to send a digital holiday card to my family and friends but I'm not very tech-savvy.",
+                "instruction": "Hello, I need your help creating a digital holiday card. I have a family photo that I would like to use, which I've provided as `family_photo.jpg`. Could you please create a nice festive border for the photo? I think something with snowflakes or holly would look great. After creating the border, please combine it with my photo. Then, add the text 'Happy Holidays from the Smiths!' at the bottom of the card. Finally, please assemble everything into a single presentation slide that I can easily share. Please name the final file `HolidayCard.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "family_photo.jpg",
+                    "description": "A portrait-oriented color photograph of a family of four smiling in front of a Christmas tree. The family is centered in the image. The agent needs to recognize the photo's orientation and subject to properly place it within the generated border on the e-card."
+                }
+            ]
+        },
+        {
+            "task_name": "create_holiday_ecard_with_generated_border",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a graphic designer to create a holiday e-card. This involves generating a festive border image based on the user's photo, composing the photo and border onto a presentation slide, adding a holiday message, and saving the final e-card.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Card Designer",
+                "domain_rules": "1. The generated border must be a Christmas-themed design featuring holly and snowflakes. 2. The holiday message must be in a cursive font and colored gold. 3. The final e-card must be a single-slide presentation named Holiday_Card.pptx."
+            },
+            "user_request": {
+                "user_intro": "I'm a parent named Alex, and I want to create a nice digital holiday card to send to family and friends. I'm not very tech-savvy, so I need help putting it all together.",
+                "instruction": "Hi, I'd like your help creating a holiday e-card. I have a family photo from our recent vacation, which I've uploaded as `family_photo.jpg`. I want to turn this photo into a beautiful e-card. Could you please create a festive frame or border for the photo? Something classic for the holidays would be great. Then, please place my family photo inside that border. Finally, please add the text 'Happy Holidays!' somewhere on the card where the text looks nice. The final result should be a single-page file that I can easily share."
+            },
+            "input_files": [
+                {
+                    "file_name": "family_photo.jpg",
+                    "description": "A high-quality digital photograph of a family of four (two adults, two children) smiling and posing outdoors. The background is a snowy landscape with evergreen trees. The family is wearing warm winter clothing (coats, scarves, hats) in red and green colors. The image has a portrait aspect ratio of 3:4. The agent needs to understand these visual cues to generate a thematically appropriate border and to correctly size and place the image."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_photo_holiday_card_collage",
+            "task_difficulty": "hard",
+            "turn_mode": "multi_turn",
+            "task_description": "Create a holiday e-card collage from multiple family photos with different orientations. The agent must analyze photo dimensions, generate a custom border, arrange the photos on a slide according to a described layout, add text, and then modify the design based on user feedback.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Custom E-Card Specialist",
+                "domain_rules": "1. Card Layout: All elements (photos, text) must be contained within a 0.5-inch margin from the slide edges. 2. Image Handling: All photos must be resized while maintaining their original aspect ratio to avoid distortion. 3. File Naming: The final output must be named 'Holiday_Card_Final.pptx', and all intermediate generated files must be stored in a 'temp_assets' directory."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a parent trying to create a unique holiday e-card for my family this year. I've gathered a few of my favorite photos from the year but I'm not skilled with design software.",
+                "instruction": "Hello! My name is Sarah. I would like your help creating a holiday e-card. I have put three photos in the directory: `family_group.jpg` (a landscape photo of everyone), `kids_playing.jpg` (a portrait photo of the children), and `new_puppy.jpg` (a square photo). I would like to arrange them on a single landscape-oriented card. Please place the main family group photo on the left, making that photo take up about half the space. Then, please stack the photo of the kids on top of the puppy photo on the right side. I also want you to create a simple, elegant border with snowflakes and holly to frame the entire card. Finally, please add the text 'Happy Holidays from the Miller Family!' at the bottom in a nice script font. Please save the result as `Holiday_Card_Draft.pptx`. \n<Second Turn>\nThis draft looks great, thank you! I have one change in mind. Could you please swap the positions of the kids' photo and the puppy's photo? Also, please change the text color to a deep festive red to match the holly in the border. Please save the final version."
+            },
+            "input_files": [
+                {
+                    "file_name": "family_group.jpg",
+                    "description": "A landscape-orientation (e.g., 1920x1080 pixels) photo of a family of four posing outdoors. This is the main photo for the card."
+                },
+                {
+                    "file_name": "kids_playing.jpg",
+                    "description": "A portrait-orientation (e.g., 1080x1920 pixels) photo of two children playing in the snow. This photo needs to be stacked vertically with another photo."
+                },
+                {
+                    "file_name": "new_puppy.jpg",
+                    "description": "A square-orientation (e.g., 1080x1080 pixels) photo of a golden retriever puppy. This photo needs to be stacked vertically with another photo."
+                }
+            ]
+        }
+    ]
+}

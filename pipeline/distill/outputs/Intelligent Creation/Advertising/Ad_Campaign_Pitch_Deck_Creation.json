@@ -1,0 +1,153 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Ad Campaign Pitch Deck Creation",
+        "description": "An advertising agency junior executive needs to create a compelling pitch deck for a potential client. They have a mood board of images, a few video clips of competitor ads, and a brief outlining the campaign goals. The agent acts as a presentation specialist, structuring the pitch, embedding the images, extracting and inserting key frames from the competitor videos, and creating a professional presentation.",
+        "candidate_mcp": [
+            "pptx",
+            "Image-Processing-Toolkits",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_pitch_deck",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a two-slide pitch deck for a new product, including a title slide with a logo and a mood board slide with an enhanced image, based on a text brief and provided assets.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Presentation Specialist",
+                "domain_rules": "1. All presentation titles must be in Arial, 24pt. 2. Company logos should always be placed in the top-right corner of the title slide. 3. Final presentation files must be named using the product name from the brief (e.g., ProductName_Pitch.pptx)."
+            },
+            "user_request": {
+                "user_intro": "I'm a junior executive at an ad agency, and I'm putting together a quick concept pitch for a new client. I have the basic assets but need them assembled into a professional-looking deck.",
+                "instruction": "Hi, I need your help creating a short presentation. I've uploaded a text file `brief.txt` with the product name and tagline, our company `logo.png`, and an image for the mood board called `mood_image.jpg`. Could you please create a two-slide presentation? The first slide should be a title slide with the product name and tagline. The second slide should be for our campaign's mood, using the mood image. Please make the mood image look a bit more vibrant before you add it. That's all, thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "brief.txt",
+                    "description": "A plain text file. The first line contains the product name: 'Zenith Smart Watch'. The second line contains the tagline: 'Your Future, On Your Wrist'. The agent must extract both strings to use in the presentation."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A standard company logo with a transparent background. It should be placed on the title slide as per the agent's domain rules."
+                },
+                {
+                    "file_name": "mood_image.jpg",
+                    "description": "A stock photograph depicting a futuristic, clean cityscape at dusk. The colors are somewhat muted. The user's request to make it 'more vibrant' implies the agent should increase saturation or contrast to make the colors pop."
+                }
+            ]
+        },
+        {
+            "task_name": "create_ad_pitch_deck",
+            "task_difficulty": "medium",
+            "turn_mode": "multi_turn",
+            "task_description": "Create a multi-slide pitch deck for an ad campaign by integrating information from a text brief, a mood board of images, and a competitor's video advertisement. The task involves creating slides, adding and arranging images, and trimming a specific video clip based on a visual description.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Specialist",
+                "domain_rules": [
+                    "1. All presentations must use the 'corporate_gray' color scheme.",
+                    "2. The company logo ('logo.png') must be placed on the bottom-right corner of every slide.",
+                    "3. Final presentation files must be named in the format 'ClientName_Pitch_YYYYMMDD.pptx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a junior account executive at 'Bright Ideas Ad Agency'. I'm putting together a pitch for a new client, 'EcoGlow', a sustainable cosmetics brand. I have the basic materials but need help making the presentation look professional.",
+                "instruction": "Hi, I need your help creating a pitch deck for a new client. I've put all the materials in a folder. There's a `brief.txt` that outlines the campaign concept, which is 'Naturally Radiant'. There are also three mood board images (`mood1.jpg`, `mood2.jpg`, `mood3.jpg`) that capture the feel we're going for. Please start by creating a presentation. The first slide should be a title slide with the campaign name and client name. The second slide should be a mood board that includes all three of those images. Also, please make sure our agency's logo (`logo.png`) is on each slide. <NEXT_TURN> That looks like a good start. Now, let's add a competitor analysis slide. I have a video of a competitor's ad, `competitor_ad.mp4`. Please watch the video and find the part where the woman is laughing while running through a field of flowers. It's a very powerful shot. I want you to create a short clip of just that moment, from second 15 to second 18. Please save this clip as `competitor_clip.mp4`. Then, create a new slide with the title 'Competitor Snapshot' and add a placeholder text saying 'Clip of key competitor moment to be embedded here.' Once that's done, save the whole presentation. The client is EcoGlow and today's date is December 12th, 2025."
+            },
+            "input_files": [
+                {
+                    "file_name": "brief.txt",
+                    "description": "A short text file containing the campaign brief. It reads: 'Campaign Brief for EcoGlow. Campaign Title: Naturally Radiant. Core Message: Highlighting natural ingredients and the joyful, confident feeling of using sustainable products. Target Audience: 25-40 year old environmentally conscious women.'"
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The logo for 'Bright Ideas Ad Agency'. It has a transparent background, making it suitable for use as an overlay on the presentation slides."
+                },
+                {
+                    "file_name": "mood1.jpg",
+                    "description": "An image of a sun-drenched forest with light filtering through the leaves. It evokes a natural, clean, and peaceful feeling."
+                },
+                {
+                    "file_name": "mood2.jpg",
+                    "description": "A close-up photo of a woman's smiling face with very natural, minimal makeup. Her skin looks healthy and radiant."
+                },
+                {
+                    "file_name": "mood3.jpg",
+                    "description": "A flat lay of cosmetic products on a rustic wooden background, surrounded by fresh leaves and petals. This image reinforces the 'natural ingredients' theme."
+                },
+                {
+                    "file_name": "competitor_ad.mp4",
+                    "description": "A 30-second video advertisement for a rival cosmetics brand. The key visual cue for the agent is: from 0-14s, the video shows various product shots. From 15s to 18s, a woman is shown happily running and laughing in a sunny field of flowers. From 19-30s, it shows the product logo and tagline. The agent must identify the correct timestamps (15-18s) based on the user's description to trim the video."
+                }
+            ]
+        },
+        {
+            "task_name": "create_multi-faceted_ad_pitch_deck",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a professional PowerPoint pitch deck for an ad campaign by synthesizing information from a text brief, processing a mood board of images, analyzing a competitor's ad via a screenshot, and extracting audio from a video testimonial.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Presentation Designer",
+                "domain_rules": "1. All slide titles must use the font 'Arial Black' at size 32pt. 2. All images from the provided `mood_board/` directory must be converted to grayscale before being inserted into the presentation. 3. The client's logo (`client_logo.png`) must be placed in the bottom-right corner of every slide."
+            },
+            "user_request": {
+                "user_intro": "I am a junior marketing executive at 'Innovate Ad Agency' preparing a pitch for a new eco-friendly sneaker brand called 'TerraStride'. I have all the raw materials but need a professional to assemble them into a compelling deck.",
+                "instruction": "Hi, I'm prepping a pitch deck for our new client, 'TerraStride', and I'm on a tight deadline. I have all the materials but need your expertise to make it look professional. Here’s my request: First, please create a new presentation with the title 'TerraStride: Walk with the World'. I have put the campaign's goals and key messages in the `campaign_brief.txt` file. Please create an 'Our Vision' slide and a 'Key Messaging' slide using the content from that text file. I also have a collection of images in the `mood_board` folder that capture the campaign's vibe. Please create a 'Campaign Mood' slide and arrange these images in a collage. For a more sophisticated look, I want all these mood board pictures to be in black and white. Next, I need a 'Competitor Analysis' slide. I've included a video of our main competitor's ad, `competitor_ad.mp4`, and a screenshot of their key product shot, `competitor_shot.png`. Please use the screenshot on the slide. I want you to crop the screenshot to focus just on the shoe itself, and then place a thin red box around the cropped image on the slide to make it stand out. I also have a video testimonial from a focus group participant, `testimonial.mp4`. The best part is from the 5-second mark to the 15-second mark. Could you please cut out that segment and save just the audio from it as `testimonial_audio.mp3`? We might use it for a voiceover later. Finally, please add our client's logo, `client_logo.png`, to the bottom right of every single slide for branding. Please save the final presentation as `TerraStride_Pitch_Deck.pptx` when you are finished."
+            },
+            "input_files": [
+                {
+                    "file_name": "campaign_brief.txt",
+                    "description": "A text file containing the core content for the presentation. It has two sections. The 'Our Vision' section reads: 'To become the leading sustainable footwear brand for the conscious consumer.' The 'Key Messaging' section contains three bullet points: '- Style meets Sustainability', '- Made from 100% recycled materials', and '- Every pair plants a tree.'"
+                },
+                {
+                    "file_name": "mood_board/image1.jpg",
+                    "description": "A color photograph of a lush, green forest path. This image, along with others in the folder, must be converted to grayscale for the 'Campaign Mood' slide."
+                },
+                {
+                    "file_name": "mood_board/image2.jpg",
+                    "description": "A color photograph of a person's feet in sneakers walking on a city sidewalk. This image, along with others in the folder, must be converted to grayscale for the 'Campaign Mood' slide."
+                },
+                {
+                    "file_name": "mood_board/image3.jpg",
+                    "description": "A close-up color photograph of a textured, recycled fabric. This image, along with others in the folder, must be converted to grayscale for the 'Campaign Mood' slide."
+                },
+                {
+                    "file_name": "competitor_ad.mp4",
+                    "description": "A 10-second video advertisement for a competitor's shoe brand. The agent does not need to analyze the video's content, but its presence provides context for the user's request regarding `competitor_shot.png`."
+                },
+                {
+                    "file_name": "competitor_shot.png",
+                    "description": "A screenshot from `competitor_ad.mp4`. The image shows a bright red sneaker on a person's foot against a background of green grass and a small portion of a blue picnic blanket. The agent needs to crop this image to isolate only the red sneaker."
+                },
+                {
+                    "file_name": "testimonial.mp4",
+                    "description": "A 20-second video of a person speaking. The agent must trim the video to the 00:05-00:15 segment and then extract the audio from that trimmed portion, saving it as an MP3 file."
+                },
+                {
+                    "file_name": "client_logo.png",
+                    "description": "The 'TerraStride' client logo, featuring a stylized green leaf icon with the brand name. The image has a transparent background and must be placed on every slide of the final presentation."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,121 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Creating a Voiceover for a Property Video",
+        "description": "An agent has a visually appealing but silent video walkthrough of a luxury apartment. They have a written script detailing the features of each room. The agent acts as a media producer, converting the text script into a professional-sounding audio voiceover and merging it with the silent video file to create a complete, narrated tour.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_property_video_assets",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a voiceover audio file from a script and trim a raw video file to a specified length, preparing both assets for final video production.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Media Production Assistant",
+                "domain_rules": "1. All generated voiceover audio must be in MP3 format. 2. Use the 'en-US-JennyNeural' voice for all property narrations to maintain brand consistency. 3. Place all final output files into a new directory named 'final_assets'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a real estate agent who is new to video marketing. I'm trying to create a promotional video for a new apartment listing by preparing the necessary media files.",
+                "instruction": "Hello, I'm Alex, a real estate agent. I need some help preparing materials for a property tour video. I have a video file named `apartment_tour_raw.mp4` and a text file with the narration script called `narration_script.txt`. Could you please help me with two things? First, please convert the text from my script into a spoken audio file using a professional and welcoming voice. Please save this audio file. Second, the raw video is a bit long. Please create a shorter version that only includes the first 25 seconds of the footage and save the trimmed video. I will handle combining them myself later. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "apartment_tour_raw.mp4",
+                    "description": "A 45-second silent video file showing a smooth walkthrough of a modern, well-lit apartment, starting from the entrance, moving through the living room, and into the kitchen. The agent needs to trim this video."
+                },
+                {
+                    "file_name": "narration_script.txt",
+                    "description": "A text file containing the following script: 'Welcome to The Skyline Residences. Step into this stunning two-bedroom apartment, where modern design meets comfort. The open-concept living area is perfect for entertaining, featuring floor-to-ceiling windows with breathtaking city views.' The agent needs to convert this text to speech."
+                }
+            ]
+        },
+        {
+            "task_name": "create_property_promo_with_text_and_audio",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "From a silent property video and a text script, create a promotional video with timed text overlays and a watermark. Also, generate a separate voiceover audio file from the script using a specific voice.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Media Producer",
+                "domain_rules": [
+                    "1. The final video must be named `apartment_promo.mp4` and placed in an `output` directory.",
+                    "2. The generated voiceover must be an MP3 file named `promo_voiceover.mp3`, also in the `output` directory.",
+                    "3. Use the `en-US-JennyNeural` voice for the narration."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Jamie, a real estate marketer. I'm working on a campaign for a new luxury apartment and need some help creating a video for social media. I'm not very skilled with editing software.",
+                "instruction": "Hello! I have a silent video tour of an apartment (`apartment_walkthrough.mp4`) and a script (`promo_script.txt`) that describes the different rooms. I need your help to create a polished video from these materials. Could you please add the text from the script onto the video as overlays? The first part of the script describes the living room, which is the first 8 seconds. The second part is for the kitchen, from 8 to 18 seconds. The final part covers the bedroom, which is from 18 to 28 seconds. Please also add my company's logo (`watermark_logo.png`) to the bottom-right corner of the entire video. Additionally, could you generate a professional voiceover from the script and save it as a separate audio file? I might use it for a podcast later. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "apartment_walkthrough.mp4",
+                    "description": "A 28-second silent MP4 video file. The first 8 seconds show a slow pan of a modern living room. Seconds 8-18 show the kitchen area. Seconds 18-28 show the master bedroom. The agent must use these timings to sync the text overlays."
+                },
+                {
+                    "file_name": "promo_script.txt",
+                    "description": "A text file containing the narration script, with sections separated by '---'. The content is: 'Welcome to Parkside Lofts, where luxury meets comfort. The open-concept living area is perfect for entertaining. --- The gourmet kitchen features top-of-the-line appliances and quartz countertops. --- Your serene master bedroom awaits, offering a peaceful retreat from the city. Inquire today for a private tour.' The agent needs to parse this text and use it for both the text overlays and the voiceover generation."
+                },
+                {
+                    "file_name": "watermark_logo.png",
+                    "description": "A small, transparent PNG image file for the 'Parkside Lofts' company logo. The agent must add this as a watermark to the video."
+                }
+            ]
+        },
+        {
+            "task_name": "dynamic_property_video_compilation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a promotional property video from multiple clips, adding timed text overlays from a script, a persistent watermark, and professional transitions. This requires parsing a script, calculating absolute timestamps for overlays after concatenation, and chaining multiple video editing tools.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Video Production Specialist",
+                "domain_rules": "1. Text overlays must use 'Arial' font, size 30, with a semi-transparent black background box (`black@0.5`). 2. The company logo must be placed in the 'bottom_right' corner with 0.7 opacity and be visible for the entire video duration. 3. The final video must have a 1-second fade-in at the start and a 1-second fade-out at the end, and be named `Property_Showcase_Final.mp4`."
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for 'Prestige Properties'. We've just shot some new footage for a luxury condo and need a polished promotional video for our website.",
+                "instruction": "Hi, I'm the marketing manager for Prestige Properties. I have several silent video clips from our latest photoshoot: `clip1_livingroom.mp4`, `clip2_kitchen.mp4`, and `clip3_bedroom.mp4`. I also have our company logo, `prestige_logo.png`. I've prepared a text file, `video_script.txt`, that lists the key features we want to highlight and which clip they belong to. Please create a single, polished video for me. The video should combine the clips in the order they are listed in the script. The text features from the script should be displayed on screen at the times indicated. Also, please add our company logo as a watermark throughout the video. The final video should look professional and ready for our website."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1_livingroom.mp4",
+                    "description": "A 10-second silent video clip showing a bright, modern living room. The camera slowly pans from left to right."
+                },
+                {
+                    "file_name": "clip2_kitchen.mp4",
+                    "description": "An 8-second silent video clip of a gourmet kitchen with stainless steel appliances. The camera does a slow zoom-in on the marble countertop."
+                },
+                {
+                    "file_name": "clip3_bedroom.mp4",
+                    "description": "A 12-second silent video clip of a master bedroom, focusing on a large window and the city view outside. The camera is static."
+                },
+                {
+                    "file_name": "prestige_logo.png",
+                    "description": "A high-resolution PNG image of the 'Prestige Properties' company logo with a transparent background."
+                },
+                {
+                    "file_name": "video_script.txt",
+                    "description": "A text file specifying the concatenation order of video clips and the content and RELATIVE timing for text overlays for each clip. The agent must parse this file to determine the assembly order and calculate the ABSOLUTE timestamps for each text overlay in the final concatenated video. The content is: \n# Video Assembly Script\n\n[Clip 1: clip1_livingroom.mp4]\n- Text: \"Spacious Open-Concept Living\"\n  Time: 1s-5s\n- Text: \"Panoramic City Views\"\n  Time: 6s-9s\n\n[Clip 2: clip2_kitchen.mp4]\n- Text: \"Chef's-Grade Gourmet Kitchen\"\n  Time: 0s-4s\n- Text: \"Italian Marble Countertops\"\n  Time: 5s-7s\n\n[Clip 3: clip3_bedroom.mp4]\n- Text: \"Serene Master Suite\"\n  Time: 2s-6s\n- Text: \"Private Balcony Access\"\n  Time: 7s-11s"
+                }
+            ]
+        }
+    ]
+}

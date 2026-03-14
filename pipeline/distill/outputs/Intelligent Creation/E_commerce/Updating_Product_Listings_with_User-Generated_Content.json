@@ -1,0 +1,92 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Updating Product Listings with User-Generated Content",
+        "description": "An e-commerce social media manager finds a customer's public Instagram post featuring a high-quality photo of their product in use. They want to leverage this authentic content. The agent acts as a content manager, tasked with downloading the image, getting it properly cropped and formatted, and adding it to the product's official page in their Notion-based CMS to enhance social proof.",
+        "candidate_mcp": [
+            "notion",
+            "Image-Processing-Toolkits",
+            "google-image-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "add_ugc_photo_to_product_listing",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A social media manager provides a screenshot of a customer's post. The agent must crop the image to feature the product and update the corresponding product page in a Notion database with the path to the new image.",
+            "required_mcp": [
+                "notion",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Content Manager",
+                "domain_rules": "1. All user-generated content images must be cropped to a 1:1 square aspect ratio, focusing on the product. 2. The final image file must be named in the format `UGC_<ProductName>.png`. 3. Update only the 'UGC Image Path' property in the Notion database."
+            },
+            "user_request": {
+                "user_intro": "I'm the social media manager for 'Cozy Mugs,' a small online shop. We use Notion to manage our product listings in a database named 'Products'.",
+                "instruction": "Hello! I found a fantastic customer photo on Instagram of our 'Sunrise Mug' and I took a screenshot of the post. The file is attached as `customer_post.png`. Could you please prepare this image and add it to the product page for the Sunrise Mug in our Notion database? I just need the main photo from the screenshot, please make it look nice and square for our gallery view."
+            },
+            "input_files": [
+                {
+                    "file_name": "customer_post.png",
+                    "description": "A full-screen mobile screenshot of an Instagram post. The image shows a user holding a yellow and orange mug against a morning sky. The screenshot includes Instagram's UI elements like the user's handle at the top and the like/comment/share icons at the bottom. The agent must visually identify the core photo and crop out these surrounding UI elements to isolate the picture of the mug."
+                }
+            ]
+        },
+        {
+            "task_name": "update_product_gallery_with_ugc",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process a screenshot of a social media post, crop out the user-generated product photo, apply standard branding edits, and update the corresponding product page in a Notion database.",
+            "required_mcp": [
+                "notion",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Content Manager",
+                "domain_rules": "1. All user-generated photos must be formatted to a 1080x1080 square aspect ratio. 2. A discreet company watermark ('@AuraHome') must be added to the bottom-right corner of the image. 3. The final image must be added to the 'UGC Gallery' property on the product's Notion page."
+            },
+            "user_request": {
+                "user_intro": "I am the social media manager for AuraHome, a brand that sells smart home decor. We use a Notion database called 'Product Catalog' to manage all our product listings.",
+                "instruction": "Hello, I found a fantastic customer photo of our 'AuraGlow Smart Lamp' on social media. I've attached a screenshot of the post as `customer_post.png`. Could you please extract the main product photo from this screenshot, prepare it according to our standards, and then add it to the user photo gallery for the AuraGlow Smart Lamp in our 'Product Catalog' database? The final image should be saved as `AuraGlow_UGC_1.png`."
+            },
+            "input_files": [
+                {
+                    "file_name": "customer_post.png",
+                    "description": "A screenshot of a mobile social media post. The image contains the app's UI elements, such as a header with a username and a footer with like/comment icons. The central content is a high-quality photo of a stylish, glowing orb-like lamp on a wooden nightstand. The caption below the photo praises the lamp. The agent must visually identify and crop only the product photograph itself, ignoring the surrounding UI and text."
+                }
+            ]
+        },
+        {
+            "task_name": "update_product_gallery_from_ugc_screenshot",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must analyze a screenshot of an Instagram post to identify a product and user. It then needs to find the original image online, process it according to complex brand guidelines (resizing, color correction, watermarking), and update the correct product's entry in a Notion database with both the new image and a photo credit.",
+            "required_mcp": [
+                "notion",
+                "Image-Processing-Toolkits",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Content Manager for Luminara Home Decor",
+                "domain_rules": "1. All user-generated gallery images must be resized to a square 1080x1080 resolution. 2. Enhance image vibrancy by increasing brightness by a factor of 1.1 and saturation by 1.2. 3. Apply the 'Luminara' text watermark in the bottom-right corner with 0.3 opacity and a font size of 24."
+            },
+            "user_request": {
+                "user_intro": "I am the Social Media Manager for 'Luminara', a home decor company. My role involves managing our online presence and keeping our product listings, which are stored in a Notion database, up-to-date with fresh content.",
+                "instruction": "Hello, I have found a fantastic customer photo on Instagram that would be perfect for our product page. I have attached a screenshot of the post, which is named `instagram_post.png`. I need you to find the original high-quality version of this picture online. After you find it, please process the image so it matches our brand's gallery style. Finally, please add the processed image to the 'UGC Gallery' property for the correct product within our 'Product Catalog' Notion database. It is also very important that you credit the user, so please add their Instagram handle to the 'Photo Credit' text field for that same product."
+            },
+            "input_files": [
+                {
+                    "file_name": "instagram_post.png",
+                    "description": "A screenshot of an Instagram post. The image in the post clearly shows a specific product, the 'AuraGlow Desk Lamp', placed on a wooden desk in a cozy home setting. Visible text within the screenshot includes the Instagram handle '@cozyhomes_by_jane' and part of the caption: 'loving my new AuraGlow lamp from Luminara!'. The agent must extract both the product name and the username from this image to locate the product in Notion and find the original photo online."
+                }
+            ]
+        }
+    ]
+}

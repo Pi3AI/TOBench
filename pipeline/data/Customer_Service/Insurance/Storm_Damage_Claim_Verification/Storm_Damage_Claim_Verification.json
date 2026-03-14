@@ -1,0 +1,100 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Storm Damage Claim Verification",
+        "description": "A client claims their roof was damaged during a recent storm and submits photos of the leakage and exterior damage. The agent acts as a Claims Adjuster Assistant, verifying the historical weather conditions at the client's location to validate the claim and generating a preliminary assessment report.",
+        "candidate_mcp": [
+            "weather",
+            "google_map",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "storm_claim_verification_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Verify historical weather conditions for a specific date and location provided by the user, and generate a Word document claim report containing the weather summary and the provided damage photo.",
+            "required_mcp": [
+                "weather",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Claims Adjuster Assistant",
+                "domain_rules": "1. Report Structure: The document must include a main title formatted as 'Heading 1' and a body paragraph summarizing the weather findings. 2. Evidence Inclusion: The provided damage photo must be inserted into the document to substantiate the claim. 3. Data Precision: Weather data must be queried for the exact date and city specified by the user."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Jenkins, a homeowner in Austin, Texas. I am preparing an insurance claim for roof damage caused by a recent storm.",
+                "instruction": "I need to create a verification report for the damage that occurred on May 15, 2024. I have attached a photo of the damage named `roof_leak.jpg`. Please check the historical weather for Austin on that specific date to verify the storm conditions. Afterward, create a Word document named `Sarah_Jenkins_Claim.docx`. This document should include a professional title, a summary of the weather conditions (temperature and weather description) for that day, and the photo I provided inserted as evidence."
+            },
+            "input_files": [
+                {
+                    "file_name": "roof_leak.jpg",
+                    "description": "A JPEG image showing significant water staining on a ceiling and exterior roof damage. This file serves as the visual evidence for the claim and must be inserted into the final Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "storm_claim_verification_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a client's claim email to extract incident details, verify historical weather conditions for the claimed date and location, and generate a structured Word report containing the analysis and evidence photo.",
+            "required_mcp": [
+                "filesystem",
+                "weather",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Verification Specialist",
+                "domain_rules": "1. Report Structure: The document must start with the title 'Claim Verification Report' formatted as Heading 1. 2. Weather Data: You must insert a table summarizing the weather metrics (e.g., Max Temp, Precipitation, Wind Speed) retrieved for the date of loss. 3. Evidence Formatting: The provided damage photo must be inserted at the end of the document with a width set to exactly 300 points."
+            },
+            "user_request": {
+                "user_intro": "I am a Senior Adjuster at Apex Insurance, currently overwhelmed by a surge of property damage claims following recent storms.",
+                "instruction": "I have a new claim file that needs a preliminary verification report. The client's notification email is saved as `claim_details.txt`, and they attached a photo of the damage named `damage_photo.jpg`. Please read the text file to identify the location (city) and the specific date of the alleged storm. Then, use the weather tools to retrieve historical weather data for that city on that specific date to confirm if storm conditions existed. Finally, create a Word document named `Verification_Report.docx`. This report should summarize the claim details, present the retrieved weather data in a neat table, and include the damage photo at the bottom as evidence."
+            },
+            "input_files": [
+                {
+                    "file_name": "claim_details.txt",
+                    "description": "A text file containing the client's email. The content includes: 'Client: Sarah Jenkins', 'Property Address: 456 Oak St, Seattle, WA', 'Date of Loss: 2024-11-15', and a description stating 'High winds and heavy rain caused shingles to tear off the roof'."
+                },
+                {
+                    "file_name": "damage_photo.jpg",
+                    "description": "A JPEG photo showing a section of a residential roof with missing shingles and visible water damage. This file must be inserted into the generated Word report."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_storm_claim_assessment_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Verify a storm damage claim by checking historical weather data for a specific location and date, then generate a comprehensive Word verification report with geocoded coordinates, a data table, and a logic-based conclusion.",
+            "required_mcp": [
+                "filesystem",
+                "google_map",
+                "weather",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Claims Verification Specialist",
+                "domain_rules": "1. Report Structure: The Word document must utilize 'Heading 1' for exactly three sections: 'Incident Details', 'Weather Analysis', and 'Final Assessment'. 2. Data Table: The 'Weather Analysis' section must contain a table displaying the Date, Geocoded Coordinates (Lat/Long), and Verified Weather Conditions (Temp/Wind/Precip). 3. Decision Logic: The 'Final Assessment' must conclude with 'CLAIM VALIDATED' if the weather data confirms precipitation or high wind speeds (>15km/h); otherwise, it must state 'CLAIM UNVERIFIED'."
+            },
+            "user_request": {
+                "user_intro": "Sarah Connor, a homeowner in Overland Park, KS. She is filing an insurance claim for roof damage caused by a storm.",
+                "instruction": "I need to formalize my insurance claim for the storm damage that occurred on May 20, 2024. I've attached a photo of the roof damage and a text file with my policy details and address. Please process this information to create a formal 'Claim Verification Report.docx'. You need to: 1) Read my policy info and address. 2) Use map tools to get the precise coordinates of my house to ensure it exists. 3) Check the historical weather for my city on that specific date to see if the weather matches my description of high winds and rain. 4) Generate the report following your standard verification protocols, including the weather data table and your professional conclusion on whether the claim holds up."
+            },
+            "input_files": [
+                {
+                    "file_name": "roof_damage.jpg",
+                    "description": "A photo showing a residential roof with several asphalt shingles torn off and lying in the gutter, indicative of wind damage. The sky in the background is overcast."
+                },
+                {
+                    "file_name": "claim_details.txt",
+                    "description": "Text file containing: 'Claimant: Sarah Connor\nPolicy Number: HO-99887766\nAddress: 8900 W 135th St, Overland Park, KS 66221\nIncident Date: 2024-05-20\nDescription: Heavy storm with strong winds and rain caused shingle detachment.'"
+                }
+            ]
+        }
+    ]
+}

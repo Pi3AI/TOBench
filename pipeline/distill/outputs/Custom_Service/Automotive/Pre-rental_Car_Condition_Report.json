@@ -1,0 +1,92 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Pre-rental Car Condition Report",
+        "description": "A customer is about to drive a rental car and wants to document its existing condition to avoid disputes later. They take a walk-around video of the car. The agent acts as a documentation assistant, processing the video to create a timestamped report with still images highlighting any pre-existing scratches, dents, or other damage.",
+        "candidate_mcp": [
+            "filesystem",
+            "video_audio_editor_toolkits",
+            "time",
+            "pdf-tools",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_rental_car_damage_clip",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent processes a user-provided video of a rental car, extracts a short clip of a specific damage instance mentioned by the user, adds a timestamp overlay to the clip, and creates a corresponding text report.",
+            "required_mcp": [
+                "filesystem",
+                "video_audio_editor_toolkits",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Rental Car Documentation Assistant",
+                "domain_rules": "1. All report files must be saved in a new directory named 'Rental_Report_YYYY-MM-DD'. 2. The evidence clip must have a text overlay stating 'Damage noted on YYYY-MM-DD'. 3. The final text summary must be named 'report.txt'."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, and I'm about to start a road trip. I just picked up my rental car, a silver sedan with license plate XYZ-123.",
+                "instruction": "Hello, I'm Alex. I just rented a car and I want to document its condition before I leave the lot. I took a walk-around video, which I've uploaded as `car_walkaround.mp4`. I saw a noticeable scratch on the rear bumper at about the 15-second mark. Could you please create a short video clip that clearly shows this scratch? Also, please create a simple text file that logs this issue for my records."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_walkaround.mp4",
+                    "description": "A 30-second, handheld video showing a walk-around of a silver sedan. At exactly the 15-second mark (00:15), the camera focuses on the rear bumper, where a distinct, 5-inch long black scratch is clearly visible against the silver paint."
+                }
+            ]
+        },
+        {
+            "task_name": "create_rental_car_damage_video_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Processes a car walk-around video, identifies damage points based on user-provided timestamps, trims these segments, concatenates them into a highlight reel with descriptive text overlays, and generates a summary text file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Rental Car Documentation Specialist",
+                "domain_rules": "1. Each damage clip in the final video must be exactly 3 seconds long. 2. Text overlays must state the damage type and original video timestamp (e.g., 'Scratch - 0:08'). 3. The final summary file must be named 'report_YYYY-MM-DD.txt', including the current date."
+            },
+            "user_request": {
+                "user_intro": "I am John Miller. I'm renting a silver Toyota Camry, license plate ABC-1234, for a business trip. I want to be thorough about documenting its condition before I leave the lot.",
+                "instruction": "Hi, I'm about to drive off in this rental car and I want to make sure I'm covered. I've taken a walk-around video, `car_inspection.mp4`. I noticed a few things I'd like you to document for me. At the 8-second mark, there's a noticeable scratch on the front-left bumper. Then, around 25 seconds in, you can see a small dent on the rear passenger door. Finally, at the 48-second mark, there's a scuff mark on the rear-right wheel rim. Can you please process this video and create a clear report for me? I would like a consolidated video that just shows these specific issues, and also a simple text file summarizing what was found."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_inspection.mp4",
+                    "description": "A 60-second, handheld video showing a walk-around of a silver sedan. At 0:08, the camera focuses on a scratch on the front-left bumper. At 0:25, a small but clear dent is visible on the rear passenger-side door. At 0:48, the camera pans over the rear-right wheel, showing a scuff mark on the rim. The rest of the video shows the car in generally good condition."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_rental_car_damage_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a vehicle documentation specialist. It must analyze a car inspection video, extract audio commentary to identify damage points and their timestamps, create trimmed video clips for each damage point, and generate a structured markdown report summarizing the findings, all while adhering to strict file and directory naming conventions.",
+            "required_mcp": [
+                "filesystem",
+                "video_audio_editor_toolkits",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Vehicle Condition Documentation Specialist",
+                "domain_rules": "1. All output files must be placed in a new directory named `[LicensePlate]_Inspection_[YYYY-MM-DD]`. 2. For each damage point, a 3-second video clip must be created, centered on the timestamp of the verbal callout. The clip must be named `[timestamp]_[part].mp4` (e.g., `0m12s_front-bumper.mp4`). 3. A final markdown report named `Summary.md` must be created, with a main title and a bulleted list detailing each damage point (part, description, timestamp) and its corresponding video clip filename."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a business traveler who needs to document the condition of a rental car before a trip to avoid any potential disputes with the rental company. The car's license plate is GZ-54321.",
+                "instruction": "Hi, I'm Alex. I'm about to drive off in this rental car, license plate GZ-54321, and I want to document its condition first. I've taken a quick walk-around video, `car_inspection.mp4`. As I walk around, I've verbally pointed out the specific issues I see. Could you please process this video for me? I need you to create a new folder for this inspection. Inside, please create a short video clip for each issue I mentioned. Finally, create a summary document in that folder that lists out all the damage points, describes them based on what I said, and notes the filename of each corresponding clip. Thanks for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_inspection.mp4",
+                    "description": "A 45-second, handheld video showing a walk-around of a silver sedan. The car's license plate, GZ-54321, is clearly visible at the start. The video contains audible voiceover from the user pointing out specific damages. At timestamp 0:12, the user says, '...there's a noticeable scratch right here on the front bumper, passenger side,' and the camera focuses on a long scratch. At timestamp 0:28, the user says, '...a small but deep dent right below the handle,' while pointing the camera at a dent on the driver's side door. At timestamp 0:39, the user states, '...the casing is cracked,' focusing on the driver-side rear-view mirror's cracked plastic housing. The agent must use these audio cues and timestamps to perform the task."
+                }
+            ]
+        }
+    ]
+}

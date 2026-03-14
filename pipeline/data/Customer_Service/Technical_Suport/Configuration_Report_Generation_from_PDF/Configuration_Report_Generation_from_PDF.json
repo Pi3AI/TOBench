@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Configuration Report Generation from PDF",
+        "description": "A client sends a PDF export of their current router configuration settings which is not editable. The agent acts as a Systems Administrator who extracts the text configuration data from the PDF and reformats it into a clean, editable Word report for comparison with the standard baseline.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "convert_router_pdf_to_word",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract text from a router configuration PDF and generate a formatted Word report.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Network Documentation Specialist",
+                "domain_rules": "1. Document Structure: Must include a Title (Heading 1) 'Configuration Export' and a Section Header (Heading 2) 'Raw Data'. 2. Formatting: The extracted configuration text must use 'Courier New' font to ensure it looks like code."
+            },
+            "user_request": {
+                "user_intro": "A network engineer archiving device settings for a migration project.",
+                "instruction": "I have a configuration backup file named `router_backup.pdf`. Please read the text content from it and generate a Word document named `config_report.docx`. The document should have a main title 'Configuration Export' and a sub-section 'Raw Data' containing the text extracted from the PDF. Please ensure the configuration text uses the Courier New font so it is easy to read as code."
+            },
+            "input_files": [
+                {
+                    "file_name": "router_backup.pdf",
+                    "description": "A 1-2 page PDF document containing text-based network configuration commands (hostname, interfaces, ip addresses, etc.)."
+                }
+            ]
+        },
+        {
+            "task_name": "router_config_reformat_pdf_to_word",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract router configuration text from a read-only PDF, structure it into a Word document with specific styling for code blocks, and highlight security risks using custom styles.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Network Documentation Specialist",
+                "domain_rules": "1. Code Styling: Create and use a custom style named 'Config_Code' (Font: Courier New, Size: 10) for all configuration lines. 2. Structure: Use 'Heading 1' for main configuration blocks (e.g., 'interface', 'router', 'line'). 3. Security Alert: Any paragraph containing the text 'password 7' or 'no password' must be set to Red color (or use a custom Red style)."
+            },
+            "user_request": {
+                "user_intro": "I am a Network Security Consultant performing an audit on a client's legacy infrastructure.",
+                "instruction": "I have a configuration export file named `legacy_router.pdf`. It's a read-only scan, but I need the content in an editable Word format to annotate my findings. Please extract the configuration text and generate a Word document named `Audit_Preparation.docx`. Organize the document so that major sections (like Interfaces and Routing protocols) are clearly headed. Ensure the configuration text looks like technical code, and if you spot any lines indicating weak encryption (like 'password 7') or missing passwords, make those lines standout in red so I don't miss them."
+            },
+            "input_files": [
+                {
+                    "file_name": "legacy_router.pdf",
+                    "description": "A PDF document containing standard network device configuration text (Cisco IOS style). It lists configuration commands line-by-line, including sections for 'interface GigabitEthernet', 'router ospf', and 'line vty'. It contains specific lines with 'password 7 <hash>' which represent weak encryption."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_network_migration_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a raw router configuration PDF to extract specific device details (hostname, interfaces, ACLs) and generate a structured, styled Word report with filtered data tables.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Network Documentation Specialist",
+                "domain_rules": "1. Filename Protocol: The output Word file must be named `{Hostname}_Migration_Report.docx`, where `{Hostname}` is the exact value found in the PDF's `hostname` command. 2. Table Design: The interface inventory table must feature a header row with blue background shading (Hex: #4472C4) and white bold text. 3. Data Filtering: In the interface table, strictly exclude any interfaces that do not have an IP address assigned (e.g., lines with 'no ip address')."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Junior Network Engineer tasked with auditing legacy equipment for an upcoming cloud migration project. He has raw configuration dumps but needs clean documentation for the planning meeting.",
+                "instruction": "I have the running configuration export for one of our core routers in `legacy_router_config.pdf`. It’s a read-only file, and I need you to convert the key data into a professional Word report for the migration team.\n\nFirst, scan the file to find the router's hostname and use that to name the Word document correctly. Inside the report, I need two main sections:\n1. A section titled 'Active Interface Inventory' containing a table with three columns: Interface Name, IP Address, and Subnet Mask. Please only include interfaces that actually have an IP assigned; ignore the unconfigured ones.\n2. A section titled 'Security Policies' that lists all the Access Control List (ACL) rules found in the config. You can just list these as text paragraphs.\n\nMake sure the table looks polished with a distinct header style."
+            },
+            "input_files": [
+                {
+                    "file_name": "legacy_router_config.pdf",
+                    "description": "A 5-page text-based PDF containing a standard Cisco IOS configuration export. Key content includes a line `hostname HQ-Gateway-01`, multiple interface blocks (e.g., `interface GigabitEthernet0/0` followed by `ip address 192.168.10.1 255.255.255.0` or `no ip address`), and a block of lines starting with `access-list` defining network traffic rules."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,96 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Damaged Product Return Processing",
+        "description": "A customer sends a short video to customer service showing a product that arrived broken. The user, a support agent, needs to process the return. The agent acts as a support specialist, extracting a clear still frame from the video as proof, generating a formal return authorization PDF with instructions, and logging the incident with the image in a Notion database.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "pdf-tools",
+            "notion",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_damaged_product_return",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A customer support agent processes a return claim by analyzing a video of a damaged product, trimming the video to create an evidence clip, writing a return authorization file, and logging the incident in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Customer Support Specialist",
+                "domain_rules": "1. All evidence clips must be exactly 2 seconds long, capturing the moment of damage. 2. Return authorization files must be named 'Return_Auth_[OrderID].txt'. 3. Notion entries for new claims must have the status set to 'Pending Return'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Doe, and my order number is ORD12345. I am a customer who just received a damaged item.",
+                "instruction": "Hello, my name is John Doe. My recent order, ORD12345, just arrived, but the ceramic vase inside is broken. I recorded a video while I was unboxing it. The video file is called `damaged_vase.mp4`. Could you please review this video and start the return process for me? I will need a formal return authorization document with instructions on what to do next. Please make sure to log this case in your system for tracking."
+            },
+            "input_files": [
+                {
+                    "file_name": "damaged_vase.mp4",
+                    "description": "A 10-second video file showing a customer unboxing a package. For the first 4 seconds, the customer opens the box. From the 5-second mark to the 7-second mark, the camera clearly focuses on a large crack running down the side of a blue ceramic vase. The rest of the video shows the packaging. The key visual information is the clear view of the crack at the 5-second mark."
+                }
+            ]
+        },
+        {
+            "task_name": "process_damaged_product_return",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a customer support specialist, processes a product return request by analyzing a customer's video of a damaged item. The task involves trimming the video to highlight the damage, adding an overlay with case details, creating a text file with return instructions, and logging the incident in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Customer Support Specialist",
+                "domain_rules": "1. Video evidence must be trimmed to a maximum length of 5 seconds, clearly showing the product's damage. 2. A text overlay containing the 'Case ID' must be added to the top-left corner of the video evidence. 3. The Notion incident log must include 'Customer Name', 'Order ID', 'Product', and a 'Status' set to 'Return Approved'."
+            },
+            "user_request": {
+                "user_intro": "My name is Jane Doe, and my recent order, number ORD-2024-12345, contained a damaged 'AeroPress Coffee Maker'. My support case ID is CS-98765.",
+                "instruction": "Hello, I'm Jane Doe. I recently received my order (ORD-2024-12345), and unfortunately, the AeroPress Coffee Maker arrived with a large crack in the main chamber. I have attached a short video of the damage, named `damage_video.mp4`. The crack is most visible around the 3-second mark. Could you please process a return for me? I need you to prepare the video as evidence for our records. Please make sure to label the video file with my case number, CS-98765. Also, please generate the return instructions for me and save them in a file named `return_instructions.txt`. Finally, please log this incident in our company's system so the return can be tracked."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "An 8-second video showing the unboxing of an AeroPress. For the first 2 seconds, the product appears intact. At the 3-second mark, the product is rotated to clearly show a large, obvious crack on its main chamber. The crack remains the focus of the shot until the 6-second mark. The agent must identify this specific segment to create the evidence file."
+                }
+            ]
+        },
+        {
+            "task_name": "process_complex_video_damage_claim",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a complex customer damage claim from a video. The agent must extract an order number from the video's audio, trim the video to isolate the damage as visual proof, create a formal return instruction document, and log the entire case in a Notion database with specific formatting and a reference to the proof file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Customer Support Specialist",
+                "domain_rules": [
+                    "1. All generated files must be saved in a new directory named after the Case ID (`CX-88431`) and follow the naming scheme: `[CaseID]_[FileType].ext` (e.g., `CX-88431_proof.mp4`).",
+                    "2. The Notion page title must be formatted as `Damage Claim: [Order #] - [Customer Name]`, and the 'Status' property must be set to 'Awaiting Customer Action'.",
+                    "3. The return instruction document must be written in a formal, empathetic tone and include the customer's name, order number, and the full return address."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a Support Team Manager at an e-commerce company that sells home decor. I'm delegating a new damage claim to my senior specialist.",
+                "instruction": "Hi, please handle this new damage claim for me. The Case ID is `CX-88431`. I've attached the video the customer, Mr. Evans, sent over, named `customer_video.mp4`. The video is a bit long, but he explains the situation and provides his order details in it. Please review the video, then create a short, clear video clip that only shows the broken part of the ceramic vase to serve as our evidence. Next, prepare a return authorization document for him. Make sure the document includes our main return center address: 'ATTN: Returns Dept, 123 Logistics Ave, Returnsville, RS 98765'. Finally, create a new entry for this case in our 'Damaged Item Triage' Notion database. The log entry must include the file path to the evidence clip you created so we can find it later."
+            },
+            "input_files": [
+                {
+                    "file_name": "customer_video.mp4",
+                    "description": "A 30-second, slightly shaky, handheld video of a ceramic vase. For the first 10 seconds, the vase appears intact. From 0:11 to 0:13, the camera focuses on a large, distinct crack and a chipped piece on the vase's handle. The audio track contains the customer's voice: 'Hi, this is David Evans. I'm calling about order number... uh... *shuffles paper*... ah, here it is, 'A-90210'. As you can see in this video, the 'Azure Bloom' ceramic vase I ordered arrived with a massive crack right on the handle... Please let me know what to do.' The agent must extract the name 'David Evans' and order number 'A-90210' from the audio and identify the 11-13 second mark for visual evidence."
+                }
+            ]
+        }
+    ]
+}

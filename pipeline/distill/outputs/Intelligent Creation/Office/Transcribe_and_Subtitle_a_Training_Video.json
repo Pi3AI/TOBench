@@ -1,0 +1,107 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Transcribe and Subtitle a Training Video",
+        "description": "A corporate trainer has a screen-recorded software tutorial video. To improve accessibility for all employees, they need to generate accurate subtitles for the video. The agent acts as a video accessibility specialist, responsible for transcribing the spoken audio from the video and burning the text into the video as synchronized subtitles.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "edge-tts-mcp"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "add_subtitles_to_tutorial_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a short tutorial video and the corresponding text and timing for subtitles. The agent must create a valid SRT subtitle file and then burn these subtitles onto the video, producing a final accessible version.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Accessibility Specialist",
+                "domain_rules": "1. All output videos must be in MP4 format. 2. Subtitle files must be saved with a '.srt' extension."
+            },
+            "user_request": {
+                "user_intro": "I'm a corporate trainer for a software company. I've created a short screen recording to show new employees how to log in to our internal system, and I need to make it accessible for everyone.",
+                "instruction": "Hello, I need some help with a training video. I have a short tutorial video named `tutorial_login.mp4`. Could you please add subtitles to the video for me? I have written out the exact text and the timing for each line. The final video should be named `tutorial_with_subtitles.mp4`.\nHere is the subtitle information:\n- From 0 to 3 seconds, the text should be: 'Welcome to the internal system tutorial.'\n- From 4 to 8 seconds, the text should be: 'First, enter your employee ID in the username field.'"
+            },
+            "input_files": [
+                {
+                    "file_name": "tutorial_login.mp4",
+                    "description": "A short, 10-second silent screen recording. The video visually shows a mouse cursor moving to a login screen on a website, clicking on the username field, and pausing. The content is purely visual, designed to be narrated by the subtitles."
+                }
+            ]
+        },
+        {
+            "task_name": "trim_and_subtitle_tutorial_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must trim an initial unnecessary segment from a tutorial video, transcribe the remaining audio, and burn the transcription as styled subtitles onto the video according to professional standards.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Accessibility Specialist",
+                "domain_rules": "1. The final output video must be named `<original_name>_subtitled.mp4`. 2. Subtitle style must be: Font='Arial', Size=24, Color='white', Outline Color='black', Outline Width=1. 3. Do not modify the original input video; all operations must create new files."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a trainer in the HR department. I am not very experienced with video editing software.",
+                "instruction": "Hi, I have recorded a software tutorial video named `software_tutorial.mp4` for our new employees. The first 5 seconds of the video is just me getting ready, so please cut that part out. For the rest of the video, I need you to create synchronized subtitles for my speech to improve accessibility. Please deliver the final video with the permanent subtitles included."
+            },
+            "input_files": [
+                {
+                    "file_name": "software_tutorial.mp4",
+                    "description": "A 30-second screen-recording video. The first 5 seconds contain ambient noise and a non-essential phrase like 'Um, okay, let's start.' The remaining 25 seconds contain a clear, spoken tutorial guiding the viewer through a simple software task, such as 'First, navigate to the File menu and select New Project.' The visuals on screen correspond to the spoken instructions."
+                }
+            ]
+        },
+        {
+            "task_name": "create_subtitled_highlights_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Edits a long training video into a highlights reel by trimming and concatenating specific clips with an intro/outro, burns in corresponding subtitles for the trimmed segments from a full SRT file, and adds a permanent, semi-transparent watermark.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Video Content Specialist",
+                "domain_rules": [
+                    "1. Final output filename must be in the format `ProjectName_Final_YYYYMMDD.mp4`.",
+                    "2. All intermediate video files must be saved in a temporary directory named `./temp_files/`.",
+                    "3. The logo watermark must have a 75% opacity level."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a corporate trainer at a tech company, and my project is named 'Q4_Highlights'. I'm preparing a highlights reel for our internal portal.",
+                "instruction": "Hi there, I have a long training session recorded as `full_training.mp4`, and I also have the complete subtitles in the `full_training_subtitles.srt` file. I need your help creating a short highlights reel. First, please start the video with our standard `intro_clip.mp4`. Next, I need you to pull two key clips from the main training video: the first segment is from 15 seconds to 45 seconds, and the second segment is from 1 minute 10 seconds to 1 minute 30 seconds. After those two clips, please end the whole video with our `outro_clip.mp4`. It is crucial that the subtitles from the original file appear correctly on the parts we've taken from the main training video. The intro and outro have no speech, so they do not need subtitles. Finally, could you place our company logo, which is in the `logo.png` file, in the top-right corner of the entire video? The logo should be slightly see-through. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "full_training.mp4",
+                    "description": "A 2-minute screen-recorded software tutorial video with English narration. The agent needs to extract two specific time segments from this file."
+                },
+                {
+                    "file_name": "full_training_subtitles.srt",
+                    "description": "A standard SRT subtitle file that is perfectly synchronized with `full_training.mp4`. The agent must use this file to burn subtitles onto the extracted segments."
+                },
+                {
+                    "file_name": "intro_clip.mp4",
+                    "description": "A 5-second branded video clip with background music but no speech. This will be the first video in the final concatenated output."
+                },
+                {
+                    "file_name": "outro_clip.mp4",
+                    "description": "A 5-second video clip with a call-to-action and background music, but no speech. This will be the last video in the final concatenated output."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The company's logo as a PNG image with a transparent background. This image must be used as a watermark on the final video."
+                }
+            ]
+        }
+    ]
+}

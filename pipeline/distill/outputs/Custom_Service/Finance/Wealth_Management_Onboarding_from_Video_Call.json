@@ -1,0 +1,96 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Wealth Management Onboarding from Video Call",
+        "description": "A financial advisor has just finished an initial video consultation with a new client. The recorded video call contains the client's financial goals, risk tolerance, and existing assets. The agent acts as a wealth management onboarding assistant, transcribing the conversation from the video, summarizing key financial points, and creating a new client profile in a Notion database with the summarized information.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "notion",
+            "memory",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "client_onboarding_from_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a wealth management assistant, processing a video of a client consultation. It must extract key financial details from the video's audio and use them to create a new client profile in a Notion database and generate a summary Word document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "notion",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Wealth Management Onboarding Assistant",
+                "domain_rules": "1. Client profiles in Notion must have the 'Name' property populated with the client's full name. 2. The 'Risk Tolerance' property in Notion must be one of: 'Low', 'Medium', 'High'. 3. Summary document filenames must follow the format: 'ClientName_Summary.docx'."
+            },
+            "user_request": {
+                "user_intro": "I'm a financial advisor at a wealth management firm. I handle back-to-back client meetings and need help with the administrative follow-up work.",
+                "instruction": "Hi, I just finished a call with a new client, Jane Doe. I've recorded the conversation in the attached video file, `client_call.mp4`. Can you please help me process it? Please create a new entry for her in our 'New Client Onboarding' Notion database. You'll need to pull out her risk tolerance, financial goals, and current assets from the conversation. Also, could you create a simple Word document that summarizes these key points for my records?"
+            },
+            "input_files": [
+                {
+                    "file_name": "client_call.mp4",
+                    "description": "A short video (approx. 30 seconds) of a simulated client consultation. The audio is the critical part. The conversation will clearly state the client's name ('Jane Doe'), their risk tolerance ('I'm comfortable with a medium level of risk'), their financial goals ('My main goal is to save for a down payment on a house in about 5 years'), and their existing assets ('I have about $50,000 in savings and $20,000 in an old 401k')."
+                }
+            ]
+        },
+        {
+            "task_name": "client_onboarding_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a wealth management assistant, processing a video of a client consultation to extract key financial information, creating a summary document, and then using this data to create a new client profile in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Wealth Management Onboarding Assistant",
+                "domain_rules": [
+                    "1. The summary document filename must follow the format 'Client_Summary_[Client_Name].docx'.",
+                    "2. The Notion page title for the new client must be their full name.",
+                    "3. All new client profiles in Notion must have their 'Status' property set to 'Needs Review'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a financial advisor. I've just finished a virtual consultation with a new client, Jane Doe, and I need to get her details into our system for the next steps.",
+                "instruction": "Here is the recording of my meeting with Jane Doe, saved as `client_consultation.mp4`. Please process this video to create her client profile. First, I need a brief summary of our discussion in a Word document, highlighting her financial goals, risk tolerance, and current assets. Then, please take that information and create a new entry for her in our 'Client Profiles' Notion database. Make sure all the key details from the conversation are captured accurately."
+            },
+            "input_files": [
+                {
+                    "file_name": "client_consultation.mp4",
+                    "description": "A short video recording of a meeting between a financial advisor (Alex) and a client (Jane Doe). The audio is the primary source of information. The conversation contains the following key details for the agent to extract: Client Name: Jane Doe. Financial Goals: The client states she wants to save for retirement in 20 years and also wants to buy a house within the next 5 years. Risk Tolerance: When asked, she describes herself as 'moderate' or 'medium-risk', willing to take some risks for better returns. Existing Assets: She mentions having a 401k with her current employer valued at $75,000, around $50,000 in a savings account, and $25,000 in a mix of stocks."
+                }
+            ]
+        },
+        {
+            "task_name": "process_client_onboarding_video_and_generate_reports",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a wealth management assistant, processing a client consultation video. It must extract and summarize the client's financial details, create a structured internal record using its memory, generate a formal summary document, and create a new client profile in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "notion",
+                "memory",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Wealth Management Onboarding Assistant",
+                "domain_rules": "1. Client Risk Profile: Categorize risk tolerance as 'Conservative' (mentions \"safe,\" \"low-risk,\" \"preserve capital\"), 'Moderate' (mentions \"balance,\" \"growth and safety,\" \"some risk\"), or 'Aggressive' (mentions \"high-growth,\" \"speculative,\" \"maximum returns\").\n2. Word Summary Format: The summary document must have a title \"Client Profile: [Client Name]\" and include three sections with 'Heading 2' style: \"Financial Goals\", \"Existing Assets\", and \"Risk Tolerance Profile\".\n3. Notion Entry: The 'Status' property for all new clients must be set to 'Onboarding'. The 'Client Name' property must be the title of the page."
+            },
+            "user_request": {
+                "user_intro": "I'm a senior financial advisor at 'Prosperity Wealth'. I've just finished an initial consultation with a new client, Mr. Johnathan Sterling. I have the recording of our video call and I need you to handle the initial data processing.",
+                "instruction": "I need you to process the attached video call recording (`client_consult_sterling.mp4`). First, please get the full conversation and create a comprehensive internal record of Mr. Sterling's key financial information. Based on that, prepare a formal summary document for my files, naming it `Sterling_Profile.docx`. Finally, create a new entry for him in our 'New Clients' Notion database. Make sure all the important details from our conversation are captured accurately in both the document and the Notion entry."
+            },
+            "input_files": [
+                {
+                    "file_name": "client_consult_sterling.mp4",
+                    "description": "A 60-second video recording of a conversation between a financial advisor and a new client, Johnathan Sterling. The audio contains the critical information. Johnathan states his full name. He mentions his primary goal is 'planning for retirement in about 20 years' but also wants to 'buy a vacation home in the next 5-7 years'. He describes his existing assets as 'around $150,000 in a 401(k), about $50,000 in company stock, and a checking account with $25,000'. When asked about risk, he says, 'I'm looking for a balance between growth and safety; I'm not trying to be a cowboy, but I'm not afraid of some risk to make my money work for me.' The agent must extract these specific details to correctly categorize his risk profile and populate the summaries."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,134 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Expense Report from Scanned Receipts",
+        "description": "A consultant returning from a business trip has a folder of scanned receipts as JPG and PDF files. They need to create a formal expense report in an Excel spreadsheet, categorizing each expense and calculating totals. The agent acts as an administrative assistant, processing the images and PDFs to extract vendor names, dates, and amounts, and populating the expense report template.",
+        "candidate_mcp": [
+            "excel",
+            "pdf-tools",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_expense_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Act as an administrative assistant to process a JPG and a PDF receipt from a folder. Extract the date, vendor, and amount from each, categorize them as instructed, and compile the information into a new Excel spreadsheet with a total sum.",
+            "required_mcp": [
+                "excel",
+                "pdf-tools",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Administrative Assistant",
+                "domain_rules": [
+                    "1. The final expense report must be named 'Expense_Report_Q4.xlsx'.",
+                    "2. The report columns must be in this exact order: Date, Vendor, Category, Amount.",
+                    "3. All monetary amounts in the 'Amount' column must be formatted as currency with a dollar sign (e.g., $123.45)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a consultant who just returned from a short business trip. I have a couple of receipts I need to submit for reimbursement.",
+                "instruction": "Hello, I need help creating my expense report. I have placed my scanned receipts inside the `trip_receipts` folder. Please look through the files in there, extract the key information, and organize it into a new Excel spreadsheet. For each expense, I need the date, the vendor's name, the total amount, and a category. The restaurant bill should be categorized as 'Meals', and the ride receipt should be 'Transportation'. After listing the items, please calculate the total expense amount at the bottom of the list. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "trip_receipts/receipt_01.jpg",
+                    "description": "A clear, high-quality photograph of a restaurant receipt from 'The Corner Cafe'. The date is printed as 'Oct 26, 2023'. The total amount due is clearly listed as '$45.50'. The items on the receipt are food-related, confirming its category as 'Meals'."
+                },
+                {
+                    "file_name": "trip_receipts/receipt_02.pdf",
+                    "description": "A single-page PDF document that is an e-receipt from a ride-sharing company named 'SF Ride Co'. The trip date is 'Oct 27, 2023', and the total fare is '$28.00'. The document header explicitly says 'Your Trip Receipt', indicating its category as 'Transportation'."
+                }
+            ]
+        },
+        {
+            "task_name": "process_receipts_for_expense_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as an administrative assistant to process a folder of scanned receipts (JPGs and a PDF). It must correct a rotated image, extract key information (vendor, date, amount), categorize each expense, and populate a provided Excel template, calculating the total expense amount.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "pdf-tools",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Administrative Assistant",
+                "domain_rules": "1. Expense Categories: All expenses must be categorized as either 'Transportation', 'Meals', or 'Accommodation'. 2. Data Format: Dates must be in 'YYYY-MM-DD' format. Amounts must be numbers only, without currency symbols. 3. Report Finalization: The 'Total' cell (E6) must contain a SUM formula that calculates the total of all expense amounts."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a consultant who just returned from a business trip to the 'Innovate 2024' conference. I've scanned all my receipts and need help preparing my expense report for reimbursement.",
+                "instruction": "I need your help creating a formal expense report. I have an Excel template named `expense_template.xlsx` that you must use. All my scanned receipts are in the `/receipts` folder. There are a few images and one PDF document in there. Please go through each receipt, find the vendor name, the date of the transaction, and the total amount. You need to put this information into the Excel template. I think one of the scans might be sideways, so please fix it if it's hard to read. For each expense, please figure out if it was for 'Transportation', 'Meals', or 'Accommodation' and put that in the 'Category' column. Once you have entered all the expenses, please calculate the grand total at the bottom of the report. The final, completed report should be saved as `Alex_Expense_Report_Q4.xlsx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "expense_template.xlsx",
+                    "description": "An Excel spreadsheet template for the expense report. It has four columns: 'Date' (Column B), 'Vendor' (Column C), 'Category' (Column D), and 'Amount' (Column E). The headers are in row 2, from B2 to E2. Data entry should start on row 3. Cell D6 is labeled 'Total:', and the calculated sum should be placed in cell E6."
+                },
+                {
+                    "file_name": "/receipts/taxi_receipt.jpg",
+                    "description": "A clear, upright image of a taxi receipt. It clearly shows the vendor 'City Cab Co.', the date '2024-10-28', and a total amount of '$25.50'. This should be categorized as 'Transportation'."
+                },
+                {
+                    "file_name": "/receipts/hotel_invoice.pdf",
+                    "description": "A one-page PDF of a hotel invoice. The vendor is 'Grand Hyatt Hotel', the date is '2024-10-29', and the total amount is '$350.00'. This should be categorized as 'Accommodation'."
+                },
+                {
+                    "file_name": "/receipts/dinner_receipt.jpg",
+                    "description": "An image of a restaurant receipt that is rotated 90 degrees clockwise. To be read correctly, it must be rotated back upright. Once corrected, the visible text shows the vendor 'The Corner Bistro', the date '2024-10-28', and a total of '$78.20'. This should be categorized as 'Meals'."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_international_expense_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a folder of mixed-format (JPG, PDF) receipts from an international trip. The agent must extract data, apply complex categorization rules, perform currency conversion, anonymize sensitive information on one receipt by pixelating it, and generate a fully formatted Excel report with formula-based subtotals for each category.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Financial Compliance Assistant",
+                "domain_rules": [
+                    "1. All final amounts in the report must be in USD. Use a fixed exchange rate of 1 CAD = 0.75 USD.",
+                    "2. The final report must have columns in this order: Date, Vendor, Category, Original Amount, Currency, Amount (USD).",
+                    "3. Create subtotals for each expense category and a grand total at the bottom using Excel formulas. Bold all total and subtotal values."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a senior consultant, Alex Chen, with Employee ID 789. I just returned from a business trip to Toronto and need help filing my expenses for Q4.",
+                "instruction": "Hello, I need you to prepare my expense report. All my receipts are in the `receipts/` directory. Please create a new Excel file for this. The report needs columns for the date, vendor, category, the original amount with its currency, and the final amount in USD. You will need to extract this information from each receipt. Please categorize the expenses into 'Accommodation', 'Client Entertainment', 'Meals', or 'Transportation'. The hotel bill PDF is for 'Accommodation'. The large dinner bill from 'Canoe Restaurant' was with a client, so please categorize that as 'Client Entertainment'. The coffee and sandwich receipts are for my personal 'Meals'. The taxi receipt is 'Transportation'. Some receipts are in Canadian Dollars (CAD) and some are in US Dollars (USD); please convert all amounts to USD. You can assume the exchange rate is 1 CAD equals 0.75 USD. In the final Excel file, please use formulas to calculate the total amount spent for each category and also a grand total. One more thing, I noticed the client's name is visible on the 'Canoe Restaurant' receipt. Could you please create a separate, edited version of that image file named `Canoe_anonymized.jpg` where you pixelate the client's name? Please save the completed Excel report as `Alex_Chen_Expenses_Q4.xlsx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipts/hotel_invoice.pdf",
+                    "description": "A one-page PDF invoice from the 'Fairmont Royal York' hotel. The document clearly lists a 'Total' amount in 'CAD'. The date of service is also present."
+                },
+                {
+                    "file_name": "receipts/canoe_restaurant.jpg",
+                    "description": "An image of a high-end restaurant bill from 'Canoe Restaurant'. The total amount is in CAD. Critically, there is a line item or handwritten note on the receipt that reads 'Guest: Mr. David Miller', which must be identified and targeted for pixelation."
+                },
+                {
+                    "file_name": "receipts/airport_eats.jpg",
+                    "description": "A standard cash register receipt from 'Airport Eats'. The total amount is clearly marked in 'USD', as this purchase was made during a layover in the US. The date is visible."
+                },
+                {
+                    "file_name": "receipts/beck_taxi.jpg",
+                    "description": "A slightly crumpled photo of a taxi receipt from 'Beck Taxi'. The fare is written by hand but is legible. The currency is CAD. The agent must correctly read the handwritten amount."
+                },
+                {
+                    "file_name": "receipts/second_cup_coffee.jpg",
+                    "description": "A clear, standard receipt from 'Second Cup Coffee'. The total amount is small and listed in CAD. The date and vendor name are clearly printed."
+                }
+            ]
+        }
+    ]
+}

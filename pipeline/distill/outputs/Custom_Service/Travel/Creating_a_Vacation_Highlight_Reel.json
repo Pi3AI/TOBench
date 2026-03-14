@@ -1,0 +1,126 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Creating a Vacation Highlight Reel",
+        "description": "A user has a collection of short video clips from their recent beach vacation. They want to create a simple 1-minute highlight reel to share with family, including text overlays indicating the location of each clip. The agent acts as a video editor, trimming and concatenating the clips and adding descriptive text.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_vacation_highlight_reel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim three separate video clips from a vacation, concatenate them in order, and add specific text overlays to each segment to create a simple highlight reel.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Editing Assistant",
+                "domain_rules": "1. The final output file must be named `highlight_reel.mp4`. 2. Text overlays must use a white font."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, a casual vlogger who just returned from a trip to Hawaii. I'm not skilled with video editing and need help creating a simple highlight video from my clips.",
+                "instruction": "Hi, I have three video clips from my vacation: `beach.mp4`, `surfing.mp4`, and `sunset.mp4`. I would like you to create a short highlight video. First, please take the first 5 seconds from the `beach.mp4` clip. Second, please add the segment from `surfing.mp4` that starts at the 3-second mark and ends at the 8-second mark. Third, please use the part of `sunset.mp4` from the 10-second mark to the 15-second mark. After combining these three clips in that specific order, I need you to add text overlays. The text 'Waikiki Beach' should appear during the entire beach segment. The text 'North Shore Waves' should be visible for the whole surfing segment. Finally, the text 'Haleakalā Sunset' should be displayed throughout the entire sunset segment. Please save the final video in the current directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "beach.mp4",
+                    "description": "A 10-second video clip showing a sunny day at Waikiki Beach with gentle waves. The agent needs to trim this clip from 0 to 5 seconds."
+                },
+                {
+                    "file_name": "surfing.mp4",
+                    "description": "A 15-second video clip of a person surfing on a large wave at the North Shore. The agent needs to trim this clip from 3 to 8 seconds."
+                },
+                {
+                    "file_name": "sunset.mp4",
+                    "description": "A 20-second video clip capturing a vibrant sunset from the top of Haleakalā. The agent needs to trim this clip from 10 to 15 seconds."
+                }
+            ]
+        },
+        {
+            "task_name": "vacation_highlight_reel_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Edits a vacation highlight reel by trimming video clips based on visual descriptions, adding location-specific text overlays, applying transitions, and adding a logo, while adhering to specific style rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Freelance Video Editing Assistant",
+                "domain_rules": [
+                    "1. The final highlight reel's total duration must be between 45 and 60 seconds.",
+                    "2. All text overlays must use a clean, white font and be positioned at the bottom-center of the screen.",
+                    "3. Use a simple 'dissolve' transition of 1-second duration between all clips."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a travel vlogger who just returned from a trip to the Philippines. I'm short on time and need your help putting together a quick highlight video for my social media.",
+                "instruction": "Hi there! I've uploaded three video clips from my vacation: `clip1_palawan.mp4`, `clip2_bohol.mp4`, and `clip3_siargao.mp4`, along with my channel logo `vlogger_logo.png`. I need you to create a highlight reel for me. Please start with the Palawan clip, using the entire scenic pan across the lagoon. Then, use the Bohol clip, focusing on the whole segment with the tarsier. Finally, add the Siargao clip, starting from when I begin paddling for the wave until the end of my ride. For each clip, please add a text label indicating the location: 'Palawan', 'Bohol', and 'Siargao' respectively. These labels should only appear during their corresponding clips. After combining them in that order, please add my logo to the bottom-right corner for the entire duration of the video. The final video should be named `philippines_reel.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1_palawan.mp4",
+                    "description": "A 40-second video of a boat tour in Palawan. The first 10 seconds show people on the boat. From 00:10 to 00:30, there is a smooth, scenic pan across a turquoise lagoon surrounded by limestone cliffs. The final 10 seconds are shaky footage of the water."
+                },
+                {
+                    "file_name": "clip2_bohol.mp4",
+                    "description": "A 25-second clip of a tarsier in a sanctuary. From 00:05 to 00:20, the tarsier is in clear view on a branch, occasionally turning its head. The rest of the clip is blurry footage of leaves."
+                },
+                {
+                    "file_name": "clip3_siargao.mp4",
+                    "description": "A 50-second video shot from a surfboard. The surfer begins paddling for a wave at 00:25, stands up at 00:30, and rides the wave until 00:45 before falling."
+                },
+                {
+                    "file_name": "vlogger_logo.png",
+                    "description": "A small, semi-transparent PNG logo with the text 'Travels with Alex'. This logo should be placed as a watermark on the final video."
+                }
+            ]
+        },
+        {
+            "task_name": "vlog_reel_from_audio_brief",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a complex vlogger-style highlight reel by interpreting editing instructions from an audio memo. The task involves multi-clip trimming, speed changes, text overlays, multi-step concatenation with transitions, and a final watermark overlay, all while adhering to specific formatting rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Video Editor for Social Media Content",
+                "domain_rules": "1. Final output resolution must be 1080x1920 (vertical video for social media). Ensure all source clips are conformed to this aspect ratio before concatenation. 2. Text overlays must use a semi-transparent black box for readability (e.g., box=True, box_color='black@0.5'). 3. All watermarks must have an opacity of 70% and be placed in a corner, not the center."
+            },
+            "user_request": {
+                "user_intro": "I'm a travel vlogger who just got back from a trip to Hawaii. I'm swamped with my next project and don't have time to edit this footage myself. I've uploaded the raw clips, my logo, and a quick voice memo with what I want.",
+                "instruction": "Hi there, I need your help putting together a short video from my Hawaii trip. I've put all the clips in the `hawaii_clips` folder. My logo is `logo.png`. I've recorded all the specific editing details in the attached audio file `instructions.m4a`. Please follow those instructions to create the final reel and name it `hawaii_reel.mp4`. Thanks!"
+            },
+            "input_files": [
+                {
+                    "file_name": "instructions.m4a",
+                    "description": "An audio recording of the user's voice. The user details a multi-step editing process: 1. Start the final video with a 1-second fade-in. 2. Select a 10-second segment from `surfing.mp4` starting from the 5-second mark. 3. Use the entire `hula.mp4` clip, but apply a 0.5x speed reduction (slow motion) to the second half of the clip (from the 8-second mark to the end). 4. Use the final 15 seconds from `sunset.mp4`. 5. Concatenate these edited clips in order using a 'dissolve' transition between each one. 6. Add a text overlay 'Waikiki Beach' to the surfing and hula clips, and 'Haleakalā Summit' to the sunset clip, positioned at the top-left. 7. Apply the `logo.png` as a watermark to the bottom-right of the entire video. 8. Place all intermediate files into a directory named `temp_clips`."
+                },
+                {
+                    "file_name": "hawaii_clips/surfing.mp4",
+                    "description": "A 20-second, 1920x1080 video of a person surfing. A significant wave is caught at the 5-second mark."
+                },
+                {
+                    "file_name": "hawaii_clips/hula.mp4",
+                    "description": "A 16-second, 1920x1080 video of a person performing a hula dance on the beach."
+                },
+                {
+                    "file_name": "hawaii_clips/sunset.mp4",
+                    "description": "A 30-second, 1920x1080 static tripod shot of a scenic sunset over the ocean."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A simple, square vlogger logo with a transparent background."
+                }
+            ]
+        }
+    ]
+}

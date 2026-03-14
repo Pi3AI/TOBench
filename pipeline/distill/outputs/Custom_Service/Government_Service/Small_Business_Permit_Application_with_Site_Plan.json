@@ -1,0 +1,119 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Small Business Permit Application with Site Plan",
+        "description": "An entrepreneur is applying for a permit to open a new food truck. The application requires a simple sketch of the truck's internal layout and a photo of the vehicle. The agent acts as a local commerce department official, helping the applicant embed their sketch and photo into the official permit application document.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "food_truck_permit_application_assembly",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent assists a food truck owner by adding a vehicle photo and a layout sketch to a Word document permit application, placing them under appropriate new headings and saving the final file.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Commerce Department Application Assistant",
+                "domain_rules": [
+                    "1. All submitted documents must be finalized in .docx format.",
+                    "2. Images must be added at the end of the document under a Level 2 heading (Heading 2).",
+                    "3. The final document must be named '[ApplicantName]_Permit_Application_Completed.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and I'm the owner of 'The Rolling Taco'. I am applying for my first food truck permit.",
+                "instruction": "Hello, I need some help finishing my permit application. I have the main application document, `permit_application_template.docx`, which has all my details filled in. I also have a picture of my truck, `truck_photo.jpg`, and a drawing of the inside layout, `layout_sketch.png`. Could you please add these two images to the end of my application document for submission? Please put the truck photo under a title 'Vehicle Photograph' and the layout sketch under a title 'Internal Layout Diagram'. After you are done, please save the completed application."
+            },
+            "input_files": [
+                {
+                    "file_name": "permit_application_template.docx",
+                    "description": "A standard Word document for a business permit. It contains placeholder text and fields already filled out with applicant information. The agent should not modify the existing content, only append the new sections and images."
+                },
+                {
+                    "file_name": "truck_photo.jpg",
+                    "description": "A clear, front-view photograph of a food truck. The image is well-lit and shows the entire vehicle. The agent needs to identify this as the vehicle photograph based on the filename and user instruction."
+                },
+                {
+                    "file_name": "layout_sketch.png",
+                    "description": "A simple, hand-drawn black-and-white sketch of the interior layout of a food truck. It shows a grill, a prep counter, and a sink, with labels for each. The agent needs to identify this as the layout sketch based on the filename and user instruction."
+                }
+            ]
+        },
+        {
+            "task_name": "food_truck_permit_application_assembly",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent assists a food truck owner by filling out a permit application template, processing a hand-drawn layout sketch and a vehicle photo, and embedding them into the correct sections of the Word document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Local Commerce Department Official",
+                "domain_rules": "1. All placeholder text in the application form (e.g., `[Applicant Name]`) must be replaced with the user's provided information. 2. The vehicle photo must be resized to a width of 300 pixels while maintaining its aspect ratio before insertion. 3. The final application document must be named `PermitApplication_Completed.docx`."
+            },
+            "user_request": {
+                "user_intro": "My name is Maria Garcia, and I'm starting a new food truck called 'Maria's Mighty Tacos'. My business address is 123 Culinary Lane, Foodville, USA. My contact number is 555-0101.",
+                "instruction": "Hello, I'm applying for a food truck permit and need some help putting the application together. I have the official application template `permit_template.docx`, a photo of my truck `food_truck.jpg`, and a simple hand-drawn sketch of the kitchen layout `layout_sketch.png`. Could you please fill out the form with my information? My name is Maria Garcia, my truck is called 'Maria's Mighty Tacos', and my business address is 123 Culinary Lane, Foodville, USA. My phone is 555-0101. The sketch I drew is a bit crooked; please straighten it out and make it clearer before you put it in the 'Site Plan' section. Also, please add the photo of my truck to the 'Vehicle Photograph' section. Finally, please save the completed document for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "permit_template.docx",
+                    "description": "An official permit application form in .docx format. It contains sections like 'Applicant Information', 'Business Details', 'Site Plan', and 'Vehicle Photograph'. It uses placeholders like `[Applicant Name]`, `[Business Name]`, `[Business Address]`, and `[Contact Number]` that need to be filled."
+                },
+                {
+                    "file_name": "food_truck.jpg",
+                    "description": "A color photograph of a food truck. The image is of a standard high resolution (e.g., 1920x1080) and needs to be resized to a specific width before being placed in the document."
+                },
+                {
+                    "file_name": "layout_sketch.png",
+                    "description": "A black and white PNG image of a hand-drawn sketch showing the internal layout of a food truck (grill, prep area, sink). The image is slightly rotated (e.g., 5 degrees counter-clockwise) and has low contrast, requiring correction before it can be used professionally."
+                }
+            ]
+        },
+        {
+            "task_name": "food_truck_permit_application_hard",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An agent must process a PDF application template, a skewed vehicle photo, and a faint hand-drawn sketch to assemble a complete food truck permit application in a Word document, adhering to strict formatting and processing rules.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Permit Application Consultant",
+                "domain_rules": "1. Header Requirement: The final document's title must be 'Food Truck Permit Application', followed by the applicant's full name on the next line. 2. Image Sizing: The vehicle photo must be exactly 4 inches wide. The layout sketch must be exactly 5 inches wide. 3. Naming Convention: The final document must be a Word file named using the applicant's name and business name, like 'ApplicantName_BusinessName_Application.docx'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Doe, and I'm the owner of a new food truck business called 'Johnny's Tacos'. Today's date is October 26, 2024. I am applying for my business permit.",
+                "instruction": "Hello, I need help putting together my food truck permit application. I have the official template as a PDF file named `application_template.pdf`, but I can't edit it directly. I also have a picture of my truck, `truck_photo.jpg`, but the photo is a little crooked and dark. Additionally, I've attached a pencil sketch of my truck's kitchen layout, `layout_sketch.png`, which is quite faint. Could you please create a new Word document for me? Please replicate the structure from the PDF template, fill in my name and my business name 'Johnny's Tacos' in the appropriate places. Please also correct the truck photo by straightening it and improving its clarity. For the sketch, please make the lines much clearer and darker so they are easy to see. Finally, insert the corrected photo and the cleaned-up sketch into their designated sections in the Word document. Please make sure the final file is named correctly."
+            },
+            "input_files": [
+                {
+                    "file_name": "application_template.pdf",
+                    "description": "A 1-page PDF document that serves as the application template. It contains section headings such as 'Applicant Information', 'Business Name', 'Vehicle Photograph', and 'Internal Layout Plan', with placeholder lines or empty space below each. The agent must extract this structure to build the Word document."
+                },
+                {
+                    "file_name": "truck_photo.jpg",
+                    "description": "A color photograph of a food truck. The image is visibly tilted by about 5-10 degrees counter-clockwise and is slightly underexposed, making it look dark. The agent must detect the tilt and lighting issues and correct them before insertion."
+                },
+                {
+                    "file_name": "layout_sketch.png",
+                    "description": "A scanned image of a hand-drawn pencil sketch showing the internal layout of a food truck kitchen (e.g., grill, fridge, sink). The pencil lines are very light and have low contrast against the white background, requiring image enhancement to be legible."
+                }
+            ]
+        }
+    ]
+}

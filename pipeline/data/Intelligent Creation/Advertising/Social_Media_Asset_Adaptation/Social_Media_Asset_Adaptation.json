@@ -1,0 +1,86 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Social Media Asset Adaptation",
+        "description": "A digital marketing specialist has a high-resolution Key Visual (KV) image for a new campaign and needs to generate adapted versions for various platforms (Instagram Square, Story 9:16, Website Banner). The agent acts as a production artist who crops, resizes, and applies a logo watermark to the assets.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "social_media_image_prep",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize a product image to Instagram dimensions and apply a watermark following specific brand guidelines.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Asset Specialist",
+                "domain_rules": "1. Naming Convention: Final Instagram assets must be saved with the prefix 'ig_' (e.g., ig_filename.jpg). 2. Watermark Standard: Watermarks must be placed in the 'bottom-right' corner with an opacity of 0.6."
+            },
+            "user_request": {
+                "user_intro": "I am the content coordinator for a lifestyle brand launching a new summer beverage line.",
+                "instruction": "I have a raw product photo `summer_drink.jpg` that needs to be prepped for our Instagram feed. Please resize the image to exactly 1080x1080 pixels (it is okay to stretch it to fit the square). After resizing, apply the text 'Summer 2025' as a watermark. Ensure the final file is saved according to our naming and styling standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "summer_drink.jpg",
+                    "description": "A high-resolution rectangular photograph (1920x1080) of a colorful iced drink on a wooden table, requiring resizing and watermarking."
+                }
+            ]
+        },
+        {
+            "task_name": "social_media_asset_adaptation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate three formatted social media assets (Feed, Story, Banner) from a single high-res key visual by calculating center crops, resizing to specific dimensions, and applying a text watermark.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Production Specialist",
+                "domain_rules": "1. Deliverables & Specs: Produce `ig_feed.jpg` (1080x1080), `ig_story.jpg` (1080x1920), and `web_banner.jpg` (1200x600). 2. Processing Logic: For each format, first crop the source image from the center to match the target aspect ratio, then resize to the exact target dimensions. 3. Branding: Apply text watermark 'Morning Brew © 2025' to the bottom-right (opacity 0.8, font size 36) of every final asset."
+            },
+            "user_request": {
+                "user_intro": "I am the Marketing Lead for 'Morning Brew', a new artisanal coffee brand launching tomorrow.",
+                "instruction": "I have uploaded the high-res Key Visual `kv_main.jpg` for our campaign. I need you to prepare the launch assets for the Instagram Feed, Instagram Story, and our Website Banner. Please generate these three files according to our standard dimensions. Ensure the product remains centered in all versions, apply our copyright watermark 'Morning Brew © 2025' to prevent theft, and save all final images into a new folder named `launch_assets`."
+            },
+            "input_files": [
+                {
+                    "file_name": "kv_main.jpg",
+                    "description": "A high-resolution (3840x3840 pixels) square product shot featuring a bag of coffee beans centered on a rustic wooden table. The high resolution allows for various aspect ratio crops without loss of quality."
+                }
+            ]
+        },
+        {
+            "task_name": "campaign_asset_batch_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a high-resolution raw image, calculate coordinates to generate specific aspect-ratio crops (Square and 9:16) centered on the image, resize them for social media, apply a text watermark, and save them with strict format/quality constraints in a designated folder.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Workflow Specialist",
+                "domain_rules": "1. Visual Composition: For cropped assets (Square, 9:16), always calculate and crop the MAXIMUM possible area from the CENTER of the original image before resizing to the target resolution. \n2. Branding & Quality: All distributed assets must contain the watermark 'VELVET_BREW' (Bottom-right, Opacity 0.6) and must be saved as JPEGs with a specific quality setting of 90.\n3. File Organization: All final outputs must be placed in a `campaign_assets` directory."
+            },
+            "user_request": {
+                "user_intro": "Sarah, Marketing Lead for 'Velvet Brew', preparing for a product launch tomorrow.",
+                "instruction": "I have the raw product shot `raw_shoot.tiff` (4000x6000 px). I need you to generate the official campaign assets and save them into a new folder named `campaign_assets`. \n\nPlease create these three specific versions:\n1. `ig_feed.jpg`: A square (1:1) format for Instagram. Crop the largest possible square from the center of the original, then resize it to 1080x1080 pixels.\n2. `ig_story.jpg`: A 9:16 vertical format for Stories. Crop the largest possible 9:16 area from the center of the original, then resize it to 1080x1920 pixels.\n3. `web_banner.jpg`: A website banner. Simply resize the full original image to a width of 1200 pixels (maintaining its aspect ratio).\n\nProcess Requirements:\n- Ensure all final files are JPEGs with a quality setting of 90.\n- Apply our text watermark 'VELVET_BREW' to the bottom-right corner of every image (opacity 0.6)."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_shoot.tiff",
+                    "description": "A high-resolution (4000x6000 pixels) TIFF product photograph featuring a coffee bag centered in the frame. The agent must read its metadata to perform precise mathematical calculations for the requested centered crops."
+                }
+            ]
+        }
+    ]
+}

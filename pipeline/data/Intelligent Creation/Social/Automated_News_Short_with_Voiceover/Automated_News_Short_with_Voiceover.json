@@ -1,0 +1,95 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Automated News Short with Voiceover",
+        "description": "A news aggregator wants to create a short vertical video for Reels based on a trending news topic. They provide the topic text and a relevant image. The agent needs to generate a voiceover script, convert it to speech, and combine the audio with the image. The agent acts as an Automated Content Producer.",
+        "candidate_mcp": [
+            "edge-tts-mcp",
+            "video_audio_editor_toolkits",
+            "google-search",
+            "google-image-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_tech_news_teaser",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a raw video clip, add a text overlay, research a topic to generate a summary script, and produce a voiceover audio file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "google-search",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Producer",
+                "domain_rules": "1. Video Constraints: The final video clip must be exactly 10 seconds long. 2. Visual Style: Text overlays must be 'white' and positioned at the 'center' of the screen. 3. Audio Standard: Voiceovers must use an English voice (e.g., en-US)."
+            },
+            "user_request": {
+                "user_intro": "I am a social media manager for 'TechDaily', a fast-paced tech news channel on TikTok. I need to quickly produce assets for our daily update.",
+                "instruction": "I have a raw video file `conference_hall.mp4` from today's event. Please help me prepare the assets for a new post. First, trim the first 10 seconds of the raw video to create a base clip. Then, add the text \"Tech Summit 2024\" to that clip, ensuring it follows our visual style, and save it as `teaser_video.mp4`. \n\nAt the same time, I need a voiceover. Search online for the main theme or a one-sentence summary of the '2024 Global Tech Summit'. Based on what you find, generate a voiceover audio file named `summary_audio.mp3` reading that summary."
+            },
+            "input_files": [
+                {
+                    "file_name": "conference_hall.mp4",
+                    "description": "A 2-minute raw video file (1920x1080) showing generic footage of people walking in a convention center hallway. The video contains ambient crowd noise but no distinct speech."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_vertical_tech_news_clip",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Research a specific tech fact, generate a corresponding TTS voiceover, and process a raw landscape video into a vertical social media clip with a text overlay.",
+            "required_mcp": [
+                "google-search",
+                "edge-tts-mcp",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Producer",
+                "domain_rules": "1. Video Format: The final output must use a 9:16 vertical aspect ratio (filled via cropping, no black bars) and be exactly 10 seconds long. 2. Audio Standards: Voiceovers must use the 'en-US-ChristopherNeural' voice. 3. Text Style: Headlines must be displayed only for the first 5 seconds of the video."
+            },
+            "user_request": {
+                "user_intro": "I run a 'Daily Tech Byte' channel on TikTok where I post quick updates about cutting-edge robotics.",
+                "instruction": "I need to prepare assets for a video about the 'Unitree H1' robot. First, please search online to find its world-record running speed (in m/s). Based on that, write a single-sentence news script stating the speed.\n\nGenerate a voiceover audio file from that script using a male English narrator and save it as `narration.mp3`.\n\nThen, process the provided raw footage `unitree_run.mp4` to make it ready for TikTok: trim it to the first 10 seconds, convert the aspect ratio to vertical (9:16) ensuring the image fills the screen without black bars, and add a text overlay saying 'World Record Speed' that appears only from the start up to the 5-second mark. Save the processed video as `vertical_clip.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "unitree_run.mp4",
+                    "description": "A 1920x1080 (16:9) landscape video file, 30 seconds long, showing a humanoid robot running on an outdoor track. The subject remains relatively centered throughout the clip."
+                }
+            ]
+        },
+        {
+            "task_name": "stock_market_vertical_video_production",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Research the latest stock data for a specific company, creating a short vertical news video by processing a background clip (crop/trim/overlay) and generating a corresponding voiceover script and audio.",
+            "required_mcp": [
+                "google-search",
+                "google-image-search",
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Automated Social Media Video Producer",
+                "domain_rules": "1. Visual Formatting: All output videos must be vertical (9:16 aspect ratio) and strictly adhered to the requested duration. 2. Visual Logic: For financial data visualization, use 'green' text for positive percentage changes and 'red' text for negative changes. 3. Asset Integrity: Ensure the final video contains both the data text overlay and the company logo watermark."
+            },
+            "user_request": {
+                "user_intro": "I am a social media manager for a financial news channel looking to automate our daily 'Market Watch' Instagram Stories.",
+                "instruction": "I need to publish a quick update about Apple's (AAPL) performance in the last trading session. First, search for Apple's latest closing stock price and the percentage change. Then, produce the assets as follows:\n\n1. Use the provided `studio_loop.mp4` as the base. Convert it to a vertical 9:16 format and trim it to exactly 6 seconds long.\n2. On this vertical video, add a centered text overlay displaying 'AAPL: $[Price] ([Change]%)'. Important: If the stock went up, make the font color 'green'; if it went down, make it 'red'.\n3. Search for a clean Apple logo online, save it, and add it as a watermark overlay in the top-right corner of the video. Save this final video as `final_news_short.mp4`.\n4. Write a one-sentence script summarizing the price and move (e.g., 'Apple closed at X, up Y percent'), generate a voiceover using the TTS tool, and save it as `voiceover.mp3`.\n\nI will handle merging the audio later, just provide the final video and the audio file."
+            },
+            "input_files": [
+                {
+                    "file_name": "studio_loop.mp4",
+                    "description": "A 1920x1080 (Landscape) video file (15 seconds long) depicting a generic abstract news background loop in blue tones. The agent must successfully crop/pad this to vertical and trim it."
+                }
+            ]
+        }
+    ]
+}

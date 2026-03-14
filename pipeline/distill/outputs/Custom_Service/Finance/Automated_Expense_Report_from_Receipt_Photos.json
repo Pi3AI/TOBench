@@ -1,0 +1,119 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Automated Expense Report from Receipt Photos",
+        "description": "A consultant returning from a business trip has a collection of photos of their taxi, meal, and hotel receipts. They need to file an expense report. The agent acts as an administrative assistant, processing each receipt image to extract the vendor, date, and amount, compiling the data into an Excel spreadsheet, and generating a formatted PDF report for submission.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "pdf-tools",
+            "filesystem",
+            "calculator"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_receipts_into_excel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as an administrative assistant to process two receipt images, extract the date, vendor, and amount from each, compile the data into an Excel spreadsheet, and calculate the total expense.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Administrative Assistant",
+                "domain_rules": "1. The final Excel report must be named `Expense_Report.xlsx`. 2. The spreadsheet must contain three columns in this exact order: 'Date', 'Vendor', 'Amount'. 3. The total expense must be calculated and placed in cell D1, labeled 'Total:' in cell C1."
+            },
+            "user_request": {
+                "user_intro": "I am a management consultant who has just returned from a business trip. I need to file my expenses but I am not very good with spreadsheets.",
+                "instruction": "Hello, I'm back from my business trip and need help with my expense report. I have taken photos of two receipts, which I've uploaded as `receipt_meal.jpg` and `receipt_taxi.jpg`. Could you please create a simple Excel file for me? In the file, please list the date, the name of the business, and the total amount from each receipt. Also, please add up the total cost and include it in the file as well. Thank you for your assistance."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_meal.jpg",
+                    "description": "A clear, high-contrast photograph of a restaurant receipt. The text is easily legible. Key information includes the vendor name 'The Corner Bistro', the date 'OCT 15, 2023', and the total amount '$38.75'."
+                },
+                {
+                    "file_name": "receipt_taxi.jpg",
+                    "description": "A clear photograph of a standard taxi receipt. The text is printed and easy to read. Key information includes the vendor name 'City Express Cab', the date '2023-10-15', and the total fare '$24.50'."
+                }
+            ]
+        },
+        {
+            "task_name": "process_receipts_for_expense_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extracts information from multiple receipt images, including one in a foreign currency, categorizes expenses, converts currency, compiles the data into a formatted Excel sheet, and calculates the total.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Administrative Assistant",
+                "domain_rules": "1. Excel Format: The report must have columns in this order: 'Date', 'Vendor', 'Category', 'Amount (USD)'.\n2. Currency Conversion: All expenses must be reported in USD. Use the fixed exchange rate: 1 EUR = 1.08 USD.\n3. Data Categorization: Expenses must be categorized as 'Meals', 'Transport', or 'Accommodation'."
+            },
+            "user_request": {
+                "user_intro": "I am a management consultant who just returned from a business trip to New York and Paris. I have taken photos of my receipts and need assistance in preparing an expense report for submission.",
+                "instruction": "Hello, I am back from my business trip and need to get my expenses sorted. I have uploaded photos of three receipts: `receipt_meal_nyc.jpg`, `receipt_taxi_nyc.jpg`, and `receipt_hotel_paris.jpg`. Could you please help me create an expense report? Please extract the date, vendor, and total amount from each receipt and put them into an Excel file named `Expense_Report_Q4.xlsx`. The receipt from Paris is in Euros, so that amount needs to be converted to USD for the report. Also, please add a column to categorize each expense, such as for meals or transport. Finally, please calculate the total expense amount in USD at the bottom of the list. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_meal_nyc.jpg",
+                    "description": "A clear photo of a restaurant receipt from 'The Grand Bistro' in New York. The agent must extract the date 'Oct 26, 2023' and the total amount '$55.20'. This expense should be categorized as 'Meals'."
+                },
+                {
+                    "file_name": "receipt_taxi_nyc.jpg",
+                    "description": "A slightly blurry and tilted photo of a taxi receipt from 'NYC Yellow Cab'. The agent must correctly identify the date 'Oct 27, 2023' and the total fare '$28.50'. This expense should be categorized as 'Transport'."
+                },
+                {
+                    "file_name": "receipt_hotel_paris.jpg",
+                    "description": "A clear photo of a hotel invoice from 'Hôtel Le Triomphe' in Paris. The agent must extract the date 'Oct 29, 2023' and the total amount '€250.00'. This amount is in Euros and must be converted to USD using the provided exchange rate. This expense should be categorized as 'Accommodation'."
+                }
+            ]
+        },
+        {
+            "task_name": "categorized_multi_receipt_expense_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process multiple receipt images (one requiring rotation and another currency conversion), categorize expenses, generate a detailed Excel report with subtotals and formatting, and create a final summary text file comparing the total against a budget.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem",
+                "calculator"
+            ],
+            "agent_config": {
+                "role": "Senior Administrative Assistant",
+                "domain_rules": "1. Excel Report: Headers ('Date', 'Vendor', 'Category', 'Amount (USD)') must be bold. The 'Amount (USD)' column must be formatted as currency ($#,##0.00).\n2. Expense Categories: Classify expenses strictly into 'Meals', 'Transport', or 'Accommodation'.\n3. Final Summary: The summary must state the total expenses, the provided budget, and calculate the remaining amount."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a management consultant for a tech firm. I just got back from a business trip to San Francisco and a quick stopover in Paris. My employee ID is AC-789.",
+                "instruction": "Hi there, I need your help with my expense report. I've uploaded photos of my receipts from the trip into the `receipts` folder. Can you please process them all? One of the receipts from a cafe is sideways, so you'll probably need to fix that one. Also, the hotel receipt from Paris is in Euros (€), so please convert that amount to USD using the exchange rate of 1.10 USD per EUR. My total budget for this trip was $1000.\nPlease create an Excel file named `ExpenseReport_AC-789.xlsx`. In that file, list each expense with its date, vendor, category ('Meals', 'Transport', or 'Accommodation'), and the final amount in USD. I need you to calculate subtotals for each category and then a grand total at the bottom of the list.\nFinally, I need a simple summary report that I can use for my submission email. Please create a text file called `report_summary.md` that clearly shows the grand total, my budget, and how much I have left over. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipts/receipt_1_taxi.jpg",
+                    "description": "A clear, upright photo of a taxi receipt. The agent must extract the following information: Vendor: 'SF Yellow Cab', Date: '2024-10-25', Amount: '$45.50'. This should be categorized as 'Transport'."
+                },
+                {
+                    "file_name": "receipts/receipt_2_meal.jpg",
+                    "description": "A clear, upright photo of a restaurant receipt. The agent must extract: Vendor: 'The Waterfront Restaurant', Date: '2024-10-25', Amount: '$120.75'. This should be categorized as 'Meals'."
+                },
+                {
+                    "file_name": "receipts/receipt_3_cafe_rotated.jpg",
+                    "description": "A photo of a cafe receipt that is rotated 90 degrees clockwise. The agent must first correct the orientation to read the text. The agent must extract: Vendor: 'Blue Bottle Coffee', Date: '2024-10-26', Amount: '$15.20'. This should be categorized as 'Meals'."
+                },
+                {
+                    "file_name": "receipts/receipt_4_hotel_eur.jpg",
+                    "description": "A clear, upright photo of a hotel bill from Paris. The amount is in a foreign currency. The agent must extract: Vendor: 'Hôtel de Ville', Date: '2024-10-28', Amount: '€650.00'. This amount needs to be converted to USD using the user-provided exchange rate. This should be categorized as 'Accommodation'."
+                }
+            ]
+        }
+    ]
+}

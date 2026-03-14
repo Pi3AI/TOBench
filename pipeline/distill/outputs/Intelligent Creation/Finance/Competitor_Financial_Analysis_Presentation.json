@@ -1,0 +1,93 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Competitor Financial Analysis Presentation",
+        "description": "A market analyst needs to prepare a presentation comparing their company's financial performance against a key competitor. They have the competitor's latest annual report as a PDF, which contains numerous charts and tables. The agent acts as a competitive intelligence analyst, extracting key financial data and charts from the competitor's report, pulling their own company's data, and creating a side-by-side comparative presentation.",
+        "candidate_mcp": [
+            "pptx",
+            "pdf-tools",
+            "yfinance-mcp-server",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "financial_revenue_comparison_slide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract a competitor's annual revenue from a PDF report, fetch the user's company's revenue via its stock ticker, and create a single PowerPoint slide with a bar chart comparing the two figures.",
+            "required_mcp": [
+                "pdf-tools",
+                "yfinance-mcp-server",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Junior Competitive Intelligence Analyst",
+                "domain_rules": "1. The presentation title slide must be titled 'Revenue Comparison: [Your Ticker] vs. [Competitor Ticker]'. 2. The chart must be a bar chart. 3. The final presentation file must be named 'revenue_comparison_Q4_2023.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am a market analyst at Microsoft, and our stock ticker is MSFT. I am preparing a quick brief for my manager and need a simple data visualization.",
+                "instruction": "Hello, I need your help with a quick task. Could you please create a PowerPoint presentation for me? I need a single slide that compares Microsoft's total revenue for the fiscal year 2023 against Google's. I have attached Google's 2023 annual report as a PDF. Please find their total revenue from that document, get Microsoft's latest annual revenue, and then create a simple bar chart on the slide to show the comparison between the two companies. Please save the final presentation when you are done."
+            },
+            "input_files": [
+                {
+                    "file_name": "GOOGL_2023_Annual_Report_Snippet.pdf",
+                    "description": "A one-page PDF snippet from Alphabet Inc.'s (Google's) 2023 annual report. This page contains the 'Consolidated Statements of Income' table. The agent must find the row labeled 'Total revenues' and extract the value for the year ended December 31, 2023, which is listed as 307,394 (in millions of U.S. dollars)."
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_financial_comparison_presentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a competitive intelligence analyst to extract key financial metrics from a competitor's PDF report, fetch the user's company's corresponding data via an API, consolidate the data, and create a comparative PowerPoint slide with a chart and table.",
+            "required_mcp": [
+                "pdf-tools",
+                "yfinance-mcp-server",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Competitive Intelligence Analyst",
+                "domain_rules": "1. Presentation Title Slide: Must include 'Competitive Analysis', the company names, and the relevant quarter (e.g., Q4 2023). 2. Comparison Chart: Must use a clustered column chart for revenue and net income comparisons. 3. Data Integrity: The final presentation must clearly label which data comes from which company."
+            },
+            "user_request": {
+                "user_intro": "I am a junior market analyst at Microsoft (stock ticker: MSFT). I am preparing for an internal review meeting and need to quickly put together a comparison with our key competitor, Alphabet (stock ticker: GOOGL).",
+                "instruction": "Hello, I need your help with a quick analysis. I have Alphabet's Q4 2023 earnings report here as `GOOGL_Q4_2023_Earnings.pdf`. Could you please create a PowerPoint presentation for me? The presentation should contain one main slide that compares the key financial performance of Microsoft against Alphabet for Q4 2023. Please find the relevant numbers for Revenue, Net Income, and Diluted Earnings Per Share from the provided report for Alphabet. Then, you'll need to find the same metrics for Microsoft for the same period. Please present the revenue and net income comparison visually with a graph, and also show the earnings per share data clearly. Please save the final presentation as `MSFT_vs_GOOGL_Q4_2023.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "GOOGL_Q4_2023_Earnings.pdf",
+                    "description": "A simplified, one-page PDF financial report for Alphabet's Fourth Quarter 2023. The document contains a table titled 'Consolidated Statements of Operations Data' with key financial highlights. The agent must locate and extract the values for 'Revenues', 'Net income', and 'Diluted earnings per share' from this table. The specific values to be found are: Revenues - $86,310 million; Net income - $20,687 million; Diluted earnings per share - $1.64."
+                }
+            ]
+        },
+        {
+            "task_name": "comparative_financial_analysis_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a competitor's PDF annual report to extract key financial data, fetches the user's company's corresponding data via an API, compiles and compares the data in an Excel sheet, and generates a multi-slide PowerPoint presentation with a title slide, a data table, and a comparative bar chart.",
+            "required_mcp": [
+                "pdf-tools",
+                "yfinance-mcp-server",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Competitive Intelligence Analyst",
+                "domain_rules": "1. Presentation Title Format: The title slide must follow the format: '[Company A Ticker] vs. [Company B Ticker] Financial Comparison - [Year]'.\n2. Data Currency: All financial data must be for the most recently completed fiscal year mentioned in the provided report.\n3. Chart Labeling: All charts must have a clear title, labeled axes, and a legend identifying the companies."
+            },
+            "user_request": {
+                "user_intro": "I am a Market Analyst at Microsoft (stock ticker: MSFT). I'm preparing for a quarterly business review and need to present a financial comparison against our key competitor, Alphabet Inc. (stock ticker: GOOGL).",
+                "instruction": "Hello, I need your help with a competitive analysis task. I have attached Alphabet's latest annual report for the fiscal year 2023, named `ALPHABET_2023_REPORT.pdf`. My primary goal is to create a brief presentation comparing our financial performance. First, please examine the attached report and find Alphabet's Total Revenues, Operating Income, and Net Income for the 2023 fiscal year. After you have their numbers, please retrieve the same three financial metrics for my company, Microsoft, for the same 2023 fiscal year. Before creating the presentation, please organize all this data into a new spreadsheet named `financial_comparison.xlsx`. The spreadsheet should have a clear structure with headers. Finally, generate a new PowerPoint presentation named `MSFT_vs_GOOGL_Analysis.pptx`. The presentation should contain three slides: a title slide, a second slide with a summary table showing the data side-by-side, and a third slide that visualizes the comparison using a bar chart."
+            },
+            "input_files": [
+                {
+                    "file_name": "ALPHABET_2023_REPORT.pdf",
+                    "description": "Alphabet Inc.'s official 2023 annual report. The agent must locate the 'Consolidated Statements of Income' table within this document to extract the required financial figures for 'Revenues', 'Operating income', and 'Net income' for the year ending December 31, 2023. This information is typically presented in a structured table format with values in millions of U.S. dollars."
+                }
+            ]
+        }
+    ]
+}

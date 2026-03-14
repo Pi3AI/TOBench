@@ -1,0 +1,112 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Creating a Neighborhood Amenity Showcase",
+        "description": "To attract buyers, a realtor wants to create a one-page highlight for their listing brochure, showcasing local amenities. They provide a photo of a nearby park and a screenshot of a map with a school circled. The agent acts as a local marketing specialist, finding better stock images of the amenities, creating a clean map graphic, and designing an appealing page in a Word document.",
+        "candidate_mcp": [
+            "word",
+            "google_map",
+            "google-image-search",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_realty_brochure_page",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "As a marketing assistant for a realtor, the agent must create a one-page Word document highlighting local amenities. The agent will analyze user-provided images of a park and a school map to identify them, find better stock photos online, and assemble them into a simple, formatted brochure page.",
+            "required_mcp": [
+                "word",
+                "google-image-search",
+                "filesystem",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Real Estate Marketing Assistant",
+                "domain_rules": [
+                    "1. Document Title: Use the property address as the main title (Heading 1).",
+                    "2. Image Style: All images must be centered in the document.",
+                    "3. File Naming: The final document must be named '123_Main_Street_amenities.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a realtor preparing marketing materials for a new listing at 123 Main Street, Pleasantville. I need a quick one-page flyer to highlight some of the great things nearby to attract potential buyers.",
+                "instruction": "Hi there, I'm a realtor and I need some help creating a simple one-page highlight for a property I'm selling at 123 Main Street, Pleasantville. I want to show off a couple of key local spots to attract families. I've attached a quick photo I took of the local park (`park_photo.jpg`) and a screenshot from my phone of a map showing the nearby elementary school (`school_map.png`). Could you please put together a nice-looking Word document for me? I'd like it to have a title with the property address. Please find some professional, high-quality photos of both the park and the school to use instead of the ones I sent. Then, just add a section for each, with a simple heading like 'Nearby Park' and 'Nearby School', and put the nice picture under each heading. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "park_photo.jpg",
+                    "description": "A slightly blurry, poorly-lit photo of a park entrance sign. The sign clearly reads 'Willow Creek Park'. The rest of the park is visible in the background but is not well-composed. The agent must read the sign to identify the park's name for a web search."
+                },
+                {
+                    "file_name": "school_map.png",
+                    "description": "A screenshot from a mobile map application. A red, hand-drawn circle is around a map pin explicitly labeled 'Maplewood Elementary School'. The property at '123 Main Street' is also visible on the map, a few blocks away. The agent must read the label inside the circle to identify the school's name."
+                }
+            ]
+        },
+        {
+            "task_name": "create_realty_amenity_flyer",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "A realtor asks an agent to create a one-page marketing flyer in Word. The agent must interpret a low-quality park photo and a map screenshot of a school, find better professional images online, calculate the walking distance from the property to each amenity, and assemble the information into a formatted document.",
+            "required_mcp": [
+                "word",
+                "google_map",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Marketing Assistant",
+                "domain_rules": "1. The final document must be named `Neighborhood_Highlights.docx`. 2. Each amenity section must include a title (Heading 2 style), one high-quality image, and a brief description stating the walking distance from the property. 3. All images inserted into the document must be centered."
+            },
+            "user_request": {
+                "user_intro": "I'm Jane Doe, a realtor preparing marketing materials for a new listing at 480 S Knickerbocker Dr, Sunnyvale, CA 94087. I need to create a flyer to showcase some of the great things nearby for potential buyers.",
+                "instruction": "Hi, I need your help creating a one-page 'Neighborhood Highlights' flyer. I've attached a photo I took of the local park (`park_photo.jpg`) and a map screenshot showing the high school (`school_map.png`). Could you please find better, more professional-looking pictures for both the park and the school? Then, please create a Word document for me. The document should feature both amenities, showing the great photos and mentioning how close they are to the property. Please make the layout clean and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "park_photo.jpg",
+                    "description": "A slightly blurry, handheld photo of a public park, which is Washington Park. The lighting is poor, and a person is walking their dog in the background, making it unsuitable for a professional brochure. The agent needs to identify the park and find a better image."
+                },
+                {
+                    "file_name": "school_map.png",
+                    "description": "A mobile phone screenshot of a map application. A red circle is hand-drawn around the pin for 'Fremont High School'. The map shows surrounding streets but does not show the property location itself. The agent must identify the school from the image."
+                }
+            ]
+        },
+        {
+            "task_name": "create_realty_amenity_showcase",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a one-page real estate brochure insert by identifying local amenities from a vague map and an amateur photo, finding professional images and location data for them, processing the images to a uniform style, and compiling the information into a specifically formatted Word document with a table layout.",
+            "required_mcp": [
+                "word",
+                "google_map",
+                "google-image-search",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Marketing Specialist",
+                "domain_rules": "1. Final document must be named `Neighborhood_Highlights.docx` and have the main title 'Live Like a Local'. 2. All amenity photos must be cropped to a 4:3 aspect ratio and have the watermark 'Lagunita Estates' in the bottom-right corner with 30% opacity. 3. The main content must be a 2x2 table. Each cell must contain: the amenity image, its name (as a 'Heading 2'), and a description with its address and walking distance from the property."
+            },
+            "user_request": {
+                "user_intro": "I'm a realtor preparing a marketing package for a new luxury listing at 459 Lagunita Drive, Stanford, CA 94305. I need a high-quality, one-page 'Neighborhood Highlights' insert for the brochure.",
+                "instruction": "Hi there, I need your help putting together a showcase of the local area for my new listing. I've attached a photo I took of a nearby park, `park_photo.jpg`, but it's not great, so please find a better one. I also have a screenshot, `map_screenshot.png`, where I've circled a good coffee shop and put a question mark near where I think a grocery store is. Could you please create a one-page document for me? I'd like to feature that park, the coffee shop from the map, a gourmet grocery store, and the best-rated elementary school in the area. For each of these four places, please find a really nice, professional-looking picture. Then, put it all together in a document. I need the document to show the picture for each place, its name, its address, and how long it would take to walk there from my listing at 459 Lagunita Drive. Please make the whole thing look polished and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "park_photo.jpg",
+                    "description": "An amateur, slightly blurry photo of the Stanford Arizona Garden. The lighting is poor, and the composition is off-center. The agent needs to identify the park and find a superior, professional-quality stock image to use in the brochure."
+                },
+                {
+                    "file_name": "map_screenshot.png",
+                    "description": "A screenshot from a mobile map application showing a section of Stanford. A messy, hand-drawn red circle is around 'Coupa Cafe at Tresidder Union'. A red question mark is drawn over the general area of a shopping center where a gourmet grocery store might be, but no specific store is marked. The property at 459 Lagunita Drive is not visible on this screenshot, requiring the agent to use the address from the user's text as the central point for all searches and distance calculations."
+                }
+            ]
+        }
+    ]
+}

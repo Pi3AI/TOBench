@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "In-Room Appliance Troubleshooting",
+        "description": "A guest sends a photo of the complex climate control panel, confused about how to set the timer. The agent acts as Tech Support to identify the model, search for the user manual PDF online, and extract the specific instructions for setting the timer.",
+        "candidate_mcp": [
+            "google-image-search",
+            "google-search",
+            "playwright_with_chunk",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "ac_remote_timer_lookup",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify an AC remote model from a photo, find its user manual PDF online, and extract specific instructions for setting the sleep timer.",
+            "required_mcp": [
+                "google-search",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Hotel Virtual Support Specialist",
+                "domain_rules": "1. Source Citation: You must explicitly state the specific Page Number of the manual where the instructions were found.\n2. Output Format: The final instructions must be presented as a clear, step-by-step numbered list."
+            },
+            "user_request": {
+                "user_intro": "A tired hotel guest who is struggling with an unfamiliar air conditioning unit and wants to set a timer so it turns off automatically while they sleep.",
+                "instruction": "I'm trying to set a sleep timer on this AC unit so it turns off after a few hours, but the buttons are confusing. I've uploaded a photo of the remote control (`ac_remote.jpg`). Please identify the specific model number from the image, search for its official user manual PDF online, and tell me the exact steps to set the 'Off Timer' or 'Sleep Timer'."
+            },
+            "input_files": [
+                {
+                    "file_name": "ac_remote.jpg",
+                    "description": "A clear, high-resolution close-up photo of a Daikin air conditioner remote controller. The brand name 'Daikin' is visible at the bottom, and the specific model number 'ARC480A8' is clearly printed on the back or bottom front of the casing."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_and_guide_ac_timer",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a wall-mounted air conditioning controller model from a photo, find its user manual PDF online, and extract specific steps to set a shutdown timer.",
+            "required_mcp": [
+                "google-image-search",
+                "google-search",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Remote Appliance Technical Support Specialist",
+                "domain_rules": "1. Step-by-Step Clarity: Instructions must be presented as a numbered list (1, 2, 3...) utilizing the exact button labels found in the manual. 2. Verification: Before providing instructions, confirm the manual's diagram matches the user's photo (e.g., button layout/screen). 3. Source Citation: Explicitly mention the model number identified and the page number of the manual where the information was found."
+            },
+            "user_request": {
+                "user_intro": "A traveler checking into an older Airbnb late at night. The host is unresponsive, and there are no printed instructions in the room.",
+                "instruction": "I'm freezing in this room, but I don't want to turn the AC off completely right now because it'll get too stuffy. I want to set it to turn off automatically in exactly 2 hours. The controller on the wall looks complicated and I can't find a model number printed on it anywhere. I've taken a picture of it (`wall_panel.jpg`). Can you figure out how to use this thing and tell me exactly which buttons to press to set the off-timer?"
+            },
+            "input_files": [
+                {
+                    "file_name": "wall_panel.jpg",
+                    "description": "A close-up photo of a white, wall-mounted Daikin air conditioning remote controller. The brand 'Daikin' is clearly visible. The panel features an LCD screen displaying temperature and mode icons. Below the screen is a navigation pad with directional arrows, and a specific section of buttons labeled 'Timer' containing 'On', 'Off', and 'Cancel' buttons. The specific model number is not printed on the front face, requiring the agent to identify the specific series (e.g., BRC1 series) via visual search or feature matching to find the correct manual."
+                }
+            ]
+        },
+        {
+            "task_name": "create_custom_ac_manual",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify an AC controller from an image, find its manual, and create a condensed PDF containing only the timer and troubleshooting sections.",
+            "required_mcp": [
+                "google-image-search",
+                "google-search",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Technical Support & Documentation Specialist",
+                "domain_rules": "1. Content Accuracy: Ensure the extracted pages form complete sections for the requested topics (Weekly Timer, Error Codes) without cutting off steps. 2. Output Integrity: The final result must be a single merged PDF file containing the extracted sections in order. 3. Naming Convention: The final file must be named `{Model_Number}_Guest_Guide.pdf` (e.g., BRC1E63_Guest_Guide.pdf)."
+            },
+            "user_request": {
+                "user_intro": "I am a property manager for a vacation rental. Guests frequently struggle with the complex wall-mounted climate control panel, and I want to provide them with a simplified, targeted reference document.",
+                "instruction": "I have attached a photo of the wall unit in `panel_photo.jpg`. First, use the image to identify the exact model number of the controller. Then, search for and access the official Operation Manual (PDF) for this model.\n\nMy goal is to have a concise guide for guests, not the full 50+ page manual. Please create a new PDF file that contains **ONLY** the pages related to these two specific topics:\n1. How to set the **Weekly Timer/Schedule**.\n2. The **Error Codes** or Troubleshooting table.\n\nYou will need to analyze the manual to find the correct page ranges for these sections, extract those specific pages, and merge them into a single file named exactly as specified in your rules."
+            },
+            "input_files": [
+                {
+                    "file_name": "panel_photo.jpg",
+                    "description": "A photo of a professional wall-mounted HVAC controller (e.g., similar to a Daikin BRC1E63 or Mitsubishi MA Remote). The interface features a specific button layout, LCD screen, and brand logo. The exact model number is not printed in large text on the front, requiring the agent to perform visual identification via image search to confirm the model."
+                }
+            ]
+        }
+    ]
+}

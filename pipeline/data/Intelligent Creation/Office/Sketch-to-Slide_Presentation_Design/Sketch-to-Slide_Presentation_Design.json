@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Sketch-to-Slide Presentation Design",
+        "description": "A project manager provides a photo of a whiteboard strategy diagram drawn during a meeting. The agent acts as a Presentation Designer who interprets the visual structure and creates a professional PowerPoint slide with corresponding shapes, text, and connectors.",
+        "candidate_mcp": [
+            "filesystem",
+            "pptx"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_org_chart_slide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a simple hand-drawn organizational chart from a whiteboard photo into a professional PowerPoint slide using shapes and connectors.",
+            "required_mcp": [
+                "filesystem",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Junior Presentation Designer",
+                "domain_rules": "1. Corporate Branding: All shapes representing roles must be rectangles with a dark blue fill (RGB: [0, 32, 96]) and white text. 2. Consistency: Use a standard font size of 18pt for the text inside the shapes."
+            },
+            "user_request": {
+                "user_intro": "I am the Project Lead for the newly formed 'Falcon' team. We just finished a kickoff meeting where I sketched out our core reporting structure.",
+                "instruction": "I've uploaded a photo of the whiteboard, `whiteboard_sketch.jpg`. Please create a PowerPoint presentation named `falcon_team.pptx` for me. On the first slide, titled 'Falcon Team Structure', I need you to replicate the diagram exactly as drawn using shapes and connector lines. Just make it look professional and tidy."
+            },
+            "input_files": [
+                {
+                    "file_name": "whiteboard_sketch.jpg",
+                    "description": "A clear, well-lit photo of a whiteboard containing a simple hierarchical diagram. At the top center, there is a rectangle labeled 'Project Lead'. From this box, two arrows point downward to two lower boxes arranged horizontally: the left one is labeled 'Development' and the right one is labeled 'Design'."
+                }
+            ]
+        },
+        {
+            "task_name": "convert_architecture_sketch_to_slide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a hand-drawn whiteboard flowchart diagram and recreate it as a professional PowerPoint slide with corresponding shapes, text labels, and connectors.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visual Communication Specialist",
+                "domain_rules": "1. Shape Semantic Mapping: Use 'diamond' shapes for decision points/gateways, 'rectangle' shapes for services/apps, and 'can' (cylinders) for databases. 2. Typography Standard: All text inside shapes must be explicitly set to 'Arial', size 14pt. 3. Theme: The slide must use the 'modern_blue' color scheme."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a Solutions Architect preparing for a client proposal meeting regarding a new order processing system. I have a rough sketch but need a clean presentation version.",
+                "instruction": "I've attached a photo of the whiteboard sketch (`architecture_sketch.jpg`) from our brainstorming session. Please convert this drawing into a professional PowerPoint slide named `Order_Flow.pptx`. I need you to faithfully recreate the diagram: use appropriate flowchart shapes for the different components I drew (look closely at the shapes—the diamond for the gateway, the cylinder for the DB, etc.), ensure the text labels match exactly, and connect them with arrows as shown. The slide title should be 'System Architecture'."
+            },
+            "input_files": [
+                {
+                    "file_name": "architecture_sketch.jpg",
+                    "description": "A clear photo of a whiteboard with a flowchart titled 'System Architecture' written at the top. The diagram flows from left to right containing four distinct elements positioned spatially: 1. Far Left (approx x=1, y=3): A rectangle labeled 'Mobile Client'. 2. Center (approx x=4, y=3): A diamond shape labeled 'API Gateway'. 3. Top Right (approx x=7, y=1.5): A rectangle labeled 'Payment Service'. 4. Bottom Right (approx x=7, y=4.5): A cylinder shape labeled 'SQL Database'. Arrows connect: 'Mobile Client' to 'API Gateway'; 'API Gateway' to 'Payment Service'; and 'Payment Service' to 'SQL Database'."
+                }
+            ]
+        },
+        {
+            "task_name": "convert_strategy_sketch_to_slides",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a complex whiteboard photo containing a timeline, SWOT matrix, and organizational chart, and convert it into a multi-slide PowerPoint presentation using native shapes and specific brand colors.",
+            "required_mcp": [
+                "filesystem",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Corporate Presentation Specialist",
+                "domain_rules": "1. Native Object Conversion: Visual diagrams (charts, trees, matrices) must be recreated using editable PowerPoint objects (Shapes, Tables, Connectors), not inserted as screenshots. 2. Brand Compliance: All slide titles must use the 'Primary Brand Color' defined in the style guide; all body text must use the 'Secondary Text Color'. 3. Slide Segmentation: distinct conceptual sections from the input image must be separated into individual slides with appropriate titles."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a Product Marketing Director who just finished a chaotic brainstorming session. She needs to present the results to the board tomorrow and requires a fully editable deck, not just photos of a whiteboard.",
+                "instruction": "I've attached a photo of our whiteboard session (`whiteboard_notes.png`) and a text file with our new color codes (`brand_style.txt`). Please create a professional PowerPoint (`Q4_Strategy.pptx`) from this. \n\nThe whiteboard has three distinct distinct sections that I need on separate slides:\n1. A Launch Timeline for Q4.\n2. The SWOT Analysis grid.\n3. The new Team Structure diagram.\n\nStart with a Title Slide for 'Q4 Product Strategy'. For the diagrams, please build them using actual shapes, connectors, and tables so I can edit the text later. Make sure you apply the exact RGB colors from the style file to the titles and text/shapes as appropriate."
+            },
+            "input_files": [
+                {
+                    "file_name": "brand_style.txt",
+                    "description": "A text file containing: 'Primary Brand Color (Deep Navy): RGB(10, 40, 80). Secondary Text Color (Charcoal): RGB(60, 60, 60). Accent Color (Gold): RGB(218, 165, 32). Font: Arial.'"
+                },
+                {
+                    "file_name": "whiteboard_notes.png",
+                    "description": "A high-resolution photo of a whiteboard containing three distinct hand-drawn diagrams:\n\n1. **Timeline (Top)**: A horizontal arrow labeled 'Q4 Launch Path'. Three milestones: 'Oct 15: Beta Release', 'Nov 1: Marketing Blitz', 'Dec 10: Global Go-Live'.\n\n2. **SWOT Grid (Middle Left)**: A 2x2 matrix.\n   - Top-Left (Strengths): 'High user retention', 'Patent approved'.\n   - Top-Right (Weaknesses): 'High server costs'.\n   - Bottom-Left (Opportunities): 'Asia market expansion'.\n   - Bottom-Right (Threats): 'Competitor X price drop'.\n\n3. **Org Chart (Middle Right)**: A hierarchical tree diagram.\n   - Top box: 'Sarah (Lead)'.\n   - Connected below Sarah are two boxes: 'Mike (Dev)' and 'Jenny (Sales)'.\n   - Connected below Mike: 'Unit A'."
+                }
+            ]
+        }
+    ]
+}

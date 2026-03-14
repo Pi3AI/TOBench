@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Professional Report Cover Page Design",
+        "description": "An analyst has completed a business report in a Word document but the cover page is plain text. They provide the company logo and want a professional and visually appealing cover page. The agent acts as a document designer, inserting the logo, formatting the title and author information, and perhaps adding a subtle design element.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_standalone_report_cover",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a professional, single-page Word document to serve as a report cover. The task involves creating a new document, inserting a company logo, and adding a title and author information with specific styling.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Junior Document Designer",
+                "domain_rules": [
+                    "1. The company logo must be placed at the top of the page.",
+                    "2. The report title must use the built-in 'Title' style.",
+                    "3. The author and date must be on a single line, separated by a comma, and use the 'Subtitle' style."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Jane Doe, an analyst at a small consulting firm called 'Starlight Analytics'. I'm rushing to finalize a report for a client.",
+                "instruction": "Hi, I'm Jane Doe from Starlight Analytics. I'm rushing to finalize a report for a client and I need a simple cover page. I have our company logo in `starlight_logo.png`. The report is titled 'Q4 Financial Outlook', and the date is December 11, 2025. Can you please create a clean, professional-looking cover page in a new Word document for me? The author is me, Jane Doe. Please name the final file `cover_page.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "starlight_logo.png",
+                    "description": "A standard company logo for 'Starlight Analytics'. It is a PNG file with a transparent background, sized appropriately for a document header (approx. 400x150 pixels), so no resizing should be necessary."
+                }
+            ]
+        },
+        {
+            "task_name": "design_report_cover_page",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must reformat a plain-text cover page in a Word document, applying specific styles to the title and author, resizing and inserting a company logo, and ensuring all elements are properly centered according to corporate guidelines.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Document Designer",
+                "domain_rules": "1. Backup First: Always work on a copy of the original report. Name the final file `Q4_Report_Final.docx`. 2. Logo Placement: Resize the company logo to a width of 150 pixels (maintaining aspect ratio) and place it at the top of the cover page. 3. Text Formatting: The title, author, and date must be horizontally centered. The title should use 'Heading 1' style, while the author and date use 'Normal' style."
+            },
+            "user_request": {
+                "user_intro": "I am a financial analyst at 'Innovate Inc.'. My name is Alex Chen, and today's date is December 11, 2025. I've just finished writing my quarterly performance report and need it to look presentable.",
+                "instruction": "Hi there, I need some help with a report I've just finished, which is in the file `Q4_Report_Draft.docx`. The content is all there, but the first page with the title looks very plain. It just has 'Q4 2025 Financial Performance Review', my name, and the date as simple text. Could you please turn this into a professional cover page for me? I've provided our company logo in the file `innovate_logo.png`. Please make sure the logo is at the top and that the title and other information are nicely formatted. Please save the final version as `Q4_Report_Final.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "Q4_Report_Draft.docx",
+                    "description": "A Word document containing a financial report. The very first page contains three plain, left-aligned paragraphs: 'Q4 2025 Financial Performance Review', 'Alex Chen', and 'December 11, 2025'. These lines are followed by a page break, after which the main body of the report begins. The agent must replace these plain text lines with a formatted version."
+                },
+                {
+                    "file_name": "innovate_logo.png",
+                    "description": "A full-color company logo for 'Innovate Inc.' in PNG format. The original image dimensions are 500x500 pixels. It is too large for direct insertion and must be resized to a width of 150 pixels while maintaining its aspect ratio before being placed on the cover page."
+                }
+            ]
+        },
+        {
+            "task_name": "branded_report_cover_assembly",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a professional report cover by extracting a logo and color scheme from a brand asset image, formatting title/author/date according to the brand colors, and prepending this cover page to an existing document's content in a new file.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Document Designer",
+                "domain_rules": "1. The final document must be named `Q3_Report_Final.docx`. \n2. Main Title Style: Font 'Arial', Size 28pt, Bold, Color #0A2B5E, Centered. \n3. Subtitle Style (for Author/Date): Font 'Arial', Size 12pt, Color #0A2B5E, Centered."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah Jenkins, an analyst at Innovate Forward Inc. I've just finished writing my quarterly financial analysis and need help with formatting.",
+                "instruction": "Hi, I need your help finalizing my report, `Q3_Analysis.docx`. The content is complete, but it needs a professional cover page. I've attached our company's brand asset sheet, `brand_assets.png`. Please create a cover page using the logo and the primary color found on that sheet. The cover should have our logo at the top center. Below the logo, please place the report title, my name as the author, and the date, which are currently the first three lines in the document. Finally, please ensure the main report content starts on the second page. The final file should look polished and ready for distribution."
+            },
+            "input_files": [
+                {
+                    "file_name": "Q3_Analysis.docx",
+                    "description": "A Word document containing the report. The first three paragraphs are 'Q3 2024 Financial Analysis', 'Author: Sarah Jenkins', and 'Date: October 28, 2024'. The remainder of the document consists of the report's main body text. The agent must extract the information from the first three paragraphs to use on the new cover page and append the rest of the content after the cover."
+                },
+                {
+                    "file_name": "brand_assets.png",
+                    "description": "An image file serving as a brand style guide. The left half of the image displays the company's logo (a stylized 'IF'). The right half displays two colored squares for the brand palette. Next to the top, dark blue square is the text 'Primary: #0A2B5E'. Next to the bottom, light blue square is the text 'Secondary: #C4D7F2'. The agent must crop the logo from the left side of this image and use the specified primary hex color for formatting the text on the cover page."
+                }
+            ]
+        }
+    ]
+}

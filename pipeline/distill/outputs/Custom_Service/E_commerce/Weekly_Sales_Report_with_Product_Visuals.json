@@ -1,0 +1,101 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Weekly Sales Report with Product Visuals",
+        "description": "A store manager needs a visual weekly sales report. They provide an Excel file with sales data and a folder of product images. The agent acts as a data analyst, creating a summary chart in Excel, then generating a Word document that combines the chart with images of the top-selling products and their sales figures.",
+        "candidate_mcp": [
+            "excel",
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "simple_visual_sales_summary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a simple sales data Excel sheet to find the top-selling product, then create a Word document that includes the product's name, sales quantity, and its corresponding image.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Analyst Assistant",
+                "domain_rules": "1. The report title must be 'Weekly Sales Highlight'. 2. The final report must be named 'Weekly_Highlight.docx'. 3. The product image must be inserted after the sales description text."
+            },
+            "user_request": {
+                "user_intro": "I'm a manager at a small online gift shop. I'm not great with computers, but I need to prepare quick weekly updates for my team.",
+                "instruction": "Hello! I need some help with a quick report. I have an Excel file called `sales_data.xlsx` that lists this week's sales for our main products. I also have product photos in the `product_images/` folder. Could you please figure out which product sold the most units this week, create a simple Word document, and put the product's name, its sales number, and its picture in that document? Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "sales_data.xlsx",
+                    "description": "An Excel file with one sheet named 'WeeklySales'. The sheet contains two columns: 'Product' (Column A) and 'Units Sold' (Column B). The data lists several products and their sales quantities. The product names directly correspond to the image filenames (e.g., 'Vintage Camera' for 'Vintage Camera.jpg') located in the 'product_images' directory."
+                }
+            ]
+        },
+        {
+            "task_name": "visual_sales_report_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an Excel sales sheet to find the top 3 selling products, create a bar chart of all sales in a new Excel sheet, and generate a Word report containing resized images and sales figures for the top 3 products.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Store Data Analyst",
+                "domain_rules": "1. The final Word report's author property must be set to 'Store Data Analyst'.\n2. In the Word report, format only the product name portion of each caption to be bold.\n3. The sales chart must be placed in a newly created worksheet named 'Sales Chart' within the Excel file."
+            },
+            "user_request": {
+                "user_intro": "I'm the manager of 'The Chic Corner', a small boutique. I'm getting ready for our weekly performance review and need some materials.",
+                "instruction": "Hi, I need your help creating a visual summary for our weekly meeting. My sales figures are in an Excel file called `sales_data.xlsx`, and I have all the product photos in the `product_images` folder. Can you please do two main things for me? First, in the Excel file, can you add a new sheet and create a bar chart on it to visualize the sales for all products? Second, please create a new Word document named `Weekly_Report.docx`. That document needs a title and a section for our top 3 best-sellers. For each of those three items, please show the product's picture with a caption below it that lists the product name and the number of units sold. Also, could you make sure all the pictures in the report are the same size? A width of 150 pixels should be perfect. Thanks!"
+            },
+            "input_files": [
+                {
+                    "file_name": "sales_data.xlsx",
+                    "description": "An Excel workbook with a sheet named 'WeeklySales'. The sheet contains sales data with columns 'Product Name' and 'Units Sold'. The data includes: Classic Leather Wallet (120), Silk Scarf (95), Men's Chronograph Watch (78), Suede Ankle Boots (45), and Wool Beanie (62)."
+                },
+                {
+                    "file_name": "product_images/",
+                    "description": "A directory containing JPG images of the products. Each image is named to match the 'Product Name' in the sales data, e.g., 'Classic_Leather_Wallet.jpg', 'Silk_Scarf.jpg', etc. These images are standard product photos with varying dimensions."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_visual_sales_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes sales data from an Excel file, calculates revenue, creates a summary chart in a new worksheet, identifies top products, processes their corresponding images by resizing and watermarking, and then compiles a comprehensive, formatted sales report in a Word document.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Analyst and Reporting Specialist",
+                "domain_rules": "1. The main report title must be 'Weekly Sales Performance Report' and use the 'Title' style. 2. All main section headers must use the 'Heading 1' style. 3. In the product summary text, the product's name must be bolded."
+            },
+            "user_request": {
+                "user_intro": "I am the regional manager for 'Innovate Electronics,' a chain of boutique gadget stores. I need to present a weekly sales update to the executive team every Monday and require a standardized, professional report that combines our sales figures with product visuals.",
+                "instruction": "Good morning. I need your help preparing this week's sales report. I have the raw data in an Excel file named `sales_data.xlsx` on the 'WeeklySales' sheet, and all the corresponding product photos are in the `product_images` directory. First, please go through the sales data and create a new column to calculate the total revenue for each product. Next, create a new worksheet named 'Summary' inside that same Excel file. On that new sheet, please create a bar chart that visualizes the total revenue for all products and give the chart the title 'Weekly Product Revenue'. Then, please identify the top three products that brought in the most revenue. For these top three products, find their images in the folder I provided. Please make sure all three images are a standard size of 200 pixels wide while keeping their original proportions, and add a 'Top Seller' watermark to the bottom-left of each one. Finally, put everything together in a professional Word document. The document should start with a main title. Then, have a section for 'Overall Performance' where you mention that the detailed chart can be found in the 'Summary' sheet of the Excel file. After that, create a section for the 'Top 3 Products'. For each of the top products, please show its prepared picture, and write a short summary with its name, how many units were sold, and its total revenue. Please name the final report `Weekly_Sales_Report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "sales_data.xlsx",
+                    "description": "An Excel workbook containing a sheet named 'WeeklySales'. This sheet has the columns: 'ProductID' (e.g., 'P1001'), 'ProductName' (e.g., 'Quantum Drone'), 'Category', 'UnitsSold' (numeric), and 'UnitPrice' (numeric). The agent must use this data to calculate a new 'Total Revenue' column and identify the top 3 products based on this new metric."
+                },
+                {
+                    "file_name": "product_images/",
+                    "description": "A directory containing multiple product images in JPG and PNG formats. The filenames directly correspond to the 'ProductID' in `sales_data.xlsx` (e.g., `P1001.jpg`, `P1002.png`, etc.). The images are of varying, non-uniform dimensions and aspect ratios, requiring resizing before use in the report."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,121 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Student Lab Report Creation",
+        "description": "A biology student needs to create a formal lab report. They have several photos of their experiment's results (e.g., petri dish cultures) and a PDF of the lab manual outlining the required structure. The agent acts as a lab assistant, helping to format the Word document, correctly place and caption the images, and structure the report according to scientific standards.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_lab_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a basic Word lab report by extracting the required structure from a PDF manual and inserting a provided image of experimental results into the correct section.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lab Assistant",
+                "domain_rules": "1. Report Title Format: The first line must be 'Lab Report: Bacterial Growth', centered. The second line must include the student's name and ID. 2. Section Headings: All section titles (Introduction, Results, etc.) must use the 'Heading 1' style. 3. Image Caption: The caption for any image must start with 'Figure 1:' and be placed directly below the image."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Miller, a first-year biology student, Student ID: 789012. I'm taking the BIO101 course.",
+                "instruction": "Hi, I need help creating my first lab report. I've finished my experiment on bacterial growth and have all my materials ready. I have a PDF manual (`lab_manual.pdf`) that lists all the sections the report needs. I also have a photo of my petri dish (`petri_dish.jpg`) that shows the results. Could you please create a new Word document named `Biology_Lab_Report.docx` for me? Please add a title page with my information and then set up all the required sections from the manual. Finally, please place my photo into the 'Results' section and add a simple caption for it."
+            },
+            "input_files": [
+                {
+                    "file_name": "lab_manual.pdf",
+                    "description": "A one-page PDF document. The content clearly lists the required sections for the lab report in order: 'Introduction', 'Materials and Methods', 'Results', and 'Conclusion'. The agent must read this PDF to get the correct headings for the Word document."
+                },
+                {
+                    "file_name": "petri_dish.jpg",
+                    "description": "A clear, top-down photograph of a petri dish containing circular bacterial colonies. This image represents the experimental results and must be placed under the 'Results' section of the lab report."
+                }
+            ]
+        },
+        {
+            "task_name": "create_biology_lab_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a structured Word lab report for a biology student by extracting the required format from a PDF lab manual, enhancing and inserting experiment photos into the correct section, and adding appropriate captions based on visual content.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lab Report Assistant",
+                "domain_rules": "1. Report Structure: The report must contain these sections in order: Title Page, Abstract, Introduction, Materials and Methods, Results, Discussion, Conclusion. 2. Image Formatting: All images must be centered. Each image must have a caption below it, formatted as 'Figure X: [Description]'. 3. Image Enhancement: To ensure clarity, increase the contrast of all result images by a factor of 1.2 before insertion."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, a second-year biology undergraduate student. My student ID is 202201145, and I am in the BIO201 - Microbiology Lab course.",
+                "instruction": "Hi, I'm Alex Chen. I just finished my microbiology experiment on the effects of an antibiotic on bacterial growth and I need help putting together my lab report. I have the lab manual PDF which outlines the required sections and formatting. The manual is named `lab_manual.pdf`. I also have two photos of my petri dishes: one is the control group, `petri_dish_control.jpg`, and the other is the experimental group with the antibiotic, `petri_dish_experiment.jpg`. Could you please create a Word document named `BIO201_Lab_Report.docx` for me? The first page of the document should be a title page with my name, student ID, and course information. Then, please create all the necessary sections as specified in the lab manual. The most important part is the 'Results' section. Please make the photos look clearer and then insert both images there. Please also add a proper caption for each one identifying which is the control and which is the experimental group."
+            },
+            "input_files": [
+                {
+                    "file_name": "lab_manual.pdf",
+                    "description": "A one-page PDF document for the BIO201 course. It explicitly lists the required sections for a formal lab report: 'Title Page', 'Abstract', 'Introduction', 'Materials and Methods', 'Results', 'Discussion', and 'Conclusion'."
+                },
+                {
+                    "file_name": "petri_dish_control.jpg",
+                    "description": "A photograph of a petri dish showing the control group result. The surface of the agar is completely covered with a uniform lawn of bacterial growth. This image represents the baseline growth without any inhibiting factors."
+                },
+                {
+                    "file_name": "petri_dish_experiment.jpg",
+                    "description": "A photograph of a petri dish showing the experimental group result. In the center of the bacterial lawn, there is a small white disc (the antibiotic). Surrounding the disc is a distinct, clear circle where no bacteria have grown. This 'zone of inhibition' is the key result to be observed."
+                }
+            ]
+        },
+        {
+            "task_name": "create_complex_biology_lab_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a formal biology lab report by extracting structural requirements from a PDF manual, interpreting numerical data from a handwritten note image, analyzing experimental result photos, and assembling everything into a formatted Word document with tables, figures, and footnotes.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Lab Assistant and Scientific Editor",
+                "domain_rules": "1. All figures must be captioned in the format: 'Figure X: [Brief, descriptive title].'\n2. Data tables must have centered headers, left-aligned data, and alternating row shading for readability.\n3. The final report must be named 'LabReport_[StudentName]_[Date].docx'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and today's date is October 26, 2023. I'm a second-year biology student, and I've just finished my experiment on antibiotic resistance. I have all my materials, but I'm terrible at formatting and putting it all together professionally.",
+                "instruction": "Could you please help me create my lab report? I've uploaded the `Lab_Manual.pdf`, which has all the instructions for the structure and formatting on pages 3-4. My experimental result photos are `dish_A.jpg` (Ampicillin), `dish_B.jpg` (Penicillin), and `control_dish.jpg` (Control). My raw measurements for the inhibition zones are in the `notes.png` file. Please create a Word document, follow the manual's structure, create a table for my quantitative results in the 'Results' section, and insert the relevant photos as figures. Make sure to crop the photos to just show the petri dish. Also, in the 'Methods' section, there is a paragraph that mentions the 'Kirby-Bauer method'; please add a footnote right after that phrase that says 'Standardized method as per Clinical and Laboratory Standards Institute guidelines.' Please name the final file according to your standard procedure."
+            },
+            "input_files": [
+                {
+                    "file_name": "Lab_Manual.pdf",
+                    "description": "A multi-page PDF document. The critical information is on pages 3 and 4, which details the required report sections (I. Introduction, II. Materials and Methods, III. Results, IV. Discussion, V. References), specifies font and margin requirements, and provides a template for formatting data tables (e.g., 'Table 1: Title', with specific column headers 'Treatment', 'Inhibition Zone (mm)') and figure captions."
+                },
+                {
+                    "file_name": "notes.png",
+                    "description": "A clear, high-contrast image of a handwritten note on lined paper. The note contains the following text: 'Experiment Data: Ampicillin - 20mm, Penicillin - 12mm, Control - 0mm'. The agent must perform OCR or visual interpretation to extract this structured data."
+                },
+                {
+                    "file_name": "dish_A.jpg",
+                    "description": "A photograph of a petri dish showing a bacterial culture. A paper disc is in the center, surrounded by a large, clear circle (the zone of inhibition) where no bacteria grew. This image corresponds to the 'Ampicillin' data."
+                },
+                {
+                    "file_name": "dish_B.jpg",
+                    "description": "A photograph of a petri dish with a bacterial culture. A paper disc is in the center, surrounded by a small, clear circle (the zone of inhibition). This image corresponds to the 'Penicillin' data."
+                },
+                {
+                    "file_name": "control_dish.jpg",
+                    "description": "A photograph of a petri dish where the bacterial culture covers the entire surface evenly. A blank paper disc is in the center, with no clear circle around it. This image corresponds to the 'Control' data."
+                }
+            ]
+        }
+    ]
+}

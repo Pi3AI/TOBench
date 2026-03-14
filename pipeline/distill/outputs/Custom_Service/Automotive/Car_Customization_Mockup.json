@@ -1,0 +1,103 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Car Customization Mockup",
+        "description": "A car enthusiast wants to visualize how their vehicle would look with a new set of wheels and a vinyl wrap. They upload a photo of their car and an image of the desired wheel style. The agent acts as a customization consultant, generating a mockup image of the car with the new wheels and wrap applied.",
+        "candidate_mcp": [
+            "filesystem",
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "google-image-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "car_customization_mockup_easy",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a mockup of a user's car with new wheels and a specific color vinyl wrap, based on provided images of the car and the desired wheels.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Digital Car Customization Consultant",
+                "domain_rules": [
+                    "1. All generated mockups must be saved as JPEG files.",
+                    "2. The final mockup filename must be `car_mockup.jpg`.",
+                    "3. Maintain the original car's background and lighting in the final mockup."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a car enthusiast who just bought a new car. I'm excited to customize it but want to see how it will look before I spend any money.",
+                "instruction": "Hi there! I'm Alex. I have a photo of my white sports car in the file `my_car.png`. I'm thinking of getting new wheels and a wrap. I've saved a picture of the exact wheels I want in `new_wheels.png`. Could you please create a mockup for me? I want you to put those wheels on my car and also change the car's color to a matte black vinyl wrap. Please show me the final result."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_car.png",
+                    "description": "A clear, side-profile photo of a modern white sports car parked in a driveway. The car is the main subject, and its current wheels are clearly visible. The lighting is natural daylight."
+                },
+                {
+                    "file_name": "new_wheels.png",
+                    "description": "A high-quality image of a single, stylish, multi-spoke black alloy wheel against a neutral background. The design details of the wheel are sharp and clear, making it suitable as a style reference for the mockup generation."
+                }
+            ]
+        },
+        {
+            "task_name": "car_customization_with_online_search",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must find an image of car wheels based on a user's textual description, then use that wheel image as a style reference to generate a mockup of the user's car with a new vinyl wrap color and the new wheels.",
+            "required_mcp": [
+                "google-image-search",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Car Customization Consultant",
+                "domain_rules": "1. All generated mockups must be saved as PNG files to ensure high quality. 2. The final mockup's filename must be formatted as `<original_filename>_mockup.png`. 3. For the new wheels, always find and use a high-quality, front-quarter view image from the web search."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a car enthusiast who just bought a used silver sedan. I'm excited to personalize my car but want to see how my ideas look before spending any money.",
+                "instruction": "Hello, I need your help visualizing a new look for my car. I have provided a photo of my car, which is named `my_sedan.jpg`. I am thinking about wrapping the car in a matte black finish. For the wheels, I do not have a specific picture, but I want something like 'bronze-colored 10-spoke racing wheels'. Could you please find a good example of those wheels online and then create a single mockup image showing my car with the matte black wrap and the new bronze wheels? Please save the final image for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_sedan.jpg",
+                    "description": "A clear, side-profile photo of a standard silver sedan parked in a well-lit driveway. The car is the main subject, and its current, standard factory wheels are clearly visible. The background is simple and non-distracting, making it suitable for image-to-image generation tasks."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_car_mockup_with_constraints",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a complex car mockup based on a user photo and a multi-part description (new paint, new wheels, a decal style). The agent must use image generation, add a specific watermark, and reason about the limitations of the available tools when it cannot fulfill parts of the request (like creating a side-by-side comparison or directly using a decal image).",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Automotive Customization Specialist",
+                "domain_rules": "1. All generated mockups must be in a 16:9 aspect ratio. 2. All generated image assets must be saved into a '/mockups' subdirectory. 3. Watermarks must be placed in the bottom-right corner with an opacity of exactly 0.4."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a car enthusiast who runs a popular social media page about car modifications. I'm planning the next project for my white Audi R8 and need a high-quality visualization.",
+                "instruction": "Hello, I need your help creating a concept for my car. I've uploaded a picture of it, `my_audi_r8.png`. I want to see what it would look like with a full 'Nardo Gray' paint job and a new set of wheels—something like the Vossen HF-5 style in gloss black. Also, I have a racing stripe design I like in `decal.png`; please add a simplified version of that (just a single, thin red stripe) down the center of the hood and roof. For the final delivery, I'd love a single 'before and after' image so I can easily compare them. Lastly, please add my social media handle '@car_mods_alex' as a watermark on the final result."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_audi_r8.png",
+                    "description": "A high-quality, side-profile photograph of a white Audi R8 sports car parked in a well-lit driveway. The car is the main subject, clean, and its original wheels are clearly visible. The aspect ratio of this image is not 16:9."
+                },
+                {
+                    "file_name": "decal.png",
+                    "description": "A graphic of a complex racing decal. It features two thick black stripes with a thinner red stripe in the middle, along with some sponsor logos. The agent cannot use this image directly with the generation tools but must interpret the user's request ('a simplified version') to describe the desired 'thin red stripe' in the text prompt for the image generation tool."
+                }
+            ]
+        }
+    ]
+}

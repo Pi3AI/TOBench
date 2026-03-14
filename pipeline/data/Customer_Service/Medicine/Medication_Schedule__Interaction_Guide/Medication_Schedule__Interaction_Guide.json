@@ -1,0 +1,91 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Medication Schedule & Interaction Guide",
+        "description": "A caregiver needs to organize a medication schedule for an elderly relative based on a photo of multiple pill bottles on a table. The agent acts as a Pharmacist Assistant who identifies the medications, checks for interactions online, and creates a printable schedule.",
+        "candidate_mcp": [
+            "word",
+            "google-search",
+            "filesystem",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "medication_schedule_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify medications from a photo, check for drug interactions using Google Search, and create a structured Word document schedule with an interaction warning section.",
+            "required_mcp": [
+                "word",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Pharmacist Assistant",
+                "domain_rules": "1. Document Structure: The file must start with the title 'Medication Plan' using Heading 1 style.\n2. Safety Protocol: You must include a section titled 'Interaction Warnings' that summarizes search results about potential risks between the identified drugs.\n3. Formatting: The daily schedule must be presented as a table with at least two columns: 'Time of Day' and 'Medication'."
+            },
+            "user_request": {
+                "user_intro": "A busy caregiver helping an elderly father manage his new heart medications.",
+                "instruction": "I just picked up my dad's new prescriptions, but I'm worried about him taking them together. I've taken a picture of the bottles on the table (`meds_on_table.jpg`). Please identify what these medicines are, check online if there are any bad interactions between them, and then create a Word document named `Daily_Schedule.docx` for me. The document should list any warnings you find and provide a simple daily table telling him when to take which pill based on the label instructions."
+            },
+            "input_files": [
+                {
+                    "file_name": "meds_on_table.jpg",
+                    "description": "A clear, high-resolution photo of two pill bottles sitting on a kitchen table. \nBottle 1 Label: 'Warfarin 5mg'. Instruction: 'Take 1 tablet daily at 6:00 PM'.\nBottle 2 Label: 'Aspirin 81mg'. Instruction: 'Take 1 tablet daily in the morning with food'.\nBoth labels are clearly legible."
+                }
+            ]
+        },
+        {
+            "task_name": "medication_schedule_safety_check",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a photo of pill bottles to extract medication details, conduct a web search for drug interactions, and generate a Word document containing safety warnings and a structured dosing table.",
+            "required_mcp": [
+                "word",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Pharmacist Assistant",
+                "domain_rules": "1. Interaction Safety: If web search reveals moderate or major drug interactions, a section titled 'Safety Alerts' (Heading 1) must be placed at the very top of the document. 2. Table Structure: The schedule must be formatted as a table with exactly four columns: 'Medication', 'Dosage', 'Frequency', and 'Special Instructions'."
+            },
+            "user_request": {
+                "user_intro": "I am caring for my elderly father who was just prescribed a new antibiotic for an infection. He is already taking medication for cholesterol and blood pressure, and I am worried about potential side effects or conflicts.",
+                "instruction": "I have uploaded a photo of his current medication bottles (`meds_on_table.jpg`). Please look at the labels to identify the name, dosage, and usage instructions for each one. Then, search online to check if there are any dangerous interactions between these specific drugs. Finally, create a Word document named `Father_Med_Schedule.docx` for me. This document should first list any safety warnings I need to be aware of, and then provide a clear daily schedule table so I know exactly how to administer them."
+            },
+            "input_files": [
+                {
+                    "file_name": "meds_on_table.jpg",
+                    "description": "A clear, high-resolution photo of three prescription pill bottles sitting on a table. \n1. Label 1: 'Simvastatin 20mg. Take 1 tablet by mouth every evening at bedtime.'\n2. Label 2: 'Amlodipine 10mg. Take 1 tablet daily.'\n3. Label 3: 'Clarithromycin 500mg. Take 1 tablet every 12 hours for 14 days.'\n(Note for evaluation: Clarithromycin is a strong CYP3A4 inhibitor and has a major interaction with Simvastatin, increasing the risk of muscle damage/rhabdomyolysis, and can also interact with Amlodipine.)"
+                }
+            ]
+        },
+        {
+            "task_name": "medication_interaction_schedule_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify medications from a photo, research their specific administration times and drug interactions, and generate a Word document schedule that resolves timing conflicts and highlights warnings.",
+            "required_mcp": [
+                "word",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Clinical Pharmacist Consultant",
+                "domain_rules": "1. Interaction Safety: Perform a drug interaction check. If any 'Moderate' or 'Major' interactions are found, insert a 'WARNINGS' section at the top of the document in Bold Red text explaining the risk and how to manage it (e.g., spacing time). 2. Clinical Timing Logic: Schedule Diuretics in the Morning (to prevent sleep disruption) and Sedatives at Bedtime. 3. Output Format: The final deliverable must be a Word document containing a table with columns: 'Time', 'Medication', 'Dosage', and 'Instructions'."
+            },
+            "user_request": {
+                "user_intro": "I am caring for my 78-year-old father who has just been treated for a severe infection and heart issues. He follows a strict daily routine: Wakes up at 07:00, Breakfast at 08:00, Lunch at 12:00, Dinner at 18:00, and Bedtime at 22:00.",
+                "instruction": "I've placed his four new prescription bottles on the table and taken a photo named `pill_bottles.jpg`. Please identify each medication and check if there are any conflicts between them or specific rules on when to take them (e.g., with food, avoid with other drugs). Based on his daily routine, create a printable weekly schedule in a Word document named `Weekly_Med_Schedule.docx` that tells us exactly what to take and when. Ensure the schedule is safe and minimizes side effects."
+            },
+            "input_files": [
+                {
+                    "file_name": "pill_bottles.jpg",
+                    "description": "A clear, high-resolution top-down photo of four medication bottles with legible labels.\n1. Label 1: 'Ciprofloxacin 500mg. Take 1 tablet every 12 hours.'\n2. Label 2: 'Calcium Carbonate 600mg. Take 1 tablet daily with a meal.'\n3. Label 3: 'Furosemide 40mg. Take 1 tablet daily.'\n4. Label 4: 'Zolpidem 5mg. Take 1 tablet at bedtime as needed for sleep.'"
+                }
+            ]
+        }
+    ]
+}

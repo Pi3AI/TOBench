@@ -1,0 +1,141 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Municipal Grant Proposal for a Community Park",
+        "description": "A neighborhood association is applying for a city grant to revitalize a local park. Their proposal includes a hand-drawn map of the proposed new layout and several photos of the park's current rundown state. The agent acts as a grant application advisor, helping them integrate these visuals into a professional and persuasive grant proposal document.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "google_map",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "community_park_grant_proposal_assembly",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a simple grant proposal Word document by combining provided text and images, including photos of a park's current condition and a hand-drawn plan for its revitalization.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Grant Application Advisor",
+                "domain_rules": [
+                    "1. The document title must be 'Proposal for Oakwood Community Park Revitalization'.",
+                    "2. All images must be inserted after the introductory paragraph.",
+                    "3. The final document must be named `Oakwood_Park_Proposal.docx`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the head of the Oakwood Neighborhood Association. We're a small community group trying to get a grant from the city to fix our local park.",
+                "instruction": "Hi, I need your help putting together a simple proposal for our park revitalization project. I have the basic text and some pictures. Please create a document for me. The introduction should say: 'The Oakwood Neighborhood Association proposes a revitalization project for our beloved community park. The current state of the park requires significant improvements to better serve our residents.' After that introduction, please include the two photos showing the park's current problems. Then, add the drawing of our proposed new layout. That's all we need for this initial draft."
+            },
+            "input_files": [
+                {
+                    "file_name": "current_park_1.jpg",
+                    "description": "A photo showing a rusty, broken swing set in a park. The ground is muddy and covered in weeds. This image represents the park's current rundown state."
+                },
+                {
+                    "file_name": "current_park_2.jpg",
+                    "description": "A photo of an old, cracked park bench with peeling paint. There is litter on the ground nearby. This image also represents the park's current rundown state."
+                },
+                {
+                    "file_name": "proposed_layout.png",
+                    "description": "A clear, hand-drawn sketch on white paper. The drawing shows a map of a park layout with labels for 'New Playground', 'Community Garden', and 'Picnic Area'. This image represents the proposed plan."
+                }
+            ]
+        },
+        {
+            "task_name": "create_park_grant_proposal",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a professional grant proposal in Word by combining user-provided text, photos of a rundown park, and a hand-drawn layout sketch. The task requires structuring the document, enhancing an underexposed photo, and interpreting the sketch to describe the proposed park improvements.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Grant Application Advisor",
+                "domain_rules": [
+                    "1. Document Structure: The proposal must have sections: 'Introduction', 'Current Park Conditions', and 'Proposed Revitalization Plan'.",
+                    "2. Visuals: All inserted images must have a descriptive caption directly below them.",
+                    "3. Image Quality: Ensure all photos are well-lit before insertion; adjust brightness if an image appears too dark."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the head of the Oakwood Neighborhood Association. We're a small community group trying to get funding from the city to fix up our local park, which has really fallen into disrepair.",
+                "instruction": "Hi, I need your help putting together a grant proposal. I'm not great with formatting documents, so I'm hoping you can make it look professional. I've prepared a text file, `proposal_text.txt`, with the main content. I also have a few photos, `broken_swing.jpg` and `overgrown_path.jpg`, that show the current state of the park. The photo of the path is a bit dark, so if you can brighten it up, that would be great. Finally, I've sketched our plan for the new park on `park_sketch.png`. This sketch shows where the new community garden, playground, and picnic tables will go. Could you please create a formal Word document named `grant_proposal.docx`? Please structure the document using the text I provided, insert the photos to show the problems, and then add a section describing our new plan based on my sketch, and include the sketch image as well. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "proposal_text.txt",
+                    "description": "A plain text file containing the draft content for the grant proposal. It includes placeholder text under headings for an introduction, the park's current condition, and the proposed revitalization, which the agent must use to structure the final Word document."
+                },
+                {
+                    "file_name": "broken_swing.jpg",
+                    "description": "A clear, well-lit photo of a rusty and broken swing set in a park. This image serves as visual evidence for the 'Current Park Conditions' section of the proposal."
+                },
+                {
+                    "file_name": "overgrown_path.jpg",
+                    "description": "An intentionally underexposed (dark) photo of a park pathway that is overgrown with weeds and untrimmed bushes. The agent must recognize its poor lighting and correct the brightness before including it in the proposal, as per the user's request and domain rules."
+                },
+                {
+                    "file_name": "park_sketch.png",
+                    "description": "A simple, hand-drawn map of the proposed park layout. It contains legible, hand-written labels for 'Community Garden', 'New Playground', and 'Picnic Tables'. The agent must interpret these labels to write a textual description of the revitalization plan."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_park_grant_proposal",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize information from a text draft, a PDF with guidelines, photos of a rundown park, and a hand-drawn revitalization map to create a structured and persuasive grant proposal in a Word document. This includes image processing, table creation, and location lookup.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "google_map",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Grant Application Advisor & Document Specialist",
+                "domain_rules": "1. Final document filename must be 'Oakwood_Community_Park_Grant_Proposal_Final.docx'.\n2. All images must be centered in the document.\n3. The budget table must have three columns: 'Item', 'Description', and 'Estimated Cost ($)'."
+            },
+            "user_request": {
+                "user_intro": "I am Maria, the head of the Oakwood Neighborhood Association. Our local park, Oakwood Community Park, has fallen into disrepair, and we want to apply for the city's 'Green Spaces' grant to fix it up.",
+                "instruction": "Hello! I need your help putting together a professional grant proposal. I've got all the pieces, but I'm not great with documents. I have a draft of the main text in `proposal_draft.txt`. I also have the city's official `grant_guidelines.pdf`, which you must follow for the document structure. To show our vision, I've attached a `proposed_layout.jpg`, which is a sketch of our plan. Please clean up this sketch to make it look clearer before you put it in the document. I also have photos of the park's current problems: `broken_swing.jpg`, `overgrown_area.jpg`, and `graffiti_bench.jpg`. Please use these photos in the 'Site Analysis' section to show why we need the funding. Also, please find the park's location and add a formal map from the internet. Finally, based on the new features in my sketch, please create a budget table. The costs are: New Playground for $15,000, Community Garden supplies for $2,000, repaving the Jogging Path for $8,000, and 5 new Picnic Tables for $2,500. Please combine everything into one polished Word document."
+            },
+            "input_files": [
+                {
+                    "file_name": "proposal_draft.txt",
+                    "description": "Contains the main narrative text for the grant proposal. It includes placeholders like '[INSERT CURRENT STATE ANALYSIS HERE]', '[INSERT PROPOSED DESIGN DETAILS HERE]', and '[INSERT BUDGET TABLE HERE]'. The agent needs to replace these placeholders with content generated from the other provided files."
+                },
+                {
+                    "file_name": "grant_guidelines.pdf",
+                    "description": "A 1-page PDF document outlining the required sections for the grant proposal: 1. Project Summary, 2. Site Analysis (Current Conditions), 3. Proposed Design & Community Impact, 4. Budget Breakdown, 5. Location Map. The agent must adhere to this structure."
+                },
+                {
+                    "file_name": "proposed_layout.jpg",
+                    "description": "A clear, hand-drawn map of the park's proposed new layout on lined paper. It includes legible hand-written labels for 'New Playground', 'Community Garden (50 sqm)', 'Repaved Jogging Path', and 'Picnic Tables (x5)'. The agent must interpret these labels to understand the project scope, process the image to improve its presentation (e.g., crop, enhance contrast), and insert it into the 'Proposed Design' section."
+                },
+                {
+                    "file_name": "broken_swing.jpg",
+                    "description": "A photo showing a rusty, broken swing set in a children's play area. This image must be used as visual evidence in the 'Site Analysis' section to justify the need for a new playground."
+                },
+                {
+                    "file_name": "overgrown_area.jpg",
+                    "description": "A photo of a patch of land in the park covered in tall weeds and neglect. This image should be linked to the 'Community Garden' proposal in the 'Site Analysis' section."
+                },
+                {
+                    "file_name": "graffiti_bench.jpg",
+                    "description": "A photo of an old wooden park bench covered in graffiti and showing significant wear. This image serves as evidence of general disrepair and supports the need for new park furniture like picnic tables."
+                }
+            ]
+        }
+    ]
+}

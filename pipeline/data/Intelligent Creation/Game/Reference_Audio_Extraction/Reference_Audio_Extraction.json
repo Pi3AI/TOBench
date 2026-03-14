@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Reference Audio Extraction",
+        "description": "A sound designer finds a gameplay video with sound effects similar to what they want to create and needs to extract the audio track for analysis. The agent acts as a Sound Engineer who separates audio streams from video files.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "extract_ui_sounds_reference",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the audio track from a gameplay video file and convert it to a specific bitrate and format based on the agent's domain rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Audio Asset Manager",
+                "domain_rules": "1. Output Format: All reference audio must be saved as **MP3** files.\n2. Quality Standard: The bitrate must be exactly **192k** to balance quality and size.\n3. Naming Convention: The final file must preserve the original filename but append `_ref` (e.g., `filename_ref.mp3`)."
+            },
+            "user_request": {
+                "user_intro": "I am a UI Sound Designer working on a new project. I frequently collect gameplay clips from other games to analyze their user interface sound effects.",
+                "instruction": "I captured a video clip named `menu_interaction.mp4` that has some really satisfying button click sounds. I need you to extract the audio track from this video so I can add it to my reference library. Please process the file strictly according to our team's standard audio asset guidelines."
+            },
+            "input_files": [
+                {
+                    "file_name": "menu_interaction.mp4",
+                    "description": "A 15-second MP4 video file recording a game's main menu. The video track shows a mouse cursor hovering over and clicking various 'Start Game', 'Options', and 'Exit' buttons. The audio track contains distinct, high-quality digital 'chirp' and 'click' sound effects corresponding to the cursor actions, with very faint background music."
+                }
+            ]
+        },
+        {
+            "task_name": "extract_gameplay_sfx_reference",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Locate a specific sound event in a gameplay video based on visual/auditory cues, trim the segment, extract the audio, and convert it to a standardized reference format.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Studio Audio Engineer",
+                "domain_rules": "1. Reference Standard: All audio extracts must be converted to WAV format, 44100Hz Sample Rate, and Stereo (2 channels). 2. File Naming: Final output files must use the suffix `_ref.wav`."
+            },
+            "user_request": {
+                "user_intro": "I am a Sound Designer at an indie game studio working on weapon sound effects.",
+                "instruction": "I captured some gameplay footage in `gameplay_capture.mp4` because I really like the specific sound of the 'Plasma Rifle' charging up. It's the sound that happens right after I close the inventory menu and immediately stops before the weapon actually fires. Please extract just that specific charge-up sound for me so I can analyze it. Make sure the final file is formatted correctly for our reference library."
+            },
+            "input_files": [
+                {
+                    "file_name": "gameplay_capture.mp4",
+                    "description": "A 20-second gameplay video file (1920x1080, 30fps). Timeline content:\n- 00:00 - 00:05: Player is navigating the inventory menu (UI beeps, quiet background ambience).\n- 00:05 - 00:12: Player closes menu, weapon begins glowing and emitting a rising 'hum' pitch (The 'Plasma Rifle' charge-up sound).\n- 00:12 - 00:14: The weapon fires a loud projectile (Bang/Zap sound).\n- 00:14 - 00:20: Player runs forward (Footsteps, wind noise)."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_gameplay_audio_extraction",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process multiple gameplay video clips by removing silent segments based on specific decibel thresholds, concatenating the results, and extracting a final audio track that adheres to strict technical specifications.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Audio Designer",
+                "domain_rules": "1. Silence Removal Standards: For gameplay noise profiling, 'silence' is defined as any audio below -30dB for a duration of at least 500ms. \n2. Output Audio Specification: The final extracted audio must be in WAV format, with a sample rate of 48000Hz and 2 channels (Stereo). \n3. Workflow Hygiene: Organized processing is required; ensure all intermediate and final files are saved within a dedicated 'processed' directory."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Senior QA Lead working on 'Project Titan' who generates large amounts of raw gameplay footage.",
+                "instruction": "I have uploaded two raw gameplay capture files in the `raw_footage` folder. We need to build a 'continuous action' audio reference for the sound team to train the noise gate. Please process these videos to remove all the silent idling segments according to our standard noise profiling thresholds. Once the videos are cleaned up, stitch them together into a single video file. Finally, extract the audio track from that combined video and convert it to match our Technical Audio Specs. Name the final audio file `project_titan_ref.wav` and place it in the `processed` folder."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_footage/session_1.mp4",
+                    "description": "A 1080p gameplay video file (AVC/AAC) containing roughly 40% silent segments (loading screens and menu idling). Matches session_2 parameters."
+                },
+                {
+                    "file_name": "raw_footage/session_2.mp4",
+                    "description": "A 1080p gameplay video file (AVC/AAC) from the same session as session_1, containing roughly 30% silent segments."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Interactive Study Flashcards from Textbook",
+        "description": "A student has a PDF of a textbook chapter and wants to create interactive study materials in Notion. The chapter contains text, diagrams, and key terms. The agent acts as a study partner, summarizing paragraphs, extracting diagrams as images, and creating a new Notion page with the summary, embedded images, and a toggle-list of key terms and definitions.",
+        "candidate_mcp": [
+            "notion",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_notion_study_guide_from_pdf",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extracts text, a diagram, and key terms from a PDF chapter and a corresponding screenshot, then assembles them into a structured study page in Notion.",
+            "required_mcp": [
+                "notion",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Study Assistant",
+                "domain_rules": [
+                    "1. The Notion page title must be 'Chapter 3 Summary: Cellular Respiration'.",
+                    "2. The page content must be structured with a summary paragraph first, followed by the cropped diagram, and finally a single toggle list for all key terms.",
+                    "3. The summary must be a single paragraph of 2-4 sentences."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a college freshman taking an introductory biology course. I use Notion to organize all my study notes and I'm currently preparing for my midterm exam on cell biology.",
+                "instruction": "Hi there! I need some help creating a study guide. I have a PDF of my textbook's third chapter, which is named `biology_chapter_3.pdf`. I've also taken a screenshot of the most important page, page 5, and saved it as `page_5_screenshot.png`. Could you please create a new page in my 'Biology 101' Notion database? For this new page, I need you to first read page 5 of the PDF and write a short summary of the 'Cellular Respiration' section. Then, please find the diagram of the Mitochondrion in the `page_5_screenshot.png` file, crop it out, and add it to the page below the summary. Finally, please find the list under the 'Key Terms' heading at the bottom of the page and put those terms and their definitions into a collapsible toggle list at the end of the Notion page."
+            },
+            "input_files": [
+                {
+                    "file_name": "biology_chapter_3.pdf",
+                    "description": "A two-page PDF file. The first page is labeled as 'Page 5' in its footer. This page contains a section titled 'Cellular Respiration' with several paragraphs of text. Below the text, there is a diagram of a Mitochondrion. At the very bottom of the page, there is a section titled 'Key Terms' with a list of 3-4 terms and their definitions (e.g., 'Mitochondrion: The powerhouse of the cell.')."
+                },
+                {
+                    "file_name": "page_5_screenshot.png",
+                    "description": "A PNG image that is a full-screen capture of the first page of `biology_chapter_3.pdf`. The image clearly shows the 'Cellular Respiration' text, the Mitochondrion diagram, and the 'Key Terms' list. The agent must use visual grounding to locate the coordinates of the Mitochondrion diagram for cropping."
+                }
+            ]
+        },
+        {
+            "task_name": "create_notion_study_guide_from_pdf",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user wants to create a structured Notion study guide from a biology textbook PDF. The agent must summarize a section, extract a specific diagram by cropping it from a page image, and create a toggle list of key terms on a new Notion page.",
+            "required_mcp": [
+                "notion",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Study Assistant",
+                "domain_rules": "1. All new Notion pages must be created in the 'Biology 101' database. 2. Summaries should be concise, capturing the main points in 3-5 sentences. 3. All extracted diagrams must be saved in a 'diagrams' subdirectory before being used."
+            },
+            "user_request": {
+                "user_intro": "I am a college freshman named Alex, preparing for my Biology 101 midterm. I use Notion to organize all my study materials and my main database for this course is called 'Biology 101'.",
+                "instruction": "Hi, I need your help creating a study guide. I have a PDF of Chapter 5 from my textbook, `biology_chapter5.pdf`. Could you please create a new page in my Notion workspace for me? The page title should be 'Chapter 5: Cellular Respiration Summary'. On this new page, please first write a brief summary of the 'Introduction to Cellular Respiration' section, which is on page 2 of the PDF. Next, I need you to find the diagram of the Krebs Cycle, which is on page 5. I've provided a screenshot of that entire page as `biology_chapter_page_5.png`. Please pull out just the diagram itself and add it under a heading called 'Krebs Cycle Diagram'. Finally, please find the list of terms from the 'Key Terminology' section on page 8 of the PDF and create a toggle list under the heading 'Key Terms', where each term is a toggle that reveals its definition."
+            },
+            "input_files": [
+                {
+                    "file_name": "biology_chapter5.pdf",
+                    "description": "A 10-page PDF of a biology textbook chapter on cellular respiration. Page 2 contains a section titled 'Introduction to Cellular Respiration' which needs to be summarized. Page 5 contains text and a prominent diagram of the Krebs Cycle. Page 8 has a section titled 'Key Terminology' with a list of 5-6 terms and their definitions that need to be extracted."
+                },
+                {
+                    "file_name": "biology_chapter_page_5.png",
+                    "description": "A full-page screenshot of page 5 from the `biology_chapter5.pdf`. The page contains paragraphs of text explaining the Krebs Cycle, along with a large, clearly labeled diagram in the center of the page that illustrates the chemical reactions in the cycle. The agent must identify the visual boundaries of this specific diagram to crop it accurately from the rest of the page content."
+                }
+            ]
+        },
+        {
+            "task_name": "textbook-chapter-to-notion-study-guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a textbook chapter PDF and a corresponding page image. The agent must summarize the text, extract two specific diagrams from the image by cropping them, identify key terms, and create a comprehensive, well-structured study guide in a Notion database.",
+            "required_mcp": [
+                "notion",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personalized Study Assistant",
+                "domain_rules": "1. Notion Page Title Format: 'Study Guide: [Chapter Title]'. The chapter title must be extracted from the first page of the PDF. 2. Key Terms Section: Must be a single toggle block titled 'Key Vocabulary', with each term and its definition as a nested bullet point. 3. Image Handling: All extracted diagrams must be saved locally with descriptive filenames (e.g., 'neuron_structure.png') before being included in the Notion page."
+            },
+            "user_request": {
+                "user_intro": "I am a college sophomore named Alex, preparing for my midterm exams in 'Introduction to Neuroscience'. My Notion workspace has a 'Course Notes' database (ID: d1a2b3c4-5678-90ab-cdef-1234567890gh) where I keep all my study materials.",
+                "instruction": "Hi there, I'm Alex and I'm swamped with studying for my neuroscience midterms. I have a PDF of Chapter 3, `neuro_chapter_3.pdf`, which covers the basics of neural communication. I've also saved page 5 of that chapter, which has the best diagrams, as an image file `chapter_page_5.png`. Could you help me create a study guide in my 'Course Notes' Notion database? First, please read through the PDF and write a concise summary of the entire chapter. Then, I need two specific diagrams from the image file. The first one is the complete 'Structure of a Neuron' diagram, and the second is the close-up diagram showing the 'Synaptic Cleft'. Please pull those out as separate images. Finally, go through the text and pull out the most important key terms and their definitions. I want you to put everything onto a single new page in Notion. The page should have the summary at the top, followed by the two diagrams you extracted, and then a collapsible list for all the key vocabulary at the bottom. Thanks a ton!"
+            },
+            "input_files": [
+                {
+                    "file_name": "neuro_chapter_3.pdf",
+                    "description": "A 10-page PDF document for a chapter titled 'Chapter 3: The Neuron and Neural Communication'. The text explains the structure of a neuron (dendrites, soma, axon, myelin sheath, terminal buttons), action potentials, and synaptic transmission. The text defines key terms like 'Neuron', 'Synapse', 'Neurotransmitter', and 'Action Potential' within the paragraphs. The agent needs to read this to generate the summary, find the chapter title for the Notion page, and extract the key term list."
+                },
+                {
+                    "file_name": "chapter_page_5.png",
+                    "description": "A high-resolution PNG image of page 5 from the textbook. The page is visually complex. It contains two main diagrams. The top half of the page features a large, labeled diagram titled 'Figure 3.1: Structure of a Neuron', showing the entire cell. The bottom right corner contains a smaller, magnified diagram titled 'Figure 3.2: The Synaptic Cleft', illustrating the gap between two neurons where neurotransmitters are released. The agent must visually identify these two distinct diagrams based on the user's textual instruction and crop them out accurately."
+                }
+            ]
+        }
+    ]
+}

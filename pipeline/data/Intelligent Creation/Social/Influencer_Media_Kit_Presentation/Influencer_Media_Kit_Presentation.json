@@ -1,0 +1,114 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Influencer Media Kit Presentation",
+        "description": "An aspiring influencer needs a PowerPoint presentation to pitch to sponsors. They provide raw bio text and a folder of their best lifestyle photos. The agent needs to create a presentation, insert the photos, and apply a professional design theme. The agent acts as a Talent Manager and Presentation Specialist.",
+        "candidate_mcp": [
+            "pptx",
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_influencer_one_pager",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a single-slide PowerPoint media kit by extracting an influencer's name and bio from a text file and inserting a provided profile photo according to layout rules.",
+            "required_mcp": [
+                "filesystem",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Talent Manager",
+                "domain_rules": "1. Image Placement: The profile photo must be placed on the right half of the slide (Left coordinate >= 5.0 inches). 2. Title Consistency: The slide title must exactly match the 'Name' extracted from the bio text file."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a travel influencer starting to reach out to sponsors.",
+                "instruction": "I need a quick one-page media kit to send to a brand. I've saved my details in `bio.txt` and my best photo as `profile.jpg`. Please create a presentation named `alex_media_kit.pptx`. On the first slide, use my Name from the text file as the main title, paste the Description as the content, and place my photo on the right side of the slide."
+            },
+            "input_files": [
+                {
+                    "file_name": "bio.txt",
+                    "description": "A text file containing the influencer's details. Content: 'Name: Alex Wander\\nDescription: A passionate travel content creator focused on eco-tourism and hidden gems around the world.'"
+                },
+                {
+                    "file_name": "profile.jpg",
+                    "description": "A professional portrait photo of the influencer."
+                }
+            ]
+        },
+        {
+            "task_name": "influencer_media_kit_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 3-slide influencer media kit presentation by processing raw images (cropping, brightness adjustment) and restructuring a text bio into bullet points.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Talent Manager & Creative Design Specialist",
+                "domain_rules": "1. Visual Consistency: The presentation must utilize the 'modern_blue' color scheme for all slides to match the sponsor's branding. 2. Image Formatting: The profile photo must be cropped to a 1:1 aspect ratio (square) centered on the subject before insertion. 3. Content Formatting: Long paragraphs of bio text must be summarized into 3-4 concise bullet points for readability."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a travel and lifestyle influencer preparing a pitch for a skincare brand called GlowCo.",
+                "instruction": "I need you to build a professional Media Kit presentation saved as `Sarah_MediaKit.pptx`. It needs three slides: a Title slide, an 'About Me' slide, and a 'Gallery' slide. \n\nFor the 'About Me' slide, use the biography content from `bio_raw.txt`, but please convert the paragraph into bullet points so it’s easier to read. Also, take my photo `profile_raw.jpg`, crop it into a perfect square focusing on the center, and place it on this slide.\n\nFor the 'Gallery' slide, use `travel_photo.jpg`. It looks a bit dark, so please increase the brightness by 20% before adding it. Make sure the whole deck looks cohesive and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "bio_raw.txt",
+                    "description": "A text file containing a dense paragraph describing Sarah's background, travel statistics, and audience demographics."
+                },
+                {
+                    "file_name": "profile_raw.jpg",
+                    "description": "A high-resolution rectangular portrait photo (e.g., 1000x1500 pixels) of Sarah. The subject is centered horizontally, but the image needs cropping to be a square."
+                },
+                {
+                    "file_name": "travel_photo.jpg",
+                    "description": "A scenic landscape photo that is slightly underexposed. Needs a brightness factor adjustment (1.2x) to meet the user's requirement."
+                }
+            ]
+        },
+        {
+            "task_name": "create_influencer_media_kit",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw lifestyle photos into a specific black-and-white format, extract growth data and rates from a text file, and generate a professional 4-slide PowerPoint media kit containing a chart, a table, and the processed image gallery.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Brand Manager & Presentation Specialist",
+                "domain_rules": "1. Visual Consistency: All photographic images included in the presentation must be processed to be Black & White (grayscale) and cropped to a square (1:1) aspect ratio to maintain the luxury aesthetic. 2. Data Visualization: Growth statistics must be presented using a Data Chart, and pricing must be formatted in a Table, not as plain text. 3. Typography: All Slide Titles must be written in UPPERCASE to imply brand authority."
+            },
+            "user_request": {
+                "user_intro": "Alex Rivera, a luxury travel influencer based in NYC who is pitching to a high-end hotel chain.",
+                "instruction": "I need a professional media kit presentation (`Alex_Rivera_Media_Kit.pptx`) to send to a sponsor today. \n\nI have attached my raw bio and stats in `alex_data.txt`, along with three raw photos from my recent trip. Please create a 4-slide deck:\n1. **Title Slide**: Display my name and my tagline 'Global Luxury Traveler'.\n2. **Growth**: Include my short bio and a column chart showing my follower growth from Jan to May based on the text file.\n3. **Services**: Create a neat table showing my rate card services and prices.\n4. **Visuals**: Create a gallery row using the three attached photos (`photo_A.jpg`, `photo_B.jpg`, `photo_C.jpg`). \n\n**Important Design Requirement**: The sponsor loves minimalism. Please crop all three photos to perfect squares (focusing on the center) and make them black and white before putting them on the slide."
+            },
+            "input_files": [
+                {
+                    "file_name": "alex_data.txt",
+                    "description": "A text file containing unstructured information. Content includes: \nBio: 'Sharing the world's most exclusive destinations with a community of dreamers.'\nGrowth Data: 'Jan: 12k, Feb: 15k, Mar: 18k, Apr: 22k, May: 30k followers.'\nRate Card: 'IG Story: $800; IG Reel: $1500; Blog Feature: $2500'."
+                },
+                {
+                    "file_name": "photo_A.jpg",
+                    "description": "A high-resolution color photo (1200x800, landscape) of Alex standing on a hotel balcony. The subject is centered horizontally."
+                },
+                {
+                    "file_name": "photo_B.jpg",
+                    "description": "A high-resolution color photo (800x1200, portrait) of a luxury meal setup. The main content is in the center."
+                },
+                {
+                    "file_name": "photo_C.jpg",
+                    "description": "A high-resolution color photo (1000x1000, square) of a sunset view. Even though it is already square, it must still be processed to black and white to match the others."
+                }
+            ]
+        }
+    ]
+}

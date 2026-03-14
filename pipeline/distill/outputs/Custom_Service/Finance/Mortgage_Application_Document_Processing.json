@@ -1,0 +1,128 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Mortgage Application Document Processing",
+        "description": "A first-time home buyer is applying for a mortgage and needs to submit their proof of income and identity. They upload a scanned PDF of their last paystub, which is slightly skewed, and a photo of their driver's license. The agent acts as a loan officer assistant, correcting the skewed PDF, cropping the ID photo to standard dimensions, extracting financial figures, and populating a pre-formatted loan application in Excel.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "excel",
+            "filesystem",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_mortgage_documents",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a loan officer assistant, processes a user's mortgage application documents by cropping their ID photo, extracting financial details from a multi-page paystub PDF, and populating a loan application template in Excel with the extracted data and correct formatting.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Loan Officer Assistant",
+                "domain_rules": "1. The final Excel application must be named '[ApplicantName]_Loan_Application.xlsx'. 2. The processed ID photo must be saved as 'ID_Photo_Cropped.jpg'. 3. All financial figures in the Excel sheet must be formatted as currency with a dollar sign (e.g., $5,250.00)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a first-time home buyer preparing my mortgage application.",
+                "instruction": "Hello, I need some help getting my documents ready for a mortgage application. I've uploaded three files. First, there is a photo of my driver's license, `Alex_Chen_ID.jpg`. Could you please crop it to show only my portrait photo? Second, I have a PDF file named `paystubs_2024.pdf` which includes my paystubs for the last two months. Please find the most recent one and extract my full name, address, and gross pay amount. Finally, please take that information and fill it into the `loan_application_template.xlsx` file. The template has a sheet called 'Applicant Info' where you can put everything."
+            },
+            "input_files": [
+                {
+                    "file_name": "Alex_Chen_ID.jpg",
+                    "description": "A high-resolution photo of a fictional driver's license for 'Alex Chen'. The portrait photo is located in the top-left corner, occupying the region approximately from (x=50, y=60) to (x=250, y=310). The rest of the card contains text details, including the name 'Alex Chen' and address '123 Main St, Anytown, USA'."
+                },
+                {
+                    "file_name": "paystubs_2024.pdf",
+                    "description": "A two-page PDF document. Page 1 is the paystub for the period ending '2024-10-31'. Page 2 is the paystub for the most recent period, ending '2024-11-30'. The text on page 2 clearly states: Name: Alex Chen, Address: 123 Main St, Anytown, USA, and Gross Pay: 5250.00."
+                },
+                {
+                    "file_name": "loan_application_template.xlsx",
+                    "description": "An Excel workbook containing a single sheet named 'Applicant Info'. In this sheet, cell A2 contains the text 'Applicant Name', A3 contains 'Mailing Address', and A4 contains 'Recent Gross Pay'. The agent is expected to write the corresponding extracted values into cells B2, B3, and B4."
+                }
+            ]
+        },
+        {
+            "task_name": "mortgage_document_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a skewed PDF paystub and an ID photo for a mortgage application. Extract financial data from the PDF, crop and resize the ID photo, and populate an Excel application form with the extracted information.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Mortgage Application Assistant",
+                "domain_rules": "1. ID photos must be cropped to isolate the card from its background, and the final image must be resized to 350x250 pixels. 2. All monetary values entered into the Excel sheet must be formatted as numbers without any currency symbols (e.g., '$'). 3. The final, completed Excel application form must be named 'LoanApp_[ApplicantName].xlsx'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I'm a software engineer applying for my first mortgage and need to get my proof of income and identity ready for the bank.",
+                "instruction": "Hi, I need help preparing some documents for my mortgage application. I have a PDF of my paystub (`paystub_scan.pdf`), but the scan is a little crooked. I also have a photo of my driver's license (`drivers_license.jpg`) with a lot of background. Could you please extract my gross monthly salary, federal tax, and net pay from the paystub? Then, please fix the license photo by trimming it down to just the card itself. Finally, please enter my full name and those three financial numbers into the bank's application template (`loan_application_template.xlsx`). My name goes in cell B2, and the gross pay, tax, and net pay should go into cells B5, B6, and B7."
+            },
+            "input_files": [
+                {
+                    "file_name": "paystub_scan.pdf",
+                    "description": "A one-page PDF containing a scanned, slightly skewed image of a paystub for 'Alex Chen'. The document contains the following key values required for the task: Gross Pay: $6,250.00, Federal Tax: $980.50, Net Pay: $4,550.75."
+                },
+                {
+                    "file_name": "drivers_license.jpg",
+                    "description": "A high-resolution photo of a driver's license for 'Alex Chen'. The license card is centered on a wooden table, leaving a significant border of background on all sides. The agent must crop this background out before resizing."
+                },
+                {
+                    "file_name": "loan_application_template.xlsx",
+                    "description": "An Excel spreadsheet template for a loan application. The sheet 'Applicant Info' has the following labels: 'Applicant Full Name:' in A2, 'Gross Monthly Salary:' in A5, 'Federal Tax Deduction:' in A6, and 'Net Pay:' in A7. The corresponding cells in column B are empty, where the agent needs to input the data."
+                }
+            ]
+        },
+        {
+            "task_name": "process_multi_document_mortgage_application",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a mortgage applicant's identity and income documents (a rotated image, a PDF, and an ID photo), calculate average income, validate information across documents, and populate both an Excel application and a Word summary report.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Loan Processing Assistant",
+                "domain_rules": "1. Income Calculation: The final monthly income must be calculated by first annualizing the 'Gross Pay' from each bi-weekly paystub (multiplying by 26), averaging the annual figures, and then dividing by 12. 2. File Naming: All final output files must be prefixed with the applicant's last name followed by an underscore (e.g., 'Doe_application.xlsx'). 3. Data Verification: If the name on any paystub does not exactly match the full name on the driver's license, a note must be added to the end of the Word summary document stating the discrepancy."
+            },
+            "user_request": {
+                "user_intro": "My name is Jane Marie Doe, and my date of birth is May 20, 1991. I am applying for my first home mortgage and need to get my initial documents in order. The bank sent me a couple of templates to fill out.",
+                "instruction": "Hello, I need help preparing my mortgage application documents. I've uploaded a photo of my driver's license (`drivers_license.jpg`), my most recent paystub which is a PDF (`paystub_april.pdf`), and the paystub before that, which I accidentally scanned crooked, so it's an image file (`paystub_march.png`). Could you please fix the orientation of the crooked paystub image first? Then, I need you to extract the necessary information from my license and both paystubs to complete the `loan_application_template.xlsx`. Finally, please use that same information to generate a professional summary using the `summary_template.docx`, making sure to include my picture from the license. Thank you for your assistance."
+            },
+            "input_files": [
+                {
+                    "file_name": "drivers_license.jpg",
+                    "description": "A clear, high-resolution photo of a driver's license. The name listed is 'Jane Marie Doe' and the date of birth is '05/20/1991'. The card includes a centered headshot of the applicant, but the image contains the entire license card, not just the photo."
+                },
+                {
+                    "file_name": "paystub_march.png",
+                    "description": "An image of a bi-weekly paystub for 'Jane M. Doe'. The entire image is rotated 90 degrees clockwise, making it unreadable without correction. The document contains financial details, including a 'Gross Pay' of $2,850.50."
+                },
+                {
+                    "file_name": "paystub_april.pdf",
+                    "description": "A standard, machine-readable PDF of a bi-weekly paystub for 'Jane M. Doe'. It clearly lists financial figures, including a 'Gross Pay' of $2,875.00."
+                },
+                {
+                    "file_name": "loan_application_template.xlsx",
+                    "description": "An Excel spreadsheet template. The sheet named 'ApplicantInfo' has specific cells for data entry: B2 for 'Applicant Full Name', B3 for 'Date of Birth', and B5 for 'Average Monthly Gross Income'."
+                },
+                {
+                    "file_name": "summary_template.docx",
+                    "description": "A Microsoft Word document template for a summary report. It contains placeholder text: '[APPLICANT_NAME]' and '[AVERAGE_MONTHLY_GROSS]'. It also has a placeholder paragraph: '[INSERT APPLICANT PHOTO HERE]' where the cropped headshot should be placed."
+                }
+            ]
+        }
+    ]
+}

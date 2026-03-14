@@ -1,0 +1,100 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Visual Financial Health Summary from Bank Statements",
+        "description": "A user wants to understand their spending habits and uploads several months of PDF bank statements. The statements contain tables and some decorative images. The agent acts as a personal finance analyst, extracting transactional data from the PDFs, categorizing the spending, creating visual charts (e.g., pie charts for spending categories), and assembling a summary report in a Word document.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "excel",
+            "word",
+            "Image-Generation_Server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "easy_monthly_spending_summary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract transaction data from a one-page PDF bank statement, calculate total spending, create a pie chart of spending by category, and assemble a summary report in a Word document.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Personal Finance Analyst",
+                "domain_rules": [
+                    "1. The final report must be titled 'Monthly Spending Summary'.",
+                    "2. The summary paragraph must state the total amount spent during the month.",
+                    "3. The spending visualization must be a pie chart."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a recent graduate who is trying to get a better handle on my finances. I find bank statements a bit overwhelming to read.",
+                "instruction": "Hello, I'm Alex. I have my bank statement for January 2024 in a PDF file named `january_statement.pdf`. Could you please help me understand my spending for that month? I would like you to create a simple report for me. In this report, please tell me the total amount of money I spent. Also, I would like to see a pie chart that visually breaks down my spending into the main categories. Please put both the total and the chart into a single document for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "january_statement.pdf",
+                    "description": "A single-page PDF document representing a simplified bank statement for January 2024. The document contains a clear, machine-readable table with columns: 'Date', 'Description', 'Category', and 'Amount'. The 'Category' column explicitly lists spending types such as 'Food', 'Transport', 'Shopping', and 'Bills'. The agent needs to extract all rows from this table to perform calculations and categorization."
+                }
+            ]
+        },
+        {
+            "task_name": "financial_report_from_bank_statement",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a financial analyst to process a PDF bank statement, categorize transactions, calculate spending totals using Excel, and generate a summary report in a Word document that includes a summary table.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Personal Finance Analyst",
+                "domain_rules": "1. The final report must be named 'Financial_Summary_Report.docx'. 2. The report must contain a section titled 'Spending Breakdown' which includes a table with two columns: 'Category' and 'Total Spent'. 3. All monetary values in the final report's table must be formatted with a dollar sign and two decimal places (e.g., $123.45)."
+            },
+            "user_request": {
+                "user_intro": "I'm a freelance designer trying to get a better handle on my monthly spending. My finances are a bit messy, and I need a clear overview of where my money is going.",
+                "instruction": "Hi there, I need some help analyzing my spending. I've attached my bank statement for last month in the file `May_Statement.pdf`. Could you please go through it, figure out my spending habits by categorizing my expenses, and calculate the totals for each category? I'm interested in categories like Groceries, Utilities, Entertainment, and Transportation. After your analysis, please create a simple Word document that summarizes this information for me. A clear table showing the breakdown would be fantastic for my budgeting."
+            },
+            "input_files": [
+                {
+                    "file_name": "May_Statement.pdf",
+                    "description": "A one-page PDF bank statement for the month of May. The document has a header with the bank's logo (a decorative image), account holder details, and an account summary. The main body is a table of transactions with columns for 'Date', 'Transaction Description', and 'Amount ($)'. The descriptions are typical real-world entries such as 'SUPERMARKET #123', 'CITY POWER & LIGHT', 'STREAMING SVC PLUS', and 'METRO TRANSIT'. The table contains both debit transactions (spending, represented as positive numbers) and at least one credit transaction (e.g., a client payment, also a positive number but identifiable by description). The agent must correctly identify and sum only the debit transactions for the spending analysis."
+                }
+            ]
+        },
+        {
+            "task_name": "consolidated_financial_report_from_pdfs",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides two PDF bank statements and requests a consolidated financial summary. The agent must extract and categorize transactions, generate a visual pie chart of spending, and assemble a final report in a Word document with text analysis, the chart, and a data table.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "Image-Generation_Server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Personal Finance Analyst Assistant",
+                "domain_rules": "1. The final report must be authored by 'PFA Services'.\n2. All currency values in tables and text must be formatted with a dollar sign and two decimal places (e.g., $123.45).\n3. The report must conclude with the following disclaimer: 'This analysis is for informational purposes only and is not financial advice.'"
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and I'm a freelance designer. I'm trying to get a better handle on my spending to create a budget for the next quarter. I'm not great with spreadsheets, so I need some help.",
+                "instruction": "Hi, I've attached my bank statements for January and February of this year. Could you please help me create a single summary report in a Word document? I need to understand where my money is going. Please combine the transactions from both months and categorize all my spending. Here are the categories I care about: 'Groceries' should include any purchases from SUPERMARKET, FRESH MART, or WHOLE FOODS. 'Dining Out' should be for any restaurants and food delivery like GRUBHUB or DOORDASH. 'Subscriptions' are for NETFLIX, SPOTIFY, and NYT. 'Shopping' covers AMAZON, ZARA, and BEST BUY. 'Transport' is for UBER, LYFT, and METRO TICKET. Please put everything else into an 'Other' category. In the report, I'd like to see a pie chart that visually shows the spending distribution across these categories. Also, please include a small table summarizing the total amount for each category. Finally, just write a sentence or two summarizing my biggest spending area. Please name the final document `Financial_Summary_Report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "statement_jan_2024.pdf",
+                    "description": "A multi-page PDF bank statement for January 2024. It contains a header with the bank's logo and customer information, a footer with page numbers, and a main section with a table of transactions. The table includes columns for 'Date', 'Transaction Description', and 'Amount ($)'. The agent must correctly parse only the transaction rows, ignoring headers, footers, and summary rows."
+                },
+                {
+                    "file_name": "statement_feb_2024.pdf",
+                    "description": "A multi-page PDF bank statement for February 2024, with the same format as the January statement. The agent must consolidate the transaction data from this file with the January data to perform the analysis."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,118 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Updating In-Room Dining Menu",
+        "description": "The head chef has created a new seasonal dish and provides a high-quality photo. The agent, acting as a Food & Beverage assistant, is tasked with updating the in-room dining menu (a Word document), which involves cropping and color-correcting the photo and inserting it into the correct section of the menu.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "add_seasonal_dish_to_menu",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a Food & Beverage assistant, must update an in-room dining menu (Word doc) by adding a new seasonal dish. This involves cropping and color-enhancing a photo of the dish and inserting it with its description and price into the correct section of the menu.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Food & Beverage Assistant",
+                "domain_rules": "1. All new dishes must be added to the end of their respective category section. 2. Dish names must be formatted in bold. 3. The final updated menu must be saved as 'InRoomDining_Menu_New.docx'."
+            },
+            "user_request": {
+                "user_intro": "I'm the head chef at our hotel, and we're launching a new seasonal special that needs to be added to the menu right away.",
+                "instruction": "Hello, I need your help updating our in-room dining menu. I've created a new dish, the 'Pan-Seared Scallops with Lemon Risotto'. I have provided a photo of it in the file `scallops.jpg` and the current menu is in `menu.docx`. Please add this new dish under the 'Main Courses' section. The description for the dish is 'Tender sea scallops seared to perfection, served on a bed of creamy lemon-infused risotto', and the price is $38. For the photo, please crop it to focus tightly on the scallops and risotto, and also make the colors a bit more vibrant before you insert it next to the description. Please save the updated file with a new name when you are finished."
+            },
+            "input_files": [
+                {
+                    "file_name": "menu.docx",
+                    "description": "A standard in-room dining menu in a Word document format. The document contains several sections formatted with headings, including 'Appetizers', 'Main Courses', and 'Desserts'. The agent must locate the 'Main Courses' heading to insert the new item."
+                },
+                {
+                    "file_name": "scallops.jpg",
+                    "description": "A high-quality photo of the pan-seared scallops dish. The dish is centrally located but there is significant empty space and background elements (like a wine glass and cutlery) on the sides. The agent needs to visually identify the main dish and crop the image to remove the extraneous background, as instructed."
+                }
+            ]
+        },
+        {
+            "task_name": "update_restaurant_menu_with_new_dish",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a Food & Beverage assistant, updating a Word document menu with a new dish. This involves processing a dish photo according to specific standards (cropping, color correction) and inserting the new dish's details and photo into the correct section of the menu document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Food & Beverage Marketing Assistant",
+                "domain_rules": [
+                    "1. All new dish images must first be cropped to focus on the food, using a 4:3 aspect ratio.",
+                    "2. To ensure vibrancy, image brightness must be increased by a factor of 1.2 and saturation by 1.15.",
+                    "3. Create a copy of the menu named 'InRoomDining_Menu_New.docx' for edits; do not modify the original file."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the head chef at our hotel. I'm focused on the kitchen and don't have time for computer work, so I rely on my assistant for menu updates.",
+                "instruction": "Hi, I need your help. We're launching a new seasonal dish and I need to get it onto the in-room dining menu. I've sent you the current menu file and a photo I took of the dish. The new dish is a 'Seasonal Pan-Seared Salmon' and its description should be 'Served with fresh asparagus and a zesty lemon-dill sauce'. We've priced it at $38. Please make the photo look vibrant and appetizing, focusing just on the plate. Then, add this new salmon dish to the 'Main Courses' section of the menu. Also, please add the processed picture to the document. Thanks for handling this."
+            },
+            "input_files": [
+                {
+                    "file_name": "in_room_dining_menu.docx",
+                    "description": "A Word document for the hotel's in-room dining service. The document is structured with headings for 'Appetizers', 'Main Courses', and 'Desserts'. The 'Main Courses' section already contains several items, such as 'Filet Mignon...........$45', each with a brief description on the following line. The agent must find this section and add the new item, following the existing format."
+                },
+                {
+                    "file_name": "new_dish.jpg",
+                    "description": "A high-resolution but unedited photo of the pan-seared salmon dish. The dish is slightly off-center on a large white plate, and the lighting is somewhat dim. The composition includes extra space around the plate that should be cropped out. The agent needs to crop the image to focus on the dish and adjust its brightness and color to make it look more appealing for a menu."
+                }
+            ]
+        },
+        {
+            "task_name": "seasonal_menu_update_from_notes",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must update a hotel's in-room dining menu by adding several new seasonal dishes. The details for the new dishes are provided in a handwritten note (image), which must be interpreted. The agent needs to process corresponding dish photos according to specific standards, insert all new items into the correct sections of the menu Word document, and adhere to strict backup and file naming conventions.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Food & Beverage Administrative Assistant",
+                "domain_rules": "1. Backup Protocol: Always create a backup of the original menu file, naming it `<original_name>_backup.docx`, before applying any changes. 2. Image Standards: All new dish photos must be adjusted for brightness (+15%) and saturation (+20%) to look more appealing, then cropped to a standard 4:3 aspect ratio focusing on the main dish. 3. Pricing Format: All prices in the menu must be formatted with a dollar sign and two decimal places (e.g., '$25.00')."
+            },
+            "user_request": {
+                "user_intro": "I am Chef Antoine, the Head Chef at a luxury hotel. My schedule is packed with kitchen duties, so I rely on my assistant to handle administrative tasks like menu updates.",
+                "instruction": "Hi, it's Chef Antoine. I'm swamped today. I need your help updating the in-room dining menu for the new fall season. I've sent over the photos for the new dishes. All the details—the names, descriptions, and prices—are on my notepad; I took a picture of it for you. Please add these new items to their correct sections in the menu document. I want you to make sure the pictures look vibrant and appetizing and fit in nicely with the menu's layout. When you are finished, please save the updated file as `In_Room_Dining_Menu_Fall2024.docx`. Thank you for your assistance."
+            },
+            "input_files": [
+                {
+                    "file_name": "In_Room_Dining_Menu.docx",
+                    "description": "The current in-room dining menu. A Word document containing sections such as 'Appetizers', 'Soups & Salads', and 'Main Courses'. The agent must read this document to identify the correct insertion points for the new seasonal dishes."
+                },
+                {
+                    "file_name": "chefs_notes.png",
+                    "description": "An image of a handwritten note from the chef. This image contains the critical information for the menu update. It lists three new dishes with their names, descriptions, and prices. The agent must accurately interpret this unstructured, handwritten text to get the new menu content. The note reads: 'Fall Specials: 1. Harvest Pumpkin Soup - Creamy roasted pumpkin, spiced pepitas - $18. 2. Autumn Greens Salad - Mixed greens, goat cheese, candied walnuts, apple vinaigrette - $22. 3. Rosemary Roast Chicken - Half-chicken, root vegetables, pan jus - $38.'"
+                },
+                {
+                    "file_name": "pumpkin_soup.jpg",
+                    "description": "A high-quality photo of a bowl of pumpkin soup, corresponding to the 'Harvest Pumpkin Soup' item in the chef's note."
+                },
+                {
+                    "file_name": "autumn_salad.jpg",
+                    "description": "A high-quality photo of a salad in a bowl, corresponding to the 'Autumn Greens Salad' item in the chef's note."
+                },
+                {
+                    "file_name": "roast_chicken.jpg",
+                    "description": "A high-quality photo of a roasted chicken dish, corresponding to the 'Rosemary Roast Chicken' item in the chef's note."
+                }
+            ]
+        }
+    ]
+}

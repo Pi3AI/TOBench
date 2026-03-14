@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Competitor Brochure Technical Analysis",
+        "description": "A product manager has a competitor's technical brochure in PDF format. They need to extract the text to analyze specs and compare them against their own product data in a Word report. The agent acts as a market analyst who extracts and synthesizes information from documents.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "competitor_spec_comparison_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific technical specifications from a competitor's PDF brochure and create a Word document comparing them against internal product data in a table format.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Market Research Analyst",
+                "domain_rules": "1. Document Structure: The report must begin with the title 'Competitive Analysis' using Heading 1 style, followed by a brief summary paragraph. 2. Table Format: The extracted data must be presented in a table with three columns: 'Feature', 'Competitor (Apex-X)', and 'Internal (SkyHawk)'. 3. Output: The final file must be named 'comparison_report.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am a Product Manager at AeroTech Dynamics. I need to benchmark our entry-level drone against a new competitor model that just launched.",
+                "instruction": "I have the brochure for the competitor's 'Apex-X' drone saved as `Apex_Drone_Specs.pdf`. Please read this file to extract three specific values: Flight Time, Control Range, and Camera Resolution. Once you have that information, create a Word report. The report should compare these Apex-X specs against our own 'SkyHawk' model, which has a Flight Time of 25 minutes, a Control Range of 4 km, and a 1080p Camera. Please include a title, a short textual summary, and a comparison table with the data."
+            },
+            "input_files": [
+                {
+                    "file_name": "Apex_Drone_Specs.pdf",
+                    "description": "A PDF document containing marketing text and technical specifications for the 'Apex-X' drone. The document contains explicit text stating: 'Flight Time: 30 minutes', 'Control Range: 5 kilometers', and 'Camera: 4K Ultra HD'."
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_spec_comparison_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract technical specifications for a specific model from a competitor's PDF brochure, compare them with internal product data from a text file, and generate a formatted Word report with a comparison table.",
+            "required_mcp": [
+                "pdf-tools",
+                "filesystem",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Market Intelligence Analyst",
+                "domain_rules": "1. Report Structure: The document must start with a Level 1 Heading 'Executive Summary', followed by a text summary, and then the comparison table. 2. Table Formatting: The comparison table must have its header row visually distinguished (highlighted/colored) to differentiate it from data rows. 3. Data Precision: Extracted technical values must always retain their units (e.g., 'mins', 'g', 'MP') in the final report."
+            },
+            "user_request": {
+                "user_intro": "I am a Product Manager at Apex Tech, organizing a competitive analysis for our upcoming strategy meeting.",
+                "instruction": "I need a comparison report based on the competitor's new brochure (`competitor_brochure.pdf`) and our own product data (`internal_specs.txt`). Please search the brochure for the 'Titan-X Pro' model (ignore the other models like Mini or Enterprise) and extract its **Flight Time**, **Camera Resolution**, and **Weight**. Compare these figures against our 'Apex-1' model listed in the text file. Create a Word document named `drone_analysis.docx`. Start with an executive summary section explaining the findings, followed by a table comparing the two models side-by-side. Please ensure the table header is highlighted so it looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "competitor_brochure.pdf",
+                    "description": "A PDF document containing marketing images and a technical specification table for the 'Titan-X' drone series. The table lists three models: 'Mini', 'Pro', and 'Enterprise'. The agent must correctly identify the column for 'Titan-X Pro' to extract: Flight Time (e.g., 40 mins), Resolution (e.g., 20MP), and Weight (e.g., 900g)."
+                },
+                {
+                    "file_name": "internal_specs.txt",
+                    "description": "A plain text file containing the internal product specifications: 'Product: Apex-1\nWeight: 249g\nFlight Time: 35 mins\nCamera Resolution: 48MP\nRange: 10km'."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_competitor_comparison_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract technical specifications from a competitor's PDF brochure, compare them against provided internal product data, and generate a password-protected Word report with a specifically formatted comparison table and executive summary.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Market Intelligence Analyst",
+                "domain_rules": "1. Report Styling: Use 'Heading 1' for main sections; the comparison table must have a blue header row (Hex: 4472C4) with white text and alternating row colors for readability. 2. Data Integrity: Comparison tables must explicitly state units for all numerical values; if a specification is unclear in the source, label it 'TBD'. 3. Security: All internal competitive analysis documents must be password protected."
+            },
+            "user_request": {
+                "user_intro": "I am the Product Lead for 'SkyRunner', our new flagship drone. We need to benchmark our specs against the newly released 'AeroFly EagleEye' competitor.",
+                "instruction": "I have uploaded the competitor's brochure as `EagleEye_Brochure.pdf`. Please extract their key technical specifications (Flight Time, Max Speed, Transmission Range, and Camera Resolution) and compare them against our SkyRunner specs (Flight Time: 42 mins, Max Speed: 21 m/s, Range: 12 km, Camera: 50MP). \n\nCreate a Word document named `Competitive_Analysis_2025.docx`. \nFirst, write an 'Executive Summary' section that briefly analyzes which drone is superior based on the data. \nSecond, create a 'Technical Comparison' section containing a 4-column table: 'Feature', 'SkyRunner (Us)', 'AeroFly EagleEye', and 'Verdict' (indicating the winner of that spec). \nEnsure the table follows our styling standards (blue header, alternating rows). \nFinally, protect the document with the password 'Confidential_2025' so I can share it safely with the exec team."
+            },
+            "input_files": [
+                {
+                    "file_name": "EagleEye_Brochure.pdf",
+                    "description": "A 4-page digital brochure for the AeroFly EagleEye drone. Pages 1-2 contain marketing imagery and slogans. Page 3 describes camera features in text. Page 4 contains a 'Technical Specifications' block listing: Flight Time (approx. 38 mins), Max Speed (20 m/s), Video Transmission Range (10 km), and Camera Sensor (48MP Effective Pixels)."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,126 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Visual Home Inventory for a New Homeowner's Policy",
+        "description": "A new homeowner needs to create a detailed inventory of their valuable possessions (e.g., art, jewelry, electronics) to get adequate insurance coverage. They provide photos of each item. The agent acts as an insurance documentation specialist, organizing the photos into a table within a Word document along with fields for description and estimated value.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_home_inventory_document",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a home inventory Word document for an insurance policy by organizing user-provided photos and item descriptions into a structured list with headings and resized images.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Documentation Specialist",
+                "domain_rules": "1. The final document must be named 'Home_Inventory_Policy.docx'. 2. Create a table with three columns: 'Item Photo', 'Item Description', and 'Estimated Value'. 3. All item photos inserted into the document must be resized to a width of 150 pixels."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a new homeowner. My insurance company requires a visual inventory of my valuable items for my new policy. I have all the details ready.",
+                "instruction": "Hello, I am Alex. I just bought my first home and need to prepare an inventory document for my insurance. I've taken photos of a few valuable items and put them in the current folder. Could you please create a Word document for me? I need a table that shows the picture of each item, a short description, and its estimated value. Here are the details for each item:\n- For the file 'antique_vase.jpg', the description is 'Ming Dynasty Replica Vase' and the value is '$800'.\n- For the file 'laptop.jpg', the description is '2023 Model X Pro Laptop' and the value is '$2,500'.\n- For the file 'jewelry_box.jpg', the description is 'Grandmother's Silver Jewelry Box' and the value is '$1,200'.\nPlease make sure the final document is organized and looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "antique_vase.jpg",
+                    "description": "A clear, well-lit photo of a blue and white porcelain vase on a wooden table. The vase has intricate floral patterns."
+                },
+                {
+                    "file_name": "laptop.jpg",
+                    "description": "A photo of a modern, slim silver laptop. The screen is on, showing a generic desktop background. The brand logo is not clearly visible."
+                },
+                {
+                    "file_name": "jewelry_box.jpg",
+                    "description": "A photo of an ornate, rectangular silver jewelry box. The box is closed and has detailed engravings on its lid."
+                }
+            ]
+        },
+        {
+            "task_name": "create_visual_home_inventory",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as an insurance documentation specialist to create a home inventory Word document. It must parse item details and images from the user's request, resize an oversized image, and format the final document according to specific structural and styling rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Documentation Specialist",
+                "domain_rules": "1. The document title must be a Level 1 Heading: 'Home Asset Inventory for John Doe'.\n2. Each item section must begin with a Level 2 Heading.\n3. All images must be displayed with a uniform width of 5.0 inches in the final document."
+            },
+            "user_request": {
+                "user_intro": "I am John Doe, a new homeowner living at 123 Main St. I am preparing the necessary documentation to apply for a new homeowner's insurance policy.",
+                "instruction": "Hello, I need your assistance in creating a visual inventory list for my insurance application. I have taken photos of three of my most valuable possessions. The first item is a painting from a local artist, and I believe its value is around $1,500. The photo for this is `painting.jpg`. The second item is an antique pocket watch that belonged to my grandmother, which I've had appraised at $2,000; its picture is `watch.png`. The third item is my new 8K television, which I purchased for $3,000, and the photo is `tv_setup.jpg`. Could you please compile these into a professional Word document? For each item, I'd like you to show the picture, followed by its description and value. Also, please use 'Home Asset Inventory for John Doe' as the title for the document. I think the picture of the television might be too large, so please make sure it fits well on the page with the others."
+            },
+            "input_files": [
+                {
+                    "file_name": "painting.jpg",
+                    "description": "A clear, well-lit photo of a colorful abstract painting hanging on a wall. The image has standard dimensions (e.g., 1200x900 pixels)."
+                },
+                {
+                    "file_name": "watch.png",
+                    "description": "A close-up shot of an ornate, vintage pocket watch on a dark surface. The image is of a normal size (e.g., 800x800 pixels)."
+                },
+                {
+                    "file_name": "tv_setup.jpg",
+                    "description": "A very high-resolution (e.g., 6000x4000 pixels) and wide-angle photograph of a large 8K television mounted on a living room wall. Its large file size and dimensions are the key detail, corresponding to the user's comment that it 'might be too large'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_complex_home_inventory_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Agent must act as an insurance specialist to create a detailed home inventory report. This involves locating and processing image files from a directory, extracting item values from both visual data (sticky notes in photos) and a separate text file, applying uniform image processing (resizing and watermarking), generating a professionally formatted Word document with a table, and calculating/appending a total value summary.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Insurance Documentation Specialist",
+                "domain_rules": "1. All images inserted into the report must first be resized to a uniform width of 200 pixels. 2. The final table's header row must have a dark blue background ('4472C4') with white text, and the 'Estimated Value' column must be right-aligned. 3. The final document must be named `[ClientName]_Home_Inventory_[YYYY-MM-DD].docx`, using the client's first name and the current date."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Dawson, and my policy number is HW-78921. My wife, Jane, and I just moved into our new house at 123 Maple Street, Anytown, USA. We need to create a home inventory for our new insurance policy.",
+                "instruction": "Hello, I need your help creating a detailed inventory of our valuables for our insurance company. I've put all the pictures I took in the `valuables_photos` folder. For some of the items, I put a sticky note with the price right in the photo. For the others, I couldn't find a pen, so I made a list of filenames and their values in a file called `item_values.txt` in the same folder.\n\nCould you please create a Word document for me? Please start with a title 'Home Inventory for Alex & Jane Dawson' and add our address and policy number underneath.\n\nThen, create a table that lists each item. The table should show the item number, a picture of the item, a description of what it is, and its value. Before you put the pictures in the table, please make them all a consistent size and add a 'CONFIDENTIAL' watermark to them for security.\n\nAfter the table is complete, please make it look professional. I like it when the header is a different color and the rows have alternating shading to make them easy to read. Also, please make sure the numbers in the value column line up on the right.\n\nFinally, at the very end of the document, please add a sentence that sums up the total value of everything in the table. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "valuables_photos/watch.jpg",
+                    "description": "A high-quality photo of a vintage men's wristwatch on a wooden table. Next to the watch is a yellow sticky note with the handwritten text '$4,500'."
+                },
+                {
+                    "file_name": "valuables_photos/painting.jpg",
+                    "description": "A photo of a large, modern abstract painting hanging on a white wall. The painting features bold blue and gold strokes. There is no other text or object in the image."
+                },
+                {
+                    "file_name": "valuables_photos/laptop.jpg",
+                    "description": "A photo of a closed silver laptop on a desk. A blue sticky note is attached to the laptop's lid, and on it is handwritten '$2,200'."
+                },
+                {
+                    "file_name": "valuables_photos/necklace.jpg",
+                    "description": "A close-up photograph of a diamond necklace displayed on a black velvet bust. The lighting highlights the sparkle of the diamonds. There is no other text or object in the image."
+                },
+                {
+                    "file_name": "valuables_photos/camera.jpg",
+                    "description": "A photo of a black professional DSLR camera with a large lens attached, sitting on a shelf. There is no other text or object in the image."
+                },
+                {
+                    "file_name": "valuables_photos/item_values.txt",
+                    "description": "A plain text file containing key-value pairs mapping filenames to their estimated values. The content is: \n'painting.jpg: $8,000\nnecklace.jpg: $12,500\ncamera.jpg: $3,150'"
+                }
+            ]
+        }
+    ]
+}

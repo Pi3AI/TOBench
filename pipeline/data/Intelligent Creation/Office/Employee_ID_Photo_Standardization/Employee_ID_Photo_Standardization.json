@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Employee ID Photo Standardization",
+        "description": "The HR department uploads raw, uncropped selfies from new hires. The agent acts as an Office Administrator who detects faces, crops the images to square aspect ratios, resizes them to standard ID dimensions, and applies a company logo watermark.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_employee_id_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw selfie into a compliant employee ID photo by cropping to a square headshot, resizing to standard dimensions, and applying a security watermark.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "HR Security Administrator",
+                "domain_rules": "1. Standard Dimensions: Final ID photos must be a square crop resized to exactly 600x600 pixels. 2. Security Marking: All IDs must be watermarked with the text 'INTERNAL_USE' in the bottom-right corner with 0.8 opacity. 3. Filename Format: The final file must be saved as `<first_name>_badge.jpg`."
+            },
+            "user_request": {
+                "user_intro": "Marcus, a newly hired Systems Engineer who needs to create his access badge.",
+                "instruction": "Hi, I'm Marcus. I'm sending over my photo `marcus_selfie.jpg` for my ID badge. Please process it according to the HR security standards: I know it needs to be a square headshot, and I trust you to apply the correct resizing and watermark rules for internal badges. Please save the final image with my name so I can pick up my badge tomorrow."
+            },
+            "input_files": [
+                {
+                    "file_name": "marcus_selfie.jpg",
+                    "description": "A vertical smartphone photo (1200x1600 pixels) of Marcus. He is standing in a well-lit office hallway. The subject is centered horizontally, but the image includes his torso and a significant amount of headroom (ceiling) above him. The agent must visualy analyze the image to determine the appropriate crop coordinates (x, y, width, height) to isolate the head-and-shoulders region into a square aspect ratio."
+                }
+            ]
+        },
+        {
+            "task_name": "employee_id_photo_standardization",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw employee selfie by calculating a center crop, adjusting lighting, resizing to standard dimensions, applying a text watermark, and saving it with a specific naming convention.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "HR Digital Asset Specialist",
+                "domain_rules": "1. ID Photo Standards: Final images must be 600x600 pixels, JPEG format, and cropped to a square aspect ratio. 2. Security Mark: Apply a text watermark 'CONFIDENTIAL-HR' to the bottom-right corner (opacity: 0.5, font size: 36). 3. File Organization: Save the final file in a new directory named 'processed_badges' using the format '<EmployeeID>_<LastName>.jpg'."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a newly hired Marketing Manager (Employee ID: 9902). She has just uploaded a raw selfie taken with her phone.",
+                "instruction": "Hi, I'm sending over my photo (`sarah_raw.png`) for the employee badge. It's a bit dark and the shape is wrong (it's a tall rectangle). Could you please fix it up for me? I need you to brighten it slightly so I don't look so gloomy, crop it to a square (just center it, my face is in the middle), resize it to the strict company dimensions, and apply the required security watermark. Please make sure the final file is saved in the correct folder with my ID and last name so IT can find it easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "sarah_raw.png",
+                    "description": "A raw portrait-oriented photo (1200x1600 pixels) of Sarah Jenkins. The subject's face is centered in the frame. The image is slightly underexposed (dark). The agent needs to query the image dimensions to calculate the correct center-crop coordinates."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_security_badge_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw employee photos based on a JSON coordinate specification to create two distinct output sets (ID Badges and Web Profiles), applying specific image manipulations and adhering to a strict directory structure.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Identity Access Management (IAM) Specialist",
+                "domain_rules": "1. Directory Structure: Outputs must be strictly organized into `output/badges/` (for PNGs) and `output/profiles/` (for JPEGs). Originals must be moved to `archive/` after processing. 2. Badge Standards: Images must be grayscale (Saturation 0.0), High Contrast (Factor 1.2), and resized to fit within 300x300 pixels. 3. Profile Standards: Images must be resized to a width of 400px (maintain aspect ratio), and contain a 'CONFIDENTIAL' watermark (Bottom-Right, Opacity 0.5)."
+            },
+            "user_request": {
+                "user_intro": "I am the Chief Security Officer at SecureTech Corp. We are finalizing the onboarding for our new intake of employees.",
+                "instruction": "I have uploaded the raw candidate photos in the `raw_photos/` directory and a `crop_specs.json` file containing the specific face coordinates for each person. Please initialize the required directory structure first. Then, read the crop specifications and process each photo to generate two versions: a 'Badge' image (optimized for thermal printing) and a 'Profile' image (for the intranet), following our standard protocols. Once the images are successfully generated for an employee, move their raw photo to the `archive/` folder to keep the workspace clean."
+            },
+            "input_files": [
+                {
+                    "file_name": "crop_specs.json",
+                    "description": "A JSON file mapping filenames to crop parameters. Example content: `{\"candidate_A.jpg\": {\"x\": 120, \"y\": 150, \"w\": 600, \"h\": 600}, \"candidate_B.jpg\": {\"x\": 200, \"y\": 100, \"w\": 500, \"h\": 650}}`. The agent must parse this to apply the correct `crop_image` parameters for each file."
+                },
+                {
+                    "file_name": "raw_photos/candidate_A.jpg",
+                    "description": "A high-resolution, uncropped portrait of a new employee. Requires cropping and subsequent multi-branch processing (Badge vs. Profile)."
+                },
+                {
+                    "file_name": "raw_photos/candidate_B.jpg",
+                    "description": "Another high-resolution portrait. Note that the crop aspect ratio for this candidate might differ from the first, requiring the agent to rely on `maintain_aspect` logic during resizing."
+                }
+            ]
+        }
+    ]
+}

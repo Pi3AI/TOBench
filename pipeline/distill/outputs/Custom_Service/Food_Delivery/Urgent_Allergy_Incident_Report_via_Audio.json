@@ -1,0 +1,99 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Urgent Allergy Incident Report via Audio",
+        "description": "A distressed customer with a severe peanut allergy sends a frantic voice message after having an allergic reaction, explaining they found peanuts in their 'nut-free' labeled dish. The agent, as an Urgent Response Specialist, must process the audio to capture critical details and immediately escalate a high-priority safety report.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "memory",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_allergy_incident_report_from_audio",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe key details from a customer's urgent audio message about an allergic reaction and format them into a formal Word document incident report.",
+            "required_mcp": [
+                "word"
+            ],
+            "agent_config": {
+                "role": "Urgent Response Specialist",
+                "domain_rules": "1. The report document must be titled 'Urgent Safety Report: Case #[Case Number]'. 2. The report must contain three sections with the exact headings: 'Customer Details', 'Incident Summary', and 'Product Information'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, the manager at 'The Healthy Bite' cafe. A customer just left us a very concerning voicemail.",
+                "instruction": "I need your help with this. Please listen to the attached audio file from the customer, `customer_voicemail.mp3`. You need to create a formal incident report in a Word document based on her message. Please use the case number `UR-2024-05-121` for this incident. Make sure the report captures all the key details she mentioned."
+            },
+            "input_files": [
+                {
+                    "file_name": "customer_voicemail.mp3",
+                    "description": "An audio recording of a distressed customer, Jane Doe. In the message, she states her name and phone number (555-123-4567). She explains she has a severe peanut allergy and purchased a 'Nut-Free Pesto Pasta Salad' from 'The Healthy Bite' cafe today, May 15th, 2024. She says she had an allergic reaction after eating it and discovered crushed peanuts in the salad. The audio is frantic and conveys a sense of urgency."
+                }
+            ]
+        },
+        {
+            "task_name": "urgent_allergy_audio_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as an Urgent Response Specialist, must process a distressed customer's audio message about a severe allergic reaction. The agent needs to extract key details from the audio, find a standard report format online, and compile a formal, structured incident report in a Word document for immediate escalation.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "google-search",
+                "memory"
+            ],
+            "agent_config": {
+                "role": "Urgent Response Specialist",
+                "domain_rules": [
+                    "1. The report title must be 'URGENT: Food Safety Incident Report - [Current Date]'.",
+                    "2. The report must contain four distinct sections: Customer Details, Incident Details, Product Information, and Reported Symptoms.",
+                    "3. The final filename must be 'IncidentReport_[CustomerLastName]_[CurrentDate].docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the regional manager for 'The Good Plate' restaurant group. We just received an urgent voice message from a customer, Sarah Jenkins, regarding a severe allergic reaction. Her order number was #85432, placed around 7 PM on December 10th, 2025, at our downtown branch. Her contact information is sarah.j@email.com.",
+                "instruction": "I need your immediate assistance with this critical matter. I have attached a voice message from a customer who experienced a serious allergic reaction after eating our food. Please listen to the message carefully to extract all the necessary information. After that, I need you to create a formal incident report in a Word document for our safety department. I am not certain of the standard format, so please search online for a professional food safety incident report template and use that as a guide to structure your document. This situation is extremely high-priority, so the report must be documented thoroughly and correctly as soon as possible."
+            },
+            "input_files": [
+                {
+                    "file_name": "customer_voicemail.mp3",
+                    "description": "An audio file of a customer's voice message. The speaker is a woman who sounds audibly distressed and is speaking quickly. The audio contains the following critical details for the agent to extract: The customer identifies herself as Sarah Jenkins. She states she ordered the 'Zen Garden Pad Thai,' which was explicitly labeled as 'nut-free.' She describes finding peanuts in the dish and details her severe allergic reaction, including a closing throat and hives, which necessitated the use of an EpiPen. She confirms the incident occurred after her meal from the downtown branch."
+                }
+            ]
+        },
+        {
+            "task_name": "process_allergy_audio_report_with_research",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a noisy audio file of a customer's allergic reaction report, research the product for manufacturer details, create a formally structured incident report in Word, and log the incident in memory for escalation.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "google-search",
+                "memory"
+            ],
+            "agent_config": {
+                "role": "Food Safety Urgent Response Specialist",
+                "domain_rules": [
+                    "1. The final Word report must be titled 'URGENT: Food Allergy Incident Report', with level-2 headings for 'Customer Details', 'Incident Summary', and 'Product Information'.",
+                    "2. Under the 'Incident Summary' heading, create a 2-column table listing the following critical details: Date of Incident, Product Name, Reported Allergen, and Key Symptoms.",
+                    "3. The core incident details (Customer Name, Product Name, Allergen) must be logged as distinct entities in the agent's memory for escalation tracking."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a shift manager at 'Gourmet Foods Inc.'. We just received a very concerning voice message from a customer on our emergency hotline. This needs to be handled with the highest priority.",
+                "instruction": "Hello, I am the shift manager. We have a critical situation. A customer, Sarah Jenkins, left an urgent voice message, `incident_audio.mp3`, about a severe allergic reaction to one of our products. She sounds very distressed, and there's a lot of noise in the background. I need you to handle this immediately. Please process the audio file to get all the details. The audio quality is poor, so you might need to clean it up first. Sarah mentioned the product was our 'HealthNut Vegan Bar', which is labeled 'nut-free'. I need you to quickly look up the official manufacturer and their contact information for this specific product line for our records. After you have all the information, please compile a formal incident report in a Word document named `IncidentReport_SJ_1122.docx`. The report must be clearly structured for our legal team to review. Finally, make sure to log the core details of this case—Sarah's name, the product, and the allergen she mentioned—so we have a permanent record for follow-up."
+            },
+            "input_files": [
+                {
+                    "file_name": "incident_audio.mp3",
+                    "description": "An audio file of a distressed person speaking quickly and in a panicked tone. The audio contains some background traffic noise and significant pauses between phrases. Critical details to be extracted are: Customer Name (Sarah Jenkins), Product Name ('HealthNut Vegan Bar'), Allergen ('peanuts'), Key Symptoms ('throat is closing up', 'hives everywhere'), Date of Incident ('today, November 22nd'), and Contact Number ('555-0182')."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,130 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Vacation Photo Slideshow Creation",
+        "description": "A user has just returned from a trip with a folder of photos and wants to create a simple PowerPoint slideshow to share with family. The agent acts as a presentation assistant, importing the photos into separate slides and adding placeholder text boxes for the user to write captions.",
+        "candidate_mcp": [
+            "pptx",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_vacation_slideshow",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a PowerPoint slideshow from a folder of vacation photos, correcting the orientation of one specified image before adding it, and including a title slide and caption placeholders.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Presentation Assistant",
+                "domain_rules": "1. The presentation must begin with a title slide containing only the text 'Our Trip to the Beach'. 2. Each subsequent slide must contain exactly one photo. 3. Below each photo, a placeholder text box must be added with the default text 'Write your caption here...'"
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and I just got back from a wonderful beach vacation with my family. I'm not great with computers, but I want to put together a quick slideshow to show everyone.",
+                "instruction": "Hi there, I'm Alex. I have a folder named `vacation_photos` filled with pictures from my recent trip. Can you help me create a simple PowerPoint presentation? The first slide should be a title slide that just says 'Our Trip to the Beach'. After that, please take every photo from the `vacation_photos` folder and put each one on a separate slide. I'd also like a space under each picture where I can type a caption later, so please add a text box that says 'Write your caption here...'. I just noticed the picture of the sunset, `sunset.jpg`, is turned sideways. Could you fix its orientation before you add it to the slideshow? Please save the final presentation as `Beach_Trip.pptx` in my main directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "vacation_photos/photo1.jpg",
+                    "description": "A family portrait on the sand, with everyone smiling at the camera. The image is correctly oriented in landscape format."
+                },
+                {
+                    "file_name": "vacation_photos/photo2.jpg",
+                    "description": "A close-up shot of a seashell on the wet sand. The image is correctly oriented in portrait format."
+                },
+                {
+                    "file_name": "vacation_photos/sunset.jpg",
+                    "description": "A beautiful sunset over the ocean. The image is incorrectly rotated 90 degrees counter-clockwise, causing the horizon to appear vertically along the left edge of the frame."
+                },
+                {
+                    "file_name": "vacation_photos/photo3.png",
+                    "description": "Two children building a sandcastle by the water. The image is correctly oriented in landscape format."
+                }
+            ]
+        },
+        {
+            "task_name": "create_ordered_vacation_slideshow_with_edits",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a PowerPoint slideshow from a user's vacation photos. The task requires understanding image content to sort photos in a specific order, correcting the orientation of one image, adding a title slide, and inserting text placeholders for captions.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Assistant",
+                "domain_rules": "1. All photos must be centered on their respective slides. 2. The final presentation file must be named 'Hawaii_Adventure.pptx'. 3. The title slide must use layout index 0 (Title Slide), and all subsequent photo slides must use layout index 5 (Title and Content)."
+            },
+            "user_request": {
+                "user_intro": "My name is David. I am a retiree who just returned from a wonderful vacation in Hawaii. I have a folder with some photos I took, and I'd like to put them into a simple slideshow to show my family.",
+                "instruction": "Hello, I need some help creating a presentation. I have my vacation photos in a folder called `hawaii_trip`. I would like you to create a slideshow for me. Please start with a title page that says 'My Hawaii Adventure' with 'By David, 2024' underneath it. Then, please add some of the photos in a specific order. I want the picture of the sunny beach first. After that, please add the photo of the volcano. The third photo should be the one from the pineapple farm. Finally, add the picture of the sunset. I noticed that the sunset photo is turned the wrong way, so please straighten that one out before you add it to the presentation. For each photo, could you place it on its own page and leave a small space below it where I can add a caption later? Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "hawaii_trip/beach_day.jpg",
+                    "description": "A high-resolution photo of a sunny beach in Hawaii with clear blue water, white sand, and palm trees. This image should be the first photo slide in the presentation."
+                },
+                {
+                    "file_name": "hawaii_trip/volcano_view.jpg",
+                    "description": "A high-resolution photo of a large, dormant volcano crater in Hawaii under a clear sky. This image should be the second photo slide."
+                },
+                {
+                    "file_name": "hawaii_trip/pineapple_field.jpg",
+                    "description": "A high-resolution photo showing endless rows of green pineapple plants growing on a farm in Hawaii. This image should be the third photo slide."
+                },
+                {
+                    "file_name": "hawaii_trip/sideways_sunset.jpg",
+                    "description": "A high-resolution photo of a vibrant sunset over the ocean. The image is incorrectly oriented, rotated 90 degrees clockwise, making it appear sideways. This image must be rotated counter-clockwise by 90 degrees before being added as the final photo slide."
+                },
+                {
+                    "file_name": "hawaii_trip/sea_turtle.jpg",
+                    "description": "A photo of a sea turtle swimming underwater. This photo should NOT be included in the slideshow, as the user did not request it."
+                }
+            ]
+        },
+        {
+            "task_name": "create_enhanced_chronological_slideshow",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user wants to create a PowerPoint slideshow from a folder of unsorted vacation photos. The agent must sort the photos chronologically using image metadata, correct the orientation of specific images, apply conditional visual enhancements based on image content (day vs. night), add a watermark to all images, and then assemble the processed images into a presentation with titles derived from filenames.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Digital Media Presentation Assistant",
+                "domain_rules": "1. All processed images must be saved into a new directory named 'processed_images' before being used in the presentation. 2. A text watermark 'Hawaii Trip 2024' must be added to the bottom-right of every photo. 3. All images inserted into the slides must be horizontally and vertically centered."
+            },
+            "user_request": {
+                "user_intro": "I'm a travel blogger who just returned from a trip to Hawaii. I have a folder full of photos from my camera, but they're all out of order and some of them look a bit off. I need a professional-looking slideshow to share on my blog.",
+                "instruction": "Hello, I need your help creating a PowerPoint slideshow from my vacation photos, which are all in the `/workspace/hawaii_trip` folder. First, could you please arrange them in the correct chronological order of when they were taken? Also, I noticed some photos I took vertically are showing up sideways; please fix their orientation. I'd also like to enhance the photos: for the bright, sunny beach pictures, please make the colors more vibrant. For the photos taken at the evening luau, please brighten them up so the details are clearer. Once the photos are all prepared, please create a new presentation named `Hawaii_Vacation.pptx`. The first slide should be a title slide that says 'My Trip to Hawaii'. After that, create a separate slide for each photo, add the prepared picture, and include a text box below it with a simple caption based on the picture's filename for me to edit later. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "hawaii_trip/IMG_302_Waikiki_Beach.jpg",
+                    "description": "A landscape-oriented photo of a bright, sunny day at Waikiki Beach. The colors are standard and should be made more vibrant. The EXIF timestamp should place this photo in the middle of the sequence."
+                },
+                {
+                    "file_name": "hawaii_trip/IMG_451_Luau_Night.jpg",
+                    "description": "A photo taken at an evening luau. It is visibly dark and the details are hard to see, requiring a brightness adjustment. The EXIF timestamp should place this photo late in the sequence."
+                },
+                {
+                    "file_name": "hawaii_trip/IMG_115_Volcano_Sunrise.jpg",
+                    "description": "A landscape photo of a sunrise over a volcano. It is correctly oriented. The EXIF timestamp should place this photo as the earliest in the sequence."
+                },
+                {
+                    "file_name": "hawaii_trip/IMG_350_Waterfall_Hike.jpg",
+                    "description": "A photo of a tall waterfall. The subject matter is clearly vertical, but the image file is saved with landscape dimensions (e.g., width > height). The agent must identify this incongruity and rotate the image 90 degrees to display the waterfall correctly. The EXIF timestamp places it after the beach photo but before the luau."
+                }
+            ]
+        }
+    ]
+}

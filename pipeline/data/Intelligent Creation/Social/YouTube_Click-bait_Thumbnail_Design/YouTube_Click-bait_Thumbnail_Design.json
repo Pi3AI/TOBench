@@ -1,0 +1,97 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "YouTube Click-bait Thumbnail Design",
+        "description": "A YouTuber has a raw screenshot from their latest video and wants to create an engaging thumbnail. The task involves enhancing the image contrast, adding a catchy text overlay, and resizing it to YouTube's standard dimensions. The agent acts as a Graphic Designer specializing in maximizing click-through rates.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "google-image-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "optimize_vlog_thumbnail",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw video screenshot into a YouTube-ready thumbnail by resizing it to standard dimensions and enhancing its brightness and contrast.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "YouTube Visual Optimization Specialist",
+                "domain_rules": "1. Dimensions: All YouTube thumbnails must be resized to exactly 1280x720 pixels. 2. Visual Style: Apply adjustments to brightness and saturation (factors > 1.0) to ensure the image is vibrant and attracts clicks. 3. Output: Final files must be in PNG format."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a lifestyle vlogger editing my latest 'Morning Routine' video.",
+                "instruction": "I grabbed a screenshot from my video, named `morning_coffee.jpg`, but it looks too dark and the resolution is huge. Please process this image to create a thumbnail for me. It needs to be the standard YouTube size. Also, fix the lighting to make it brighter and boost the colors so it really stands out in the feed. Save the result as `final_thumbnail.png`."
+            },
+            "input_files": [
+                {
+                    "file_name": "morning_coffee.jpg",
+                    "description": "A high-resolution (1920x1080) raw screenshot showing a cup of coffee on a wooden table. The image is visibly underexposed (dark) and lacks color vibrancy (low saturation), requiring correction."
+                }
+            ]
+        },
+        {
+            "task_name": "create_clickbait_thumbnail_with_reference",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Search for a reference thumbnail style online, save it, and then process a user's raw photo into a compliant YouTube thumbnail by resizing, enhancing color saturation/contrast, and adding an opaque text overlay.",
+            "required_mcp": [
+                "google-image-search",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "YouTube Thumbnail Optimization Specialist",
+                "domain_rules": "1. Standard Dimensions: Final thumbnails must be resized to exactly 1280x720 pixels. 2. Visual Impact: To ensure 'click-bait' appeal, Contrast and Saturation factors must be at least 1.3 (30% increase). 3. Text Clarity: Text overlays must use an opacity of 1.0 (fully opaque) to maximize readability."
+            },
+            "user_request": {
+                "user_intro": "I am a travel vlogger editing the final package for my latest video. I have a raw reaction shot, but it looks too dull and flat for a thumbnail.",
+                "instruction": "I need you to create a high-impact thumbnail for me. First, search Google Images for 'shocked face youtube thumbnail' and save the first result as `reference_style.jpg` in the current folder so I can see what's trending. Next, take my photo `raw_reaction.jpg` and process it: resize it to the standard YouTube dimensions (1280x720), and make it pop by increasing both the contrast and saturation by 40%. Finally, add the text \"SECRET FOUND\" to the bottom-right corner. Make sure the text is solid and fully visible (not transparent) with a large font size of 80."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_reaction.jpg",
+                    "description": "A raw, unedited photo of the YouTuber looking surprised. The image is high resolution but has flat lighting and low color saturation, requiring significant enhancement to work as a thumbnail."
+                }
+            ]
+        },
+        {
+            "task_name": "automated_vlog_thumbnail_production",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Search for a reference style, select the best high-resolution raw image from a directory, and perform a complex image processing chain (math-based cropping, enhancement, watermarking, resizing) to produce a YouTube-ready thumbnail.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Digital Content Producer & Graphic Specialist",
+                "domain_rules": "1. Thumbnail Specs: Final output must be exactly 1280x720 pixels (JPEG). 2. Aspect Ratio: Never stretch images; always calculate and crop to a 16:9 aspect ratio from the center of the original image before resizing. 3. Visual Style: All thumbnails require increased Saturation (factor 1.3) and Contrast (factor 1.2) to maximize click-through rate."
+            },
+            "user_request": {
+                "user_intro": "Alex, a travel vlogger currently editing the 'Japan Trip' series, who needs to automate the thumbnail creation process from raw camera files.",
+                "instruction": "I need to prepare the thumbnail for my next video. Start by searching for 'Japan Travel Vlog Thumbnail' on Google Images and save the top result into an `inspiration` folder so I can check the current trends later.\n\nNext, look through my `DCIM` folder. I have several raw photos, but you need to find the specific one that is **landscape orientation** and has a **width greater than 3000 pixels**. Once you identify the correct file, process it into my final thumbnail: first, calculate the coordinates to crop it to a 16:9 aspect ratio from the center (don't distort the image), then apply our standard visual boosters (saturation and contrast), resize it to the standard YouTube dimensions, and finally add the text 'EPISODE 1' to the bottom-right. Save the final result as `thumbnail_v1.jpg` in the root directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "DCIM/IMG_5501.jpg",
+                    "description": "A portrait-oriented photo (2000x3000 pixels) of a street sign. Not suitable for a YouTube thumbnail."
+                },
+                {
+                    "file_name": "DCIM/IMG_5502.jpg",
+                    "description": "A landscape-oriented photo but with low resolution (1024x768 pixels). Too small for high-quality production."
+                },
+                {
+                    "file_name": "DCIM/IMG_5503.jpg",
+                    "description": "A high-resolution landscape photo (4032x3024 pixels, 4:3 aspect ratio) capturing a vibrant Kyoto street scene. This is the target file. The agent must calculate the crop window (e.g., cropping the height to ~2268px to achieve 16:9) before resizing."
+                }
+            ]
+        }
+    ]
+}

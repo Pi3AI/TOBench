@@ -1,0 +1,114 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Investment Due Diligence Site Visit Log",
+        "description": "A venture capitalist returns from a factory site visit with audio voice notes and photos of the facility. The agent acts as an investment associate to organize the photos and audio files, converting audio format if necessary, and creating a preliminary Word report referencing the assets.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "site_visit_log_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw voice note to a compressed format, organize media assets into a folder, and generate a Word report categorizing findings into 'Strengths' and 'Risks' based on the audio content and corresponding photos.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Investment Analyst & Compliance Officer",
+                "domain_rules": "1. Report Structure: The document must use 'Heading 1' for the main title and 'Heading 2' for the sections 'Strengths' and 'Risks'.\n2. Asset Organization: All media files (images and the converted audio) must be stored in a subdirectory named 'evidence_files'."
+            },
+            "user_request": {
+                "user_intro": "A Managing Partner at a Venture Capital firm who has just finished a site inspection at Apex Manufacturing and wants to quickly digitize their raw observations.",
+                "instruction": "I've just uploaded the raw files from the Apex Manufacturing visit. Please help me process them.\n\nFirst, for the voice note `raw_notes.wav`, convert it to MP3 format with a bitrate of 128k to save space. Then, create a folder named `evidence_files` and move the converted MP3 and the two photos (`img_A.jpg`, `img_B.jpg`) into it.\n\nFinally, create a Word report named `Apex_Visit_Log.docx`. Listen to my voice note to understand the positive and negative findings. Summarize them under 'Strengths' and 'Risks' sections respectively, and insert the photo that corresponds to each finding under its summary."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_notes.wav",
+                    "description": "A voice recording of the partner. Content: 'Okay, summary of Apex visit. The new robotic assembly arm is fantastic, significantly faster than the industry average. That's a huge win. However, I noticed the fire exit in the warehouse is completely blocked by pallets. That is a major safety violation we need to address.'"
+                },
+                {
+                    "file_name": "img_A.jpg",
+                    "description": "A photo showing a modern, high-tech robotic arm operating on an assembly line."
+                },
+                {
+                    "file_name": "img_B.jpg",
+                    "description": "A photo showing a door clearly marked 'EMERGENCY EXIT' obstructed by a large stack of wooden pallets and boxes."
+                }
+            ]
+        },
+        {
+            "task_name": "organize_site_visit_assets",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Organize a set of mixed media files from a site visit into categorized folders, convert audio notes to a standard MP3 format, and compile a summary Word report referencing these assets.",
+            "required_mcp": [
+                "filesystem",
+                "video_audio_editor_toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Investment Due Diligence Associate",
+                "domain_rules": "1. Asset Organization: Media files must be segregated into 'Audio' and 'Photos' subdirectories within the main project folder.\n2. Audio Standardization: All voice recordings must be stored in MP3 format to ensure cross-platform compatibility.\n3. Report Formatting: The Word report must include a 'Heading 1' title, a list of audio file references, and all site photos resized to a width of 400 points."
+            },
+            "user_request": {
+                "user_intro": "I am a General Partner at a VC firm, just back from inspecting 'Nebula Manufacturing'. I have a habit of dumping all my phone's raw captures (voice notes and photos) into one folder, but I need them organized for the investment committee meeting.",
+                "instruction": "Please clean up the current directory for me. First, create a main folder called `Nebula_Visit` with `Audio` and `Photos` subfolders inside. Move my raw `.wav` voice notes and `.jpg` photos into their respective subfolders. Since our internal system only plays MP3s, please convert the audio files to MP3 format and ensure they are saved in the Audio folder. Finally, create a Word document `Nebula_Visit_Log.docx` inside the main `Nebula_Visit` folder. It should have the title 'Nebula Manufacturing Site Visit', followed by a section listing the names of the converted audio files, and a section containing all the photos I took."
+            },
+            "input_files": [
+                {
+                    "file_name": "note_01_intro.wav",
+                    "description": "A raw audio recording of the investor's initial impressions at the facility entrance."
+                },
+                {
+                    "file_name": "note_02_production.wav",
+                    "description": "A raw audio recording of the investor discussing the production line capacity."
+                },
+                {
+                    "file_name": "warehouse_stock.jpg",
+                    "description": "A high-resolution photo showing the inventory levels in the warehouse."
+                },
+                {
+                    "file_name": "machinery_closeup.jpg",
+                    "description": "A photo capturing the details of the new CNC machines on the factory floor."
+                }
+            ]
+        },
+        {
+            "task_name": "investment_site_visit_log_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process site visit media by extracting audio from a video, synthesizing visual data from a whiteboard photo (including calculation), and creating a formatted Word report that highlights spoken risks according to strict domain rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Investment Due Diligence Associate",
+                "domain_rules": "1. Risk Highlighting: Any text describing a 'Safety Hazard' or 'Compliance Issue' found in the source material must be formatted in Red (color='FF0000') in the report.\n2. Data Completeness: When transcribing numerical tables from images, always append a 'Total' row summing up the values in the primary data column.\n3. Asset Archiving: Audio extracted from video evidence must always be saved as '.mp3' for compatibility."
+            },
+            "user_request": {
+                "user_intro": "A partner at a Venture Capital firm who has just returned from a factory site visit to 'GreenLeaf Packaging'. They are time-constrained and rely on their associate to turn raw data into professional internal logs.",
+                "instruction": "I'm back from the GreenLeaf visit. Please process the raw files and generate the site log `GreenLeaf_Log.docx`. \n\nFirst, I need the voice notes separated: extract the audio from `walkthrough.mp4` and save it as `audio_notes.mp3`. \n\nThen, write the report:\n1. Create a section 'Q3 Metrics'. Look at `metrics_board.jpg` and transcribe that table into the document. Calculate the total output for the quarter and include it in the table as a summary row.\n2. Create a section 'Site Observations'. Listen to my commentary in the video. I mentioned a specific 'Safety Hazard' regarding the wiring—write that down, and ensure it pops out visually according to our risk reporting protocols. Also note the staffing issue I mentioned.\n3. Finally, insert the `metrics_board.jpg` at the end of the document for reference."
+            },
+            "input_files": [
+                {
+                    "file_name": "walkthrough.mp4",
+                    "description": "A 2-minute video file recorded while walking through a factory floor. The video track is shaky, but the audio track contains clear spoken commentary: '...walking past the main conveyor. Note that the output is steady. However, looking at the north wall, there is exposed wiring hanging from the ceiling box—that is a definite Safety Hazard that needs immediate remediation. Also, the floor manager mentioned they are short-staffed on the night shift...'."
+                },
+                {
+                    "file_name": "metrics_board.jpg",
+                    "description": "A clear photo of a whiteboard containing a hand-written table titled 'Q3 Production'. \nColumns: Month, Output (Units), Defects.\nRows:\n- July: 1200, 5\n- August: 1350, 8\n- September: 1100, 12"
+                }
+            ]
+        }
+    ]
+}

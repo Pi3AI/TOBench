@@ -1,0 +1,92 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Stock Market Performance Presentation",
+        "description": "A financial analyst prepares a weekly market review presentation and needs to visualize the performance of specific tech stocks. The agent acts as a presentation designer who fetches real-time stock data, retrieves company logos via image search, and generates a professional PowerPoint presentation with charts.",
+        "candidate_mcp": [
+            "yfinance-mcp-server",
+            "pptx",
+            "google-image-search",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_stock_summary_slide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Fetch 1-month historical stock data and a company logo for a specific tech company, then generate a PowerPoint slide with a line chart and the logo using a provided template.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "google-image-search",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Financial Presentation Specialist",
+                "domain_rules": "1. Title Format: The slide title must strictly follow the format 'Monthly Performance: [Ticker]'. 2. Visual Layout: The company logo must be positioned in the top-right corner of the slide (e.g., left=8.5, top=0.5). 3. Chart Specification: Stock history must be visualized using a standard 'line' chart."
+            },
+            "user_request": {
+                "user_intro": "I am a junior analyst at an investment firm needing to prepare a quick visual update for our morning stand-up meeting regarding Apple Inc.",
+                "instruction": "I need to create a stock summary slide for Apple (AAPL). Please start by creating a new presentation based on the `corporate_template.pptx` file. Then, fetch AAPL's stock price history for the last 1 month and search for a high-quality transparent Apple logo. On the first slide, set the title to 'Monthly Performance: AAPL', insert the logo in the corner, and create a line chart showing the stock's closing prices over this period. Finally, save the presentation as `AAPL_Update.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "corporate_template.pptx",
+                    "description": "A standard corporate PowerPoint template containing the firm's color themes and slide layouts. It serves as the base file for creating the new presentation."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_stock_comparison_slide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a hand-drawn slide sketch, fetch real-time Year-to-Date (YTD) stock data for specified companies, retrieve their logos, and generate a PowerPoint presentation that accurately reflects the visual layout and calculated performance metrics.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "google-image-search",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Financial Data Visualization Specialist",
+                "domain_rules": "1. Visual Consistency: Use the 'modern_blue' color scheme for the presentation layout to ensure professional branding. 2. Data Precision: All calculated return percentages must be rounded to one decimal place. 3. Attribution: Any slide presenting market data must include the text 'Source: Yahoo Finance' in 10pt font at the bottom right corner."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Junior Market Analyst at a tech investment firm, preparing visual assets for a weekly team briefing on the semiconductor sector.",
+                "instruction": "I need a single-slide presentation comparing the Year-to-Date (YTD) performance of NVIDIA (NVDA) and AMD. I have sketched the desired layout in `layout_sketch.jpg`. Please fetch the latest stock data to calculate the YTD return percentages for both companies, find professional transparent logos for them, and generate a PowerPoint file named `semiconductor_update.pptx`. The slide must follow my sketch's layout for the title, logos, and chart placement exactly."
+            },
+            "input_files": [
+                {
+                    "file_name": "layout_sketch.jpg",
+                    "description": "A hand-drawn wireframe of a presentation slide. Top-center: Title text 'Semiconductor Leaders: YTD Return'. Top-left corner: Placeholder box labeled 'NVDA Logo'. Top-right corner: Placeholder box labeled 'AMD Logo'. Center: A large column chart placeholder with x-axis labels 'NVDA' and 'AMD'. Bottom-right: Small text line indicating 'Source Citation'."
+                }
+            ]
+        },
+        {
+            "task_name": "tech_stock_comparison_deck",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Fetch historical stock data and current fundamentals for three EV companies, archive the raw data in Excel, and generate a professional PowerPoint slide featuring a normalized performance chart, a metrics table, and company logos based on a hand-drawn sketch.",
+            "required_mcp": [
+                "yfinance-mcp-server",
+                "excel",
+                "pptx",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Financial Presentation Specialist",
+                "domain_rules": "1. Data Normalization: When comparing stock price history in charts, data must be normalized to a base of 100 at the start date to show relative performance accurately.\n2. Financial Formatting: Large monetary values (Market Cap, Revenue) in tables must be formatted in Billions with a 'B' suffix and one decimal place (e.g., '$45.2B').\n3. Visual Branding: The presentation must include the official logos of all analyzed companies, placed according to the layout requirements."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Senior Investment Analyst preparing for a Monday morning sector update meeting. He is currently traveling and has limited access to his workstation, relying on his assistant to generate the core materials.",
+                "instruction": "I need to finalize the 'EV Sector Update' for the meeting. I've attached a sketch of how I want the summary slide to look in `slide_layout.png`. \n\nPlease analyze **Tesla (TSLA)**, **Rivian (RIVN)**, and **Lucid (LCID)**. \n1. First, fetch their daily stock price history for **Q4 2023 (October 1, 2023 - December 31, 2023)** and their *current* key fundamentals (Market Cap and Total Revenue). \n2. Save all this raw data (both the daily prices and the fundamentals) into an Excel file named `ev_market_data.xlsx` for my records.\n3. Then, generate the PowerPoint slide `EV_Update.pptx` following my sketch exactly. You'll need to find high-quality logos for the companies to place in the top corner. For the chart, remember to normalize the prices so they all start at 100 on Oct 1st."
+            },
+            "input_files": [
+                {
+                    "file_name": "slide_layout.png",
+                    "description": "A hand-drawn wireframe sketch of a presentation slide. \n- **Title**: 'EV Sector: Q4 2023 Performance' (Top Center, Bold).\n- **Top Right**: Three square placeholders labeled 'Company Logos'.\n- **Left Region (approx 60% width)**: A line chart placeholder labeled 'Normalized Performance (Base=100)'. The X-axis represents the date range, and the Y-axis represents percentage growth relative to the start.\n- **Right Region (approx 40% width)**: A table placeholder labeled 'Fundamental Snapshot'. The table has columns: 'Ticker', 'Market Cap', and 'Revenue'."
+                }
+            ]
+        }
+    ]
+}

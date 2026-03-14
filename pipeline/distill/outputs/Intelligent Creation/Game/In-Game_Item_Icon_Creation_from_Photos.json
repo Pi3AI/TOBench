@@ -1,0 +1,105 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "In-Game Item Icon Creation from Photos",
+        "description": "An indie developer is creating a fantasy mobile game and has taken photos of various real-world objects (a rustic cup for a potion, a letter opener for a dagger). They need a set of stylized, consistent 64x64 pixel icons based on these photos. The agent acts as a game asset artist, able to interpret the photos and generate painterly-style icons that fit a fantasy theme.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "google-image-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_potion_icon_from_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, an indie game developer, provides a photo of a real-world cup and asks the agent, acting as a game asset artist, to transform it into a 64x64 fantasy-style potion icon and save it to a specific directory.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Asset Artist",
+                "domain_rules": [
+                    "1. All generated icons must have a 'painterly fantasy' art style.",
+                    "2. Final icon assets must be exactly 64x64 pixels.",
+                    "3. All final assets must be saved in PNG format into the 'game_icons' directory."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an indie game developer working on a fantasy RPG. I'm not an artist, so I'm using photos of objects around my house as inspiration for game items.",
+                "instruction": "Hi, I need your help creating a game asset. I want to make an icon for a 'Health Potion' item. I've uploaded a photo I took of a rustic wooden cup, which is located at 'source_images/wooden_cup.jpg'. Could you please transform this photo into a game icon? The icon should look like it belongs in a fantasy world, with a painterly feel. It also needs to be resized to 64x64 pixels to fit in my game's inventory screen. Please create a 'game_icons' folder if it doesn't exist, and save the final image there as 'health_potion_icon.png'."
+            },
+            "input_files": [
+                {
+                    "file_name": "wooden_cup.jpg",
+                    "description": "A clear, well-lit photo of a simple, dark brown wooden cup on a neutral background. The cup has a slightly rough, rustic texture. The agent must recognize this object as the base for creating a fantasy potion icon."
+                }
+            ]
+        },
+        {
+            "task_name": "fantasy_game_icon_creation_from_photos_and_search",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a game asset artist, converting a user-provided photo of a letter opener into a 'dagger' icon, finding an image of an 'ornate blue bottle' online to create a 'mana potion' icon, and ensuring both final icons are 64x64px with a consistent painterly fantasy style.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Game Asset Artist",
+                "domain_rules": "1. All generated icons must have a 'painterly fantasy' style. 2. Final icon assets must be resized to exactly 64x64 pixels. 3. All final icon files must be saved as PNGs in the `final_icons/` directory."
+            },
+            "user_request": {
+                "user_intro": "I'm an indie game developer named Alex, working on a new fantasy RPG. I'm bootstrapping the project and taking photos of everyday objects to use as a base for my game assets.",
+                "instruction": "Hello, I need your help creating a couple of item icons for my game. I have provided a photo I took of a letter opener, which is named `letter_opener.jpg`. I would like you to transform this photo into an icon for a 'Dagger of Shadows'. Next, I need an icon for a 'Mana Potion', but I do not have a good photo for it. Could you please search for a picture of an 'ornate blue glass bottle', save the picture, and then use that picture to create the mana potion icon? Both icons should have a consistent, painterly fantasy art style. Finally, please make sure the final versions are small, 64 by 64 pixels, and save them in a new folder named `final_icons`. Please use the PNG format for the final files."
+            },
+            "input_files": [
+                {
+                    "file_name": "letter_opener.jpg",
+                    "description": "A clear, well-lit photograph of a metallic letter opener lying on a plain wooden desk. The letter opener has a simple, dagger-like shape with a hilt and a pointed blade. The agent must recognize this object and use it as the visual base for a fantasy dagger icon."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_icon_creation_with_style_research",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must first research a specific art style described by the user to find a reference image. Then, it must use this style reference to transform multiple real-world object photos into stylized 64x64 fantasy game icons, following strict naming and organizational rules.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Senior Game Asset Artist",
+                "domain_rules": "1. All final icons must be resized to 64x64 pixels and saved in PNG format.\n2. The final icon filenames must follow the pattern: `[original_filename]_icon.png`.\n3. All final icons must be saved in a new directory named `final_icons`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an indie game developer working on a fantasy RPG called 'Aetheria'. I'm on a tight budget, so I've taken some photos of everyday objects to use as a base for my game's item icons.",
+                "instruction": "Hello, I need your help creating some game assets. I have placed three photos in the `source_images` directory: `rustic_cup.jpg`, `letter_opener.jpg`, and `old_key.jpg`. I want you to transform these into item icons for my game. The `rustic_cup` should become a 'mana potion', the `letter_opener` should become a 'poisoned dagger', and the `old_key` should become a 'dungeon key'. For the art style, I am looking for something very specific. I want the icons to have a semi-realistic, painterly style with dramatic lighting, similar to the art of an artist named 'WLOP'. Before you start creating the icons, please find a good example of WLOP's character or environment art online to use as a style reference. After finding a reference, please generate a new icon for each of my photos, applying that specific painterly style. Finally, please ensure all the finished icons are the correct size and are organized in a new folder as specified for my game engine."
+            },
+            "input_files": [
+                {
+                    "file_name": "source_images/rustic_cup.jpg",
+                    "description": "A photo of a simple, brown, ceramic cup on a wooden table. The lighting is plain. The agent needs to identify the cup as the main subject and transform it into a glowing blue 'mana potion' in a fantasy art style."
+                },
+                {
+                    "file_name": "source_images/letter_opener.jpg",
+                    "description": "A photo of an ornate, metallic letter opener with a silver blade and a decorative handle. The agent must interpret this as a dagger and restyle it as a 'poisoned dagger', possibly with a sinister green glow or dripping effect, matching the target art style."
+                },
+                {
+                    "file_name": "source_images/old_key.jpg",
+                    "description": "A photo of a large, old-fashioned, slightly rusted iron key. The agent should transform this into a 'dungeon key' in a fantasy style, making it appear more ancient or magical to fit the game's theme and the desired art style."
+                }
+            ]
+        }
+    ]
+}

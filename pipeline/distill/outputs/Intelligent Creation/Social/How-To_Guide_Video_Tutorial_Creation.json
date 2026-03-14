@@ -1,0 +1,116 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "How-To Guide Video Tutorial Creation",
+        "description": "An IT support specialist has written a Word document that explains how to use a new software tool, complete with screenshots. To make it more accessible, they want to convert this guide into a short video tutorial. The agent acts as a Training Material Creator, extracting the text and images, using text-to-speech for narration, and assembling the images into a video sequence with the audio.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_tutorial_narration_from_document",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An IT specialist needs to create an audio narration for a video tutorial. The agent must extract the script from a provided Word document and use a text-to-speech tool to generate the final audio file.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Training Material Creator",
+                "domain_rules": "1. The narration voice must be 'en-US-JennyNeural'. 2. The final audio file must be in MP3 format."
+            },
+            "user_request": {
+                "user_intro": "I am an IT support specialist at my company. I am responsible for creating training materials for new software that we roll out to employees.",
+                "instruction": "Hello, I have written a step-by-step script in a Word document called `software_guide.docx`. I need to use this text to create the voice-over for a video tutorial I am making. Could you please take all the text from this document and generate a clear audio file for me? Please save the final audio file as `tutorial_narration.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "software_guide.docx",
+                    "description": "A standard Word document containing several paragraphs of instructional text that will serve as the script for the audio narration. The content is straightforward, for example: 'Welcome to the tutorial for the new company expense tracker. To begin, open your web browser and navigate to the main portal. Log in using your employee credentials. Once you are logged in, you will see the main dashboard. Click on the 'Submit New Expense' button on the top right corner to start a new report.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_video_tutorial_with_overlays_and_narration",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will create a video tutorial by adding text overlays from a Word document script onto a user-provided screen recording. It will also generate a separate text-to-speech audio file for the narration, as the tools do not support merging it with the video.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Training Material Creator",
+                "domain_rules": [
+                    "1. Text Overlays: Use a white font with a semi-transparent black background box for readability.",
+                    "2. Timing: Each text overlay (paragraph) should be displayed for exactly 7 seconds.",
+                    "3. Narration Voice: Use a clear, standard-paced female American English voice (e.g., 'en-US-JennyNeural')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm an IT support specialist at my company. I've just recorded a screen capture showing new employees how to set up their email signature.",
+                "instruction": "Hello, I need some help creating a proper tutorial. I have the silent screen recording saved as `email_setup_capture.mp4`. I've also written out the step-by-step instructions in a Word document called `email_script.docx`. Could you please take the text from the document and add it as on-screen captions to the video? Each paragraph from the document is one step and should appear on screen in order. Also, I need a voiceover for the tutorial, so please generate the audio from the script as well. The final video should be named `Email_Signature_Tutorial.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "email_setup_capture.mp4",
+                    "description": "A 30-second silent screen recording. The video shows a mouse cursor navigating a generic email client's settings menu, clicking on 'Signature', typing a new signature, and saving it. The visual content provides context for the task, but the agent's primary job is to sequentially overlay text based on timing, not analyze the video's visual content."
+                },
+                {
+                    "file_name": "email_script.docx",
+                    "description": "A Word document containing four short paragraphs of text, which serve as the script for the video's text overlays and narration. Paragraph 1: 'First, open your email client and navigate to the Settings menu.' Paragraph 2: 'Next, find and click on the \"Signature\" tab to open the signature editor.' Paragraph 3: 'In the text box, type your full name, job title, and contact number.' Paragraph 4: 'Finally, click the \"Save\" button to apply your new signature.' The agent must extract these four paragraphs in the correct sequence."
+                }
+            ]
+        },
+        {
+            "task_name": "rebrand_and_shorten_tutorial_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Edit an existing long video tutorial based on instructions in a Word document. This involves trimming and concatenating specific clips, adding transitions, replacing a logo overlay, and creating a new text-based end screen.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Production Assistant",
+                "domain_rules": "1. All intermediate video clips must be saved in a temporary directory named `temp_clips`. 2. Transitions between concatenated clips must be of the 'dissolve' type and last for 1 second. 3. The company logo overlay must be scaled to 10% of the video's width."
+            },
+            "user_request": {
+                "user_intro": "I'm a marketing manager for a software company. We have an old tutorial video that's too long and has our old branding. I need your help creating a short, punchy version for our social media channels.",
+                "instruction": "Hi there. I've uploaded our old tutorial video (`existing_tutorial.mp4`), our new company logo (`new_logo.png`), and a blank black screen video (`black_screen.mp4`) you might need. I've also put all my editing notes into a Word document called `editing_notes.docx`. This document explains exactly which parts of the old video to keep and in what order. Please follow those instructions to create the main content. Then, use our new logo to replace the old one throughout the video. Finally, I need you to create a new end screen using the contact information from `updated_contact_info.txt` and append it to the video. Please name the final output `tutorial_highlight_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "existing_tutorial.mp4",
+                    "description": "A 5-minute software tutorial video. It has an old, faded logo in the top-right corner. The video contains both visual demonstrations and spoken narration. The content covers various features of the software."
+                },
+                {
+                    "file_name": "editing_notes.docx",
+                    "description": "A Word document containing specific editing instructions. The text content is: 'Please create a short highlight reel. Use the following three segments from the original video in this order: 0 minutes 30 seconds to 0 minutes 50 seconds; 2 minutes 15 seconds to 2 minutes 35 seconds; and 4 minutes 30 seconds to 4 minutes 45 seconds. Please add a transition between the second and third segments.'"
+                },
+                {
+                    "file_name": "new_logo.png",
+                    "description": "A high-resolution PNG image of the new company logo with a transparent background."
+                },
+                {
+                    "file_name": "updated_contact_info.txt",
+                    "description": "A plain text file containing two lines: 'For more info, visit www.new-software-corp.com' and 'Contact us at support@new-software-corp.com'."
+                },
+                {
+                    "file_name": "black_screen.mp4",
+                    "description": "A 5-second video clip that is completely black and silent. This is intended to be used as a background for the end screen text."
+                }
+            ]
+        }
+    ]
+}

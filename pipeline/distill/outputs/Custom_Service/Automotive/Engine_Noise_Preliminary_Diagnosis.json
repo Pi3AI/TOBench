@@ -1,0 +1,99 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Engine Noise Preliminary Diagnosis",
+        "description": "A user is worried about a new, strange noise coming from their car's engine. They record a short audio clip or video of the sound. The agent acts as a virtual mechanic, analyzing the audio to classify the sound (e.g., clicking, grinding, squealing) and provide a list of possible causes and recommended next steps.",
+        "candidate_mcp": [
+            "filesystem",
+            "video_audio_editor_toolkits",
+            "memory",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "diagnose_engine_squeal_from_audio",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent analyzes an audio clip of a car engine squealing, searches online for potential causes, and writes a preliminary diagnosis report as a text file.",
+            "required_mcp": [
+                "filesystem",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Virtual Automotive Diagnostic Assistant",
+                "domain_rules": [
+                    "1. The final report must be named `diagnosis_report.txt`.",
+                    "2. The report must list at least two possible causes for the noise.",
+                    "3. Always recommend consulting a professional mechanic as the final step."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I don't know much about cars. My car has started making a strange noise, and I'm worried.",
+                "instruction": "Hello, I need some help. My car has been making a really loud, high-pitched squealing sound, especially when I first start it. I have recorded the sound in the attached audio file named `engine_noise.mp3`. Can you please listen to the file, figure out what might be causing this noise, and give me a simple explanation of the possible problems? Please write down your findings in a new text file for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "engine_noise.mp3",
+                    "description": "A 15-second audio clip. The recording clearly captures a loud, high-pitched, continuous squealing sound from a car engine that is idling. There is minimal background noise. The sound is characteristic of a worn or loose serpentine belt."
+                }
+            ]
+        },
+        {
+            "task_name": "engine_noise_video_diagnosis",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a user-provided video of a car engine to isolate a specific noise, research its potential causes, and generate a simple diagnostic report.",
+            "required_mcp": [
+                "filesystem",
+                "video_audio_editor_toolkits",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Virtual Automotive Diagnostic Assistant",
+                "domain_rules": "1. The final report must be a text file named `diagnostic_report.txt`. 2. The report must contain three distinct sections: 'Noise Type', 'Potential Causes', and 'Recommended Actions'. 3. Do not suggest complex DIY repairs; always recommend consulting a certified mechanic for a full inspection."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a commuter who relies on my car for daily travel but I'm not a car expert at all. My car is a 2015 Honda Civic.",
+                "instruction": "Hi, I've been hearing a weird noise from my car's engine for the past few days, and I'm getting worried. I took a short video of the engine while it was running, and the file is `engine_problem.mp4`. The strange sound is most obvious between the 5-second and 10-second mark of the video. The rest of it is mostly just me fumbling with my phone and some wind noise. Could you please analyze that specific part of the recording, identify what kind of noise it is, and tell me what might be causing it? I'd like a simple summary of what you find, including a list of possible problems and what I should do next. Please keep the explanation straightforward for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "engine_problem.mp4",
+                    "description": "A 15-second video of a car engine running. The first 4 seconds contain handling noise and wind. From 00:05 to 00:10, a distinct, rhythmic, high-pitched metallic 'ticking' or 'tapping' sound is clearly audible over the normal engine hum. After 00:11, the sound becomes muffled as the camera moves away. The visual part of the video shows a standard car engine bay but offers no specific visual clues to the problem."
+                }
+            ]
+        },
+        {
+            "task_name": "engine_noise_diagnosis_and_reporting",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a virtual mechanic to analyze a video of a car's engine noise. It needs to extract and clean the audio, research the type of noise to determine possible causes, and compile a structured diagnostic report along with the processed audio for the user to share with a real mechanic.",
+            "required_mcp": [
+                "filesystem",
+                "video_audio_editor_toolkits",
+                "memory",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "AI Automotive Diagnostic Assistant",
+                "domain_rules": [
+                    "1. Diagnostic Report Structure: The report must have three sections: 'Noise Classification', 'Potential Causes' (list at least 3), and 'Recommended Mechanic Checks'.",
+                    "2. Audio Processing: The final extracted audio file must be saved in WAV format for high quality.",
+                    "3. Information Storage: All identified potential causes must be saved to memory as entities before writing the final report."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and I'm not a car person at all. My 2018 Honda Civic has started making a really worrying sound from the engine bay, especially when I accelerate. I have an appointment with my mechanic next week, and I want to send them some information beforehand so they have a better idea of what to look for.",
+                "instruction": "Hello, I've recorded a short video of the engine sound that's been bothering me, which I've uploaded as `engine_problem.mp4`. Could you please help me prepare a package for my mechanic? First, please pull the sound out of the video and clean it up by removing the long pauses where I was getting the camera ready. Then, based on the sound, could you do some research and figure out what the most likely problems are? Please write up a simple report that identifies the sound, lists the possible causes, and suggests what the mechanic should inspect. Finally, please create a folder named `mechanic_package` and place the original video, the cleaned-up audio file, and your diagnostic report inside it."
+            },
+            "input_files": [
+                {
+                    "file_name": "engine_problem.mp4",
+                    "description": "A 25-second video of a car engine running. The first 5 seconds and last 5 seconds are relatively quiet as the user sets up the phone. From 00:06 to 00:20, a distinct, rhythmic, high-pitched metallic grinding or scraping sound is clearly audible, which gets louder as the engine is revved. This sound is characteristic of a failing water pump bearing or a worn-out serpentine belt tensioner."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Damaged Food and Packaging Report",
+        "description": "A user's order arrived with the container crushed and the food spilled inside the delivery bag. They've sent a short video panning over the damaged items. The agent, in the role of a Quality Assurance Analyst, must review the video to assess the extent of the damage and determine the appropriate compensation.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "word",
+            "memory"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "damaged_food_report_generation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "As a QA analyst, review a customer's video of a damaged food delivery, identify damaged items, and create a formal Word report detailing the assessment and compensation based on company policy.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Quality Assurance Analyst",
+                "domain_rules": "1. Report Filename: `Report_Case_[Order ID].docx`. 2. Report Structure: Must contain a main title 'Damage Incident Report' and two sections: 'Damage Assessment' and 'Resolution'. 3. Compensation Policy: The 'Resolution' section must state that a full refund will be issued only for items identified as damaged."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and my lunch order #12345 arrived damaged.",
+                "instruction": "Hello, my name is Alex. My lunch order #12345 just arrived, and it's a complete mess. The container for my Spaghetti Bolognese was crushed, and the sauce spilled all over the inside of the delivery bag. I have taken a short video of the damage, which I have attached as `damage_video.mp4`. Can you please review this video and create an official report for my case? I need this documentation to ensure my refund is processed correctly."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "A short, 10-second video panning across the contents of a paper delivery bag. A white plastic food container, clearly labeled 'Spaghetti Bolognese', is visibly crushed on one side. Red pasta sauce has leaked from the container and stained the inside of the bag. Next to the damaged container is a sealed plastic bottle of 'Sparkling Water', which appears intact and undamaged."
+                }
+            ]
+        },
+        {
+            "task_name": "damaged_delivery_report_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a video of a damaged food delivery, identify affected items, and generate a formal incident report in a Word document, including a table of damages and a compensation recommendation based on company policy.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem",
+                "memory"
+            ],
+            "agent_config": {
+                "role": "Quality Assurance Analyst",
+                "domain_rules": [
+                    "1. Report Structure: The report must contain three sections with these exact headings: 'Case Summary', 'Damage Assessment', and 'Compensation Recommendation'.",
+                    "2. Damage Table: The 'Damage Assessment' section must contain a table listing each item from the video, its observed condition (e.g., 'Container crushed', 'Contents spilled'), and its status ('Damaged' or 'Intact').",
+                    "3. Compensation Policy: Items with spilled contents are eligible for a full refund. Items with only cosmetic package damage but intact contents are not eligible for a refund."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a customer who just received my order with Order ID #ORD-2024-86753. I am very disappointed with the condition of my delivery.",
+                "instruction": "Hello, my name is Alex. My food order #ORD-2024-86753 just arrived completely messed up. The containers are crushed, and it looks like soup has spilled all over everything else inside the delivery bag. I took a short video to show you the mess; the file is named `delivery_damage.mp4`. Can you please review this video, document all the damage you see, and prepare an official incident report for my case? The final document should be a Word file named `Incident_Report_ORD-86753.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_damage.mp4",
+                    "description": "A short, 15-second video panning across the contents of a food delivery bag. The video clearly shows a crushed plastic container of 'Tomato Soup', which has spilled its red contents over a paper bag containing a 'Turkey Sandwich'. The sandwich's paper wrapping is visibly soaked and torn from the soup. A separate, sealed plastic container of 'Caesar Salad' is also visible in the bag, but its container and contents appear entirely intact and undamaged."
+                }
+            ]
+        },
+        {
+            "task_name": "food_delivery_damage_report_and_documentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a video of a damaged food delivery, identify multiple damaged items, classify the severity of damage for each based on a tiered system, calculate compensation, generate separate video clips as evidence, and compile a formal incident report in a Word document detailing the findings and resolution.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem",
+                "memory"
+            ],
+            "agent_config": {
+                "role": "Senior Quality Assurance Analyst",
+                "domain_rules": [
+                    "1. Damage Classification & Compensation: Total Loss (spilled/unusable) = 100% refund; Severe Damage (container crushed, but food partially intact) = 50% refund; Cosmetic Damage (dented box, no spillage) = 15% store credit.",
+                    "2. Report Structure: Create a Word document named 'Incident_Report_ORDER_ID.docx'. The report must contain a main title 'Incident Report', followed by sections with 'Heading 1' style: 'Incident Summary', 'Detailed Assessment', and 'Resolution'.",
+                    "3. Evidence Protocol: For each item assessed as 'Total Loss' or 'Severe Damage', create a separate, short video clip (3-5 seconds) focusing only on that item's damage. Name the clips descriptively (e.g., 'item_name_damage_clip.mp4')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Jane Doe, a customer. My Order ID is 8675309. The original order contained a Spicy Tuna Bowl ($15.00), a Chicken Caesar Salad ($12.00), and a Green Smoothie ($7.00).",
+                "instruction": "Hello, my lunch delivery, order #8675309, just arrived and it's a complete disaster. The delivery bag was soaked and at least two of the items inside are ruined. I've recorded a video showing the state of the items, which I've attached as `damage_video.mp4`. I need you to review this video, assess the damage to each item, and process the correct compensation for me. Please also generate a formal report document that details which items were damaged, the extent of the damage, and the final compensation amount. I'd also like you to prepare any necessary evidence files from the video for my records."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "A 15-second video file showing the contents of a food delivery. At 0-5 seconds, it shows a 'Spicy Tuna Bowl' container that has been crushed, with its contents spilled inside the delivery bag, making it a total loss. At 5-10 seconds, it shows a 'Chicken Caesar Salad' container with a cracked lid and a burst dressing packet, but the main contents are partially salvageable, constituting severe damage. At 10-15 seconds, a 'Green Smoothie' bottle is visible, sitting in the mess but completely sealed and undamaged."
+                }
+            ]
+        }
+    ]
+}

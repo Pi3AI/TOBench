@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Competitor Webinar Intelligence",
+        "description": "A strategy director provides a YouTube link to a competitor's product launch. The agent acts as a Market Intelligence Analyst who retrieves the video transcript, summarizes key features and audience sentiment, and saves the structured report into a Notion database.",
+        "candidate_mcp": [
+            "youtube",
+            "youtube-transcript",
+            "notion"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "video_intel_to_notion",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify the target Notion database from a screenshot, retrieve a YouTube video's title and transcript, generate a summary, and save it as a new entry in the database.",
+            "required_mcp": [
+                "notion",
+                "youtube",
+                "youtube-transcript"
+            ],
+            "agent_config": {
+                "role": "Market Intelligence Analyst",
+                "domain_rules": "1. Summary Format: The content must be a concise bulleted list (3-5 points) summarizing key features or claims. 2. Database Properties: Set the page 'Status' property to 'New Lead' and ensure the 'URL' property contains the video link."
+            },
+            "user_request": {
+                "user_intro": "I am a Product Strategy Director monitoring competitor product launches.",
+                "instruction": "I found a new competitor webinar on YouTube: https://www.youtube.com/watch?v=xpUdC_q2jF4. I need to log this into our tracking system. I've attached a screenshot of the Notion database we use for this purpose (`db_view.png`). Please identify the database from the image, then get the video's official title and transcript. Create a new page in that database where the name is the video title, and the body content is a summary of the transcript."
+            },
+            "input_files": [
+                {
+                    "file_name": "db_view.png",
+                    "description": "A clear screenshot of a Notion workspace showing a database view. The database title 'Global Competitor Watchlist' is prominently displayed at the top left. The table headers visible are 'Name', 'Status', 'URL', and 'Created Time'."
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_webinar_analysis_notion",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract a YouTube link from a chat screenshot, retrieve the video transcript to analyze key product features, and save a structured report into a specific Notion database.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Market Intelligence Analyst",
+                "domain_rules": "1. Database Integrity: Always search for the 'Competitor Benchmarking' database by name to retrieve its ID before creating pages; do not assume a hardcoded ID. 2. Report Structure: The Notion page must use level-2 headings (H2) for 'Executive Summary', 'Feature Breakdown', and 'Market Implications'. 3. Source Tracking: The first block of the page must be the original YouTube video URL for reference."
+            },
+            "user_request": {
+                "user_intro": "I am a Product Strategy Lead at a SaaS company monitoring competitor activities.",
+                "instruction": "My director just sent me a screenshot via Slack with a link to a competitor's new product launch webinar. I need to capture this intelligence quickly. Please extract the video link from the image, analyze the content to understand what new capabilities they are launching, and save a detailed report into our 'Competitor Benchmarking' Notion database. Make sure the report is well-structured so the team can easily scan the key features."
+            },
+            "input_files": [
+                {
+                    "file_name": "director_message.png",
+                    "description": "A screenshot of a Slack message. The text in the image reads: 'Check this out: https://www.youtube.com/watch?v=xpUdC_u0l0c . This is the new analytics module they promised. We need a breakdown.' The agent must use OCR or visual recognition to extract the specific YouTube URL."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_leaked_roadmap_vs_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Cross-reference features listed in a leaked presentation slide image against a specific YouTube video transcript, then log confirmed features into a Notion database after validating the database schema.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Senior Market Intelligence Analyst",
+                "domain_rules": "1. Database Integrity: Before creating any entries, you must explicitly retrieve the target database's schema (using `get_database`) to verify exact property names (e.g., 'Status' vs 'Stage') and allowed options for Select/Multi-select fields. 2. Evidence Citation: For every feature verified, the created Notion page content must include the direct quote from the transcript that confirms the feature's existence. 3. Zero Hallucination: Do not create database entries for features present in the image but NOT mentioned in the video transcript."
+            },
+            "user_request": {
+                "user_intro": "I am the Strategy Director at TechNova. I recently received a screenshot of a leaked roadmap slide from our main competitor, 'OmniCorp'. I need to verify if these plans are real.",
+                "instruction": "I've attached the leaked screenshot (`leak_roadmap.jpg`) which lists upcoming features. I suspect they discussed these items during their recent '2025 Vision' keynote video on YouTube. \n\nPlease locate that specific video on the 'OmniCorp Official' channel and analyze the transcript. If any feature listed in the screenshot was actually verbally confirmed in the video, record it in our 'Competitor Intel' Notion database. I don't recall the database ID, so you'll need to find it. \n\nIt is crucial that the data matches our internal format, so check the database columns carefully before adding rows. I want the 'Name' column to match the feature name from the slide, and the 'Confidence' column set to 'High' for confirmed items."
+            },
+            "input_files": [
+                {
+                    "file_name": "leak_roadmap.jpg",
+                    "description": "A clear presentation slide titled 'Q4 2025 Roadmap'. It contains a bulleted list of three specific features: 'Neural-Sync Gateway', 'Hyper-Edge Caching', and 'Legacy Bridge API'. The text is dark on a light background, fully legible."
+                }
+            ]
+        }
+    ]
+}

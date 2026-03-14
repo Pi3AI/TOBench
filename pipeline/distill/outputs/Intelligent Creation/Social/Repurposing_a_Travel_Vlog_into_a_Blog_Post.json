@@ -1,0 +1,119 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Repurposing a Travel Vlog into a Blog Post",
+        "description": "A travel vlogger wants to expand their audience by turning a recently uploaded video into a detailed blog post. They provide the video file and need an agent to act as a Content Repurposing Specialist. The agent should transcribe the video's narration, select compelling still frames as illustrations, and structure the content into a Word document ready for publishing.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "youtube-transcript",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "vlog_to_blog_post_easy",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a short travel vlog from a YouTube URL, then combine the text with user-provided images into a structured Word document to create a simple blog post.",
+            "required_mcp": [
+                "word",
+                "youtube-transcript",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Repurposing Specialist",
+                "domain_rules": "1. The blog post title must be 'My Trip to Paris', using Heading 1 style. 2. All provided images must be included in the final document. 3. The final document must be saved as 'Travel_Blog_Post.docx'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a travel vlogger who is new to blogging. I want to reach a wider audience by turning my videos into articles.",
+                "instruction": "Hi, I'm Alex, a travel vlogger. I am trying to turn my latest video into a simple blog post. I have uploaded the two best photos from my trip, `paris_eiffel_tower.jpg` and `paris_louvre.jpg`. Could you please create a Word document for me? Please get the narration from my YouTube video at `https://www.youtube.com/watch?v=A-i_g9i_w4Q` and use that as the main text. For the structure, please start with an introduction paragraph, then insert the Eiffel Tower picture. After that, add the rest of the text, and finally, put the Louvre picture at the very end. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "paris_eiffel_tower.jpg",
+                    "description": "A clear, day-time photo of the Eiffel Tower in Paris. The user specifies this should be inserted after the introductory paragraph of the blog post."
+                },
+                {
+                    "file_name": "paris_louvre.jpg",
+                    "description": "A photo of the Louvre Museum pyramid entrance. The user specifies this should be placed at the end of the blog post."
+                }
+            ]
+        },
+        {
+            "task_name": "vlog_to_blog_with_stills",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must transcribe a travel vlog from a YouTube link, structure the narration into a blog post in a Word document, resize provided images to a uniform width, and insert them into relevant sections of the text.",
+            "required_mcp": [
+                "word",
+                "youtube-transcript",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Content Repurposing Specialist",
+                "domain_rules": "1. Blog Post Title: The main title must be 'A Journey Through Historic Kyoto' and formatted using 'Heading 1'. 2. Document Structure: The blog post must be organized into at least three sections with 'Heading 2' styles: 'Introduction', 'Exploring the Sights', and 'Final Thoughts'. 3. Image Formatting: All images must be resized to a width of 500 pixels while maintaining their original aspect ratio before being inserted into the document."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a travel vlogger trying to expand my reach by turning my videos into blog posts. I'm not very skilled with document editing and formatting, so I need help making my content look professional in written form.",
+                "instruction": "Hello, I need your help converting my latest travel vlog into a blog post. The video is about my trip to Kyoto, and you can find it at https://www.youtube.com/watch?v=VIDEO_ID_PLACEHOLDER. Please take the spoken narration from the video and use it as the text for a new Word document. I've also provided three photos I took: `fushimi_shrine.jpg`, `bamboo_forest.jpg`, and `golden_pavilion.jpg`. I'd like you to create a well-structured article with a main title and a few sections. Please insert each photo into the part of the text that talks about that specific location. For example, the picture of the shrine should go with the description of the shrine. Also, could you make sure all the images are the same size in the final document so it looks clean? Please name the final document `Kyoto_Travel_Blog.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "fushimi_shrine.jpg",
+                    "description": "An image of the Fushimi Inari Shrine in Kyoto, featuring the famous rows of bright red torii gates creating a tunnel effect. This image corresponds to the part of the vlog's narration where the user describes walking through these iconic gates."
+                },
+                {
+                    "file_name": "bamboo_forest.jpg",
+                    "description": "A photo of the Arashiyama Bamboo Grove. The image shows tall, green bamboo stalks towering on both sides of a path. This image should be placed in the section of the blog post where the user talks about their serene walk through the bamboo forest."
+                },
+                {
+                    "file_name": "golden_pavilion.jpg",
+                    "description": "A picture of the Kinkaku-ji, also known as the Golden Pavilion. The temple is covered in gold leaf and is reflected perfectly in the pond that surrounds it. This image is intended to illustrate the part of the narration describing the visit to this landmark."
+                }
+            ]
+        },
+        {
+            "task_name": "vlog_to_structured_blog_with_sponsorship",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a travel vlog from a YouTube link, structure the content into a Word document with specific headings, edit and insert provided photos with watermarks at relevant sections, and add a sponsor's logo after a specific mention in the text.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "youtube-transcript",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Content Repurposing Specialist",
+                "domain_rules": "1. Blog Post Structure: The document must start with a 'Title' style heading, followed by an 'Author' line. Each major topic must have a 'Heading 2' style heading. 2. Image Handling: All user-provided photos must be watermarked with 'AlexVentures' in the bottom-right corner before being inserted into the document. 3. Sponsor Mention: The sponsor's name, 'Sakura Tea House', must be made bold wherever it appears in the text."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a travel vlogger who runs the 'AlexVentures' channel. I've just finished a video about my trip to Kyoto, and I want to turn it into a blog post to reach a wider audience. My main sponsor for this trip was 'Sakura Tea House'.",
+                "instruction": "Hi, I need your help turning my latest YouTube vlog into a detailed blog post. The video is here: https://www.youtube.com/watch?v=kyoto_vlog_id. I've also put some photos I took into a folder, along with my sponsor's logo. Could you please create a Word document for me? Start with the title 'A Culinary Journey Through Kyoto' and my author name 'Alex Chen'. Then, get the narration from my video and use that for the body of the post. Please break the post into sections. I talked about three main places: the Nishiki Market, a traditional tea ceremony at Sakura Tea House, and Fushimi Inari Shrine. Please create a section with a nice heading for each of these places. Inside the provided folder, you'll find photos named `market.jpg`, `tea_ceremony.jpg`, and `shrine.jpg`. Please place each photo within its corresponding section in the blog post. Before you add them, can you put my channel's name 'AlexVentures' as a small watermark on each one? Also, very important, my sponsor is 'Sakura Tea House'. I mention them in the video. Please find where I talk about them and insert their logo, which is `sponsor_logo.png`, right after that paragraph. And if you could make their name bold in the text, that would be great. Please name the final document `Kyoto_Blog_Post.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "market.jpg",
+                    "description": "A vibrant, busy photo of Nishiki Market in Kyoto. The image shows various food stalls under a colorful stained-glass roof, with vendors and tourists. Key visual cues for matching with text include stalls selling seafood skewers, colorful Japanese pickles (tsukemono), and other street food."
+                },
+                {
+                    "file_name": "tea_ceremony.jpg",
+                    "description": "A serene photo of a traditional Japanese tea ceremony. The image features a person in a formal kimono preparing matcha tea in a tatami mat room. Key visual cues include the green matcha powder in a ceramic bowl (chawan), a bamboo tea whisk (chasen), and the traditional, minimalist setting."
+                },
+                {
+                    "file_name": "shrine.jpg",
+                    "description": "A picture of the iconic red torii gates at Fushimi Inari Shrine. The image shows a pathway lined with thousands of closely spaced, bright vermilion gates, creating a tunnel-like effect. This is a highly recognizable landmark of Kyoto."
+                },
+                {
+                    "file_name": "sponsor_logo.png",
+                    "description": "The logo for the sponsor, 'Sakura Tea House'. It is a simple, elegant design featuring a pink cherry blossom (sakura) icon next to the company name written in a clean font."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,93 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Competitor Price Analysis",
+        "description": "A restaurant manager uploads screenshots of a competitor's menu from a delivery app. The agent acts as a Market Analyst who extracts the pricing data from the images and compiles a comparative pricing report in Excel.",
+        "candidate_mcp": [
+            "excel",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "menu_price_digitization",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract menu items and prices from an image and compile them into a formatted Excel spreadsheet with a summary calculation.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Market Analyst Assistant",
+                "domain_rules": "1. Excel Structure: The first row must serve as headers (e.g., 'Item', 'Price') and must be bolded. 2. Data Integrity: Transcribe all visible items and prices exactly as they appear in the source image. 3. Calculations: Use Excel formulas (e.g., =AVERAGE) for any summary statistics requested, rather than hardcoding values."
+            },
+            "user_request": {
+                "user_intro": "I am the owner of a local diner, 'The Tasty Spoon'. I'm trying to keep track of what my competitors are charging for lunch specials.",
+                "instruction": "I managed to get a picture of the lunch menu from the cafe across the street, saved as `competitor_menu.jpg`. Could you please look at the image and create an Excel file named `competitor_analysis.xlsx` for me? I need two columns: one for the Item name and one for the Price. Please extract all the food items listed. To make it look professional, make the header row bold. Finally, at the bottom of the price column, add a formula to calculate the average price of these items."
+            },
+            "input_files": [
+                {
+                    "file_name": "competitor_menu.jpg",
+                    "description": "A clear, high-resolution photo of a daily specials chalkboard menu. The text is handwritten but legible. It lists the following items:\n- Cheeseburger: $12\n- Caesar Salad: $10\n- Grilled Cheese: $8\n- Tomato Soup: $6\n- Iced Tea: $3"
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_menu_extraction_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Crop a competitor's logo from a menu screenshot based on coordinates, then extract item prices from the image into a formatted Excel sheet with a calculated average.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Market Data Analyst",
+                "domain_rules": "1. Data Formatting: Excel headers must be applied with Bold styling; prices must be stored as pure numbers (exclude currency symbols). 2. Formula Usage: Statistical calculations (e.g., average) must be performed using Excel formulas (e.g., =AVERAGE), not manual calculation."
+            },
+            "user_request": {
+                "user_intro": "Mario, the owner of a local bistro 'Mario's Place', is analyzing the new digital menu of his competitor, 'Luigi's'.",
+                "instruction": "I've taken a screenshot of Luigi's new menu (`menu.jpg`) and need to organize this data. First, please crop out the top logo banner so I can save it for the report header; the banner covers the top area starting at x=0, y=0 with a width of 800 and height of 200 pixels. Save this cropped image as `competitor_logo.png`.\n\nNext, extract the names and prices of the pizzas listed in the image. Create an Excel file named `price_watch.xlsx` and input this data into a sheet named 'Pizzas' with columns 'Item' and 'Price'. Ensure the header row is bold. Finally, calculate the average price of these pizzas using a formula in the cell immediately following the last price entry."
+            },
+            "input_files": [
+                {
+                    "file_name": "menu.jpg",
+                    "description": "A vertical digital menu screenshot (800x1000px). The top 200px shows the graphic logo 'Luigi's Pizza'. Immediately below, the 'Classics' section lists 4 distinct items: 'Margherita' ($12.00), 'Pepperoni' ($14.50), 'Hawaiian' ($15.00), and 'Veggie Supreme' ($13.50). The text is clear high-contrast dark text on a light background."
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_menu_analysis_and_archiving",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw menu screenshots by performing precise image edits (cropping and mosaicing) based on SOPs, then extract pricing data into a structured Excel report featuring cross-sheet formulas and a summary chart.",
+            "required_mcp": [
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Market Data Analyst",
+                "domain_rules": "1. Image SOP: For all screenshots, crop the top 80px (status bar) and apply a mosaic (block_size=15) to the bottom-right 250x100px area (watermark removal); save processed files in a 'cleaned_images' directory.\n2. Excel Structure: The workbook must have a 'Raw_Data' sheet (columns: Item, Category, Price) and a 'Summary' sheet. The 'Summary' sheet must use formulas (e.g., AVERAGEIF) to calculate average prices dynamically from 'Raw_Data', not static values.\n3. Formatting & Visualization: All monetary values must be formatted as Currency; Headers must be Bold. Include a Bar Chart in the 'Summary' sheet visualizing the average prices."
+            },
+            "user_request": {
+                "user_intro": "I am the franchise owner of 'The Burger Joint'. My staff sent me screenshots of a competitor's new delivery menu, but the images are messy with phone interface elements, and I need the pricing data extracted for a strategy meeting.",
+                "instruction": "I have uploaded two screenshots of the competitor's menu (`menu_part1.png`, `menu_part2.png`). First, please clean these images up for our internal archive: remove the phone status bar at the top and pixelate the delivery app logo at the bottom-right corner to keep it neutral. Save the clean versions in a separate folder.\n\nNext, extract all the food items, their categories (e.g., Burgers, Sides), and prices from the images into an Excel file named `competitor_analysis.xlsx`. On a separate sheet, create a summary table that automatically calculates the average price for each category using Excel formulas. Make the report look professional with proper currency formatting, and add a chart to help me compare the category averages visually."
+            },
+            "input_files": [
+                {
+                    "file_name": "menu_part1.png",
+                    "description": "A 1080x1920 pixel screenshot of a food delivery app. The top 80px shows the phone's status bar (clock, battery). The bottom-right corner has a 'FoodApp' watermark. The main content lists 5 items under 'Signature Burgers' with prices ranging from $10 to $15."
+                },
+                {
+                    "file_name": "menu_part2.png",
+                    "description": "A 1080x1920 pixel screenshot, same layout and dimensions as part 1. It lists items under 'Sides' (Fries, Rings) and 'Drinks' (Soda, Shakes) with prices ranging from $3 to $7."
+                }
+            ]
+        }
+    ]
+}

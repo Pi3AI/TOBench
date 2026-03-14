@@ -1,0 +1,93 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Special Accommodations Request",
+        "description": "A guest with specific accessibility needs sends a photo of their medical equipment to illustrate the space required in their room. The agent, as a guest services specialist, must create a note for the guest's reservation, attach the photo for reference, and draft a confirmation email to the guest.",
+        "candidate_mcp": [
+            "notion",
+            "word",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "special_accommodation_note_and_email",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a guest's special accommodation request by interpreting a photo of medical equipment, updating their reservation note in a Notion database, and drafting a confirmation email in a Word document.",
+            "required_mcp": [
+                "notion",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Guest Services Specialist",
+                "domain_rules": "1. Guest communication must address the guest by their last name (e.g., 'Dear Mr. Chen'). 2. Internal reservation notes must start with the date (YYYY-MM-DD) and staff initials 'GSS'."
+            },
+            "user_request": {
+                "user_intro": "My name is David Chen, my reservation number is HN45821, and my email is david.chen@example.com.",
+                "instruction": "Hello, I have a reservation (HN45821) under the name David Chen. I use a portable oxygen concentrator and need to make sure there is enough space next to the bed for it. I've sent a photo of the device, `oxygen_concentrator.jpg`, to give you an idea of its size. Could you please add a note to my booking to ensure the hotel staff is aware of this requirement? Also, please draft a short confirmation email for me, so I know the request has been received and noted."
+            },
+            "input_files": [
+                {
+                    "file_name": "oxygen_concentrator.jpg",
+                    "description": "A clear photo of a portable oxygen concentrator on a floor. The device is about the size of a small backpack. The image clearly indicates it is medical equipment that requires some floor space next to a power outlet, which is implicitly near the bed."
+                }
+            ]
+        },
+        {
+            "task_name": "handle_guest_accommodation_request",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "As a hotel guest services specialist, process a guest's request for special accommodation by understanding a photo of their medical equipment, watermarking the photo for internal records, creating a note in a Notion database, and drafting a confirmation email in a Word document.",
+            "required_mcp": [
+                "notion",
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Guest Services Specialist",
+                "domain_rules": "1. All guest-provided images for internal use must be watermarked with the reservation ID in the bottom-left corner. 2. Internal notes in the 'Guest Accommodations' database must include the guest's name, reservation ID, and a summary of the request. 3. Confirmation emails must be professionally toned, acknowledge the specific request, and confirm that a note has been added to the guest's file."
+            },
+            "user_request": {
+                "user_intro": "I'm John Appleseed, and my reservation ID is HKG-88172. I'm a traveler who requires a portable medical device for my upcoming stay.",
+                "instruction": "Hello, I'm writing to confirm my upcoming stay under reservation ID HKG-88172. I need to ensure my room will have enough space next to the bed for my medical equipment. I've attached a photo, `medical_device.jpg`, to show you its approximate size. Could you please add a note to my reservation about this requirement? Also, please prepare a confirmation email for me so I know this has been handled."
+            },
+            "input_files": [
+                {
+                    "file_name": "medical_device.jpg",
+                    "description": "A clear, well-lit photo of a portable oxygen concentrator placed on the floor next to a standard hotel nightstand for scale. The device is moderately sized, clearly indicating a need for extra floor space but not requiring major room reconfiguration. The agent needs to interpret this visual information to understand the nature of the guest's request."
+                }
+            ]
+        },
+        {
+            "task_name": "process_complex_accommodation_request",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An agent must process a guest's special accommodation request, which includes an image of medical equipment. The task involves querying a reservation database to find the guest, anonymizing a personal photo in the image background according to privacy protocols, creating a detailed internal memo with the anonymized photo, updating the reservation record, and drafting a confirmation email.",
+            "required_mcp": [
+                "notion",
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Guest Experience Coordinator",
+                "domain_rules": "1. Privacy Protocol: Before any internal use, all guest-provided images must be checked for PII (Personally Identifiable Information). If found, anonymize the area using a mosaic effect. 2. Internal Memo: All special accommodation requests must be documented in a formal Word document titled `[GuestLastName]_Memo_[YYYY-MM-DD].docx`. This memo must include the guest's full name, reservation number, a description of the request, and the processed (anonymized, if necessary) image. 3. Reservation System Update: The 'Special Requests' field in the guest's Notion record must be updated with a summary of the request and a reference to the internal memo file, e.g., 'See memo: [FileName]'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Appleseed, and I am a travel blogger who requires a continuous positive airway pressure (CPAP) machine for sleep apnea. My reservation number is AX-7819, and my email is j.appleseed@email.com.",
+                "instruction": "Hello, I have a special request for my upcoming stay under reservation number AX-7819. I need to bring my medical CPAP machine. I've attached a picture of the device, `cpap_setup.jpg`, so your team can see the space it requires next to the bed. In the photo, you will see a small, framed family picture on my nightstand; please disregard that personal item. Could you please make sure the necessary arrangements are made and add a note to my booking for the hotel staff? Also, please prepare a draft of a confirmation email for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "cpap_setup.jpg",
+                    "description": "A photograph of a CPAP machine set up on a bedside table. The machine, mask, and tubing are clearly visible. In the background on the same table, a small, framed family photograph is visible. The agent must recognize the main subject (CPAP machine) and also identify the secondary personal item (the framed photo) that needs to be anonymized according to the agent's domain rules."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Competitor Price Match Verification",
+        "description": "A guest sends a screenshot of a lower price for the same room type on a competitor's website to request a price match. The agent acts as a Reservation Manager who verifies the current exchange rate (if in foreign currency), checks the date validity, and drafts a confirmation email/document with the adjusted rate.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "calculator",
+            "word",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "hotel_price_match_confirmation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Verify a competitor's lower price from a screenshot against a standard rate, check date validity, and generate a Word confirmation document containing the resized proof image and savings calculation.",
+            "required_mcp": [
+                "word",
+                "time",
+                "calculator",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Reservation Manager",
+                "domain_rules": "1. Approval Criteria: Approve only if the competitor rate is strictly lower than the standard rate ($250.00) and the check-in date shown in the image is in the future relative to the current time.\n2. Document Structure: The final Word document must include the Guest Name, the Approved Rate, the Savings Amount, and the resized proof image at the bottom."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a potential guest looking to book a room at the Grand Horizon Hotel.",
+                "instruction": "I am planning a stay on December 25th, 2025. I noticed your standard rate is $250.00, but I found a lower price on a competitor's website. I have attached the screenshot (`competitor_price.png`). Please check the current time to verify that my trip date is in the future, and confirm the competitor's price is indeed lower than yours. If everything is valid, calculate my savings and create a confirmation document named `Price_Match_Confirmation.docx`. The document should state my name, the new rate, and the savings. Finally, please resize the screenshot to a width of 400 pixels and insert it into the document as proof."
+            },
+            "input_files": [
+                {
+                    "file_name": "competitor_price.png",
+                    "description": "A screenshot of a hotel booking website. The text clearly shows 'Grand Horizon Hotel', a check-in date of '2025-12-25', and a room rate of '$210.00'."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_and_draft_price_match",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Verify a guest's price match claim by extracting price data from a screenshot, calculating eligibility based on currency conversion and discount thresholds, watermarking the proof, and generating a formal confirmation Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "calculator",
+                "word",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Hotel Reservation Manager",
+                "domain_rules": "1. Eligibility Logic: A price match is approved ONLY if the competitor's rate (converted to USD) is at least 5% lower than the guest's current booking rate.\n2. Proof Verification: If approved, the evidence screenshot must be watermarked with the text \"VERIFIED\" (position: bottom-right, opacity: 0.8) and saved locally.\n3. Documentation: Generate a `Confirmation_Letter.docx` containing a breakdown table of the rates (Current vs. Competitor) and insert the watermarked image at the bottom."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a loyal guest currently booked at the Grand Horizon Hotel for May 12-15, 2025. Her current confirmed rate is $1,500 USD.",
+                "instruction": "I found a cheaper deal for my stay dates on a competitor's site and took a screenshot (`competitor_quote.png`). The price is in Euros. According to today's market, the exchange rate is 1 EUR = 1.10 USD. Please verify if I qualify for your price match guarantee based on the screenshot. If I do, please send me a formal confirmation document comprising the calculations and the verified proof image."
+            },
+            "input_files": [
+                {
+                    "file_name": "competitor_quote.png",
+                    "description": "A screenshot of a hotel booking website showing a listing for 'Grand Horizon Hotel'. The visible details are:\n- Room Type: Deluxe Suite\n- Check-in: 2025-05-12\n- Check-out: 2025-05-15\n- Total Price: €1,250 (Euros)\nThe agent must visually extract this price to perform the comparison against the user's current $1,500 USD rate."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_international_price_match_doc",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a competitor's hotel deal screenshot to calculate the net nightly rate in a different currency (stripping taxes), verify the offer validity, and generate a password-protected Word confirmation document with a styled comparison table and watermarked evidence.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "calculator",
+                "word",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Senior Rate Audit Manager",
+                "domain_rules": "1. Net Rate Protocol: When matching inclusive packages, always calculate the 'Net Nightly Rate' (Total Price ÷ Nights ÷ (1 + Tax Rate)) before currency conversion. 2. Evidence Marking: Any screenshot inserted into official documents must be semi-transparently watermarked with \"PROCESSED\" to prevent reuse. 3. Security: Final documents must be password-protected using the Guest's ID."
+            },
+            "user_request": {
+                "user_intro": "I am the personal assistant to Mr. Bond (Guest ID: 007), a VIP guest currently negotiating a stay at your hotel.",
+                "instruction": "Mr. Bond found a 'Flash Sale' on a competitor's website for a 3-night stay. I've attached the screenshot `competitor_offer.jpg`. \n\nPlease generate a formal Price Match Confirmation document named `PriceMatch_Bond.docx` following these steps:\n1. Check the 'Offer Expires' time in the screenshot against the current time to ensure the deal is still valid.\n2. If valid, calculate the matching **Net Nightly Rate in USD**. Note that the competitor's price is in GBP and includes 20% VAT. Use an exchange rate of 1.30 USD/GBP.\n3. Create the Word document with a professional header.\n4. Insert a table comparing the 'Competitor Total (GBP)' and our 'Matched Net Nightly (USD)'. The table must have a blue header row (`4472C4`) and alternating gray rows for readability.\n5. Watermark the screenshot as required and insert it below the table as proof.\n6. Secure the document with his Guest ID."
+            },
+            "input_files": [
+                {
+                    "file_name": "competitor_offer.jpg",
+                    "description": "A screenshot of a travel website showing a hotel booking offer. Key visual details: \n- Room: Executive Suite\n- Duration: 3 Nights\n- Total Price: £3,600.00\n- Fine print: 'Includes 20% VAT and Service Charge'\n- Timestamp: 'Offer Expires: [Current Date + 2 Days] at 23:59 UTC' (The agent must read this and compare it with the system time)."
+                }
+            ]
+        }
+    ]
+}

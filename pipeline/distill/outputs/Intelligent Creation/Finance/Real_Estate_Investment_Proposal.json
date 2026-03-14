@@ -1,0 +1,109 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Real Estate Investment Proposal",
+        "description": "A real estate analyst is evaluating a commercial property and needs to create a proposal for investors. They have a PDF brochure of the property which includes photos, floor plans, and key statistics. The agent acts as a real estate investment analyst, extracting the data and images from the PDF, using mapping tools to analyze the location's potential, and generating a comprehensive investment proposal presentation.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "pptx",
+            "google_map",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_property_proposal",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract key details and an address from a real estate PDF, find nearby amenities using a map tool, and create a simple two-slide PowerPoint summary with a provided image.",
+            "required_mcp": [
+                "pdf-tools",
+                "google_map",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Real Estate Analyst Assistant",
+                "domain_rules": "1. The final presentation must be named 'Crestwood_Proposal.pptx'. 2. The title slide must contain the property name 'Crestwood Plaza'. 3. The summary slide must list at least one nearby school and one nearby transit station."
+            },
+            "user_request": {
+                "user_intro": "I'm a junior real estate analyst at 'Horizon Properties'. I'm a bit swamped and need to quickly put together a presentation for a new commercial property for an internal review meeting.",
+                "instruction": "Hello, I need some help. I have a brochure for a property called 'Crestwood Plaza' as a PDF file. I also have a photo of the building's exterior. Could you please create a brief PowerPoint presentation for me? The first slide should be a title slide for 'Crestwood Plaza'. The second slide should be a summary. On the summary slide, please include the property's address, asking price, and total square footage, which you can find in the brochure. Also, please add the exterior photo to this slide. Finally, I'd like you to find and list one nearby school and one nearby subway station to show its accessibility. Please save the final presentation for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "crestwood_plaza_brochure.pdf",
+                    "description": "A 2-page real estate brochure for 'Crestwood Plaza'. Page 1 contains a large title and a hero image. Page 2 contains the key property details in a text block: 'Property Address: 123 Market Street, Crestwood, CW 54321', 'Asking Price: $5,200,000', 'Total Area: 25,000 sq. ft.'. The agent needs to read page 2 to extract this information."
+                },
+                {
+                    "file_name": "crestwood_plaza_exterior.jpg",
+                    "description": "A clear, day-time photo of the 'Crestwood Plaza' commercial building exterior. This image should be inserted into the summary slide of the presentation."
+                }
+            ]
+        },
+        {
+            "task_name": "create_real_estate_investment_proposal",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as a real estate analyst, must extract property data from a PDF brochure, perform location analysis using mapping tools, calculate financial metrics in Excel, and synthesize all information into a PowerPoint investment proposal.",
+            "required_mcp": [
+                "pdf-tools",
+                "google_map",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Real Estate Investment Analyst",
+                "domain_rules": [
+                    "1. All financial projections must be calculated and stored in an Excel file named `financials.xlsx` before being added to the presentation.",
+                    "2. The location analysis slide must summarize the property's proximity to at least one subway station and one major supermarket.",
+                    "3. The presentation's title slide must contain the property address as the main title and 'Investment Proposal' as the subtitle."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a junior real estate analyst at 'UrbanVest Partners'. I'm working on a new deal but am swamped with other reports. I need help putting together a preliminary investment proposal for a commercial property.",
+                "instruction": "Hi, I need your help. I have this PDF brochure for a property called 'The Apex Center' and an exterior photo of it. Can you create a PowerPoint presentation for our potential investors? First, you'll need to pull out all the key information from the brochure: the address, the price, total area, and the estimated annual property tax and maintenance costs. The brochure also mentions a projected annual gross rental income. Then, I need a quick location analysis to find important amenities nearby, especially how close the property is to public transport and any major grocery stores. After that, please perform a simple financial breakdown. I want you to calculate the net annual income and the capitalization rate, which is the Net Income divided by the Price. Finally, put all this information into a professional-looking presentation. It should have a title page, a slide summarizing the property's details, a slide on the location advantages, and a slide showing the financial breakdown in a table. Please also include the exterior photo I've provided (`property_exterior.jpg`) on the property summary slide. Please save the final file as `Apex_Center_Proposal.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "The_Apex_Center_Brochure.pdf",
+                    "description": "A one-page PDF marketing brochure for a commercial property. It contains the following critical information in plain text: Property Name: 'The Apex Center', Address: '45 Rockefeller Plaza, New York, NY 10111', Purchase Price: '$25,000,000', Total Area: '50,000 sq. ft.', Projected Annual Gross Rental Income: '$2,000,000', Estimated Annual Property Tax: '$300,000', and Estimated Annual Maintenance Costs: '$150,000'. The agent must read this file to extract these data points."
+                },
+                {
+                    "file_name": "property_exterior.jpg",
+                    "description": "A clear, professional-looking photograph of the 'The Apex Center' commercial building's exterior. This image needs to be inserted into the final PowerPoint presentation."
+                }
+            ]
+        },
+        {
+            "task_name": "commercial_real_estate_investment_analysis",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a real estate investment analyst, must process a property brochure (PDF) to extract key data, perform a comprehensive location and financial analysis using mapping and spreadsheet tools, and synthesize all findings into a professional investment proposal presentation (PPTX) and a supporting Excel file.",
+            "required_mcp": [
+                "pdf-tools",
+                "google_map",
+                "excel",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Senior Real Estate Investment Analyst",
+                "domain_rules": [
+                    "1. Proposal Structure: The final presentation must include four sections in this order: Property Overview, Location Analysis, Financial Projections, and Investment Summary.",
+                    "2. Location Analysis: This section must include a map showing the property's location, identify at least 3 nearby amenities (e.g., public transport, restaurants), and state the calculated driving time to the nearest major airport.",
+                    "3. Financials: Create an Excel file named 'financials.xlsx' to hold the raw financial data. In the presentation, include a table of this data and a bar chart visualizing the projected annual gross revenue."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a senior partner at a real estate investment firm, and my team is evaluating a new commercial property for our portfolio.",
+                "instruction": "I have the official brochure for a property named 'The Apex Center', which I've provided as a PDF. My objective is to get a comprehensive investment proposal ready for our board meeting. Please analyze this property thoroughly. I need you to extract the key features and financial figures from the brochure. A critical part of this is a deep dive into its location; please show me where the property is situated, highlight what's around it that would make it a good investment, and determine how accessible it is from the Metropolis International Airport. After processing the financial numbers from the brochure, please organize them into a spreadsheet and also create a clear visual chart of the revenue projections. Finally, I need you to combine all this analysis into a polished and professional slideshow. The final deliverables should be the presentation file, named `Apex_Center_Proposal.pptx`, and the supporting spreadsheet you created."
+            },
+            "input_files": [
+                {
+                    "file_name": "The_Apex_Center_Brochure.pdf",
+                    "description": "A 4-page PDF brochure for a commercial property. Page 1 is the cover, showing a photo of the building, its name 'The Apex Center', and its address: '123 Innovation Drive, Tech Park, Metropolis, USA'. Page 2 contains descriptive text about the property, including its size (150,000 sq. ft.) and class. Page 3 presents a 'Financial Projections' table with columns for Year (2025-2029), Projected Gross Revenue, Operating Expenses, and Net Operating Income, along with an asking price. Page 4 displays an image of a sample floor plan."
+                }
+            ]
+        }
+    ]
+}

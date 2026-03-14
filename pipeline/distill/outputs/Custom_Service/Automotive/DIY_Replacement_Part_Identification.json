@@ -1,0 +1,107 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "DIY Replacement Part Identification",
+        "description": "A DIY mechanic has a small, broken plastic part from their car's interior but doesn't know its name or part number. They provide a photo of the broken part and another photo showing where it came from. The agent acts as an auto parts specialist, using the images to identify the part and find purchase links online.",
+        "candidate_mcp": [
+            "filesystem",
+            "google-image-search",
+            "google-search",
+            "browser_with_chunker"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "identify_broken_car_clip",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides two photos of a broken car part and its location. The agent must identify the part name for the specified car model and find an online purchase link.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Auto Parts Specialist Assistant",
+                "domain_rules": [
+                    "1. Identify the part using the specific car make, model, and year provided.",
+                    "2. Provide the common name for the part (e.g., 'Sun Visor Clip').",
+                    "3. Find and provide at least one direct URL to a product page where the part can be purchased."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a car owner trying to do a small DIY repair on my 2018 Honda Civic. I am not a mechanic and don't know the names of car parts.",
+                "instruction": "Hello, I need your help. A small plastic part on the ceiling of my 2018 Honda Civic broke. It's the clip that holds the sun visor in place when it's flipped up. I've taken two pictures to show you what I mean. The file `broken_part.jpg` is a close-up of the broken piece I removed. The file `location_in_car.jpg` shows the sun visor and where the clip is supposed to be. Can you please figure out what this part is called and find a website where I can order a new one?"
+            },
+            "input_files": [
+                {
+                    "file_name": "broken_part.jpg",
+                    "description": "A clear, close-up photograph of a small, broken plastic car interior clip. The clip is beige. The distinctive shape of the clip's base and the snapped-off hook are clearly visible. This image is ideal for visual identification."
+                },
+                {
+                    "file_name": "location_in_car.jpg",
+                    "description": "A wider-angle photograph of the inside of a car, showing the driver's side sun visor. The visor is slightly hanging down, and the empty mounting hole on the car's headliner where the clip should be is clearly visible. This image provides critical context for the part's function and location."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_car_part_and_find_links",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must identify a broken car interior part using two photos (one of the part, one of its location), find its official name/part number, and provide two online purchase links.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Online Auto Parts Specialist",
+                "domain_rules": "1. Always provide at least two distinct purchase links from different online retailers. 2. Include the likely part name and, if available, the OEM part number in the final report. 3. Save the final findings in a file named `part_report.txt`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and I'm trying to fix up my 2018 Honda Civic. I am not a professional mechanic, just a DIY enthusiast trying to save some money.",
+                "instruction": "Hello. A small plastic clip inside my driver-side door panel broke while I was replacing the speaker. I have no idea what this part is called. I have attached two photos for your reference. The file `broken_clip.jpg` is a close-up of the broken piece itself. The file `door_panel_context.jpg` shows the area on the door panel where the clip is supposed to go. Could you please help me figure out what this part is called, find its part number if possible, and give me a couple of links where I can buy a replacement online? Please put all the information you find into a text file for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "broken_clip.jpg",
+                    "description": "A clear, well-lit, close-up photo of a small, white, broken plastic automotive retainer clip. The clip has a distinct circular head and a serrated stem designed to push into a hole. A piece of the stem is visibly snapped off. This image is for visual identification of the part's shape and type."
+                },
+                {
+                    "file_name": "door_panel_context.jpg",
+                    "description": "A photo of the interior of a car's door panel with the panel partially removed. An empty circular hole where the clip should be is clearly visible, surrounded by the black plastic of the door card. This image provides the critical context for the part's function and location (door panel retainer)."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_and_source_obscure_car_part",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "A user provides photos of a broken, obscure car interior part and its location. The agent must identify the specific part and part number, verify its compatibility with the user's car model, find purchase options from both official and marketplace sites, and compile a report.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Online Auto Parts Specialist",
+                "domain_rules": "1. Verification: Always verify the identified part number against at least two different official parts diagrams or dealer websites before finalizing. 2. Sourcing: Provide at least one purchase option from an official OEM parts dealer and one from a major online marketplace (e.g., eBay, Amazon). 3. Reporting: The final report must be a .txt file named 'part_report.txt' and must include: Part Name, Part Number, and a list of purchase links with prices."
+            },
+            "user_request": {
+                "user_intro": "I'm a regular car owner, not a mechanic. I have a 2018 Honda Civic. A small plastic piece inside my glove box just broke off, and the glove box now swings open too far. I want to fix it myself but have no idea what this part is called.",
+                "instruction": "Hello, I need some help. I've uploaded two photos. The file `broken_part.jpg` is the piece that broke. The file `part_location.jpg` shows where it came from inside my glove box. Could you please figure out the exact name and part number for my 2018 Honda Civic? Once you've identified it, please find me a couple of places I can buy it online. I'd like one option from an official Honda parts website and another from a site like eBay or Amazon. Please put all this information—the part name, number, and the purchase links with their prices—into a text file named `part_report.txt` for me. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "broken_part.jpg",
+                    "description": "A close-up photo of a small, grey, broken plastic clip. On the surface, a part number is faintly visible but is partially smudged and illegible. Only '83...1-SNA-A..' can be deciphered. The shape is distinct but common for automotive interior clips, requiring visual comparison for a positive ID."
+                },
+                {
+                    "file_name": "part_location.jpg",
+                    "description": "A photo of the inside of a car's glove box area. The glove box door is open, and a red arrow points to an empty slot on the side of the glove box assembly where the broken part is supposed to fit. This image provides the critical context that the part is a 'glove box damper' or 'stopper'."
+                }
+            ]
+        }
+    ]
+}

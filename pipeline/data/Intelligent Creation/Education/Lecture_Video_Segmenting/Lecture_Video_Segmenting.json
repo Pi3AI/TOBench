@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Lecture Video Segmenting",
+        "description": "A professor has a 2-hour recorded lecture video and wants to extract three specific 5-minute segments covering different topics to share as bite-sized revision materials. The agent acts as a video editor to precise-cut the footage.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_lecture_highlight_with_title",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a specific topic segment from a long lecture video using provided timestamps and add a standardized text title overlay.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Course Content Editor",
+                "domain_rules": "1. Text Overlay Styling: Title overlays must use Font Size 60, Font Color 'white', and be positioned at the bottom center ('x_pos': 'center', 'y_pos': 'h-th-50').\n2. Overlay Duration: Title texts must appear at 00:00:00 and last exactly 5 seconds."
+            },
+            "user_request": {
+                "user_intro": "Dr. Emily Chen, a Computer Science professor who records long lectures in one take and needs help creating bite-sized revision clips for her students' online portal.",
+                "instruction": "I've uploaded the raw recording of today's class as `lecture_week3_raw.mp4`. I need you to create a revision clip covering the 'Hash Maps' explanation. This topic starts exactly at 12 minutes 30 seconds (00:12:30) and ends at 18 minutes 45 seconds (00:18:45). Please trim this section out and save it as `hash_maps_revision.mp4`. Also, add a text label on the screen reading 'Week 3: Hash Maps' at the very beginning of the clip so students immediately know the topic."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture_week3_raw.mp4",
+                    "description": "A 1-hour lecture recording (MP4, 1080p) featuring a professor speaking with slides. The video file is continuous and unedited."
+                }
+            ]
+        },
+        {
+            "task_name": "lecture_clip_production_from_notes",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw lecture video by following a handwritten instruction note to trim a segment, remove silence, and apply specific branding and formatting rules defined by the agent's role.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University Media Production Assistant",
+                "domain_rules": "1. **Branding Standard**: When adding a logo overlay, always position it at 'top_right' with an opacity of 0.5 to ensure it doesn't obscure content. \n2. **Mobile Optimization**: All video clips distributed to students must be set to a resolution of 1280x720 (720p) to ensure compatibility."
+            },
+            "user_request": {
+                "user_intro": "Dr. Sarah Jenkins, a Biology Professor who records her lectures but lacks the technical skills to edit them. She often communicates instructions via photos of handwritten notes.",
+                "instruction": "I need to upload a clip from yesterday's lecture to the student portal. I've put the raw video `bio_lecture_raw.mp4` and the department logo `dept_logo.png` in the folder. I also took a photo of my editing instructions `sticky_note.jpg`. Please process the video exactly as requested in the note and make sure it complies with our usual standards for student materials."
+            },
+            "input_files": [
+                {
+                    "file_name": "bio_lecture_raw.mp4",
+                    "description": "A 2-hour raw video recording of a biology lecture (1080p, 30fps)."
+                },
+                {
+                    "file_name": "dept_logo.png",
+                    "description": "The university department's logo image file with a transparent background."
+                },
+                {
+                    "file_name": "sticky_note.jpg",
+                    "description": "A photo of a handwritten sticky note containing the specific editing steps: '1. Extract the segment from 00:15:00 to 00:20:00. 2. Remove any long silent pauses to keep it snappy. 3. Add the department logo as a watermark.'"
+                }
+            ]
+        },
+        {
+            "task_name": "lecture_highlights_mobile_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract three specific segments from a long lecture based on handwritten notes, clean up audio silence in one segment, concatenate them, and apply mobile-optimization formatting (vertical aspect ratio, speed-up, and overlay).",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Post-Production Specialist",
+                "domain_rules": "1. Mobile Formatting: The final output must be vertical (9:16 aspect ratio) using black padding for landscape sources. 2. Pacing: Apply a 1.25x speed increase to the final compilation to improve engagement. 3. Titling: Title overlays must be White, Font Size 60, positioned at y=100, and appear only for the first 15 seconds."
+            },
+            "user_request": {
+                "user_intro": "Professor Higgins, a university lecturer preparing content for the department's student mobile app.",
+                "instruction": "I have uploaded the full lecture recording `lecture_raw.mp4` and a photo of my handwritten timestamp notes `timestamps.jpg`. Please extract the three segments listed in the photo. For the second segment (the Case Study), there are too many awkward pauses, so please remove the silence from that clip specifically before merging. Combine all three into a single video file. Since this is for the mobile app, I need you to format it vertically (9:16) with padding, speed the whole video up by 1.25x, and add the text 'Lecture Highlights' at the top for the first 15 seconds."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture_raw.mp4",
+                    "description": "A 2-hour long landscape lecture video (1920x1080) containing various topics."
+                },
+                {
+                    "file_name": "timestamps.jpg",
+                    "description": "A photo of a handwritten sticky note. The text is legible and reads: \n1. Intro: 00:05:00 - 00:09:00\n2. Case Study: 00:32:00 - 00:42:00\n3. Summary: 01:50:00 - 01:55:00"
+                }
+            ]
+        }
+    ]
+}

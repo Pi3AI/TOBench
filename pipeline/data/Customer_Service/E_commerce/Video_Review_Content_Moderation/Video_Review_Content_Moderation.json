@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Video Review Content Moderation",
+        "description": "An e-commerce platform needs to process user-uploaded video reviews to ensure they meet quality standards before publishing. The agent acts as a Content Moderator who extracts audio for transcription analysis, trims unnecessary footage, and generates a thumbnail image for the video player.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "notion"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_review_assets_and_log",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a video file, generate a thumbnail from a cover image, and log the task completion in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Media Assets Coordinator",
+                "domain_rules": "1. Audio Extraction: All audio extracted from videos must be saved in MP3 format.\n2. Thumbnail Specs: Generated thumbnails must have a maximum long-edge size of 600 pixels.\n3. Notion Logging: New entries must be created in the 'Content Calendar' database with the Status property set to 'Assets Ready'."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance tech reviewer who needs to quickly prepare raw files for my editor and track them in my system.",
+                "instruction": "I've uploaded my latest recording `smart_watch_review.mp4` and a photo `cover_shot.jpg`. Please extract the audio track from the video so I can use it for a voiceover check. Then, create a smaller thumbnail version of the cover photo (max 600px) for the blog post. Finally, search for my 'Content Calendar' database in Notion and add a new entry titled 'Smart Watch Review' to confirm the assets are ready."
+            },
+            "input_files": [
+                {
+                    "file_name": "smart_watch_review.mp4",
+                    "description": "A raw video file (1080p, MP4) containing the tech review footage. The audio track is clear and needs to be extracted."
+                },
+                {
+                    "file_name": "cover_shot.jpg",
+                    "description": "A high-resolution (4000x3000) JPEG image taken as a cover photo for the review. It needs to be processed into a smaller thumbnail."
+                }
+            ]
+        },
+        {
+            "task_name": "process_ecommerce_review_content",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw user-uploaded video review by removing silence and converting the format, create a standardized thumbnail with a text watermark from a provided photo, and log the completed asset in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Operations Specialist",
+                "domain_rules": "1. Video Hygiene: Remove silence using a -30dB threshold to ensure pacing; the final video must be in MP4 format. 2. Thumbnail Standards: The output image must be exactly 1280x720 pixels in PNG format, featuring a 'Verified Review' text watermark in the bottom-right corner (opacity 0.8). 3. Logging: Register the processed asset in the 'Moderation Queue' Notion database using the final filename as the title."
+            },
+            "user_request": {
+                "user_intro": "I am a moderator for 'ShopStream', a live-shopping platform. I have a batch of user reviews that need to be prepped for the feed.",
+                "instruction": "I've uploaded a raw review video (`raw_review.webm`) and a product photo (`cover_photo.jpg`) from a customer. The video has some awkward dead air that needs to be cleaned up, and I need the file in a standard format. Also, please turn the photo into a proper thumbnail for our player—it needs to carry our verification stamp. Once you're done processing both files, please add an entry to our 'Moderation Queue' database so the QA team can see it."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_review.webm",
+                    "description": "A 45-second video file (WebM format) containing a user review. The audio includes several seconds of silence at the beginning and end that need to be removed."
+                },
+                {
+                    "file_name": "cover_photo.jpg",
+                    "description": "A high-resolution JPEG photo of the product (sneakers) taken by the user. It needs to be resized and watermarked to serve as the video thumbnail."
+                }
+            ]
+        },
+        {
+            "task_name": "moderate_and_archive_review",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw video review by removing silence and a sensitive segment, ensuring strict format compliance (720p MP4), generating a branded thumbnail from a raw image, and logging the moderation case into Notion.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Senior Content Moderation Specialist",
+                "domain_rules": "1. Video Compliance: Final output must be strictly 1280x720 resolution and MP4 format.\n2. Visual Branding: Thumbnails must be PNG format, 1280x720 resolution, and watermark stamped with 'VERIFIED' in the bottom-right.\n3. Documentation: All processed assets must be logged in the 'Moderation Log' Notion database with the Review ID, Product Name, and Status 'Approved'."
+            },
+            "user_request": {
+                "user_intro": "Alex, the Lead Content Manager at 'TechReview Hub', responsible for sanitizing user-uploaded reviews before publication.",
+                "instruction": "I have a raw review video `raw_review.mov` (Review ID: REV-8821) for the 'SonicBlaster Speaker', which is exactly 3 minutes (03:00) long. It needs some editing before we can publish it. \n\nFirst, cut out the dead air at the start (from 00:00 to 00:05). Second, the user accidentally shows a shipping label between 00:45 and 01:15—please completely remove that segment and join the remaining parts. The final video needs to be converted to our standard 720p MP4 format. \n\nI also need an audio-only version (MP3) for our podcast feed. \n\nFor the video thumbnail, please use the provided `cover_photo.jpg`. It needs to be processed into our standard thumbnail format (correct resolution, PNG, and the 'VERIFIED' watermark). \n\nOnce all files are generated, please log this task in our Notion 'Moderation Log' database."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_review.mov",
+                    "description": "A 1080p MOV video file, duration 03:00. Contains silence at 00:00-00:05 and a privacy leak at 00:45-01:15 that must be removed."
+                },
+                {
+                    "file_name": "cover_photo.jpg",
+                    "description": "A high-resolution (4032x3024) JPEG image taken by the user. Needs to be processed into a standardized 16:9 PNG thumbnail matching the domain rules."
+                }
+            ]
+        }
+    ]
+}

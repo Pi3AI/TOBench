@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Listing Photo Preparation for MLS",
+        "description": "A real estate agent has received high-resolution raw photos from a photographer that are too large for the Multiple Listing Service (MLS) upload limits. The agent needs to resize these images to standard dimensions and apply the agency's watermark for copyright protection before creating the listing draft.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_mls_listing_draft",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize a raw property photo to standard dimensions, apply a corporate watermark, and create a Word document listing draft containing the processed image.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Administrative Assistant",
+                "domain_rules": "1. Image Compliance: All listing photos must be resized to exactly 1024x768 pixels to meet MLS limits.\n2. Branding: Apply a text watermark \"SunnySide Realty\" to the bottom-right corner with 0.5 opacity and font size 36.\n3. Draft Format: The listing draft must be a Word document with the property address as a Heading 1 and the processed photo inserted below it."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a busy agent at SunnySide Realty, is setting up a new listing for a property located at '123 Maple Drive'.",
+                "instruction": "I've uploaded the raw photo `raw_living_room.jpg` for the new property. Please process it to meet our standard image compliance and branding rules. After the image is ready, create a listing draft document named `123_Maple_Draft.docx`, add the property address as the main title, and insert the processed photo."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_living_room.jpg",
+                    "description": "A high-resolution (4000x3000) JPEG image of a spacious living room with natural lighting. This file needs to be resized and watermarked before insertion into the document."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_real_estate_listing_doc",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process high-resolution property photos (resize and watermark) according to agency standards and compile them with property details into a Word listing draft.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Real Estate Marketing Assistant",
+                "domain_rules": "1. **Web Optimization**: All listing photos must be resized to a width of **800 pixels** (calculate height to maintain aspect ratio) to ensure fast loading.\n2. **Branding**: Every published photo must have the agency watermark \"**DreamHome Realty**\" applied to the **bottom-right** corner.\n3. **Draft Structure**: The Word document must start with the Property Title as a Heading 1, followed by the Description text, and finally the processed images."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a busy real estate agent at DreamHome Realty who is currently inspecting a property and needs her back-office assistant to prepare the listing materials.",
+                "instruction": "I've uploaded the raw shots for the new listing at 42 Oak Avenue into the `raw_photos` folder, and the property write-up is in `property_info.txt`. Please process the photos according to our strict agency guidelines for web uploads (resize them and apply the standard branding) and then compile everything into a new listing draft named `42_Oak_Draft.docx`. Make sure the text details are at the top and the processed photos follow below."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_photos/exterior.jpg",
+                    "description": "A high-resolution (4000x3000) photo of the house exterior. File size is large (approx 5MB), requiring resizing before use."
+                },
+                {
+                    "file_name": "raw_photos/kitchen.jpg",
+                    "description": "A high-resolution (4000x3000) photo of the modern kitchen. Requires resizing and watermarking."
+                },
+                {
+                    "file_name": "property_info.txt",
+                    "description": "A text file containing the property details. Content: 'Title: Charming Modern Home on Oak Ave\n\nDescription: This beautifully renovated 3-bedroom home features an open-concept living area, hardwood floors, and a spacious backyard perfect for entertaining.'"
+                }
+            ]
+        },
+        {
+            "task_name": "mls_listing_prep_and_draft",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify room types from raw, unnamed photos, process them according to strict MLS image standards (resize & watermark), and compile them into a structured Word document listing with specific ordering and formatting.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Real Estate Marketing Specialist",
+                "domain_rules": "1. Image Compliance: Resize all photos to fit within 1024x1024 pixels (maintain aspect ratio). Apply watermark 'Prime Realty' (bottom-right, opacity 0.5). Save processed files as 'final_[RoomName].jpg'.\n2. Document Structure: Create 'Listing_Draft.docx' with the title 'Property Showcase' (Heading 1). \n3. Content Order & Format: Sections must follow the order: Exterior -> Living Room -> Kitchen. Use Heading 2 for room names and insert the corresponding processed image immediately after, setting the image width to 400 points."
+            },
+            "user_request": {
+                "user_intro": "I am a field agent who just returned from a property shoot. I have uploaded the raw files from my camera, but the filenames are generic, and I need a client-ready draft immediately.",
+                "instruction": "I have three raw photos in the current directory: `DSC_001.jpg`, `DSC_002.jpg`, and `DSC_003.jpg`. I know they cover the **Exterior**, **Kitchen**, and **Living Room**, but I'm not sure which file corresponds to which room. Please identify them based on the visual content. Once identified, process each photo to meet our agency's MLS standards (resize and watermark) and save them with clear names. Finally, generate a Word document `Listing_Draft.docx` that showcases the rooms in this specific order: Exterior, Living Room, then Kitchen. Follow the agency's strict formatting rules for the document structure."
+            },
+            "input_files": [
+                {
+                    "file_name": "DSC_001.jpg",
+                    "description": "A high-resolution photograph of a modern kitchen featuring a marble island, stainless steel refrigerator, and hanging pendant lights."
+                },
+                {
+                    "file_name": "DSC_002.jpg",
+                    "description": "A high-resolution photograph of the exterior of a two-story suburban house with a manicured lawn and a paved driveway (Front View)."
+                },
+                {
+                    "file_name": "DSC_003.jpg",
+                    "description": "A high-resolution photograph of a spacious living room with a stone fireplace, a large beige sectional sofa, and a wall-mounted TV."
+                }
+            ]
+        }
+    ]
+}

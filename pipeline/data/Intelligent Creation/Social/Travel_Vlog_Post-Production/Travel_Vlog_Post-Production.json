@@ -1,0 +1,107 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Travel Vlog Post-Production",
+        "description": "A travel influencer has multiple raw video clips from a trip and a background music track. They need a polished vlog where the clips are concatenated, specific boring sections are sped up, and the music is mixed in. The agent acts as a professional Video Editor who understands pacing and social media video formats.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_teaser_clip",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a specific segment from a raw video file based on timestamps and extract the audio track from the trimmed clip for separate review.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Assistant Video Editor",
+                "domain_rules": "1. Timestamp Precision: Strictly adhere to the start and end times provided in the request (format HH:MM:SS). 2. Format Compliance: Ensure the video output is in .mp4 format and the audio output is in .mp3 format."
+            },
+            "user_request": {
+                "user_intro": "Alex, a travel vlogger currently editing footage from a recent hiking trip for a social media teaser.",
+                "instruction": "Hi, I'm Alex, and I'm working on a teaser for my new hiking vlog. I have a long raw video file named `hike_raw.mp4`. I need you to cut out the best part, which starts exactly at 2 minutes 15 seconds and ends at 2 minutes 45 seconds. Please save this trimmed section as `summit_teaser.mp4`. After you've made the video clip, please extract the audio from it and save it separately as `summit_sound.mp3` so I can check the wind noise levels."
+            },
+            "input_files": [
+                {
+                    "file_name": "hike_raw.mp4",
+                    "description": "A 5-minute raw video recording (1920x1080, 30fps) of a mountain hike. The segment between 02:15 and 02:45 features the summit view which the user wants to isolate."
+                }
+            ]
+        },
+        {
+            "task_name": "create_branded_travel_vlog",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a polished travel vlog snippet by speeding up a specific raw clip, concatenating it with a second clip using a transition, and applying channel branding (logo and title) according to strict editorial guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": "1. Branding Placement: The channel logo must always be added as an overlay in the 'top_right' corner. 2. Series Title: Every video must start with a text overlay displaying 'Wanderlust Chronicles' (Color: 'white', Font Size: 48) for the first 3 seconds. 3. Visual Flow: When joining two clips, always apply a 'dissolve' transition with a duration of 1.0 second."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a travel influencer who just returned from a hiking trip in the Swiss Alps.",
+                "instruction": "I have two raw video files from my hike today: `hike_path.mp4` and `summit_view.mp4`. I need you to create a final video named `alps_vlog.mp4`. First, the walking clip (`hike_path.mp4`) is a bit dragging, so please speed that one up by 2x. Then, combine it with the `summit_view.mp4` (in that order). Make sure to apply my channel logo (`channel_logo.png`) and the usual series title text at the start, adhering to our standard editing format."
+            },
+            "input_files": [
+                {
+                    "file_name": "hike_path.mp4",
+                    "description": "A 30-second raw video clip (1080p) showing a POV walk along a forest trail. This clip is intended to be sped up."
+                },
+                {
+                    "file_name": "summit_view.mp4",
+                    "description": "A 10-second raw video clip (1080p) showing a panning view of the mountain peak."
+                },
+                {
+                    "file_name": "channel_logo.png",
+                    "description": "A transparent PNG image of the channel's logo, to be used as a watermark overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "travel_vlog_assembly_with_edits",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process multiple raw video clips by applying resolution normalization, speed changes, and trimming, then concatenate them and calculate the new total duration to apply a text overlay for the exact length of the final video.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Professional Video Editor",
+                "domain_rules": "1. Resolution Standardization: Before concatenation, all video clips must be converted to a uniform 1920x1080 resolution to ensure stream compatibility. 2. Timeline Math: You must calculate the new duration of clips *after* speed changes or trimming to correctly set the end_time for the full-length text overlay. 3. Format Compliance: The final output must be an MP4 file encoded with the 'libx264' video codec."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a travel content creator. I have some raw footage from my recent trip to Japan and I need to assemble a quick 1080p teaser reel for social media.",
+                "instruction": "I have uploaded three raw video clips and a `shot_log.txt` file containing their technical details (durations and resolutions). Please edit them exactly as follows:\n\n1. `intro_shot.mov`: It's currently 4K. Convert it to 1080p to match the other files.\n2. `city_walk.mp4`: This clip is too slow. Speed it up by 2x.\n3. `vlog_signoff.mp4`: I stuttered at the start. Trim this clip to start at 00:00:02 (keeping the video from 2 seconds in until the end).\n\nAfter processing the individual clips, combine them in this order: Intro -> City Walk -> Signoff.\n\nFinally, add a text overlay with my handle \"@AlexInJapan\" in the bottom-right corner. This text must appear at the very beginning (0s) and stay on screen for the **exact duration** of the final combined video. Save the final result as `japan_teaser.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "intro_shot.mov",
+                    "description": "High-quality drone shot. Resolution: 3840x2160 (4K). Duration: 5 seconds. Codec: ProRes."
+                },
+                {
+                    "file_name": "city_walk.mp4",
+                    "description": "POV walking shot. Resolution: 1920x1080. Duration: 20 seconds."
+                },
+                {
+                    "file_name": "vlog_signoff.mp4",
+                    "description": "Selfie camera clip. Resolution: 1920x1080. Duration: 12 seconds."
+                },
+                {
+                    "file_name": "shot_log.txt",
+                    "description": "A text file explicitly confirming the metadata for the editor:\n- intro_shot.mov: 5s duration, 4K\n- city_walk.mp4: 20s duration, 1080p\n- vlog_signoff.mp4: 12s duration, 1080p\n(The agent must read this to perform the timeline calculations, as no 'get_video_duration' tool exists)."
+                }
+            ]
+        }
+    ]
+}

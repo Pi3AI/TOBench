@@ -1,0 +1,117 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Indie Game Pitch Deck Creation",
+        "description": "An indie game developer has a collection of character concept sketches and environment art (images) and needs a professional presentation to pitch to publishers. The agent acts as a Creative Director who organizes visual assets and text into a structured PowerPoint presentation.",
+        "candidate_mcp": [
+            "pptx",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_indie_pitch_deck",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple 3-slide PowerPoint pitch deck using text from a note file and two provided image assets for character and environment concepts.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Director",
+                "domain_rules": "1. Typography: All slide titles must use the 'Arial' font to ensure readability and professional consistency.\n2. Visual Layout: Images on content slides must be resized to a width of 6.0 units and positioned centrally (e.g., Left=2.0, Top=2.0)."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, an indie game developer working on my debut project 'Starbound Odyssey'. I have prepared the core text information and concept art, but I need assistance assembling them into a clean presentation for a publisher meeting.",
+                "instruction": "Please create a professional PowerPoint presentation named `pitch_deck.pptx` for me. \n\nFirst, read the game title and tagline from the file `game_info.txt`. Use this information to create the Title Slide (Slide 1), with the game title as the main heading and the tagline as the subtitle.\n\nNext, add a second slide titled 'Main Character' and insert the sketch image `hero_sketch.jpg`.\n\nFinally, add a third slide titled 'Environment' and insert the concept art `alien_world.jpg`.\n\nEnsure you follow standard design principles regarding font usage and image placement as per your creative guidelines."
+            },
+            "input_files": [
+                {
+                    "file_name": "game_info.txt",
+                    "description": "A text file containing the game's metadata:\nGame Title: Starbound Odyssey\nTagline: Journey beyond the stars"
+                },
+                {
+                    "file_name": "hero_sketch.jpg",
+                    "description": "A high-contrast black and white sketch of a space explorer character."
+                },
+                {
+                    "file_name": "alien_world.jpg",
+                    "description": "A vibrant digital painting showing a purple and green alien landscape."
+                }
+            ]
+        },
+        {
+            "task_name": "create_secure_pitch_deck",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw game art assets by resizing and watermarking them for security, then compile them along with provided text into a structured 3-slide PowerPoint pitch deck.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Director & Asset Manager",
+                "domain_rules": "1. Asset Security: All concept art (excluding logos) must be watermarked with 'CONFIDENTIAL' before insertion to prevent unauthorized leaks. 2. Image Optimization: All images used in the presentation must be resized to a width of 800px to ensure the file remains lightweight and consistent."
+            },
+            "user_request": {
+                "user_intro": "Alex, an indie game developer preparing to pitch a dark fantasy RPG called 'Echoes of Aethelgard' to a publisher. Alex is protective of the intellectual property and wants a professional but secure presentation.",
+                "instruction": "I need to prepare a pitch deck for my game, 'Echoes of Aethelgard'. I have uploaded the game logo, a character sketch, an environment concept, and a text file containing the copy for the slides. Please create a PowerPoint presentation named `Pitch_Deck.pptx`. \n\nBefore you put the images on the slides, I need you to process the character and environment images (leave the logo as is, but resize it if it's huge) to keep them safe and lightweight: resize them to 800px width and add a 'CONFIDENTIAL' watermark to them. \n\nThe deck should have three slides:\n1. A Title Slide with the game name and the game logo.\n2. A Character Slide featuring the watermarked character sketch and the corresponding description from my text file.\n3. An Environment Slide featuring the watermarked environment art and its description.\n\nPlease ensure the text is readable and the images are clear."
+            },
+            "input_files": [
+                {
+                    "file_name": "pitch_copy.txt",
+                    "description": "A text file containing the strings for the presentation. \nContent:\nTitle: Echoes of Aethelgard\nCharacter: The Silent Knight - A warrior bound by an ancient oath, seeking redemption in a world without light.\nEnvironment: The Forgotten Ruins - Crumbling remnants of a lost civilization where the ancient magic still sleeps."
+                },
+                {
+                    "file_name": "game_logo.png",
+                    "description": "The official transparent PNG logo of the game. It does not require watermarking but should be resized to 800px width to follow domain rules."
+                },
+                {
+                    "file_name": "hero_sketch.jpg",
+                    "description": "A raw, high-resolution pencil sketch of the main character. It requires resizing to 800px width and a 'CONFIDENTIAL' watermark before use."
+                },
+                {
+                    "file_name": "ruins_concept.jpg",
+                    "description": "A high-resolution digital painting of the game environment. It requires resizing to 800px width and a 'CONFIDENTIAL' watermark before use."
+                }
+            ]
+        },
+        {
+            "task_name": "indie_game_pitch_deck_gen",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw art assets (contrast adjustment, cropping, watermarking) and parse text notes to generate a structured PowerPoint pitch deck containing specific slide layouts, formatted typography, and a data chart.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Creative Director & Asset Manager",
+                "domain_rules": "1. Asset Protection: All artwork images placed on slides must be processed with a 'CONFIDENTIAL' watermark in the bottom-right corner. 2. Typography Standard: All slide titles must strictly use 'Arial' font, be Bold, and have a font size of 44. 3. Structure Enforcement: The presentation must follow the exact sequence: Title Slide -> Narrative -> Visuals -> Market Data."
+            },
+            "user_request": {
+                "user_intro": "Alex, an indie game developer rushing to prepare materials for a publisher meeting with Devolver Digital.",
+                "instruction": "I need you to assemble the pitch deck for my game 'Project Aether' using the raw files in the `project_assets` folder. \n\nFirst, prep the images: \n1. The `hero_sketch.jpg` is a messy scan. Please increase its contrast by a factor of 1.5 to make the lines pop, then crop it to a focused 800x800 square starting at coordinates (x:150, y:100). \n2. The `world_map.png` is fine but needs the mandatory watermark protection applied.\n\nNext, build the presentation `Project_Aether_Pitch.pptx`:\n- Slide 1: Title slide showing 'Project Aether' and my name 'Alex Dev'.\n- Slide 2: A text slide for the 'Narrative'. Read `dev_notes.txt` to find the plot summary and paste it here.\n- Slide 3: A 'Visuals' slide. Place the *processed* hero sketch on the left side and the watermarked world map on the right side.\n- Slide 4: A 'Market Data' slide. Parse the sales projection data from `dev_notes.txt` and represent it as a Column Chart.\n\nEnsure all titles and images strictly adhere to your creative director guidelines."
+            },
+            "input_files": [
+                {
+                    "file_name": "project_assets/hero_sketch.jpg",
+                    "description": "A grayscale pencil sketch of a character. The image has low contrast (washed out) and extra whitespace around the subject that needs to be cropped out."
+                },
+                {
+                    "file_name": "project_assets/world_map.png",
+                    "description": "A finished color digital painting of a fantasy map. Requires watermarking before inclusion."
+                },
+                {
+                    "file_name": "project_assets/dev_notes.txt",
+                    "description": "A text file containing unstructured notes. Includes a paragraph labeled 'PLOT SUMMARY' (e.g., 'Aether is a floating world...') and a section labeled 'PROJECTIONS' containing data points (e.g., 'Q1: 5000 units, Q2: 12000 units, Q3: 25000 units') needed for the chart."
+                }
+            ]
+        }
+    ]
+}

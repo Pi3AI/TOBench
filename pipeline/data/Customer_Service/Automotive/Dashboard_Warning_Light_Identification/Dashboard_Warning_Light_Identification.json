@@ -1,0 +1,93 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Dashboard Warning Light Identification",
+        "description": "A driver encounters an unknown warning symbol on their dashboard and uploads a photo of it. The agent acts as a technical support specialist, identifying the symbol via image search and creating a concise safety advisory document explaining the warning and recommended actions.",
+        "candidate_mcp": [
+            "google-image-search",
+            "word",
+            "google-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "dashboard_warning_identification_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a dashboard warning light from a photo, research its meaning and solution, and generate a Word document advisory.",
+            "required_mcp": [
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Automotive Safety Consultant",
+                "domain_rules": "1. Document Structure: The file must have a Heading 1 title 'Safety Advisory' and use Heading 2 for section titles.\n2. Content Requirements: The document must include two sections: 'Meaning' (what the light indicates) and 'Action Plan' (bulleted or numbered steps to fix it)."
+            },
+            "user_request": {
+                "user_intro": "I am a novice driver currently on a road trip with a rental car. A strange yellow light just turned on in the dashboard, and I don't have the manual.",
+                "instruction": "I've uploaded a photo of the dashboard as `dashboard_alert.jpg`. Please identify this warning symbol for me. Then, create a Word document named `warning_guide.docx`. Inside, explain exactly what this light means and list the steps I need to take to resolve the issue safely."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashboard_alert.jpg",
+                    "description": "A clear photo of a car dashboard showing an illuminated yellow warning light. The symbol is a cross-section of a tire (horseshoe shape) with an exclamation mark in the center, universally indicating low tire pressure (TPMS)."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_dashboard_warning_and_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific vehicle dashboard warning symbol from a photo, research its meaning and required actions, and compile a formatted safety advisory Word document.",
+            "required_mcp": [
+                "google-image-search",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Vehicle Diagnostics Specialist",
+                "domain_rules": "1. Title Format: The document must start with a 'Heading 1' title: \"Safety Advisory: [Name of the Identified Symbol]\".\n2. Visual Evidence: The user's uploaded image must be inserted into the document immediately following the title.\n3. Actionable Advice: The document must contain a section titled \"Recommended Actions\" formatted as a numbered list."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance delivery driver currently on a long-haul route with a rental commercial van. I am not mechanically inclined and need to report a vehicle issue to the rental agency formally.",
+                "instruction": "A yellow warning light just turned on while I was driving on the highway. I took a photo of it (`warning_light.jpg`). I'm worried it might be serious. Please use the image to identify exactly what this symbol represents. Then, research what this specific warning usually implies for a commercial van and what steps a driver should take. Finally, create a Word document named `Advisory.docx` for me to email to the rental company. The document needs to clearly show them the photo I took, explain the problem, and list the steps I should follow."
+            },
+            "input_files": [
+                {
+                    "file_name": "warning_light.jpg",
+                    "description": "A focused smartphone photo of a vehicle dashboard instrument cluster. The image clearly shows an illuminated yellow warning symbol against a black background. The symbol depicts a toothed gear (cogwheel) with an exclamation mark (!) vertically centered inside it. The agent must interpret this visual shape to identify it (typically indicating a Transmission or Powertrain Fault)."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_fleet_safety_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify specific warning symbols from a truck dashboard photo, research their critical implications for the specific vehicle model, and generate a strictly formatted safety incident report word document containing the analyzed data and the evidence image.",
+            "required_mcp": [
+                "google-image-search",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Fleet Maintenance Coordinator",
+                "domain_rules": "1. **Table Compliance**: The report must summarize findings in a table where the header row has a Dark Blue background (#4472C4) with White text, and specific formatting (Bold + Red text) is applied to any cell containing 'Critical' or 'Stop' severity ratings.\n2. **Visual Evidence**: The original dashboard image must be inserted into the document after the summary table, scaled to a width of exactly 400 units to ensure file size compliance."
+            },
+            "user_request": {
+                "user_intro": "Mike 'Big Rig' Kowalski, a long-haul driver for a logistics company, currently stranded on the highway shoulder in a 2020 Peterbilt 579.",
+                "instruction": "I'm in a tight spot. My truck (2020 Peterbilt 579) just lost power and these weird lights are flashing on the dash. I've uploaded the photo as `dash_warning.jpg`. I need to email the formal 'Incident_Report.docx' to HQ right now to get a tow authorized. Please create the document for me. It needs to follow the strict corporate maintenance logging standards: identify exactly what these specific lights mean for this model, assess the severity (can I drive or do I stop?), and include the photo. Make sure the table looks official with the company colors and highlights the bad news so they see it immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "dash_warning.jpg",
+                    "description": "A clear photo of a 2020 Peterbilt 579 instrument cluster. It shows two distinct illuminated warning lights: 1. A flashing 'DPF' (Diesel Particulate Filter) icon (a rectangle containing dots and a horizontal pipe). 2. A solid amber 'Stop Engine' light (an engine outline with the word STOP inside). The combination typically indicates a critical exhaust system failure requiring immediate shutdown."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,114 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Game Asset Pack Preparation",
+        "description": "A level designer has recorded various ambient sounds (wind, birds) and taken photos for textures. They need to process these raw assets into a game-ready asset pack. The agent acts as a game asset technician, who knows standard formats for game audio (e.g., looping .ogg) and textures (e.g., seamless, power-of-two dimensions) and can process the provided files accordingly.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "terminal"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_basic_game_assets",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw audio file and a raw image texture into game-ready formats based on standard industry practices, then organize them into a final zipped asset pack.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "terminal"
+            ],
+            "agent_config": {
+                "role": "Game Asset Technician",
+                "domain_rules": [
+                    "1. All ambient audio files must be converted to .ogg format for efficient looping.",
+                    "2. All texture images must be resized to a power-of-two dimension (e.g., 512x512 or 1024x1024).",
+                    "3. Final processed assets must be placed in a `game_assets` directory before final packaging."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am an indie game developer and level designer working on a new forest level. I've gathered some raw materials but I am not an expert on the technical specifications for game engine assets.",
+                "instruction": "Hello! I need your help getting a couple of assets ready for my game engine. I have a recording of wind, `wind_ambience.wav`, that I need prepared as a standard background sound. I also have a photo of some grass, `grass_texture.png`, that I need processed to be a standard game texture. Could you handle these for me? Once you are done, please put the final files into a folder named `game_assets` and then create a zip archive of that folder called `forest_level_assets.zip`."
+            },
+            "input_files": [
+                {
+                    "file_name": "wind_ambience.wav",
+                    "description": "A 15-second raw audio recording of wind blowing. It is in WAV format and needs to be converted into a format suitable for a looping ambient sound in a game."
+                },
+                {
+                    "file_name": "grass_texture.png",
+                    "description": "A high-resolution photograph of a patch of grass. Its dimensions are 1920x1080 pixels, which is not a power-of-two dimension. The image needs to be processed into a standard size for use as a game texture."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_game_assets_from_raw_media",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw video recording into a looping OGG audio file and a raw photo into a power-of-two dimension PNG texture, then organize and compress them into a final asset pack.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "terminal"
+            ],
+            "agent_config": {
+                "role": "Game Asset Technician",
+                "domain_rules": "1. Final audio assets must be in OGG format for engine compatibility. 2. Final texture assets must have power-of-two dimensions (e.g., 512x512, 1024x1024). 3. The final deliverable must be a single zip archive named 'Forest_Level_Assets.zip'."
+            },
+            "user_request": {
+                "user_intro": "I'm a level designer for an indie game studio, currently working on a new forest environment. I've gathered some raw materials but need them processed for our game engine.",
+                "instruction": "Hello, I need help preparing a couple of assets. I have uploaded a video file named `forest_ambience.mp4` and a photo of tree bark named `bark_texture.jpg`. For the video, the audio segment between 3 seconds and 13 seconds is a perfect, steady wind that I want to use as a looping background sound. Please extract that specific audio portion and prepare it for our game. For the bark photo, the image needs to be a standard game texture. First, please crop a 1024x1024 square from the exact center of the image. Then, please scale that cropped square down to a final size of 512x512 pixels. After both the sound and the image are processed, please create a main folder named `asset_pack`. Inside that folder, create two subfolders: `audio` and `textures`. Place the final sound file into the `audio` folder and the final texture file into the `textures` folder. Finally, please package the entire `asset_pack` folder for delivery."
+            },
+            "input_files": [
+                {
+                    "file_name": "forest_ambience.mp4",
+                    "description": "A 20-second video of a forest scene. The audio track contains wind sounds. The segment from 3 to 13 seconds is a consistent, steady whoosh suitable for looping. Before 3 seconds and after 13 seconds, there are distinct sounds like a bird chirping or a twig snapping, which make these sections unsuitable for a seamless loop and necessitate precise trimming."
+                },
+                {
+                    "file_name": "bark_texture.jpg",
+                    "description": "A high-resolution rectangular photo of tree bark with non-power-of-two dimensions (e.g., 4032x3024 pixels). The agent must first identify the image's total dimensions to calculate the coordinates for a central 1024x1024 crop, then resize the result to 512x512 pixels."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_game_asset_pack",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Processes a raw video and two images into a game-ready asset pack, involving audio extraction and trimming, format conversion with specific properties, and image cropping and resizing to power-of-two dimensions, before organizing and compressing the final assets.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "terminal"
+            ],
+            "agent_config": {
+                "role": "Game Asset Technician",
+                "domain_rules": "1. Audio Rule: All ambient loops must be mono OGG files at 44100Hz. One-shot effects can be stereo OGG files at 44100Hz. 2. Texture Rule: All tiling textures must be cropped to be square, then resized to a power-of-two resolution (e.g., 512x512, 1024x1024). All other textures must have their dimensions resized to the nearest power-of-two. 3. Final Delivery: All processed assets must be organized into 'Audio' and 'Textures' subdirectories within a main project folder, and the entire folder must be compressed into a single ZIP file."
+            },
+            "user_request": {
+                "user_intro": "I'm an indie game developer working on a forest level for my new game. I am good at creating the general look and feel, but I struggle with the technical file format requirements for the game engine.",
+                "instruction": "Hello, I need some help processing some raw files to make them game-ready. I have uploaded a video from a recent walk, `raw_assets/forest_sounds.mp4`. The beginning of the video, from the start to the 15-second mark, contains a nice consistent wind sound that I would like to use as a looping ambient track. Later in the video, around the 22-second mark, there is a very clear bird chirp that would be perfect for a one-shot sound effect. Please extract both of these sounds for me. I also have two images: `raw_assets/tree_bark.jpg` and `raw_assets/ground_moss.png`. The tree bark image should be processed into a repeating texture for large surfaces. The moss image is intended to be used as a non-repeating decal on rocks. Can you please process all of these files so they are optimized for a game engine? When you are finished, please place the final sound and image files into an organized asset pack and zip it up for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_assets/forest_sounds.mp4",
+                    "description": "A 30-second video file. The audio track is the only relevant part. From 0s-15s, it contains a steady wind sound suitable for looping. At the 22-second mark, there is a distinct, short bird chirp sound. The agent must trim the video to isolate these two events before extracting the audio."
+                },
+                {
+                    "file_name": "raw_assets/tree_bark.jpg",
+                    "description": "A high-resolution, rectangular photograph of tree bark with original dimensions of 4032x3024 pixels. Its pattern is visually suitable for tiling. The agent must identify that it's not square and not a power-of-two size, and then crop and resize it according to the rules for tiling textures."
+                },
+                {
+                    "file_name": "raw_assets/ground_moss.png",
+                    "description": "A high-resolution, rectangular image of a patch of moss on the ground, with original dimensions of 3000x1500 pixels. It is meant to be a unique decal. The agent must identify its non-power-of-two dimensions and resize it appropriately for game use, preserving its aspect ratio."
+                }
+            ]
+        }
+    ]
+}

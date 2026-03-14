@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Product Demo Video Polishing",
+        "description": "A content creator has raw footage of a product demonstration. They need to remove silent pauses, speed up the footage to make it snappy, and overlay a 'Buy Now' watermark for a social media ad. The agent acts as a post-production specialist.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "social_media_video_polish",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw product demonstration video by removing silence, increasing playback speed, and adding a semi-transparent brand watermark according to strict social media guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Post-Production Specialist",
+                "domain_rules": "1. Pacing Standard: All promotional videos must be sped up by a factor of 1.5 to maintain viewer retention. 2. Branding Standard: Brand watermarks must be placed in the 'top_right' position with an opacity of 0.5."
+            },
+            "user_request": {
+                "user_intro": "Sarah, owner of 'Scent & Suds', a small handmade soap business looking to post daily content on TikTok/Instagram.",
+                "instruction": "I just recorded a quick video `soap_packing_raw.mp4` of me packing today's orders, and I want to post it. I also have my logo file `brand_logo.png`. Please polish this video for me: remove the awkward silent pauses where I stopped talking, speed it up to meet our standard snappy pacing, and overlay the logo to brand it according to our guidelines. Save the final result as `soap_packing_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "soap_packing_raw.mp4",
+                    "description": "A 45-second raw video file (MP4) containing footage of soap packing with audio commentary. The audio has distinct periods of silence that need to be removed."
+                },
+                {
+                    "file_name": "brand_logo.png",
+                    "description": "A transparent PNG image file of the business logo to be used as a watermark overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "polish_product_demo_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw product demonstration video by removing silent segments, increasing playback speed, and adding a semi-transparent watermark according to brand guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": "1. Branding Compliance: Watermarks/overlays must always be placed in the top-right corner with 80% opacity (0.8) to ensure visibility without blocking content.\n2. Output Standards: The final polished video must be saved in MP4 format."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a marketing manager for 'TechLife Gadgets', preparing a promotional clip for Instagram Reels.",
+                "instruction": "I have a raw footage file named `smart_watch_demo.mp4` where I demonstrate our new product, but there are several awkward pauses where I stopped speaking. Please clean this up for me by removing those silent sections. After that, speed up the entire video by 1.5x to make it feel more energetic. Finally, add the `buy_now_badge.png` image as an overlay to the video, following our usual branding rules for watermark placement and transparency. Save the final ready-to-post file as `promo_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "smart_watch_demo.mp4",
+                    "description": "A 2-minute raw video file (MP4) featuring a person demonstrating a watch. The audio track contains distinct periods of silence (background noise only, below -30dB) between spoken sentences."
+                },
+                {
+                    "file_name": "buy_now_badge.png",
+                    "description": "A PNG image with a transparent background containing the text 'BUY NOW'. Used as a call-to-action overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "produce_standardized_vlog_episode",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw video (silence removal, speed up), standardize it to match intro/outro clips (resolution, format), concatenate them into a single episode, and add a watermark.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Post-Production Specialist",
+                "domain_rules": "1. Pre-Concat Standardization: Before concatenating videos, ensure all clips have the exact same resolution (1280x720) and format (MP4) to prevent encoding errors. 2. Branding Guidelines: Watermarks must be applied to the final merged video in the 'top_left' position with an opacity of 0.5. 3. File Hygiene: Use descriptive filenames for intermediate steps (e.g., '_no_silence', '_720p') to avoid overwriting source files."
+            },
+            "user_request": {
+                "user_intro": "Alex, a tech vlogger who records 1080p raw footage but publishes 720p videos to save bandwidth for mobile viewers.",
+                "instruction": "I have three files: my standard `intro.mp4`, a new `raw_review.mov`, and my `outro.mp4`. The review is a bit slow and has some awkward pauses. Please clean it up by removing the silent segments, then speed it up by 1.5x to make it snappier. Since my intro and outro are already 720p, make sure the processed review matches them so they blend smoothly. Stitch them together in this order: Intro -> Review -> Outro. Finally, add my `watermark.png` to the top-left corner of the entire video (make it semi-transparent, around 50%). Save the final result as `alex_vlog_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_review.mov",
+                    "description": "A high-resolution (1920x1080) raw video file containing a product review with frequent silent pauses. It needs temporal processing (silence removal, speed change) and spatial processing (downscaling) to match the other clips."
+                },
+                {
+                    "file_name": "intro.mp4",
+                    "description": "A standard 1280x720 MP4 intro clip."
+                },
+                {
+                    "file_name": "outro.mp4",
+                    "description": "A standard 1280x720 MP4 outro clip."
+                },
+                {
+                    "file_name": "watermark.png",
+                    "description": "A transparent PNG logo to be used as an overlay."
+                }
+            ]
+        }
+    ]
+}

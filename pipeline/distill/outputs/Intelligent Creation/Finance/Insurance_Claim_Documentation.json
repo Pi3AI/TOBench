@@ -1,0 +1,121 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Insurance Claim Documentation",
+        "description": "A user needs to file a property damage insurance claim. They have several photos and a short video clip showing the extent of the damage, along with a PDF of their policy document. The agent acts as an insurance claim assistant, helping the user draft a formal claim letter, embedding the photographic evidence, and referencing the relevant clauses from the policy document.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "draft_insurance_claim_letter",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Draft a formal property damage insurance claim letter in a Word document, incorporating user details, referencing a policy PDF, and embedding photographic evidence with captions.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Assistant",
+                "domain_rules": "1. The claim document must include these sections in order: Claimant Information, Policy Details, Description of Damage, and Photographic Evidence.\n2. The final document must be named `Claim_[PolicyNumber]_[Date].docx`, using today's date.\n3. Each embedded image must have a simple, descriptive caption below it (e.g., 'Figure 1: Water damage')."
+            },
+            "user_request": {
+                "user_intro": "My name is John Doe, and my address is 123 Maple St, Anytown, USA. The damage occurred on November 15, 2023, because a pipe burst in my upstairs bathroom.",
+                "instruction": "Hello, I need your help to prepare a formal insurance claim for property damage. I have my policy document as a PDF and two photos showing the damage. Could you please create a Word document for my claim? The document should start with my personal information, then pull the policy number from the attached PDF. After that, please write a brief description of the damage based on what you see in the photos, and finally, insert both photos into the document as evidence. Please also add a short caption under each photo."
+            },
+            "input_files": [
+                {
+                    "file_name": "policy.pdf",
+                    "description": "A one-page insurance policy document. The policyholder's name, 'John Doe', and the policy number, 'HW-12345678', are clearly visible in a header section at the top of the page."
+                },
+                {
+                    "file_name": "damage_ceiling.jpg",
+                    "description": "A clear, well-lit photo of a white ceiling with a large, brown water stain in the center. The paint is visibly bubbling and peeling in some areas, indicating significant water saturation."
+                },
+                {
+                    "file_name": "damage_floor.jpg",
+                    "description": "A close-up photo of a hardwood floor. The wooden planks are darkened and warped, and there is a visible separation between the boards where water has seeped in."
+                }
+            ]
+        },
+        {
+            "task_name": "car_insurance_claim_documentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Assist a user in filing a car insurance claim by drafting a formal letter in Word. This involves extracting user details, analyzing photos of the damage, cropping one image to highlight specific damage, finding the relevant coverage clause in a PDF policy document, and embedding the evidence and policy reference into the final letter.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Documentation Specialist",
+                "domain_rules": "1. The final document must be named 'Claim_PolicyNumber_Date.docx', using the user's details. 2. All embedded images must be accompanied by a descriptive caption below them (e.g., 'Figure 1: Damage to front bumper'). 3. Directly quote the relevant policy clause in the letter, not just the clause number."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my SafeGuard Auto Insurance policy number is SG-45882091. I was in a minor car accident on December 10, 2024, at the intersection of Maple Ave and Oak St. A car backed into my vehicle in a parking lot.",
+                "instruction": "Hello, I need your help putting together an insurance claim. I'm not great with this kind of paperwork. I have two photos of the damage to my car's front bumper and side door, and a PDF of my insurance policy. Could you please create a formal claim letter for me in a Word document? The letter should describe the incident and the damage. Please find the part of my policy that covers 'collision damage' and mention that clause in the letter. Also, please include both photos as evidence in the document. For the photo showing the side of the car, please crop the image to focus specifically on the deep scratch on the passenger door before you add the photo to the document. That's the most significant damage. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_front.jpg",
+                    "description": "A clear, well-lit photo of a silver sedan's front bumper. There is a visible dent and several black scuff marks on the right side of the bumper."
+                },
+                {
+                    "file_name": "damage_side.jpg",
+                    "description": "A photo showing the passenger side of the same silver sedan. There is a long, deep scratch running horizontally across the front passenger door. The scratch has chipped the paint. The agent needs to identify the coordinates of this scratch to perform the crop operation."
+                },
+                {
+                    "file_name": "policy_sg_auto.pdf",
+                    "description": "A 5-page standard auto insurance policy document. On page 3, under section 'Part D: Coverage for Damage to Your Auto', there is a clause labeled 'Collision Coverage' which states: 'We will pay for direct and accidental loss to your covered auto... caused by collision with another object or by upset of your covered auto.' The agent must find and quote this text."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_insurance_claim_documentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Draft a formal insurance claim document by extracting policy details from a PDF, processing photographic evidence (blurring private info, enhancing details), summarizing damages in a table, and embedding the processed images into a structured Word document.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Claims Processing Assistant",
+                "domain_rules": "1. All claim documents must be titled 'Claim_Document_[ClientName]_[PolicyNumber].docx'. 2. The 'Damage Summary' section must contain a table with three columns: 'Exhibit No.', 'File Name', and 'Description'. 3. All photographic evidence must be inserted with a width of 5 inches (360 points)."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, my address is 123 Maple St, Anytown, USA, and my policy number is HW-58204. A major storm last night caused a leak in my roof, and now there's significant water damage in my living room ceiling.",
+                "instruction": "Hello, I need your assistance to file an insurance claim. I have provided my policy document as `policy.pdf` and three photos of the damage: `damage_overview.jpg`, `roof_damage.jpg`, and `internal_damage_close_up.jpg`. Please create a formal claim letter in a Word document for me. The letter must describe the incident. I need you to look through my policy PDF to find the specific clause covering 'storm-related water damage' and reference that clause number in the letter. Also, please create a table that lists each photo file with a brief description of the damage it shows. The photo of my roof, `roof_damage.jpg`, accidentally captured my neighbor's car; please blur out the license plate for privacy before including it. For the close-up photo of my ceiling, `internal_damage_close_up.jpg`, could you enhance the image to make the water stain clearer? Finally, please compile all the processed photos into an evidence section at the end of the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "policy.pdf",
+                    "description": "A 5-page PDF insurance policy document for policy number HW-58204. Page 3, Section 4.2b, contains the relevant clause: 'Coverage is provided for property damage resulting directly from storm-created openings in the roof or walls.'"
+                },
+                {
+                    "file_name": "damage_overview.jpg",
+                    "description": "A wide-angle photo of a living room. A large, brownish water stain is visible on the white ceiling. Directly below it, a blue plastic bucket is on the hardwood floor."
+                },
+                {
+                    "file_name": "roof_damage.jpg",
+                    "description": "A photo of a grey shingled roof where a patch of shingles is clearly missing, exposing the underlying material. In the bottom right corner, a parked car is partially visible, showing a clear license plate 'ABC-123'."
+                },
+                {
+                    "file_name": "internal_damage_close_up.jpg",
+                    "description": "A close-up photo of a ceiling with flat lighting. The paint is visibly bubbling and peeling, with a discolored, damp-looking stain spreading outwards."
+                }
+            ]
+        }
+    ]
+}

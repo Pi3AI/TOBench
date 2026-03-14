@@ -1,0 +1,109 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Patient Education Leaflet Creation",
+        "description": "A nurse practitioner needs to create a one-page educational leaflet for a patient diagnosed with hypertension. They have a complex medical textbook PDF with a useful diagram of the cardiovascular system. The agent acts as a medical communication assistant, simplifying the textbook's explanation, extracting and labeling the diagram, and creating a patient-friendly leaflet in a Word document.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "word",
+            "google-image-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_patient_hypertension_leaflet",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a medical communication assistant to create a simple, one-page patient education leaflet about hypertension. The task involves summarizing technical text from a PDF, cropping a diagram from a screenshot, and assembling the content into a patient-friendly Word document.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Medical Communication Assistant",
+                "domain_rules": "1. The document title must be 'Understanding Your Blood Pressure'.\n2. All explanatory text must be simplified for a non-medical audience.\n3. The final file must be named 'Hypertension_Leaflet.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am a busy nurse practitioner at a family clinic. I need to give some basic educational materials to a patient recently diagnosed with hypertension, but I don't have time to create a leaflet from scratch.",
+                "instruction": "Hello, I need your help creating a simple one-page leaflet for a patient. I have a medical textbook PDF called 'Cardiology_Textbook.pdf'. Please read page 125, find the section on the 'Pathophysiology of Hypertension', and rewrite it in very simple, easy-to-understand language. Please create a new document for this leaflet. The title of the leaflet should be 'Understanding Your Blood Pressure', and you can put the simplified explanation right under the title. I also have a screenshot from the book, 'diagram_page.png', which shows a diagram of the cardiovascular system. Please crop out just the diagram itself, removing the surrounding text, and add the clean diagram to the document below the explanation. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "Cardiology_Textbook.pdf",
+                    "description": "A multi-page PDF of a medical textbook. Page 125 contains a section titled 'Pathophysiology of Hypertension' written with dense, technical medical terminology. The agent must read and simplify this specific text."
+                },
+                {
+                    "file_name": "diagram_page.png",
+                    "description": "A screenshot of a page from a medical textbook. The image contains a central, clear diagram of the human heart and major blood vessels. This diagram is surrounded by paragraphs of text and a page number at the bottom. The agent must visually identify the boundaries of the diagram and crop it out."
+                }
+            ]
+        },
+        {
+            "task_name": "create_hypertension_patient_leaflet",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Act as a medical communication assistant to create a one-page patient education leaflet about hypertension. The agent needs to simplify technical information from a provided medical textbook PDF, find a suitable, patient-friendly diagram online, and combine them into a clear and concise Word document.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Medical Communication Assistant",
+                "domain_rules": [
+                    "1. The leaflet must be strictly one page and use simple, clear language, avoiding complex medical jargon.",
+                    "2. The document must include three distinct sections with the exact headings: 'What is High Blood Pressure?', 'Why it Matters', and 'Managing Your Blood Pressure'.",
+                    "3. The final Word document must be named 'Hypertension_Leaflet_for_Patient.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a busy nurse practitioner at a family clinic. I often need to provide my patients with easy-to-understand educational materials about their health conditions.",
+                "instruction": "Hello, I need your help preparing a handout for a patient recently diagnosed with hypertension. I've provided a chapter from a medical textbook, `cardiology_textbook_chapter.pdf`. The necessary information is on pages 5 and 6, but it's much too technical for a patient. Could you please read those pages and create a new Word document that summarizes the key points in simple terms? The leaflet needs to explain what hypertension is and why it's a concern. Also, the diagram in the book is too complex. Please find a clearer, more straightforward diagram of the heart and blood vessels online that a patient can easily understand, and include that in the leaflet. The final output should be a friendly and informative one-page handout."
+            },
+            "input_files": [
+                {
+                    "file_name": "cardiology_textbook_chapter.pdf",
+                    "description": "A multi-page PDF file representing a chapter from a dense medical textbook. Pages 5 and 6 contain a detailed, technical explanation of the pathophysiology of hypertension, its effects on the cardiovascular system, and potential complications. The text uses advanced medical terminology. This chapter also contains a complex, highly-detailed anatomical diagram of the cardiovascular system with extensive labels, which is not suitable for patient education."
+                }
+            ]
+        },
+        {
+            "task_name": "create_advanced_patient_leaflet",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a one-page patient education leaflet about hypertension by summarizing a technical PDF, replacing a complex provided diagram with a simpler one found online, watermarking the new image, and formatting the content into a structured Word document with a table.",
+            "required_mcp": [
+                "pdf-tools",
+                "google-image-search",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Medical Communication Assistant",
+                "domain_rules": [
+                    "1. All patient-facing text must be simplified to a 6th-grade reading level, avoiding complex medical jargon.",
+                    "2. The final leaflet must be formatted to fit onto a single page.",
+                    "3. Any diagram used must be watermarked with the text 'Oakwood Community Clinic' in the bottom-right corner."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah Jones, a nurse practitioner at Oakwood Community Clinic. I need to quickly prepare a simple one-page educational handout for a patient who was just diagnosed with hypertension.",
+                "instruction": "I have our standard cardiology textbook, `cardiology_textbook.pdf`, and I've also provided a screenshot of a cardiovascular system diagram from it, which is saved as `textbook_diagram.png`. First, please read the section on 'Pathophysiology of Essential Hypertension' which starts on page 110 of the PDF and summarize the key points for a patient. The explanation needs to be very simple. Next, I feel the diagram in my screenshot is too technical for a patient to understand. Could you please search online for a simpler diagram that specifically illustrates the difference between a normal artery and an artery narrowed by high blood pressure? Please use the better diagram you find instead of the one I provided. The leaflet should have a main title, a brief introduction based on the PDF summary, and a section on lifestyle changes. Please present the lifestyle changes in a two-column table with 'What to Do' and 'What to Avoid' as headers. Finally, insert the diagram you found into the document. Please create this as a Word document named `Hypertension_Leaflet.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "cardiology_textbook.pdf",
+                    "description": "A dense, academic medical textbook in PDF format. The agent needs to locate page 110 to find the 'Pathophysiology of Essential Hypertension' section and extract and simplify the technical information for a layperson audience."
+                },
+                {
+                    "file_name": "textbook_diagram.png",
+                    "description": "An image screenshot from the `cardiology_textbook.pdf`. It shows a complex, detailed scientific illustration of the entire cardiovascular system with numerous small labels and intricate pathways. Its complexity is the key reason the user wants the agent to find a simpler alternative."
+                }
+            ]
+        }
+    ]
+}

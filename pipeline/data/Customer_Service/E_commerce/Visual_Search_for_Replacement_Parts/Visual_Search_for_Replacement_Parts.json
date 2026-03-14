@@ -1,0 +1,96 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Visual Search for Replacement Parts",
+        "description": "A DIY enthusiast is trying to fix a cabinet but doesn't know the name of the broken hinge, providing only a photo of the part. The agent acts as a Hardware Product Specialist who uses visual search to identify the part online, finds purchase links, and saves the details to a shopping list.",
+        "candidate_mcp": [
+            "google-image-search",
+            "playwright_with_chunk",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "identify_and_list_hinge_replacement",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a broken cabinet hinge from a photo, find a valid online replacement using a web browser, and save the product details (Name, Price, URL) into an Excel shopping list.",
+            "required_mcp": [
+                "playwright_with_chunk",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Home Improvement Specialist",
+                "domain_rules": "1. Visual Verification: The selected replacement part must match the mechanism type (e.g., concealed/Euro-style) shown in the input image.\n2. Excel Formatting: The output file must be named 'shopping_list.xlsx' and contain exactly three columns with headers: 'Product Name', 'Price', and 'URL'."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner trying to fix a broken kitchen cabinet door myself, but I don't know the specific name of the hardware parts.",
+                "instruction": "I've uploaded a photo of the broken part, `hinge.jpg`. I need you to identify what type of hinge this is and find a suitable replacement available for purchase online. Once you find a match, please create an Excel file named `shopping_list.xlsx` and save the Product Name, Price, and the purchase URL into it."
+            },
+            "input_files": [
+                {
+                    "file_name": "hinge.jpg",
+                    "description": "A clear, close-up photo of a broken metal cabinet hinge. It is a standard 'Euro-style' concealed hinge with a 35mm cup and a slide-on mounting plate, commonly used in kitchen cabinetry. The arm is slightly bent, indicating the failure point."
+                }
+            ]
+        },
+        {
+            "task_name": "visual_hardware_sourcing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific cabinet hinge from a photo, find an in-stock replacement online using a browser, and save the product details into a structured Excel shopping list.",
+            "required_mcp": [
+                "playwright_with_chunk",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hardware Procurement Specialist",
+                "domain_rules": "1. Excel Structure: The output file must be named 'replacement_parts.xlsx' and include exactly these headers: 'Part Name', 'Price', 'Availability', 'Link'.\n2. Stock Verification: You must verify that the item is explicitly marked as 'In Stock' or available for immediate shipping on the product page before listing it.\n3. Visual Matching: The identified replacement must match the specific overlay style and mounting hole pattern visible in the source image."
+            },
+            "user_request": {
+                "user_intro": "I am a DIY homeowner trying to fix a broken kitchen cabinet door. I have the broken part, but I don't know its technical name or model number.",
+                "instruction": "I've uploaded a photo of the broken hinge (`hinge_photo.jpg`). Please analyze the image to identify exactly what type of hinge this is (pay attention to the arm bend and mounting style). Then, use the browser to find a matching replacement that is currently in stock at a major hardware retailer. Finally, create an Excel file named `replacement_parts.xlsx` and record the Part Name, Price, Availability status, and the direct purchase Link for the item you found."
+            },
+            "input_files": [
+                {
+                    "file_name": "hinge_photo.jpg",
+                    "description": "A close-up photo of a 'Blum Compact 33 Face Frame Hinge'. The image clearly shows the die-cast metal construction, a specific 2-screw mounting pattern on the wing plate, and a stamped number '33' on the cup. The arm geometry indicates a 110-degree opening angle and a specific overlay distance."
+                }
+            ]
+        },
+        {
+            "task_name": "identify_and_budget_hardware_replacements",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a photo of a broken cabinet part to identify its specifications, find valid purchasing options using visual search and browser verification, and record the findings into an Excel budget sheet with formulas and formatting.",
+            "required_mcp": [
+                "google-image-search",
+                "playwright_with_chunk",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Interior Design Procurement Specialist",
+                "domain_rules": "1. Technical Accuracy: The replacement part found must strictly match the visual specifications (mounting type, overlay distance) of the reference image. 2. Excel Integrity: The 'Total Cost' column must use an Excel formula (=Unit Price * Quantity), and all price columns must be formatted as Currency. 3. Availability Check: Only list items verified as 'In Stock' on the vendor's website."
+            },
+            "user_request": {
+                "user_intro": "Alex, a DIY enthusiast renovating a kitchen, has a broken cabinet hinge and needs to replace all hinges in the kitchen to ensure they match. Alex is budget-conscious and uses an Excel sheet to track expenses.",
+                "instruction": "I'm trying to fix my kitchen cabinets, but one of the hinges snapped. I've attached a photo of it (`broken_hinge.jpg`). Since I want them all to match, I plan to replace all 12 hinges in the kitchen. Please identify exactly what type of hinge this is (pay attention to the overlay style). Then, find 3 different purchasing options online (e.g., different reliable vendors or brands) that are currently in stock. \n\nOnce you have the info, open my `renovation_budget.xlsx` file and go to the 'Hardware' sheet. Add the 3 options there. The columns are: 'Item Name', 'Vendor', 'Unit Price', 'Quantity' (set to 12), 'Total Cost', and 'URL'. You must use a formula to calculate the Total Cost based on the Unit Price and Quantity. Finally, make sure the price columns look like actual currency values."
+            },
+            "input_files": [
+                {
+                    "file_name": "broken_hinge.jpg",
+                    "description": "A close-up photo of a metal cabinet hinge. The image reveals it is a 'compact face-frame hinge' with a specific 1/2-inch overlay. Markings on the metal suggest a specific brand (e.g., 'Blum' or 'Grass'). The mounting plate is attached to the frame, and the cup is in the door. These visual details are necessary to filter search results for the correct replacement part."
+                },
+                {
+                    "file_name": "renovation_budget.xlsx",
+                    "description": "An Excel workbook containing a sheet named 'Hardware'. The sheet currently has a header row in row 1: [Item Name, Vendor, Unit Price, Quantity, Total Cost, URL]. The rest of the sheet is empty. The agent must append data starting from row 2."
+                }
+            ]
+        }
+    ]
+}

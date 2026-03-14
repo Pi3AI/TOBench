@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "High-Value Asset Valuation for Underwriting",
+        "description": "A client wants to add a specific piece of jewelry to their policy and uploads a photo of the item. The agent acts as a Valuation Specialist, performing an image search to find similar market examples for price estimation and summarizing the findings in an Excel appraisal sheet.",
+        "candidate_mcp": [
+            "google-image-search",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "jewelry_valuation_sheet_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an image of a vintage ring, search for similar market listings to estimate its value, and compile the findings into a specific Excel format.",
+            "required_mcp": [
+                "google-image-search",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Valuation Specialist",
+                "domain_rules": "1. Report Format: The Excel file must be named 'valuation_report.xlsx' and contain exactly three columns with headers: 'Item Description', 'Estimated Price', and 'Source Link'.\n2. Data Volume: You must record at least 2 distinct comparable items found during your search."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner updating my insurance policy to cover some recently inherited jewelry.",
+                "instruction": "I have uploaded a photo of my grandmother's ring, named `heirloom_ring.jpg`. I need to declare its value to my insurance underwriter. Please analyze the ring's visual features (gemstone type, cut, style) to identify what it is, then search online for similar vintage items currently for sale. Create an Excel file named `valuation_report.xlsx` for me that lists the comparable items you found, including their descriptions, prices, and the links to the listings."
+            },
+            "input_files": [
+                {
+                    "file_name": "heirloom_ring.jpg",
+                    "description": "A clear, close-up photo of a vintage Art Deco style ring. It features a large, oval-cut green emerald in the center, surrounded by a halo of small round diamonds, set in a yellow gold band."
+                }
+            ]
+        },
+        {
+            "task_name": "appraise_vintage_jewelry",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a photo of a vintage jewelry piece to identify its key characteristics, perform market research to find comparable items and their prices, and generate a formatted Excel valuation report with an automated average calculation.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Senior Insurance Valuation Specialist",
+                "domain_rules": "1. Valuation Methodology: The report must include at least 3 comparable market examples (comps) found online, and the final estimated value must be calculated using the Excel AVERAGE formula based on these comps.\n2. formatting: The Excel report must be professional; specifically, the header row must be Bold, and the price data must be formatted as Currency/Accounting style.\n3. Data Accuracy: Ensure the description of the item in the report accurately reflects the visual features observed in the provided image (e.g., stone type, cut, setting style)."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a private estate manager handling the insurance documentation for a client's newly inherited jewelry collection.",
+                "instruction": "I have a photo of a ring, `emerald_ring.jpg`, but unfortunately, the original appraisal papers are missing. I need you to create a new valuation estimate for our underwriter. \n\nFirst, analyze the image to determine the style, gemstone type, and setting of the ring. Based on these visual details, search online for at least 3 similar vintage rings currently for sale or recently sold to establish a market value. \n\nFinally, create an Excel file named `Valuation_Report.xlsx`. This file should list your findings (Item Description, Source URL, and Price). Please ensure the table looks professional with clear headers, and use a formula to calculate the average price of the examples you found at the bottom of the list."
+            },
+            "input_files": [
+                {
+                    "file_name": "emerald_ring.jpg",
+                    "description": "A high-quality close-up photo of a vintage ring. The visual details clearly show: 1. A large oval-cut green gemstone (visually consistent with an Emerald). 2. A halo setting surrounded by small round diamonds. 3. A yellow gold band. 4. Distinctive Art Deco style geometric features. The agent must interpret these visual cues to formulate an accurate search query."
+                }
+            ]
+        },
+        {
+            "task_name": "auction_catalog_digitization_and_valuation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract item details (Lot number, Name, Price) from a scanned auction catalog image, search for and download high-quality reference images for each item, and generate a styled Excel report containing the data and a formula-based calculation for the buyer's premium.",
+            "required_mcp": [
+                "google-image-search",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Archivist & Valuation Analyst",
+                "domain_rules": "1. File Naming Convention: Downloaded reference images must be saved in the `reference_images/` directory and named strictly as `item_<LotNumber>.jpg` (e.g., `item_101.jpg`). 2. Data Integrity: The 'Total w/ Premium' column in Excel must be calculated using a live formula (Hammer Price * 1.20), not static values. 3. Visual Standard: The Excel header row must be formatted with a Dark Blue background, White font color, and Bold text."
+            },
+            "user_request": {
+                "user_intro": "I am an intern at a prestigious auction house, tasked with digitizing archival sales records for a VIP client's portfolio.",
+                "instruction": "I have uploaded a scan of a past auction page, `catalog_scan.jpg`, which lists three distinct luxury watches along with their Lot Numbers and Hammer Prices. I need you to digitize this information.\n\nFirst, extract the Lot Number, Item Description, and Hammer Price for each of the three items from the image. Then, search online for a clear, high-quality reference photo for each specific watch model. Create a folder named `reference_images` and save these photos there, ensuring you follow the file naming convention based on their Lot Numbers.\n\nFinally, generate an Excel workbook named `Auction_Report.xlsx`. Create a table with the headers: 'Lot', 'Description', 'Hammer Price', and 'Total w/ Premium'. Fill in the extracted data, and use an Excel formula to calculate the 'Total w/ Premium' (adding a 20% buyer's premium to the Hammer Price). Make sure to apply the standard corporate styling to the header row."
+            },
+            "input_files": [
+                {
+                    "file_name": "catalog_scan.jpg",
+                    "description": "A scanned image of an auction catalog page showing three luxury watches with text descriptions. The content includes:\n1. Image of a Patek Philippe Nautilus, Text: 'Lot 101: Patek Philippe Nautilus Ref. 3700/1A - Hammer Price: $120,000'\n2. Image of a Rolex Daytona, Text: 'Lot 102: Rolex Daytona Paul Newman Ref. 6239 - Hammer Price: $250,000'\n3. Image of an Audemars Piguet Royal Oak, Text: 'Lot 103: Audemars Piguet Royal Oak Ref. 5402ST - Hammer Price: $85,000'"
+                }
+            ]
+        }
+    ]
+}

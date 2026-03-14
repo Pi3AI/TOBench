@@ -1,0 +1,96 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Health Insurance Reimbursement from a Photo of a Bill",
+        "description": "A patient has a photo of a complex, itemized medical bill from a recent hospital visit and needs to file for reimbursement. The agent acts as a health claims administrator, using its vision capabilities to 'read' the service codes, dates, and costs from the bill image and accurately populate a reimbursement form in a Word document.",
+        "candidate_mcp": [
+            "word",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_reimbursement_summary_from_bill_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extracts key information from an image of a medical bill and populates it into a structured Word document for an insurance reimbursement claim.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Health Claims Administrator",
+                "domain_rules": "1. The final document must be named 'Reimbursement_Claim_JS.docx'.\n2. The document must have a main title 'Medical Reimbursement Claim'.\n3. All monetary values must be prefixed with a dollar sign (e.g., '$150.00')."
+            },
+            "user_request": {
+                "user_intro": "My name is John Smith, and my insurance policy number is 'XYZ-123456789'. I am not very good with computers and need help filing a claim for a recent hospital visit.",
+                "instruction": "Hello, I need help preparing a document for my insurance company. I have attached a photo of my medical bill, named `hospital_bill.png`. Could you please create a simple Word document that summarizes the key information from this bill? The document should clearly state my full name, my policy number, the hospital's name, the date I received the services, and a list of the individual services and their costs. Please also make sure to include the total cost at the end."
+            },
+            "input_files": [
+                {
+                    "file_name": "hospital_bill.png",
+                    "description": "A clear, well-lit image of a medical invoice from 'City General Hospital'. The bill is for patient 'John Smith' and is dated '2024-10-26'. It contains an itemized list of services: 'Consultation Fee' for $150.00, 'X-Ray (Chest)' for $225.50, and 'Lab Work (Blood Test)' for $85.00. The total amount due is clearly visible as '$460.50'."
+                }
+            ]
+        },
+        {
+            "task_name": "fill_reimbursement_form_from_bill_photo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a health claims administrator to extract itemized service details from a medical bill photo, calculate the total cost, and populate a Word document reimbursement form template with the extracted and calculated information.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Health Claims Administrator",
+                "domain_rules": "1. All monetary values in the final document must be formatted with a dollar sign and two decimal places (e.g., '$150.00'). 2. The final, completed reimbursement form must be named using the format: [PatientLastName]_Claim_[DateOfService].docx. 3. Before processing, verify the patient's name on the bill photo matches the name provided by the user."
+            },
+            "user_request": {
+                "user_intro": "My name is Jane Doe, my health insurance policy number is HW-987654321, and my date of birth is 1990-05-15. My address is 123 Main St, Anytown, USA.",
+                "instruction": "Hello, I recently visited a clinic and need help filing for reimbursement. I have taken a photo of my itemized medical bill, which is named `hospital_bill_JD.png`. I also have a blank reimbursement form template called `reimbursement_template.docx`. Could you please complete the form for me using the information from the bill? You will need to extract all the services and their costs and list them in the services table on the form. Additionally, please calculate the total amount and enter it into the designated spot. Please save the completed form as a new document."
+            },
+            "input_files": [
+                {
+                    "file_name": "hospital_bill_JD.png",
+                    "description": "A clear, well-lit photo of an itemized medical bill from 'Anytown General Clinic'. The bill includes the clinic's address, the patient's name 'Jane Doe', and the date of service '2023-10-26'. The main body of the bill is a table with four columns: 'Service Description', 'Service Code', 'Quantity', and 'Cost ($)'. There are three distinct line items: 'Office Visit' (Code: 99214, Qty: 1, Cost: 150.00), 'Strep Test' (Code: 87880, Qty: 1, Cost: 35.50), and 'Blood Draw' (Code: 36415, Qty: 1, Cost: 25.00). The bill does not contain a pre-calculated total."
+                },
+                {
+                    "file_name": "reimbursement_template.docx",
+                    "description": "A standard Word document for reimbursement claims. It contains various placeholder fields such as `[Patient Name]`, `[Policy Number]`, `[Date of Birth]`, `[Date of Service]`, and `[Provider Name]`. It also features an empty 4x4 table with headers 'Service Description', 'Service Code', 'Quantity', and 'Cost'. Below the table, there is a line that reads 'Total Amount Claimed: [TOTAL]'. The agent must replace all placeholders with the correct information and populate the table."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_medical_reimbursement_from_bill_photo",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent processes a skewed photo of a medical bill, extracts and filters itemized services based on coverage rules, calculates totals, populates a Word reimbursement form, and embeds an anonymized version of the bill image into the document.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Health Claims Administrator",
+                "domain_rules": "1. All reimbursement claims must be generated by filling out the official `reimbursement_form_template.docx`, not creating a new document. 2. A 'Claim Summary' section with calculated totals (Total Bill, Total Reimbursable, Total Out-of-Pocket) must be placed before the itemized service list. 3. Any supporting images inserted into the document must be in JPEG format with a resolution not exceeding 150 DPI."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my policy number is AXA-45982-C. I recently had a hospital visit and need to file for reimbursement.",
+                "instruction": "Hello, I need help preparing my insurance claim. I have a photo of the bill, `hospital_bill.jpg`, which is a little crooked. Could you please prepare the reimbursement document for me using the `reimbursement_form_template.docx`? Please fill in my personal details. My insurance plan only covers 'Diagnostic Imaging' and 'Lab Services', so please only include those items in the claim. Also, for privacy reasons, I need the doctor's name on the bill to be obscured. Can you pixelate the doctor's name on the bill image and then insert that modified image into the Word document as a supporting document? Please calculate the total cost from the bill, the total amount I can claim, and my final out-of-pocket expense, and put this summary in the designated section. Please name the final file `Alex_Chen_Claim_2024.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "hospital_bill.jpg",
+                    "description": "A smartphone photograph of a printed medical invoice from 'City General Hospital'. The photo is slightly rotated by about 7 degrees counter-clockwise. It contains patient details for 'Alex Chen', a date of service, and an itemized list of services with descriptions, billing codes, and costs. The list includes: 'Physician Consultation' ($150.00), 'MRI Brain Scan' (Diagnostic Imaging, $1200.00), 'Complete Blood Count' (Lab Services, $75.00), and 'Specialist Referral Fee' ($50.00). The attending physician is listed as 'Dr. Evelyn Reed'. The layout is complex, with text in different font sizes and alignments, not a simple grid table."
+                },
+                {
+                    "file_name": "reimbursement_form_template.docx",
+                    "description": "A standard Word document for insurance claims. It contains placeholder fields like '[PATIENT_NAME]', '[POLICY_NUMBER]', and '[DATE_OF_SERVICE]'. It has a section titled 'Claim Summary' with placeholders for '[TOTAL_BILL_AMOUNT]', '[TOTAL_REIMBURSABLE_AMOUNT]', and '[TOTAL_OUT_OF_POCKET]'. Below that is a section titled 'Itemized Services' which is currently empty. Finally, there is a section at the end called 'Supporting Documents'."
+                }
+            ]
+        }
+    ]
+}

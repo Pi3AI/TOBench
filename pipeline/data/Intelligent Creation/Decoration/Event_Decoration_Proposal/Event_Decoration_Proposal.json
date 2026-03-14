@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Event Decoration Proposal",
+        "description": "An event planner has a PDF floor plan of a banquet hall and photos of the empty space, needing a formal Word proposal that includes generated conceptual visualizations for floral arrangements and table settings. The agent acts as an event stylist who combines logistical data with creative visualization.",
+        "candidate_mcp": [
+            "word",
+            "pdf-tools",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "basic_event_proposal_generation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the venue name from a PDF floor plan, generate a decorated interior image based on a provided photo and theme, and compile them into a simple Word proposal document.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Event Stylist Assistant",
+                "domain_rules": "1. Document Structure: The document must start with a 'Heading 1' title following the format 'Event Proposal: [Venue Name]'. 2. Visual Content: The generated visualization image must be inserted immediately after the title."
+            },
+            "user_request": {
+                "user_intro": "I am a wedding planner organizing a reception and need a quick concept draft for my clients.",
+                "instruction": "I have the venue's floor plan in `venue_info.pdf` and a photo of the empty room in `empty_hall.jpg`. Please check the PDF to find the specific name of the ballroom. Then, use the empty room photo to generate a new image showing the room decorated with a 'Rustic Wildflower' wedding theme. Finally, create a Word file named `Concept_Proposal.docx`. It should have the title 'Event Proposal: [Venue Name]' using the name you found, followed by the generated image of the decorated room, and a short sentence describing the rustic theme."
+            },
+            "input_files": [
+                {
+                    "file_name": "venue_info.pdf",
+                    "description": "A single-page PDF containing technical drawings of a floor plan. The text 'Grand Horizon Ballroom' is clearly visible in the title block of the drawing."
+                },
+                {
+                    "file_name": "empty_hall.jpg",
+                    "description": "A photograph of an empty event hall with neutral walls and carpet. This image serves as the structural reference for the generative AI to overlay decorations."
+                }
+            ]
+        },
+        {
+            "task_name": "event_decoration_proposal_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract venue details from a floor plan PDF, generate a themed decoration visualization based on an empty room photo, and compile these into a formatted Word proposal document.",
+            "required_mcp": [
+                "word",
+                "pdf-tools",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Event Stylist & Proposal Designer",
+                "domain_rules": "1. Visualization: The conceptual image must be generated using the provided empty room photo as a reference (image-to-image) to maintain spatial structure, saved as 'concept_visualization.png'.\n2. Document Structure: The Word file must start with the Venue Name (extracted from PDF) as 'Heading 1', followed by the generated image, and then a table containing 'Dimensions' and 'Capacity'."
+            },
+            "user_request": {
+                "user_intro": "I am a wedding planner preparing a pitch for a couple who wants a 'Rustic Autumn' themed reception.",
+                "instruction": "I have the floor plan (`floor_plan.pdf`) and a photo of the empty venue (`empty_hall.jpg`). I need you to prepare a proposal document named `Proposal.docx`. First, please read the PDF to find the specific Venue Name, Dimensions, and Guest Capacity. Next, generate a visual concept of the room decorated in a 'Rustic Autumn' style, using the empty hall photo as a base so the layout remains consistent. Finally, combine the extracted data and the generated image into the Word document according to professional standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "floor_plan.pdf",
+                    "description": "A PDF document containing the architectural layout of the venue. It explicitly lists text fields: 'Venue Name: Grand Crystal Ballroom', 'Dimensions: 25m x 40m', and 'Max Capacity: 300 Guests'."
+                },
+                {
+                    "file_name": "empty_hall.jpg",
+                    "description": "A high-quality photo of the empty ballroom with neutral colored walls, high ceilings, and large windows. This image serves as the structural reference for the generative AI to apply the decoration theme."
+                }
+            ]
+        },
+        {
+            "task_name": "compliant_event_proposal_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a venue floor plan PDF to identify safety restrictions, generate a compliant thematic concept image, and compile a formatted Word proposal with specific styles and data tables.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image_Generation_Server",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Event Stylist & Proposal Coordinator",
+                "domain_rules": "1. Safety Compliance: Any generated visualizations or proposed decor text must strictly adhere to venue restrictions (e.g., fire codes, height limits) found in the provided documentation. \n2. Brand Formatting: All document section headers must use a custom style named 'LuxeHeader' (Dark Blue #00008B, 14pt, Bold), and all data tables must use the 'auto-fit' feature for column widths.\n3. Asset Organization: All generated images must be saved in an 'assets/' directory before insertion into documents."
+            },
+            "user_request": {
+                "user_intro": "Alex, Lead Planner at LuxeEvents, pitching a 'Midnight Jazz' (1920s Art Deco) charity gala to a VIP client.",
+                "instruction": "I need to finalize the proposal for the Grand Hall. I have attached the `venue_specs.pdf` and a photo of the empty room `hall_view.jpg`. \n\nFirst, carefully read the PDF to extract the room dimensions, maximum guest capacity, and the specific heritage safety restriction regarding table lighting. \n\nSecond, generate a photorealistic concept image of a table setting that captures the 'Midnight Jazz' theme (Black & Gold, Art Deco). **Crucial:** Your generated image must visually demonstrate compliance with the safety restriction found in the PDF (e.g., if the PDF bans specific items, ensure the image shows a compliant alternative). Save this image to `assets/table_concept.png`.\n\nFinally, create a Word document `Midnight_Jazz_Proposal.docx`. It must include:\n1. A title and a 'Design Concept' section explaining the theme and how we meet the safety requirement.\n2. The generated concept image inserted into the document.\n3. A 'Venue Logistics' section containing a table with three rows: 'Dimensions', 'Capacity', and 'Safety Note', populated with the data extracted from the PDF.\n\nEnsure you apply our 'LuxeHeader' style to all section headers and auto-fit the table columns."
+            },
+            "input_files": [
+                {
+                    "file_name": "venue_specs.pdf",
+                    "description": "A PDF document containing technical specifications for the 'Grand Hall'. Key text includes: 'Dimensions: 25m x 40m', 'Max Capacity: 300 pax', and a highlighted warning: 'HERITAGE RESTRICTION: STRICTLY NO OPEN FLAME CANDLES. All table lighting must be LED/battery-operated only.'"
+                },
+                {
+                    "file_name": "hall_view.jpg",
+                    "description": "A high-resolution photo of the empty Grand Hall, showing high ceilings, neutral walls, and timber flooring. Used as context for the event atmosphere."
+                }
+            ]
+        }
+    ]
+}

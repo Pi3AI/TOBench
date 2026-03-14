@@ -1,0 +1,118 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Creating Audio Descriptions for Accessibility",
+        "description": "An online store wants to make its product pages more accessible. The user provides an image of a product and a text description. The agent acts as an accessibility specialist, creating a concise audio narration based on the visual and textual information, and saving it as an MP3 file to be embedded on the product page.",
+        "candidate_mcp": [
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_product_audio_description",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate an accessible audio description MP3 for an e-commerce product by combining information from a product image and a text description file.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Accessibility Content Specialist",
+                "domain_rules": [
+                    "1. The audio script must be a single, descriptive paragraph combining key details from both the image and the text file.",
+                    "2. The final MP3 file must be saved in an 'audio_clips' directory.",
+                    "3. Use the 'en-US-JennyNeural' voice for all recordings."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the owner of a small online boutique called 'Luna Gems'. I'm trying to make my product pages more accessible for visually impaired customers.",
+                "instruction": "Hello, I need some help creating an audio description for a new product. I have provided a photo of the product in the file `silver_necklace.jpg`. I've also written down the key details in `product_info.txt`. Could you please look at both the image and the text, then create a short audio narration that describes the necklace? Please save the final audio file for me to use on my website."
+            },
+            "input_files": [
+                {
+                    "file_name": "silver_necklace.jpg",
+                    "description": "A high-quality studio photograph of a sterling silver necklace. The necklace has a delicate chain and features a central, round, polished moonstone pendant. The moonstone has a subtle blue shimmer (adularescence). The background is a neutral, light gray."
+                },
+                {
+                    "file_name": "product_info.txt",
+                    "description": "A plain text file containing the following product details: 'Product Name: Silver Moonstone Necklace. Material: 925 Sterling Silver. Gemstone: Natural Moonstone. Chain Length: 18 inches. Clasp Type: Spring Ring.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_product_audio_description",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize a concise audio description for an e-commerce product by combining details from a product image and a text file, and save it as an MP3. This tests omni-modal understanding and tool use.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Accessibility Content Specialist",
+                "domain_rules": [
+                    "1. Audio descriptions must be concise, approximately 75 words.",
+                    "2. The description must start with the product name, followed by key visual details from the image not mentioned in the text file.",
+                    "3. Save the final audio file as `[product_sku]_audio_desc.mp3` in the `output/` directory."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Alex, an e-commerce manager for a small online boutique called 'City Style'. We are updating our website to be more inclusive and want to add audio descriptions to our product pages for visually impaired customers.",
+                "instruction": "Hello, I need your help making our product pages more accessible. I have a new handbag we're about to list. I've provided an image of the bag, `SKU-HB015.jpg`, and our standard product information in `product_info.txt`. Could you please create a clear and helpful audio description based on both of these files? The final audio file should be placed in our `output/` folder for our web developers to use."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_info.txt",
+                    "description": "A short text file containing basic product information. The content is: 'Product Name: The City Tote. SKU: SKU-HB015. Description: A stylish and functional handbag for everyday use. Made from premium materials.' Note that this description is intentionally generic and lacks the specific visual details present in the image."
+                },
+                {
+                    "file_name": "SKU-HB015.jpg",
+                    "description": "A high-quality studio photograph of a handbag. The image clearly shows specific visual details that are CRITICAL for the audio description and are ABSENT from `product_info.txt`. The bag is a vibrant red color, made of textured leather, features prominent gold-colored metal clasps and a zipper, and has a decorative leather tassel hanging from one of the handles. The agent must extract these details (color, material, hardware, accessories) to create a comprehensive description."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_product_audio_description_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of products by synthesizing information from a central JSON manifest and multiple product images per item. The agent must generate accessibility audio descriptions using category-specific voices, follow a strict file naming convention, and create a final summary report.",
+            "required_mcp": [
+                "filesystem",
+                "edge-tts-mcp"
+            ],
+            "agent_config": {
+                "role": "Senior Accessibility Content Specialist",
+                "domain_rules": "1. Audio Voice Rule: Use the 'en-US-GuyNeural' voice for products in the 'mens' category and the 'en-US-JennyNeural' voice for products in the 'womens' category.\n2. Naming and Location Convention: All generated audio files must be saved in a new './audio_descriptions/' directory and named using the format '<SKU>_<Category>.mp3'.\n3. Reporting: After processing all products, create a 'report.txt' file in the root project directory, listing each SKU and the full path to its generated MP3 file, one entry per line (e.g., 'SKU-M-001: ./audio_descriptions/SKU-M-001_mens.mp3')."
+            },
+            "user_request": {
+                "user_intro": "I am the e-commerce manager for 'Luxe Threads', an online apparel and accessories store. We are currently working on a major accessibility initiative to make our product pages compliant for all users.",
+                "instruction": "Hello, I need your expert help with an accessibility project. We have a new batch of products that require audio descriptions for our website. I have organized everything in a './products/' directory, where each product has its own folder named with its SKU. Inside each folder, you'll find several images showing the product from different angles. All the basic product details, like the official name and category, are listed in a central file named 'product_manifest.json'. Your task is to go through each product, combine the information from the manifest with the visual details you can see in the images to create a rich, descriptive narration. Then, please generate an MP3 audio file for each product and save them. To finish, please create a simple text file that logs all the products you have processed and the location of their new audio files so my web development team can easily find and embed them."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_manifest.json",
+                    "description": "A JSON file containing an array of product metadata. This file acts as the primary source for SKU, product name, and category, which is essential for applying conditional logic. The content is: [{'sku': 'SKU-M-001', 'name': 'Classic Leather Briefcase', 'category': 'mens'}, {'sku': 'SKU-W-002', 'name': 'Minimalist Crossbody Bag', 'category': 'womens'}]."
+                },
+                {
+                    "file_name": "products/SKU-M-001/briefcase_front.jpg",
+                    "description": "A high-quality studio image of a men's briefcase. The briefcase is made of dark brown, full-grain leather and has a classic, structured shape. It features a top handle and prominent, polished brass hardware for the clasps on the front."
+                },
+                {
+                    "file_name": "products/SKU-M-001/briefcase_detail.jpg",
+                    "description": "A close-up, detailed shot of the briefcase's corner. This image highlights the fine, uniform stitching along the edges in a slightly lighter tan thread, contrasting with the dark brown leather. The texture of the leather grain is clearly visible."
+                },
+                {
+                    "file_name": "products/SKU-W-002/bag_front.jpg",
+                    "description": "A studio image of a women's crossbody bag. The bag has a modern, minimalist design and is made of smooth, black vegan leather. It has a rectangular shape with a single silver-tone zipper across the top."
+                },
+                {
+                    "file_name": "products/SKU-W-002/bag_strap.jpg",
+                    "description": "A detailed image focusing on the bag's strap. The strap is a combination of black vegan leather and a silver-tone chain. It shows the adjustable buckle and the clips that attach the strap to the main body of the bag."
+                }
+            ]
+        }
+    ]
+}

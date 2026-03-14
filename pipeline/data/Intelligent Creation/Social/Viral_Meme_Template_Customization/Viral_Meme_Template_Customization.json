@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Viral Meme Template Customization",
+        "description": "A social media user has a photo of their pet making a funny face and wants to turn it into a meme. The task involves cropping the image to focus on the expression and adding standard top-and-bottom meme text. The agent acts as a Meme Creator who understands internet culture and image editing.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "Image_Generation_Server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_office_cat_meme",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize a provided cat photo to specific dimensions and then use it to generate a stylized meme with a caption, verifying dimensions in between.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Creator",
+                "domain_rules": "1. Quality Control: You must verify the intermediate image dimensions using `get_image_info` after resizing and before generating the final meme. 2. Aspect Ratio: All generated meme content must be strictly 1:1."
+            },
+            "user_request": {
+                "user_intro": "I am the Office Manager at a creative agency, looking to post a lighthearted update on our internal Slack channel to boost morale on a Monday morning.",
+                "instruction": "I have a photo of a tired cat, `bored_cat.jpg`, that captures how we all feel today. Please process this image to create a meme. First, resize the image to exactly 512x512 pixels (it's okay to stretch it if needed) and save it as `cat_square.jpg`. Once resized, please check the file properties to confirm the size is correct. Finally, use that square image to generate a meme that looks like a 'colored pencil sketch' with the text 'MONDAY MOOD' written clearly on it. Save the final result as `monday_meme.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "bored_cat.jpg",
+                    "description": "A high-resolution (1920x1080) photo of a fluffy orange tabby cat lying completely flat on a wooden office desk, staring blankly at the camera. The lighting is fluorescent office lighting."
+                }
+            ]
+        },
+        {
+            "task_name": "create_meme_template_and_variant",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw pet photo into a standardized square meme template by cropping and filtering, then generate a stylized 3D variation using the processed image as a reference.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Asset Designer",
+                "domain_rules": "1. Coordinate Verification: Always check image dimensions via `get_image_info` before calculating crop coordinates to ensure the region is valid and centered. 2. Pipeline Integrity: Ensure the output file of one processing step (e.g., cropping) is correctly used as the input for the next step (e.g., resizing or generation). 3. Aspect Ratio Consistency: Maintain the square aspect ratio (1:1) throughout the resizing and generation steps."
+            },
+            "user_request": {
+                "user_intro": "I am a content creator launching a new meme page featuring my expressive ginger cat, 'Garfield'. I have a raw photo that needs processing.",
+                "instruction": "I have a photo of my cat, `raw_cat.jpg`, where he has a hilarious shocked expression. I need to turn this into a standard meme asset.\n\nFirst, please check the image details. I want you to crop the image to a square area centered right on his face. The face is in the middle of the photo, and a 400x400 pixel box should capture it perfectly. \n\nOnce cropped, resize the image to 512x512 pixels and apply a 'SHARPEN' filter to make the expression pop. Save this processed image as `template_base.jpg`.\n\nFinally, use that `template_base.jpg` as a reference to generate a variation in the style of a 'Disney Pixar 3D character'. Keep the new image in a 1:1 aspect ratio and save it as `pixar_cat.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_cat.jpg",
+                    "description": "A high-resolution JPEG image (1000x1000 pixels) of a ginger cat. The cat is sitting centrally in the frame. The cat's face, which shows a shocked expression with wide eyes, is located approximately in the center of the image (coordinates roughly x=300, y=300 to x=700, y=700)."
+                }
+            ]
+        },
+        {
+            "task_name": "create_cyberpunk_pet_meme",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a stylized 'Cyberpunk' version of a pet photo using AI, then enforce strict brand formatting (1080x1080 dimensions, color grading, watermarking) through a multi-step image processing workflow.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Viral Content Architect",
+                "domain_rules": "1. Format Compliance: Final output must be exactly 1080x1080 pixels. Validate dimensions with get_image_info; if the image is not 1080x1080, crop to a square aspect ratio first (if needed) and then resize. 2. Visual Style: 'Cyberpunk' themes require boosted visuals; apply Saturation >= 1.3 and Contrast >= 1.2. 3. Attribution: Must apply a visible watermark 'Mochi_Verse' (opacity 0.8+, position 'bottom-right') to the final image."
+            },
+            "user_request": {
+                "user_intro": "I am the content manager for 'Mochi the Destroyer', a pet influencer brand featuring a white cat with a 'villain' persona.",
+                "instruction": "I have a raw photo `mochi_yawn.jpg`. I need a high-quality 'Cyberpunk Villain' post for our feed. \n\n1. Use AI to transform `mochi_yawn.jpg` into a 'white cat screaming in a futuristic neon city'. \n2. Process the generated image to meet our strict standards: it must be exactly 1080x1080 pixels. \n3. The AI colors are often too flat, so heavily boost the saturation and contrast to get that neon glow.\n4. Finally, watermark it with our handle `Mochi_Verse` so it's ready to post.\n\nSave the final result as `mochi_cyberpunk_final.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "mochi_yawn.jpg",
+                    "description": "A standard 4:3 photo (1600x1200) of a white cat yawning widely on a dark sofa. The expression looks aggressive/screaming, suitable for a villain meme."
+                }
+            ]
+        }
+    ]
+}

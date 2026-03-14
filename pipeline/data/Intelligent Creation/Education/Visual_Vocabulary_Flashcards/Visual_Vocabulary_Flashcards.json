@@ -1,0 +1,113 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Visual Vocabulary Flashcards",
+        "description": "A language teacher has taken photos of everyday objects in the classroom. They need a PowerPoint slide deck where each slide shows one photo, its name in the target language, and includes a generated pronunciation audio file. The agent acts as an educational content developer.",
+        "candidate_mcp": [
+            "pptx",
+            "edge-tts-mcp",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_spanish_vocab_slide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a PowerPoint slide combining a provided image and text for a Spanish vocabulary lesson, and generate a corresponding pronunciation audio file.",
+            "required_mcp": [
+                "pptx",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Language Learning Content Specialist",
+                "domain_rules": "1. Audio Consistency: Always use a native Spanish voice (e.g., 'es-ES-AlvaroNeural' or 'es-MX-DaliaNeural') when generating Spanish audio.\n2. Visual Legibility: Vocabulary text on slides must be large and readable, with a font size of at least 44pt."
+            },
+            "user_request": {
+                "user_intro": "I am a high school Spanish teacher preparing digital flashcards for tomorrow's beginner class.",
+                "instruction": "I have a photo of a library named `library.jpg`. I need you to create a new PowerPoint presentation named `lesson_places.pptx`. On the first slide, please arrange the photo and the text 'La Biblioteca' (which means The Library) so the text appears clearly below the image. Additionally, generate a pronunciation audio file for 'La Biblioteca' using a Spanish voice and save it as `la_biblioteca.mp3` in the current directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "library.jpg",
+                    "description": "A clear, high-quality photo of a public library interior with bookshelves, to be used as the visual anchor for the vocabulary word."
+                }
+            ]
+        },
+        {
+            "task_name": "multilingual_flashcard_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a Spanish vocabulary PowerPoint presentation by processing raw images to a uniform size, generating pronunciation audio files for each word, and assembling them into slides using a specific template.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "edge-tts-mcp",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Educational Content Developer",
+                "domain_rules": "1. Visual Consistency: All images must be resized to exactly 400x400 pixels before being added to the slides. 2. Asset Organization: Generated audio files must be saved in an `audio_assets` folder, named corresponding to the Spanish word (e.g., `hola.mp3`). 3. Slide Layout: Use the template provided; placing the Spanish word as the slide title and the English translation in the body text."
+            },
+            "user_request": {
+                "user_intro": "I am a high school Spanish teacher preparing a digital vocabulary lesson for 'La Casa' (The House). I have the raw materials but lack the time to manually edit photos and record audio.",
+                "instruction": "I need your help building a slide deck for my upcoming class. I've uploaded a vocabulary list `vocab_list.txt` (containing Spanish words and English meanings) and a folder `raw_images` with photos matching those words. \n\nPlease create a PowerPoint file named `lesson_01.pptx` based on the `clean_template.pptx` I provided. For each vocabulary entry:\n1. Find the matching photo, resize it to 400x400 pixels to keep things tidy, and add it to a new slide.\n2. Put the Spanish word as the title and the English meaning as the text content on that slide.\n3. Generate a pronunciation audio file for the Spanish word using a suitable Spanish voice, and save these files in a new folder called `audio_assets` so I can play them manually during the lecture."
+            },
+            "input_files": [
+                {
+                    "file_name": "vocab_list.txt",
+                    "description": "A text file containing 3 lines: 'la mesa, the table', 'la silla, the chair', 'la lampara, the lamp'. Used to drive the content generation."
+                },
+                {
+                    "file_name": "raw_images",
+                    "description": "A directory containing 'mesa.jpg' (800x600), 'silla.png' (1024x768), and 'lampara.jpg' (500x900). Note that filenames correspond to the Spanish nouns in the vocab list but lack the articles ('la')."
+                },
+                {
+                    "file_name": "clean_template.pptx",
+                    "description": "A blank PowerPoint template file with a standard Title and Content layout master."
+                }
+            ]
+        },
+        {
+            "task_name": "japanese_flashcard_generator",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw photos (resize and brightness correction), generate Japanese TTS audio for vocabulary, and compile a PowerPoint deck based on a mapping file, ensuring strict file organization and layout standards.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "edge-tts-mcp",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Multimedia Educational Content Specialist",
+                "domain_rules": "1. Asset Standards: All slide images must be processed to exactly 800x600 pixels with brightness increased by factor 1.2. Audio must use the 'ja-JP-NanamiNeural' voice.\n2. File Organization: Generated assets must be saved in structured folders: 'assets/images' and 'assets/audio'.\n3. Slide Layout: Use Layout Index 1 (Title & Content) for all slides. Insert the Japanese Word into the Title placeholder (0), the Sentence into the Content placeholder (1), and the processed image at position [Left: 2.0, Top: 3.5, Width: 6.0]."
+            },
+            "user_request": {
+                "user_intro": "A Japanese language teacher preparing digital materials for tomorrow's beginner class.",
+                "instruction": "I have a list of vocabulary words and some raw photos I took on my phone, but the photos are a bit messy—they are too dark and have different sizes. I need you to create a professional PowerPoint lesson file named `Japanese_Lesson_1.pptx`.\n\nPlease read the `vocab_mapping.txt` file to understand which photo goes with which word. For each item:\n1. Fix the photo (brighten it up and resize it to a standard SVGA resolution) and save it.\n2. Generate a pronunciation audio file for the Japanese word.\n3. Create a slide with the Japanese word as the title, the example sentence as the text body, and the fixed photo placed neatly on the slide.\n\nPlease keep all the generated images and audio files organized in a separate folder structure so I can use them for quizzes later."
+            },
+            "input_files": [
+                {
+                    "file_name": "vocab_mapping.txt",
+                    "description": "A text file containing the data mapping. Format per line: 'filename|Japanese_Word|Example_Sentence'.\nExample content:\ncat.jpg|猫 (Neko)|猫はベッドで寝ています。\ncamera.jpg|カメラ (Camera)|このカメラは古いです。\ncoffee.jpg|コーヒー (Coffee)|コーヒーを一杯ください。"
+                },
+                {
+                    "file_name": "photos/cat.jpg",
+                    "description": "A raw, underexposed (dark) photo of a cat with non-standard dimensions (e.g., 1024x768). Needs image processing."
+                },
+                {
+                    "file_name": "photos/camera.jpg",
+                    "description": "A raw, underexposed photo of a camera with non-standard dimensions (e.g., 1200x900). Needs image processing."
+                },
+                {
+                    "file_name": "photos/coffee.jpg",
+                    "description": "A raw, underexposed photo of a coffee cup with non-standard dimensions (e.g., 800x800). Needs image processing."
+                }
+            ]
+        }
+    ]
+}

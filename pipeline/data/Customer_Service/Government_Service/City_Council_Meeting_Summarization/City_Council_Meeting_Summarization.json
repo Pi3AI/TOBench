@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "City Council Meeting Summarization",
+        "description": "A citizen wants to know the outcome of a specific zoning debate from a recorded city council meeting on YouTube. The agent acts as a Legislative Aide, retrieving the video transcript and compiling a concise summary of the discussion into a formal Word document.",
+        "candidate_mcp": [
+            "youtube-transcript",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "council_agenda_video_summary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific agenda item from an image, retrieve the relevant section from a meeting transcript using a YouTube link, and compile a formatted summary into a Word document.",
+            "required_mcp": [
+                "youtube-transcript",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Legislative Aide",
+                "domain_rules": "1. Formatting: The document title must use the 'Heading 1' style and match the agenda item name exactly. 2. File Naming: The output file must be saved as a .docx file with the requested filename."
+            },
+            "user_request": {
+                "user_intro": "A local homeowner concerned about potential changes to neighborhood property laws who missed the live meeting.",
+                "instruction": "I couldn't make it to the city council meeting last night. I've attached a photo of the printed agenda (`agenda_snap.jpg`). Could you look at the item regarding 'Residential Zoning', check the meeting recording at (https://www.youtube.com/watch?v=sample_council_video), and summarize what they decided? Please create a Word document named `Zoning_Update.docx` with the agenda item as the main title (big and bold), followed by your summary of the discussion."
+            },
+            "input_files": [
+                {
+                    "file_name": "agenda_snap.jpg",
+                    "description": "A high-contrast photo of a paper agenda on a table. 'Item 4: Residential Zoning Amendment' is clearly visible and circled in pen. The agent needs to read this text to know what keyword to search for in the transcript."
+                }
+            ]
+        },
+        {
+            "task_name": "council_meeting_zoning_memo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific agenda item from an image, retrieve the relevant discussion from a YouTube transcript, and draft a structured Word memo containing a summary and a vote table.",
+            "required_mcp": [
+                "youtube-transcript",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Legislative Analyst & Documentation Specialist",
+                "domain_rules": "1. Structure & Styling: The document title must use 'Heading 1' style, and section headers (e.g., 'Discussion Summary', 'Roll Call Vote') must use 'Heading 2'. 2. Data formatting: The voting record must be presented as a table with columns for 'Council Member' and 'Vote' (Yes/No/Abstain). 3. File Naming: The final file must be saved as `Rezoning_Outcome.docx`."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a junior reporter for the 'City Beat' newsletter, tasked with covering the latest municipal zoning updates.",
+                "instruction": "I missed the city council meeting last night and have a deadline approaching. I've uploaded a photo of the printed agenda (`agenda_scan.jpg`). I need you to focus specifically on **Item 5** from that list. Please verify what that item is, then pull the transcript from the meeting recording (https://www.youtube.com/watch?v=city_council_123) to find the relevant discussion. Draft a formal outcome memo in a Word document for me. The memo should summarize the key arguments made by the council members and include a clear table showing exactly how each member voted on this ordinance."
+            },
+            "input_files": [
+                {
+                    "file_name": "agenda_scan.jpg",
+                    "description": "A clear photograph of a printed City Council Meeting Agenda. The list contains numbered items. Item 5 reads: 'Item 5: Ordinance 24-08 - Westside Industrial Zone Redevelopment Project'. The text is legible."
+                }
+            ]
+        },
+        {
+            "task_name": "legislative_vote_matrix_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a City Council meeting transcript to extract voting data on a specific ordinance, then compile a formal Word document containing a summary and a styled voting matrix that replicates a provided visual template.",
+            "required_mcp": [
+                "youtube-transcript",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Legislative Records Specialist",
+                "domain_rules": "1. Visual Style Compliance: The voting table in the document must strictly mirror the structure (columns) and styling (header colors) of the provided reference image. 2. Data Integrity: Council members' votes (Aye/Nay/Abstain) must be accurately attributed based on the transcript, and 'Key Rationale' summaries must be neutral and grounded in their actual spoken remarks. 3. Document Hierarchy: The output file must begin with the Title 'Official Legislative Record' (Heading 1), followed by the summary, and ending with the voting table."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, Chief of Staff for the City Council President, who needs to publish official records for the transparency portal immediately.",
+                "instruction": "I need your help processing the records for yesterday's contentious session. The video is available at `https://www.youtube.com/watch?v=city_council_session_12`. Specifically, I need a formal record for the debate on 'Ordinance 42-B: Downtown Commercial Rezoning'. Please retrieve the transcript, locate that specific discussion, and draft a Word document named `Ordinance_42B_Record.docx`.\n\nThe document should start with a brief executive summary of the debate. Then, create a voting matrix table detailing how each council member voted. Crucially, this table must match the format in the attached image `standard_matrix_style.png` exactly—I need those specific columns and that exact header styling (blue background, white text) for consistency with our archives. Fill the table with the Council Member's name, their Vote, and a one-sentence Key Rationale extracted from their comments."
+            },
+            "input_files": [
+                {
+                    "file_name": "standard_matrix_style.png",
+                    "description": "A screenshot of a legislative document showing a formatted table. The table has 3 columns labeled: 'Council Member', 'Vote Cast', and 'Key Rationale'. The header row has a distinct dark blue background (Hex #4472C4) with bold white text, while the body rows are standard black text on white."
+                }
+            ]
+        }
+    ]
+}

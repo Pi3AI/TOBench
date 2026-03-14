@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Mobile Check Deposit Quality Check",
+        "description": "A banking app user uploads a rotated and slightly blurry photo of a check for deposit. The agent acts as a technical support bot to rotate the image to horizontal, crop it to the check boundaries, and verify it meets quality standards before logging it.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "fix_check_orientation_and_color",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a mobile check deposit image by correcting its orientation and color mode based on specific banking app error messages.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Banking App Support Specialist",
+                "domain_rules": "1. Orientation Compliance: Checks must be oriented horizontally (landscape) for the OCR system to read them.\n2. Color Standards: Images must be converted to grayscale (black and white) to ensure high contrast and meet file size limits.\n3. Output Naming: Final processed files must follow the user's requested naming convention exactly."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance graphic designer trying to deposit a payment check from a client using my bank's mobile app.",
+                "instruction": "I keep getting error messages when I try to upload this photo of my check (`client_payment.jpg`). The app says 'Error: Image is not horizontal' and 'Error: Color format not supported - use Grayscale'. Can you please use your image tools to fix these two issues for me? Once it's fixed, please save the new file as `deposit_ready.jpg` so I can try uploading it again."
+            },
+            "input_files": [
+                {
+                    "file_name": "client_payment.jpg",
+                    "description": "A clear photo of a bank check placed on a wooden table. The image is currently rotated 90 degrees clockwise (vertical orientation), meaning the top of the check is facing the right side of the image frame. The photo is in full color with warm lighting."
+                }
+            ]
+        },
+        {
+            "task_name": "mobile_check_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw, rotated check photo into a compliant banking image (horizontal, cropped, grayscale) and append a transaction record to a log file.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Bank Deposit Support Agent",
+                "domain_rules": "1. Image Compliance: Final check images must be oriented horizontally, cropped tightly to the check borders (no background visible), and converted to grayscale (saturation 0) for OCR readability. 2. Transaction Logging: When logging a deposit, preserve existing records and append the new entry in the format: `[YYYY-MM-DD] | Processed: <filename> | Status: Ready`."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelance graphic designer who needs to deposit a client payment. Today is 2024-05-20. Her banking app's auto-capture is failing, so she is using the manual upload assistant.",
+                "instruction": "I have a raw photo of a check, `raw_capture.jpg`, but it's messy. It is sideways and shows my desk background. Please fix it for me: rotate it to be horizontal, crop it so only the check remains, and make it black and white (grayscale) so the text is clear. Save the final image as `check_processed.jpg`. After processing, please add a record of this deposit to my existing `deposit_history.txt` file."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_capture.jpg",
+                    "description": "A high-resolution photo of a bank check. The image is rotated 90 degrees clockwise (the check text runs vertically from top to bottom). The check is placed on a dark wooden desk, occupying the center 70% of the frame with visible desk margins on all sides."
+                },
+                {
+                    "file_name": "deposit_history.txt",
+                    "description": "A text file containing past deposit records. Example content:\n2024-05-01 | Processed: check_001.jpg | Status: Cleared\n2024-05-15 | Processed: check_002.jpg | Status: Cleared"
+                }
+            ]
+        },
+        {
+            "task_name": "process_check_deposit_and_redact",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw, rotated check photo into a bank-ready deposit image (straightened, cropped, grayscale) and a separate redacted archival copy (pixelated MICR line), managing strict spatial transformations and file organization.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Financial Document Processing Specialist",
+                "domain_rules": "1. Deposit Standards: Final images must be strictly horizontal (0° tilt), cropped exactly to the check boundaries (no background), and converted to Grayscale to ensure legibility. 2. Privacy Redaction: Archival copies must be identical to the deposit image but with the MICR line (bottom 20% of the check) obfuscated using a mosaic filter (block_size ≥ 15). 3. Workflow: All processed files must be saved in a new directory named 'secure_processing'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelance accountant dealing with a pile of client checks who needs to digitize them for a strict banking API and internal audits.",
+                "instruction": "I have a raw photo of a client's check (`raw_check_01.jpg`) that I need to process immediately. It's currently sitting on my desk and looks tilted. Please perform the following: 1) Create a folder for the outputs. 2) Fix the image geometry: straighten it out and crop away the desk background so only the check remains. 3) Save a 'clean' version for the bank that is black and white (grayscale). 4) Save a second 'safe' version for our records where the sensitive account numbers at the bottom are pixelated out. Make sure the pixelation is heavy enough that the numbers can't be read."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_check_01.jpg",
+                    "description": "A 2000x1500 px high-resolution photo of a business check lying on a dark wooden texture. The check is rotated approximately 8 degrees clockwise. Visually, the check occupies the center of the frame, roughly from pixels (x=200, y=300) to (x=1800, y=900) *after* rotation correction would be applied (in the raw image, the corners are skewed). The bottom of the check contains the MICR line (numbers) which requires redaction in the secondary step."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Podcast Episode Production from an Interview",
+        "description": "A podcast host has just finished a remote interview and has the raw audio recording. They need the audio cleaned up, with long pauses removed, and their standard intro/outro music added to create the final episode file. The agent acts as a Podcast Producer, processing the raw audio files to deliver a polished MP3 ready for distribution.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "podcast_audio_cleanup_and_format",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A podcast host provides a raw interview audio file (WAV) and asks their assistant to remove long silent pauses and convert the final audio into a standard MP3 format for distribution.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Podcast Production Assistant",
+                "domain_rules": [
+                    "1. Final episodes must be in MP3 format.",
+                    "2. The standard audio bitrate for distribution is 192kbps.",
+                    "3. The final output file name must follow the pattern: `<original_name>_final.mp3`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the host of a weekly tech interview podcast. I handle the interviews, and I rely on my assistant to handle the post-production.",
+                "instruction": "Hi, I've just finished my latest recording and uploaded the raw audio file named `raw_interview_ep12.wav`. The conversation is good, but there are some awkward long pauses that I need you to edit out to make the listening experience smoother. Once you have cleaned up the pauses, please prepare the final version for me to publish on our platform. The final file should be in our standard distribution format."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_interview_ep12.wav",
+                    "description": "A 5-minute unedited audio recording of a two-person interview. The audio is in WAV format and contains several silent gaps, each lasting over one second, which disrupt the natural flow of the conversation. The speech itself is clear and doesn't require other corrections."
+                }
+            ]
+        },
+        {
+            "task_name": "podcast_audio_cleanup_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a video interview recording, remove long silent pauses, and format the final audio into a high-quality MP3 suitable for podcast distribution.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Podcast Production Assistant",
+                "domain_rules": [
+                    "1. Final audio must be in MP3 format with a bitrate of 192k.",
+                    "2. Remove any silent segments that are longer than 1.5 seconds.",
+                    "3. Output files should be named by appending '_final' to the original filename (e.g., 'interview.mp4' becomes 'interview_final.mp3')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the host of a tech podcast called 'Code & Coffee'. I just finished an online interview with a guest, and I have the raw video recording from our call.",
+                "instruction": "Hi there, I'm Alex from the 'Code & Coffee' podcast. I have just finished an interview and have the recording here as `interview_session.mp4`. I only need the audio from this recording for my podcast. Could you please process it for me? The conversation has some long, awkward pauses that I would like you to cut out to make the conversation flow better. After cleaning it up, please prepare the final audio file for me. I need the file ready for my podcast platform."
+            },
+            "input_files": [
+                {
+                    "file_name": "interview_session.mp4",
+                    "description": "A 5-minute video recording of a two-person interview. The video track shows the speakers, but the critical information is in the audio track. The audio contains several noticeable silent gaps, each lasting between 2 and 4 seconds, which need to be removed. The audio quality is otherwise clear."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_podcast_assembly_from_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must produce a polished podcast episode from a raw video interview. This involves extracting audio, trimming an unwanted segment from the middle, removing silences, concatenating intro/outro music, and standardizing the final audio file to specific technical specifications and naming conventions.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Podcast Producer",
+                "domain_rules": "1. Final episode files must be in MP3 format.\n2. The final audio must be standardized to a 128k bitrate and mono channel for wide compatibility.\n3. Final episode filenames must follow the format `Episode_[EpisodeNumber]_[GuestName]_Final.mp3`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the host of the 'Tech Forward' podcast. I've just finished recording Episode 15 with my guest, Dr. Anya Sharma. The recording is a bit rough, and I need your help polishing it for release.",
+                "instruction": "Hi, I'm Alex. I've uploaded the video recording of my latest interview for 'Tech Forward' as `raw_interview_ep15.mp4`. I also have my standard intro music `intro_music.wav` and outro music `outro_music.wav`. I need you to create the final audio file for Episode 15 featuring Dr. Anya Sharma. First, please take just the sound from the video. There was a technical glitch where we lost connection between 00:03:15 and 00:04:05, so please cut that entire section out. After that, please clean up the remaining conversation by removing any long, awkward pauses. Finally, please assemble the full episode by putting my intro music at the beginning, followed by the edited interview, and then the outro music at the end. Please make the final file ready for distribution."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_interview_ep15.mp4",
+                    "description": "A 20-minute video file of a remote interview. It contains both video and a stereo audio track. The audio track includes spoken conversation but has a noticeable technical issue (garbled audio, loud static) between timestamps 00:03:15 and 00:04:05. There are also several natural pauses in the conversation longer than a second that should be tightened up."
+                },
+                {
+                    "file_name": "intro_music.wav",
+                    "description": "A 15-second upbeat electronic music clip in stereo WAV format. This is the standard intro for the podcast."
+                },
+                {
+                    "file_name": "outro_music.wav",
+                    "description": "A 20-second calming electronic music clip in stereo WAV format. This is the standard outro for the podcast."
+                }
+            ]
+        }
+    ]
+}

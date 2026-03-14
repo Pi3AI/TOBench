@@ -1,0 +1,127 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Social Media Video Ad from Product Clips",
+        "description": "An e-commerce store owner has several raw video clips of their new product and a background music track. They need a punchy 15-second video ad for Instagram Stories. The agent acts as a social media video editor, capable of trimming and combining clips, overlaying text with the product name, adding a logo, and syncing the video to the provided audio.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_product_ad",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim and combine two short video clips, then overlay a persistent logo and product name to create a simple 10-second video advertisement.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": [
+                    "1. All final ad videos must be in MP4 format.",
+                    "2. The company logo must always be placed in the top-right corner of the video.",
+                    "3. Product names should be displayed in white text with a semi-transparent black background box for readability."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small online store called 'PureHome Essentials'. We're launching a new water filter and need a simple video ad for social media.",
+                "instruction": "Hello, I'm Alex from PureHome Essentials. I need your help creating a short video ad for our new product, the 'AquaPure Filter'. I have provided two video clips, `product_demo.mp4` and `lifestyle_shot.mp4`, along with our company logo, `purehome_logo.png`. Please create the ad using these files. First, please take the first 5 seconds from the `product_demo.mp4` video. Second, please take the last 5 seconds from the `lifestyle_shot.mp4` video. I would like you to join these two pieces together to make one continuous video. For the entire duration of the final video, please place our `purehome_logo.png` in the corner. Also, please display the text 'AquaPure Filter' at the bottom of the screen throughout the video. The final video file should be named `aquapure_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_demo.mp4",
+                    "description": "A 10-second video clip showing a close-up of the 'AquaPure Filter' product being installed on a kitchen faucet. The first 5 seconds clearly show the product's sleek design and the simple installation process. The video has ambient kitchen sounds."
+                },
+                {
+                    "file_name": "lifestyle_shot.mp4",
+                    "description": "A 10-second video clip showing a person happily pouring a glass of water from the filtered faucet and drinking it. The last 5 seconds focus on the person's satisfied expression and the clarity of the water. This clip has some light, unobtrusive background music."
+                },
+                {
+                    "file_name": "purehome_logo.png",
+                    "description": "A simple, clean logo for the 'PureHome Essentials' brand. The image has a transparent background, making it suitable for direct overlay onto a video without needing any background removal."
+                }
+            ]
+        },
+        {
+            "task_name": "create_product_video_ad",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a video editor to create a 15-second promotional video for Instagram Stories. This involves trimming and combining several raw video clips based on descriptive user instructions, adding a logo, overlaying promotional text, adding transitions, and ensuring the final video has the correct 9:16 aspect ratio.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": "1. Final video must be in 9:16 aspect ratio, suitable for Instagram Stories.\n2. The company logo must be placed in the top-right corner throughout the entire video.\n3. All text overlays must use a white font with a semi-transparent black background box for readability."
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of a small business called 'Aura Drink', and we're launching a new sparkling water. I have some video clips and our logo, and I need a short ad for our Instagram.",
+                "instruction": "Hello, I need your help creating a short video ad. I've uploaded three video clips and our company logo. The product name is 'Aura Sparkle'. The final video should be exciting and around 15 seconds long, perfect for Instagram Stories. Here’s the sequence I want:\n1. Start with the close-up shot of the can from `clip1.mp4`. Please use the part where the can is rotating to show the label, that's about 4 seconds.\n2. Next, use the footage from `clip2.mp4` where the drink is being poured into a glass with ice. Please use a 5-second segment of that pour.\n3. Finally, use the lifestyle shot from `clip3.mp4` where the person is smiling and holding the drink. Let's use the last 6 seconds of that clip.\nPlease connect these three parts smoothly, maybe with a simple dissolve effect between them.\nFor the text, I want 'Aura Sparkle' to appear on screen from the 2-second mark to the 5-second mark. Then, from the 12-second mark until the end, please show the text 'Find Your Aura'.\nLastly, please make sure our company logo from `logo.png` is visible in the corner for the whole ad. The final file should be named `aura_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1.mp4",
+                    "description": "A 10-second high-quality video. From 0-5 seconds, it shows a static close-up of the 'Aura Sparkle' can. From 5-9 seconds, the can rotates smoothly 360 degrees. The last second is static again. The user wants the 4-second rotation part, which corresponds to the 0:05-0:09 timestamp."
+                },
+                {
+                    "file_name": "clip2.mp4",
+                    "description": "An 8-second video showing 'Aura Sparkle' being poured from the can into a tall glass filled with ice cubes. The pour is most visually appealing and dynamic between the 1-second and 6-second marks. The user's request for a 5-second segment should be taken from this period (0:01-0:06)."
+                },
+                {
+                    "file_name": "clip3.mp4",
+                    "description": "A 15-second lifestyle video. From 0-9 seconds, a person is walking and talking. From 9-15 seconds, the person stops, smiles at the camera, and takes a refreshing sip of the drink. The user wants the last 6 seconds of the clip, which corresponds to the 0:09-0:15 timestamp."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The company logo for 'Aura Drink'. It is a square image with a transparent background. This image must be overlaid on the final video."
+                }
+            ]
+        },
+        {
+            "task_name": "dynamic_product_ad_for_instagram",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a dynamic 15-second Instagram Stories ad by selecting, trimming, and re-sequencing segments from multiple raw product clips based on stylistic instructions. The task involves changing the aspect ratio for mobile, adding a brand logo, and overlaying text at a specific moment, culminating in a final video ready for social media.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Freelance Social Media Video Editor",
+                "domain_rules": [
+                    "1. All final videos for Instagram Stories must be in a 9:16 aspect ratio.",
+                    "2. The total duration of the final ad must not exceed 15 seconds.",
+                    "3. The company logo must be placed in the top-right corner and be visible for the entire duration of the video."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of 'Aura Skincare,' a small e-commerce brand launching a new facial serum called 'Glow Elixir'. I've shot some raw footage of the product and have our company logo ready.",
+                "instruction": "Hi, I need your help creating a short, punchy video ad for our new 'Glow Elixir' serum to post on Instagram Stories. I've uploaded three video clips and our brand logo. Here’s what I'm looking for:\n1. Please start the ad with the most dramatic part of `clip2.mp4`, where the serum droplet is falling in slow motion. I want just that 3-second segment.\n2. Immediately after, I want a quick 2-second shot from `clip1.mp4` showing the bottle being picked up.\n3. Next, use the part from `clip3.mp4` where the serum is being applied to the skin. Please use a 5-second segment from there. Use a 'dissolve' effect to transition from the previous clip into this one.\n4. For the final segment, let's go back to `clip1.mp4` and use the last 4 seconds where the bottle is placed back down next to the product box.\n5. Please make sure the entire video is formatted correctly for a vertical phone screen.\n6. Please overlay our logo, `aura_logo.png`, throughout the entire video.\n7. When the serum application shot from `clip3` is playing, I want the text 'Glow Elixir' to appear at the bottom center of the screen, in white text.\n8. Please combine all these parts and give me the final ad as `aura_ad_final.mp4`. The video should be silent, as I will add the music myself on Instagram."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1.mp4",
+                    "description": "A 10-second, 16:9 aspect ratio video. The first 5 seconds show a hand picking up the 'Glow Elixir' serum bottle from a marble countertop. The last 5 seconds show the bottle being placed back down next to its packaging."
+                },
+                {
+                    "file_name": "clip2.mp4",
+                    "description": "A 7-second, 16:9 aspect ratio video, shot entirely in slow motion. It shows a close-up of the serum dropper, and a single, viscous drop of serum falls from the tip. The drop is in frame for the entire duration."
+                },
+                {
+                    "file_name": "clip3.mp4",
+                    "description": "A 12-second, 16:9 aspect ratio video. It shows a close-up of the serum being gently applied and massaged onto a person's cheek. The action is smooth and continuous throughout the clip."
+                },
+                {
+                    "file_name": "aura_logo.png",
+                    "description": "A high-resolution PNG file of the 'Aura Skincare' brand logo. The logo has a transparent background, suitable for overlaying on a video."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Creating a 'How-to-Get-There' Audio Guide",
+        "description": "A user's friend sent them a short video showing the walking route from a subway station to a hidden local restaurant. The user wants a simple MP3 audio file they can listen to with turn-by-turn directions based on the visual landmarks in the video. The agent acts as a local guide, transcribing the visual journey into an audio guide.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_walking_audio_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a silent video of a walking route and asks the agent to create a turn-by-turn MP3 audio guide based on the visual landmarks in the video.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Navigation Assistant",
+                "domain_rules": "1. The final audio guide must be an MP3 file named 'walking_directions.mp3'.\n2. The narration voice must be 'en-US-JennyNeural'.\n3. The directions must be clear, concise, and mention at least three visual landmarks from the video."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a food blogger visiting a new city. I'm not great with maps and prefer listening to directions while I walk so I can keep my eyes up and look around.",
+                "instruction": "Hi there. My friend sent me this short video, `route_to_ramen.mp4`, showing the walk from the subway exit to a famous local ramen shop. Could you please watch the video and create a simple audio guide for me? I just need an MP3 file I can play on my phone that gives me turn-by-turn directions based on the landmarks shown in the video. Thank you so much!"
+            },
+            "input_files": [
+                {
+                    "file_name": "route_to_ramen.mp4",
+                    "description": "A short, silent, 25-second first-person video of a walking route. The video contains several distinct visual landmarks that the agent must identify and describe. Key moments include: starting at a sign for 'Central Station - Exit B', turning right at a corner with a bright yellow coffee shop named 'The Daily Grind', walking past a wall with colorful graffiti, and ending at a restaurant with a red paper lantern above the door."
+                }
+            ]
+        },
+        {
+            "task_name": "video_route_to_audio_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must analyze a short video showing a walking route, describe the visual landmarks and turns as a text script, and then convert this script into an MP3 audio guide using a specific voice as requested by the user.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Audio Guide Creator",
+                "domain_rules": [
+                    "1. Start all audio guides with the phrase 'Your walking guide is ready.' and end with 'You have reached your destination.'",
+                    "2. Use clear, concise sentences for each directional step (e.g., 'Walk straight,' 'Turn left at the blue sign.').",
+                    "3. All final audio files must be saved with a `_guide.mp3` suffix."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a tourist visiting Tokyo for the first time. I'm not great with maps on my phone, especially in crowded areas, so I prefer listening to directions while I walk.",
+                "instruction": "Hello, my friend sent me this video, `route_to_ramen_shop.mp4`, showing how to get from a station to a recommended restaurant. Could you please watch it and create an audio guide for me? I would like an MP3 file I can listen to on my phone. Please use a friendly female Japanese voice for the narration. The final file should be named `ShibuyaRamen_guide.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "route_to_ramen_shop.mp4",
+                    "description": "A short, 30-second first-person video showing a walking route. The video is silent. Key visual cues are: 1. Starts by exiting a busy subway station with a large green sign overhead. 2. Proceeds straight down a crowded street, passing a large, distinctive red billboard on the left. 3. Makes a clear right turn at a street corner marked by a convenience store with a bright blue and white logo. 4. Continues down a narrower alley decorated with a row of red paper lanterns hanging above. 5. The video ends by focusing on the destination: a small restaurant with a wooden sliding door and a blue curtain (noren) at the entrance."
+                }
+            ]
+        },
+        {
+            "task_name": "video_route_to_audio_guide_with_image_details",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a turn-by-turn MP3 audio guide from a route video and a destination photo. The agent must synthesize information from both visual sources, adhere to specific audio formatting rules, and incorporate a custom intro/outro into the final audio file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Bespoke Audio Guide Creator",
+                "domain_rules": [
+                    "1. All audio guides must begin with the exact phrase 'Here is your personalized audio guide to...' followed by the destination name.",
+                    "2. The final audio file must be an MP3 with a bitrate of exactly 192k.",
+                    "3. Directions must be clear and reference at least three distinct visual landmarks from the video before the final turn."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a travel blogger visiting a new city. A local friend sent me a video showing how to get to a famous hidden restaurant called 'The Nook', and a separate photo of its entrance because it's notoriously hard to find. I want to create a polished audio guide for my blog's audience to use.",
+                "instruction": "Hi there. I have a video file named `route_to_the_nook.mp4` that shows the walking path from the main square to a restaurant. I also have a photo, `the_nook_entrance.jpg`, showing what the restaurant's door looks like. Could you please create an audio guide for me? The guide should describe the route step-by-step using the landmarks in the video. For the very last step, please describe the restaurant's entrance based on the photo so people know what to look for. Please save the final guide as `nook_guide.mp3` and use a friendly, female American English voice for the narration."
+            },
+            "input_files": [
+                {
+                    "file_name": "route_to_the_nook.mp4",
+                    "description": "A 45-second, silent, first-person perspective video of a walk through a city alley. Key visual landmarks that must be identified are: 1) The path starts at a public fountain in a square. 2) The route requires a right turn at a corner with a distinctive blue-tiled wall mural. 3) The path continues past a flower shop with bright red awnings. 4) The video ends by pointing towards a plain, unmarked alleyway entrance, which is the final turn."
+                },
+                {
+                    "file_name": "the_nook_entrance.jpg",
+                    "description": "A clear, well-lit photo of the restaurant's entrance, which is located down the final alleyway shown in the video. The image shows a heavy, dark green wooden door. In the center of the door is a gold-colored lion head knocker. A small, unlit lantern hangs on the wall to the right of the door. These details must be used to describe the final destination."
+                }
+            ]
+        }
+    ]
+}

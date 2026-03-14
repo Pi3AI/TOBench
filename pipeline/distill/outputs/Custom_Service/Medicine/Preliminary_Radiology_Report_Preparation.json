@@ -1,0 +1,123 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Preliminary Radiology Report Preparation",
+        "description": "A radiologist's assistant receives a chest X-ray image and a brief audio note from the referring doctor pointing out a potential shadow. The assistant needs to prepare a draft report. The agent acts as a radiology support technician, inserting the X-ray image into a standardized Word report template, transcribing the doctor's audio note into the findings section, and pre-filling patient metadata.",
+        "candidate_mcp": [
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "word",
+            "video_audio_editor_toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_preliminary_radiology_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a radiology support technician, prepares a draft radiology report by populating a Word template with patient data, a doctor's transcribed audio notes, and a chest X-ray image.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Radiology Support Technician",
+                "domain_rules": "1. Patient reports must be named using the format `[PatientID]_Report.docx`. 2. The X-ray image must be inserted under the 'Radiographic Images' heading. 3. The final document's author metadata must be set to 'Radiology Department'."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evelyn Reed, a referring physician. I'm sending over the materials for a patient's preliminary chest X-ray report. The patient is John Smith, Patient ID: P789012, Date of Birth: 1965-05-20.",
+                "instruction": "Hello, I need help preparing a draft report. I have provided our standard report template, the patient's chest X-ray, and a brief audio note I recorded. Please create a new report for patient John Smith. You can find all his details in my introduction. My audio note says: 'A faint shadow is noted in the upper lobe of the right lung, suspicious for a nodule. Recommend follow-up CT scan for further evaluation.' Please add this text to the 'Findings' section of the template. Finally, please insert the X-ray image into the appropriate section of the report. Thank you."
+            },
+            "input_files": [
+                {
+                    "file_name": "radiology_report_template.docx",
+                    "description": "A standard radiology report template in `.docx` format. It contains headings like 'Patient Information', 'Findings', and 'Radiographic Images'. Under 'Patient Information', it includes placeholders: `[Patient Name]`, `[Patient ID]`, and `[Date of Birth]`. The 'Findings' and 'Radiographic Images' sections are initially empty."
+                },
+                {
+                    "file_name": "chest_xray_p789012.png",
+                    "description": "A standard frontal chest X-ray image for patient P789012. It is a clear PNG image that needs to be embedded in the report."
+                },
+                {
+                    "file_name": "doctor_note_p789012.wav",
+                    "description": "A short audio file containing Dr. Reed's verbal notes. The agent does not need to transcribe this file, as the full text is provided in the user's instruction. The file serves as a multi-modal input that grounds the task in the scenario."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_radiology_draft_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Acts as a radiology assistant to process a chest X-ray based on verbal instructions in an audio file, then populates a standardized Word report template with the patient's data and the processed image.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Radiology Support Technician",
+                "domain_rules": [
+                    "1. Patient metadata (Name, ID) must be placed in a 2x2 table under the 'Patient Information' section.",
+                    "2. The final X-ray image inserted into the report must be centered with a width of 425 pixels.",
+                    "3. Under the 'Findings' section, replace the placeholder `[DOCTOR'S NOTES HERE]` with the text 'Preliminary findings pending radiologist review.'"
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evans, a referring physician. I'm sending over the files for a new patient case that needs a preliminary report prepared.",
+                "instruction": "Hello, I have sent over the necessary files for a new patient case. The file `patient_scan_CXR1024.png` is the chest X-ray. The audio file `instructions_CXR1024.mp3` contains the patient's details and a specific request for enhancing the image. Please use our standard `radiology_template.docx` to prepare the draft report. The final report file should be named using the patient's ID, for example `CXR1024_report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "patient_scan_CXR1024.png",
+                    "description": "A standard AP chest X-ray image. The image is slightly underexposed (dark), making some details hard to see. There is a faint, subtle shadow visible in the upper lobe of the left lung that requires contrast enhancement to be clearly visible."
+                },
+                {
+                    "file_name": "instructions_CXR1024.mp3",
+                    "description": "An audio recording of a male voice speaking clearly. The audio content is: 'The patient is Jane Smith, patient ID CXR1024. The scan looks a bit dark. Please increase the contrast by a factor of 1.5 to better visualize the shadow in the upper left lung field before you add the image to the report. Thank you.'"
+                },
+                {
+                    "file_name": "radiology_template.docx",
+                    "description": "A standard Word document template. It contains a title 'Preliminary Radiology Report', and sections with headers 'Patient Information', 'Clinical History', and 'Findings'. Under the 'Findings' header, there is a single paragraph containing only the placeholder text `[DOCTOR'S NOTES HERE]`."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_radiology_report_with_media",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a radiology support technician to prepare a draft report. This involves processing a video note from a doctor to extract and clean the audio, enhancing a chest X-ray image and adding a watermark based on rules, populating a Word template with patient data, inserting the processed image, referencing the audio file, and securing the final document with a password.",
+            "required_mcp": [
+                "filesystem",
+                "word",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Radiology Support Technician",
+                "domain_rules": [
+                    "1. Before inserting the X-ray image, add the Patient ID as a semi-transparent watermark to the bottom-right corner.",
+                    "2. The final report filename must follow the format: Report_[PatientID].docx.",
+                    "3. The final Word document must be encrypted with a password corresponding to the last 4 digits of the patient's Medical Record Number (MRN)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a radiologist's assistant at City General Hospital. I am preparing a case file for Dr. Evans. The patient is Jane Doe, Patient ID: P9876543, Medical Record Number (MRN): 7890-1234. The date of the study is today.",
+                "instruction": "Hello, I need your help preparing a preliminary report. I have the standard report template, the patient's chest X-ray, and a video note from the referring physician, Dr. Smith. First, please take the video note `doctor_note.mp4` and get just the audio from it, saving it as a new file. The audio has some long pauses, so please clean those up in the new audio file. Next, take our standard `radiology_template.docx` and create the report for this patient. You'll need to fill in her name and ID in the appropriate places. Dr. Smith mentioned a faint shadow in the upper right lung in his note, so please increase the contrast on the `chest_xray.png` to make that area more visible, then put the adjusted image into the 'Imaging' section of the report. Finally, under the 'Clinical Findings' section, add a sentence that says 'Referring physician's verbal comments are available in the processed audio file.' Please save the final report when you are done."
+            },
+            "input_files": [
+                {
+                    "file_name": "radiology_template.docx",
+                    "description": "A standard Word document template for radiology reports. It contains placeholder text like '[PATIENT_NAME]' and '[PATIENT_ID]', and section headers such as 'Imaging' and 'Clinical Findings'."
+                },
+                {
+                    "file_name": "chest_xray.png",
+                    "description": "A chest X-ray image. It shows a very faint, hard-to-see shadow in the upper right quadrant of the lung fields. The agent needs to apply contrast enhancement to make this anomaly more clearly visible before insertion into the report."
+                },
+                {
+                    "file_name": "doctor_note.mp4",
+                    "description": "A short video file (e.g., 15 seconds) where the video track is irrelevant (e.g., black screen). The audio track contains a doctor's voice dictation with noticeable pauses of silence between phrases. The content of the audio describes the finding of a shadow in the upper right lung, providing context for the image processing task."
+                }
+            ]
+        }
+    ]
+}

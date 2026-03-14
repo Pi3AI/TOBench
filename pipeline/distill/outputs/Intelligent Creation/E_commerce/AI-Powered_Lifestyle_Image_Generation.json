@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "AI-Powered Lifestyle Image Generation",
+        "description": "An e-commerce manager has a high-quality product photo with a plain white background. To improve marketing, they need to create several 'lifestyle' images showing the product in a natural context (e.g., a watch on someone's wrist, a backpack on a hiking trail). The agent acts as an AI photoshoot director, using the original product image to generate new, realistic lifestyle scenes.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "google-image-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_lifestyle_backpack_image",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a lifestyle marketing image for a product by placing it in a user-specified scene using an AI image generation tool, following specific output constraints.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "AI Photoshoot Director",
+                "domain_rules": "1. All generated images must have a 1:1 aspect ratio. 2. Save all final images into a directory named 'generated_images'. 3. Name the final image file based on the product and scene (e.g., product_scene.png)."
+            },
+            "user_request": {
+                "user_intro": "I am the manager of 'Summit Gear', a small e-commerce store specializing in outdoor equipment. I'm looking to create more engaging marketing materials for our online shop and social media pages.",
+                "instruction": "Hello, I need your help creating a new promotional image. I have attached a photo of our top-selling backpack, `backpack.png`, which is just a standard shot on a white background. Could you please create a new lifestyle image that shows this exact backpack being used on a scenic mountain hiking trail? I want the final image to look realistic and inspiring for our customers."
+            },
+            "input_files": [
+                {
+                    "file_name": "backpack.png",
+                    "description": "A high-quality studio photograph of a modern, dark blue backpack. The backpack is the sole subject, centered against a perfectly white, featureless background. The agent must use this image as the reference for generating a new scene."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_and_brand_lifestyle_images",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate two distinct lifestyle images (urban and nature) from a product photo, then apply a specific aspect ratio and a brand watermark to each as per the agent's operational rules.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "AI Photoshoot Director",
+                "domain_rules": "1. All generated marketing images must be in a 1:1 aspect ratio. 2. A 'TrekReady' watermark must be added to the bottom-right of every final image. 3. Final images must be saved in a new directory named 'marketing_assets'."
+            },
+            "user_request": {
+                "user_intro": "I'm the e-commerce manager for 'TrekReady', a company that sells high-quality backpacks. We're launching a new model and need some fresh marketing materials for our social media channels.",
+                "instruction": "Hi there, I need your help creating some lifestyle photos for our new product. I've uploaded a picture of our 'Explorer' backpack, which is currently on a plain white background (`explorer_backpack.png`). Could you create two different scenes for our campaign? For the first image, I'm imagining an urban setting, perhaps showing a young professional carrying it while walking in a modern city. For the second one, I want something more rugged and adventurous, like a person hiking on a mountain trail with the backpack. Please prepare these images for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "explorer_backpack.png",
+                    "description": "A high-resolution studio photo of a modern, olive-green backpack against a pure white background. The backpack has several pockets and orange accents. The agent must use this image as the base to generate new scenes, ensuring the backpack's appearance is realistically integrated into the final lifestyle photos."
+                }
+            ]
+        },
+        {
+            "task_name": "create_lifestyle_ad_campaign_from_moodboard",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a multi-format social media ad campaign for two products. The agent must interpret a visual mood board and audio instructions to create lifestyle images, apply consistent branding, and perform final image adjustments.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "AI Photoshoot Director & Brand Asset Manager",
+                "domain_rules": "1. All generated images must be saved in a new directory named `campaign_assets`. 2. Each final image must have the brand name 'Nomad' watermarked in the bottom-right corner with 0.4 opacity. 3. Create two versions for each scene: a square (1:1) version and a vertical (9:16) version."
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for 'Nomad', a new outdoor gear company. We are launching a new backpack and water bottle and need some lifestyle shots for our Instagram launch.",
+                "instruction": "Hi there, I need your help creating some marketing images. I have uploaded our product shots for the 'Ascend' backpack and the 'Oasis' water bottle, which are `backpack.png` and `bottle.png`. I have also included a `mood_board.png` that captures the exact aesthetic we are going for—think rugged, misty, Pacific Northwest vibes. For more specific directions on the scenes I imagine, please listen to the attached audio file, `instructions.wav`. Based on all this information, please generate the lifestyle photos. After the photos are created, please make them 'pop' a bit more by slightly increasing the contrast. Make sure you deliver versions suitable for both Instagram posts and stories. Thanks!"
+            },
+            "input_files": [
+                {
+                    "file_name": "backpack.png",
+                    "description": "A high-resolution image of a modern, dark green hiking backpack on a plain white background. The brand name 'Nomad' is visible on the front pocket."
+                },
+                {
+                    "file_name": "bottle.png",
+                    "description": "A high-resolution image of a stainless steel water bottle with a wooden cap on a plain white background. The 'Nomad' logo is etched on the side."
+                },
+                {
+                    "file_name": "mood_board.png",
+                    "description": "An image collage showing several photos. Key elements include misty forests with tall pine trees, a person's worn hiking boots on a rocky trail, a steaming cup of coffee by a tent, and a landscape view of a foggy mountain range at sunrise. The overall color palette is muted with deep greens, grays, and soft morning light."
+                },
+                {
+                    "file_name": "instructions.wav",
+                    "description": "An audio recording of a person speaking clearly. The transcript is: 'Okay, for the backpack, I want to see it in a real hiking context, maybe leaning against a mossy tree or a large rock on a trail. For the water bottle, I'm thinking of a campsite scene, perhaps next to a small campfire with a tent blurred in the background. Please make sure the lighting in both scenes feels like early morning.'"
+                }
+            ]
+        }
+    ]
+}

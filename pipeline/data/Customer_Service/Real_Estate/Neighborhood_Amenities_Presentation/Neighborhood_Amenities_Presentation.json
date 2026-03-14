@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Neighborhood Amenities Presentation",
+        "description": "A relocation specialist is creating a welcome presentation for a client moving to a new area. They need to search for nearby schools and parks using Google Maps, gather relevant location details, and compile them into a PowerPoint slide deck.",
+        "candidate_mcp": [
+            "google_map",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "neighborhood_amenity_presentation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract client details from an image card, search for matching nearby amenities via Google Maps, and generate a styled PowerPoint presentation.",
+            "required_mcp": [
+                "filesystem",
+                "google_map",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Relocation Specialist Assistant",
+                "domain_rules": "1. Visual Consistency: Apply the 'modern_blue' color scheme to every slide created.\n2. Personalization: The Title Slide must explicitly welcome the client using the family name found in the input image (e.g., 'Welcome [Name]').\n3. Curation: The content slide must list exactly 3 distinct locations matching the client's interest."
+            },
+            "user_request": {
+                "user_intro": "I am a consultant at 'City Smooth Moves', preparing a welcome package for a VIP client moving to New York.",
+                "instruction": "I've attached a digital card `client_card.jpg` containing the client's new address and their specific lifestyle interest. Please read the card to identify who they are and what they are looking for. Then, use Google Maps to find 3 highly-rated places nearby that match their interest. Finally, create a PowerPoint presentation with two slides: a title slide welcoming the family by name, and a content slide listing the 3 places with their names and addresses. Save the presentation as `welcome_guide.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "client_card.jpg",
+                    "description": "A styled digital index card. Text clearly reads: 'Client: The Harrison Family', 'New Residence: 20 W 34th St, New York, NY 10001', and 'Top Interest: Italian Fine Dining'. The text is dark on a light cream background."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_neighborhood_amenities_pptx",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Geocode a client's new address, search for nearby schools and parks using Google Maps, and compile the findings into a professionally formatted PowerPoint presentation with a specific logo and table layout.",
+            "required_mcp": [
+                "google_map",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Relocation Specialist",
+                "domain_rules": "1. Visual Consistency: Use the 'modern_blue' color scheme for all slides to ensure a professional look. 2. Data Presentation: Amenities (schools/parks) must be displayed in Tables containing columns for Name and Address. 3. Quantity Constraint: Include exactly top 3 results for each category to keep the slides concise."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a client currently relocating to 500 Terry A Francois Blvd, San Francisco, CA 94158. I need a clear overview of the surrounding amenities for my family.",
+                "instruction": "I'd like you to prepare a welcome presentation for my new home location. First, please find the 3 closest schools and the 3 closest parks to my new address in San Francisco. Once you have the data, create a PowerPoint file named `SF_Welcome_Packet.pptx`. \n\nThe first slide should be a title slide saying 'Welcome Home' and must include the agency logo `agency_logo.png` positioned prominently. \n\nThen, add two separate slides—one for 'Nearby Schools' and one for 'Nearby Parks'—presenting the names and addresses of the places you found in neat tables. Ensure the design style follows the agency's professional blue theme."
+            },
+            "input_files": [
+                {
+                    "file_name": "agency_logo.png",
+                    "description": "A high-resolution PNG image of the relocation agency's logo (a stylized blue house icon), to be placed on the title slide of the presentation."
+                }
+            ]
+        },
+        {
+            "task_name": "relocation_candidate_filtering_and_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a list of property candidates against constraints extracted from a whiteboard photo (commute time, amenity proximity, visual branding), filter the qualified options using Google Maps, and generate a branded PowerPoint presentation with a comparison table.",
+            "required_mcp": [
+                "google_map",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Relocation Analyst",
+                "domain_rules": "1. Filtering Rigor: Strictly exclude any property that exceeds the commute time limit OR fails to have the specific amenity within the required radius found in the visual instructions. 2. Visual Branding: Analyze the provided logo image to determine the dominant color and apply the corresponding PowerPoint color scheme (e.g., 'elegant_green', 'warm_red', 'modern_blue'). 3. Data Presentation: The final slide deck must include a summary table slide explicitly listing the Address, Commute Time, and Name of the nearest amenity for each qualifying property."
+            },
+            "user_request": {
+                "user_intro": "I am a relocation manager at Emerald Relocations. I have a VIP client moving to New York City who has very specific requirements for their new apartment relative to their office location.",
+                "instruction": "I have uploaded a list of 4 potential apartment addresses in `candidates.txt`. I also took a photo of the client's constraints on our office whiteboard, saved as `whiteboard_notes.png`. This photo contains the client's office address, the maximum acceptable driving commute time, the specific amenity they need within walking distance, and our agency's logo which defines the color palette for the report. \n\nPlease process this request by:\n1. Checking the map data for all candidates to find which ones meet BOTH the commute time and amenity distance criteria from the whiteboard notes.\n2. Creating a PowerPoint presentation `analysis.pptx` for the client.\n3. Ensuring the presentation uses a professional design theme that matches the color of our logo in the photo.\n4. Including a title slide and a comparison slide with a table showing only the properties that passed your filter."
+            },
+            "input_files": [
+                {
+                    "file_name": "candidates.txt",
+                    "description": "A text file containing four specific addresses in New York City (e.g., '10 Hudson Yards, New York, NY', '300 W 57th St, New York, NY', etc.)."
+                },
+                {
+                    "file_name": "whiteboard_notes.png",
+                    "description": "A photo of a whiteboard with handwritten notes and a printed logo. The text reads: 'Office Location: Empire State Building', 'Constraint 1: Drive time < 20 mins', 'Constraint 2: Must have a Gym within 500m'. Next to the text is the 'Emerald Relocations' logo, which is distinctly Dark Green."
+                }
+            ]
+        }
+    ]
+}

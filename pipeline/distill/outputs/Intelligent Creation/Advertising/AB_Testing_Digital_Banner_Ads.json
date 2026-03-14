@@ -1,0 +1,96 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "A/B Testing Digital Banner Ads",
+        "description": "A marketing manager wants to run an A/B test for a new campaign. They provide a core product image and need two versions of a banner ad with different taglines to see which performs better. The agent acts as a digital ad designer, creating two visually consistent banner ads based on the same image but with different text overlays.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "Image_Generation_Server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_ab_test_banner_ads",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create two versions of a banner ad from a source product image by adding two different taglines, then save them in a designated output folder with specific filenames.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Ad Designer",
+                "domain_rules": "1. All final ad banners must be saved in a new directory named `final_ads`. 2. Banner ad filenames must follow the format `<original_filename_without_ext>_tagline_<A|B>.png`. 3. The text tagline must be placed at the 'bottom-center' of the image."
+            },
+            "user_request": {
+                "user_intro": "I am the marketing manager for 'FreshGlow Cosmetics,' a new online skincare brand.",
+                "instruction": "Hello, I need your help preparing some digital ads for our new product. We're launching an A/B test for a new campaign and need two different banner ads based on the same image. I have uploaded the main product photo, which is `product_image.png`. For the first version (Version A), please add the text 'Unlock Your Natural Radiance'. For the second version (Version B), please add the text 'Pure Ingredients, Powerful Results'. Please prepare these two ad versions for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_image.png",
+                    "description": "A high-quality studio photograph of a cosmetic serum bottle from the 'FreshGlow Cosmetics' brand. The bottle is centrally placed against a clean, neutral background, leaving ample space at the top and bottom for text overlays. The product branding is visible but not overwhelming."
+                }
+            ]
+        },
+        {
+            "task_name": "create_ab_test_banner_ads",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Based on a user-provided product image and a text file with two taglines, the agent must create two distinct banner ads for an A/B test, resizing the image and adding the different taglines according to specific design rules.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Ad Designer",
+                "domain_rules": "1. All final banner ads must be saved in a new directory named `campaign_assets`. 2. All banner ads must be resized to 300x250 pixels before adding text. 3. Taglines must be placed at the 'bottom-right' with a font size of 24 and an opacity of 0.7."
+            },
+            "user_request": {
+                "user_intro": "I am the marketing manager for a startup called 'EcoGlow Cosmetics', and we are launching a new organic sunscreen.",
+                "instruction": "Hi there. I'm preparing a new digital campaign for our sunscreen and need to run an A/B test on our banner ads. I have provided our main product photo as `sunscreen_bottle.png` and the two taglines we want to test in a file called `taglines.txt`. Could you please create two versions of the banner ad for me? Each version should use the product photo as the base, but with one of the taglines on it. Please organize the final ad files for me so I can easily find them for the campaign."
+            },
+            "input_files": [
+                {
+                    "file_name": "sunscreen_bottle.png",
+                    "description": "A high-quality studio photograph of a bottle of sunscreen against a neutral, light-colored background. The bottle is positioned slightly off-center, leaving ample empty space for text overlays. The original image dimensions are not a standard banner size (e.g., 1080x1080 pixels), requiring resizing."
+                },
+                {
+                    "file_name": "taglines.txt",
+                    "description": "A plain text file containing exactly two lines. The first line is 'Pure Protection, Naturally.' and the second line is 'Your Daily Dose of Sunshine.' The agent must use each line for a separate banner ad."
+                }
+            ]
+        },
+        {
+            "task_name": "multi-variant_ad_campaign_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a product image, create two A/B test banner ads with taglines from a file, generate a third creative variant with an AI-generated background, and organize all final assets according to specific guidelines.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Senior Digital Ad Designer",
+                "domain_rules": "1. Final banners must be 728x90 pixels. 2. Tagline text must use font size 32, be placed at the 'bottom-right' position, and have an opacity of 0.8. 3. All final deliverables must be saved as PNG files inside a '/workspace/final_banners/' directory."
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for the 'Elysian' luxury watch brand. We're launching our new 'Chronos' model and need some digital banner ads for an A/B test and a separate creative placement.",
+                "instruction": "Hi there. I need your help creating some banner ads for our new campaign. I've placed the product photo, `chronos_watch.png`, and a text file with two slogans, `taglines.txt`, in the workspace. First, the product photo needs some work. Please make the image look more premium by increasing the contrast by a factor of 1.2 and the color saturation by 1.15. After enhancing it, please resize the image to the standard leaderboard ad size of 728x90 pixels. Let's call this our 'base banner'. Next, I need two versions for our A/B test. Please read the two taglines from the `taglines.txt` file. Create one banner by adding the first tagline to our base banner, and a second banner by adding the second tagline. Please save them as `banner_A.png` and `banner_B.png`. I also have a creative idea for a third version. Using the original `chronos_watch.png`, please generate a new image that keeps the watch but replaces the background with an abstract visual that evokes a 'fusion of luxury, precision, and technology'. Then, take that newly generated image, resize it to 728x90, and add the *first* tagline from the text file to it. Please save this one as `banner_C_creative.png`. Finally, please create a new folder named `final_banners` in the workspace and move all three final images (`banner_A.png`, `banner_B.png`, `banner_C_creative.png`) into it. Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "chronos_watch.png",
+                    "description": "A high-resolution studio photograph of a luxury wristwatch. The watch has a silver case, a dark blue face with intricate dials, and a brown leather strap. The background is a plain, neutral grey. The watch is the clear subject of the image, centered and in focus."
+                },
+                {
+                    "file_name": "taglines.txt",
+                    "description": "A plain text file containing two lines of text, separated by a newline. The first line is: 'Elysian Chronos: Master Your Time.' The second line is: 'Elysian Chronos: The Art of Precision.'"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,130 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Creating a Travel Photo Diary",
+        "description": "After returning from a vacation in Italy, a user has a folder full of photos. They want to create a beautiful travel diary in a Word document, with each photo placed alongside a short description of the location and date. The agent acts as a digital scrapbooker, organizing the photos chronologically and laying them out in a narrative format.",
+        "candidate_mcp": [
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "word",
+            "google_map"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_italy_photo_diary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user wants to create a simple travel diary in a Word document from a folder of photos taken in Italy. The agent needs to identify the location and date for each photo, sort them chronologically, and assemble them into the document.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Digital Scrapbooking Assistant",
+                "domain_rules": "1. The Word document must be titled 'My Italy Trip'. 2. Each photo's location name must be a 'Heading 2'. 3. The date for each photo must be formatted as 'Date Taken: YYYY-MM-DD' in a separate paragraph below the heading."
+            },
+            "user_request": {
+                "user_intro": "I am a tourist who recently returned from a vacation in Italy. I'm not very good with computers, but I have a folder with my three favorite photos from the trip and I'd like to put them into a simple diary.",
+                "instruction": "Hello, I just got back from a wonderful trip to Italy and I want to make a simple photo diary. I've put my favorite pictures into a folder named `italy_trip_photos`. Could you please create a Word document for me? For each photo, I'd like you to figure out the name of the place and the date the photo was taken. Please put the location name as a title, the date below it, and then the picture itself. It's important that the photos are in the order they were taken. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "italy_trip_photos/colosseum.jpg",
+                    "description": "A clear, daytime photo of the Colosseum in Rome, Italy. The EXIF metadata for this image contains a 'DateTimeOriginal' tag of '2023:10:05 11:30:00'."
+                },
+                {
+                    "file_name": "italy_trip_photos/florence_cathedral.jpg",
+                    "description": "A photo of the Florence Cathedral (Cattedrale di Santa Maria del Fiore) in Florence, Italy, focusing on its distinctive dome. The EXIF metadata for this image contains a 'DateTimeOriginal' tag of '2023:10:07 15:00:00'."
+                },
+                {
+                    "file_name": "italy_trip_photos/venice_canal.jpg",
+                    "description": "A picture of a gondola on a canal in Venice, Italy, with characteristic Venetian architecture in the background. The EXIF metadata for this image contains a 'DateTimeOriginal' tag of '2023:10:09 10:00:00'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_photo_diary_from_exif",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user wants to create a travel diary in a Word document from a folder of photos. The agent must extract date and location information from each photo's EXIF data, use geocoding to find the location name, sort the photos chronologically, fix the orientation of one specific photo, and then assemble the diary with specified formatting.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Digital Scrapbooking Assistant",
+                "domain_rules": [
+                    "1. The main title of the diary must be 'My Trip to Italy', styled as 'Heading 1'.",
+                    "2. Each photo entry must have the location name as a 'Heading 2', followed by the image, then a caption in the format 'Date: YYYY-MM-DD'.",
+                    "3. All images inserted into the document must be set to a width of 5 inches."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a hobbyist photographer. I just got back from a wonderful trip to Italy and have a folder named `italy_trip_photos` full of pictures. I'm not great with Word, so I need help making a nice diary to share with my family.",
+                "instruction": "Hi, I have a folder called `italy_trip_photos` with all my pictures from my recent vacation. Could you please help me create a travel diary in a Word document? The file should be named `Italy_Diary.docx`. Please go through all the photos in the folder, figure out when and where each one was taken, and then arrange them in the order I visited the places. For each photo, please add it to the document with a proper description. Also, I noticed one of the photos, `pisa_tower.jpg`, is sideways. Could you please fix its orientation before adding it to the diary? Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "italy_trip_photos/colosseum.jpg",
+                    "description": "A photo of the Colosseum in Rome. The EXIF data contains GPS coordinates for the Colosseum and a timestamp of '2023-10-25 11:30:00'. This photo should appear first in the diary."
+                },
+                {
+                    "file_name": "italy_trip_photos/pisa_tower.jpg",
+                    "description": "A photo of the Leaning Tower of Pisa. The image is oriented incorrectly (rotated 90 degrees left). Its EXIF data contains GPS coordinates for Pisa and a timestamp of '2023-10-27 15:00:00'. This photo needs to be rotated 90 degrees clockwise to be upright before being added to the document."
+                },
+                {
+                    "file_name": "italy_trip_photos/venice_canal.jpg",
+                    "description": "A photo of a canal with gondolas in Venice. The EXIF data contains GPS coordinates for Venice and a timestamp of '2023-10-29 10:00:00'. This photo should appear last in the diary."
+                }
+            ]
+        },
+        {
+            "task_name": "create_photo_diary_with_geolocation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a chronological travel diary in a Word document by extracting metadata (time, GPS) from photos, using reverse geocoding to identify locations, resizing images for consistency, and handling photos with missing data based on user hints.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Travel Memory Curator",
+                "domain_rules": [
+                    "1. Photos must be sorted chronologically based on their EXIF capture time.",
+                    "2. Each photo requires a caption below it stating the identified location and the full date of capture (e.g., 'Colosseum, Rome, Italy - 2023-10-28').",
+                    "3. When inserting images into the document, set their display width to 5 inches for a uniform and professional layout."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a hobbyist photographer who just returned from a wonderful trip to Italy. I have a folder of my favorite shots, but I'm not great with organizing them and would love some help putting them into a nice diary to remember the trip.",
+                "instruction": "Hello, I need your help creating a travel diary. I've put all my photos from my Italy trip into the `italy_trip_photos` folder. Could you please create a Word document for me named `My Italy Diary.docx`? I'd like the photos to be arranged in the exact order I took them. For each picture, please add a small description below it with the name of the place and the date it was taken. Most of my photos should have location data embedded in them. However, I know for sure that the photo `pisa.jpg` is missing that information; I took that one right in front of the Leaning Tower of Pisa. Also, to make the document look neat and professional, please make sure all the pictures are displayed at the same size. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "italy_trip_photos/colosseum.jpg",
+                    "description": "A photo of the Colosseum in Rome. Contains EXIF metadata with valid GPS coordinates for Rome and a timestamp of '2023-10-28 10:15:00'."
+                },
+                {
+                    "file_name": "italy_trip_photos/florence.jpg",
+                    "description": "A photo of the Ponte Vecchio bridge in Florence. Contains EXIF metadata with valid GPS coordinates for Florence and a timestamp of '2023-10-30 14:30:00'."
+                },
+                {
+                    "file_name": "italy_trip_photos/pisa.jpg",
+                    "description": "A photo of the Leaning Tower of Pisa. Contains EXIF metadata with a timestamp of '2023-10-31 11:00:00' but explicitly lacks any GPS coordinate data. The user has provided the location context in the instruction."
+                },
+                {
+                    "file_name": "italy_trip_photos/venice.jpg",
+                    "description": "A photo of a canal with gondolas in Venice. Contains EXIF metadata with valid GPS coordinates for Venice and a timestamp of '2023-11-02 16:45:00'."
+                }
+            ]
+        }
+    ]
+}

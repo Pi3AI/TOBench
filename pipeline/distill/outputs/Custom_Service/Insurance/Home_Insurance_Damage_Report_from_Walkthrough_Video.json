@@ -1,0 +1,110 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Home Insurance Damage Report from Walkthrough Video",
+        "description": "After a severe storm, a homeowner discovers water damage in their attic. They take a video walkthrough showing the leaky roof, stained ceiling, and damaged items. The agent acts as a property claims specialist, reviewing the video to create a detailed damage log, extracting key photo evidence from the footage, and preparing a formal claim document.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_insurance_damage_log_from_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a claims specialist, must watch a homeowner's video of storm damage, identify the key issues shown, and create a structured Word document logging the damage with corresponding video timestamps.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Property Claims Specialist",
+                "domain_rules": [
+                    "1. The final report must be named 'Claim_Report_[PolicyNumber].docx'.",
+                    "2. The report must begin with a level 1 heading titled 'Initial Damage Assessment'.",
+                    "3. Each item of damage listed must include the video timestamp where it is most clearly visible."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm John Miller, a homeowner with policy number HW78-99B-4C. We had a severe storm last night, and I discovered some water damage in my attic this morning. I'm a bit overwhelmed and don't know where to begin with the insurance paperwork.",
+                "instruction": "Hello, my name is John Miller and my policy number is HW78-99B-4C. I've found some damage in my attic after a storm and recorded a video of it, which I've attached as `attic_damage_video.mp4`. Could you please review this video for me and create a simple, formal damage log in a Word document? I need a basic list of what's broken or damaged that I can use to start my official claim. Thank you for your help with this."
+            },
+            "input_files": [
+                {
+                    "file_name": "attic_damage_video.mp4",
+                    "description": "A short, 25-second smartphone video showing the interior of a home attic after a storm. The video contains three distinct instances of damage. At 0:04, the camera focuses on a dark, wet patch on a wooden roof beam where water is slowly dripping. At 0:12, the camera pans down to show a discolored, circular water stain on the plasterboard ceiling below the leak. Finally, at 0:19, the camera shows a soggy, collapsed cardboard box on the floor, which is sitting in a small puddle of water."
+                }
+            ]
+        },
+        {
+            "task_name": "create_insurance_damage_report_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a homeowner's video walkthrough of attic storm damage and create a formal insurance claim report in a Word document, including a detailed, timestamped log of all identified damage.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Property Claims Specialist",
+                "domain_rules": [
+                    "1. All claim reports must be named `Claim_Report_[PolicyNumber].docx`.",
+                    "2. The report must contain a 'Damage Log' table with columns: 'Timestamp', 'Damaged Item', and 'Description'.",
+                    "3. A summary paragraph describing the overall situation must be placed at the beginning of the report, before the damage log table."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is John Miller, and my home insurance policy number is HZ-884321. My home is located at 123 Oak Street, Anytown, USA. We just had a severe thunderstorm pass through.",
+                "instruction": "Hi, I'm John Miller. My policy number is HZ-884321. After that big storm last night, I found a leak in my attic. I took a short video of the damage on my phone, which I've attached as `attic_damage_walkthrough.mp4`. Can you please review this video and create a formal damage report for my insurance claim? Please document all the different things that were damaged. I think I narrated most of it in the video. I need this in a Word document that I can send over to the insurance company."
+            },
+            "input_files": [
+                {
+                    "file_name": "attic_damage_walkthrough.mp4",
+                    "description": "A 45-second video file showing water damage in an attic. The video contains both visual and audio information that the agent must process. Key events are: [0:06-0:15] The camera points to the ceiling joists, showing a visible water drip from the roof sheathing. The user says, 'Here's the main problem, you can see the roof is leaking right here.' [0:16-0:28] The camera pans down to the drywall ceiling below, revealing a large, circular brown water stain. The user states, 'And that's caused this big stain on the ceiling.' [0:29-0:42] The camera moves to a corner where several cardboard boxes are stacked. The boxes are visibly wet, dark, and misshapen. The user explains, 'The water ran down and soaked all these boxes of old photos and books. They're completely ruined.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_insurance_claim_from_video_and_photos",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as a claims specialist, must analyze a homeowner's narrated video of storm damage, correlate it with provided photos, create a short video clip of the primary leak, and generate a structured, multi-section insurance claim document in Word format, including a detailed damage log table and an appendix with timestamped photo evidence.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Property Claims Specialist",
+                "domain_rules": "1. Claim ID Format: All generated documents must be named using the format `ClaimID_PolicyNumber_LastName_DocumentType.ext`. For this task, the ClaimID is `DMG-2024-8817`. 2. Damage Categorization: Damage must be categorized into one of three types in the log: 'Structural' (walls, ceiling, roof), 'Fixtures' (lights, fans), or 'Personal Property' (furniture, electronics). 3. Evidence Formatting: In the report's appendix, each photo must be accompanied by a caption stating its corresponding timestamp from the `damage_video.mp4` and a brief description."
+            },
+            "user_request": {
+                "user_intro": "My name is John Miller. My policy number is `POL-955123`. My house at 123 Maple Street was hit by that big hailstorm last night, and my attic is a mess. I've got water damage and I need to file a claim.",
+                "instruction": "Hi, I need help putting together a formal damage report for my insurance company. I'm not great with this kind of paperwork. I walked through the attic and recorded a video, `damage_video.mp4`, where I explain what I saw. I also took a few separate photos of the worst spots: `roof_leak.jpg`, `ceiling_stain.jpg`, and `ruined_boxes.jpg`. Could you please act as my claims specialist? Please watch my video to get the full story. Then, create a professional Word document for my claim. This document should have a clear title, my personal details, a summary of the events, and a detailed table listing each damaged item, its location, and what kind of damage it is. Most importantly, please include the photos in an appendix, and for each photo, write a caption that explains what it shows and references the exact time in my video where that damage is visible. Also, could you create a short video clip, no more than 15 seconds, that just shows the main roof leak? Please put all the final files into a new folder named `Claim_DMG-2024-8817`."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "A 60-second, handheld video walkthrough of a dimly lit attic. The user, John Miller, is narrating. Visuals: (0:05-0:20) General pan of the attic. (0:21-0:35) Zoom-in on a roof section with an active water drip. (0:36-0:48) Pan down to a large water stain on the ceiling drywall below the leak. (0:49-0:58) Shows a stack of soaked, collapsed cardboard boxes. Audio Narration: The user describes each of these damaged areas, explicitly calling out the roof leak as the 'main problem', the ceiling stain as a worry for mold, and the boxes as containing 'completely ruined' family photos and books."
+                },
+                {
+                    "file_name": "roof_leak.jpg",
+                    "description": "A clear, high-resolution photo showing a close-up of damaged roof shingles with a visible hole and water droplets. This image corresponds to the video segment between 0:21 and 0:35."
+                },
+                {
+                    "file_name": "ceiling_stain.jpg",
+                    "description": "A photo showing the large, brown water stain on the white ceiling drywall. This image corresponds to the video segment between 0:36 and 0:48."
+                },
+                {
+                    "file_name": "ruined_boxes.jpg",
+                    "description": "A photo of the soaked and collapsed cardboard boxes in the corner of the attic. This image corresponds to the video segment between 0:49 and 0:58."
+                }
+            ]
+        }
+    ]
+}

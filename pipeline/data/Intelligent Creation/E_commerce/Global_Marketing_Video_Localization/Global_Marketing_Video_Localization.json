@@ -1,0 +1,114 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Global Marketing Video Localization",
+        "description": "An international seller has a product video in English and a translated Spanish script. They need to generate a Spanish voiceover and replace the original audio track to create a localized version of the video. The agent acts as a localization specialist integrating synthetic speech with video media.",
+        "candidate_mcp": [
+            "edge-tts-mcp",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "spanish_promo_localization",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a Spanish voiceover file from a provided short script and create a localized video version by burning subtitles and adding a brand watermark using provided assets.",
+            "required_mcp": [
+                "edge-tts-mcp",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Multimedia Localization Specialist",
+                "domain_rules": "1. Voiceover Settings: Always use the voice 'es-ES-AlvaroNeural' for Spanish text-to-speech tasks.\n2. Workflow: When multiple visual modifications (e.g., subtitles and overlays) are requested for a single video, process them sequentially to ensure the final output contains all changes."
+            },
+            "user_request": {
+                "user_intro": "I am a Marketing Manager launching a new kitchen gadget in Spain.",
+                "instruction": "I have the raw video `product_demo.mp4`, a subtitle file `spanish_subs.srt`, and our logo `brand_logo.png`. I need you to prepare the assets for the Spanish campaign.\n\nFirst, generate a Spanish voiceover audio file named `voiceover_es.mp3` for this script: \"Descubre la revolución en tu cocina. Simplemente delicioso.\"\n\nSecond, create a single final video named `product_demo_es.mp4` that has the Spanish subtitles burned into it AND displays the brand logo in the top-right corner throughout the video."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_demo.mp4",
+                    "description": "A 15-second 1080p product marketing video with background music but no voiceover or text overlays."
+                },
+                {
+                    "file_name": "spanish_subs.srt",
+                    "description": "A subtitle file in Spanish with timestamps synchronized to the actions in the video."
+                },
+                {
+                    "file_name": "brand_logo.png",
+                    "description": "A transparent PNG image of the company logo, approximately 200x200 pixels, suitable for use as a watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_spanish_localized_preview",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a Spanish voiceover audio file from a script and create a subtitled, watermarked video preview for a marketing campaign using specific formatting rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Multimedia Localization Specialist",
+                "domain_rules": "1. Voice Selection: For Spanish voiceover tasks, always use the voice 'es-ES-AlvaroNeural' to ensure brand consistency.\n2. Preview Standards: All video previews must have the watermark applied in the 'top_right' position with an opacity of 0.5.\n3. Naming Convention: The final video file must end with '_preview_es.mp4' and the audio file with '_vo_es.mp3'."
+            },
+            "user_request": {
+                "user_intro": "I am a marketing coordinator for a smart home appliance company, preparing a product launch for the LATAM market. I have the raw media assets but don't know how to process them.",
+                "instruction": "I need to prepare the Spanish assets for our 'Smart Coffee' campaign. I've uploaded the promo video, the Spanish subtitles, the script text, and our internal logo. \n\nFirst, please generate a high-quality Spanish voiceover audio file from the script text. \n\nSecond, create a video preview for the stakeholders: burn the Spanish subtitles onto the promo video, and overlay the internal logo as a semi-transparent watermark in the top-right corner so they know it's a draft. \n\nMake sure the output filenames follow our team's Spanish localization conventions."
+            },
+            "input_files": [
+                {
+                    "file_name": "promo_video.mp4",
+                    "description": "A 30-second 1080p promotional video for a smart coffee maker. Contains background music and English visuals, but no hardcoded subtitles."
+                },
+                {
+                    "file_name": "script_es.txt",
+                    "description": "A text file containing the Spanish translation of the video's narration. This text must be read and used to generate the voiceover audio."
+                },
+                {
+                    "file_name": "captions_es.srt",
+                    "description": "A SubRip subtitle file containing the Spanish captions with correct timestamps synchronized to the video."
+                },
+                {
+                    "file_name": "internal_logo.png",
+                    "description": "A transparent PNG image of the company logo, intended for use as a watermark overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "produce_localized_social_media_video_assets",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a marketing video for a Spanish market launch. The agent must generate a Spanish voiceover from a script, convert a JSON timestamped script into a valid SRT subtitle file, burn the subtitles into the video with specific styling, and finally reformat the video to a vertical aspect ratio for social media.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Multimedia Localization Specialist",
+                "domain_rules": "1. SRT Formatting: Ensure the created subtitle file strictly follows the standard SRT format (Sequence Number, Timestamp 'HH:MM:SS,mmm --> HH:MM:SS,mmm', Text, Blank Line). 2. Workflow Order: Always apply subtitle burning on the high-resolution master video BEFORE cropping or resizing aspect ratios to ensure text quality. 3. Asset Integrity: Verify that all generated filenames strictly match the client's naming conventions."
+            },
+            "user_request": {
+                "user_intro": "I am the Social Media Manager for 'EcoHome', a smart appliance brand. We are preparing to launch our 'Smart Planter' in Mexico next week and I need to get the video assets ready for our Instagram campaign.",
+                "instruction": "I have the master promotional video `smart_planter_master.mp4` and the translated Spanish script with timestamps in `es_script_timestamps.json`. Since our video editor is out sick, I need you to generate the localized files for me.\n\nFirst, read the script and generate a Spanish voiceover audio file named `smart_planter_voice_es.mp3` (use the combined text from the script and the voice 'es-MX-DaliaNeural').\n\nSecond, create a standard SRT subtitle file named `smart_planter_es.srt` using the timestamps and text from the JSON file.\n\nThird, apply these subtitles to the video. I need the text to be legible, so configure the subtitles to be **Yellow** with a **Black outline** and a font size of **24**. Save this file as `smart_planter_subbed.mp4`.\n\nFinally, take that subtitled video and create a vertical version for Instagram Reels (aspect ratio 9:16) with black padding. Name the final video `smart_planter_reel_9x16.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "smart_planter_master.mp4",
+                    "description": "A 1920x1080 (16:9) product video showing the Smart Planter in a living room setting. The video has background music but no voiceover track."
+                },
+                {
+                    "file_name": "es_script_timestamps.json",
+                    "description": "A JSON file containing the Spanish localization script. It is an array of objects, where each object represents a subtitle segment with keys: \"id\" (integer), \"start\" (string format \"HH:MM:SS,mmm\"), \"end\" (string format \"HH:MM:SS,mmm\"), and \"text\" (string, the Spanish phrase)."
+                }
+            ]
+        }
+    ]
+}

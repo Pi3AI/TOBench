@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Financial Podcast Editing",
+        "description": "A financial media producer has a video recording of a CEO interview and needs to repurpose it for an audio-only podcast. The agent acts as an audio engineer who extracts the audio track from the video file, converts the format, and removes long silences to improve pacing.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "podcast_audio_extraction_and_cleanup",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the audio track from a video interview, remove silences to improve pacing, and set the bitrate to a broadcast standard.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Podcast Audio Engineer",
+                "domain_rules": "1. Output Format: All podcast audio must be in MP3 format with a bitrate of 192k.\n2. Silence Removal: Remove any silent gaps longer than 1000ms (1 second) to ensure professional pacing."
+            },
+            "user_request": {
+                "user_intro": "Alex Thorne, a financial media producer preparing a new episode for the 'Market Insights' podcast.",
+                "instruction": "I have the raw footage from today's CEO interview in `ceo_interview_raw.mp4`. I need you to prepare the audio for the podcast feed. Please extract the audio track and clean up the pacing by removing any long awkward pauses (anything over a second). Finally, ensure the file is saved as `episode_final.mp3` at our standard 192k quality."
+            },
+            "input_files": [
+                {
+                    "file_name": "ceo_interview_raw.mp4",
+                    "description": "A 10-minute video file (MP4) containing a remote interview. The audio quality is decent, but there are several moments of silence exceeding 1 second where the speaker pauses to check notes."
+                }
+            ]
+        },
+        {
+            "task_name": "podcast_audio_production_workflow",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw video interview into a broadcast-ready audio podcast by extracting the audio track, removing excessive silences based on specific thresholds, and conforming the final file to strict technical specifications.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Audio Post-Production Engineer",
+                "domain_rules": "1. Transmission Specs: Final audio files must always be formatted as MP3, with a bitrate of 192k, a sample rate of 44100Hz, and 2 channels (Stereo). 2. Pacing Guidelines: When removing silence to improve pacing, target gaps longer than 1000ms using a threshold of -30dB."
+            },
+            "user_request": {
+                "user_intro": "A junior producer at 'Global Finance Weekly' who has just received raw footage from a remote interview recording and needs it prepped for publication.",
+                "instruction": "I've saved the raw video file `interview_raw.mp4` to the drive. I need you to process this into our final audio master for the podcast feed. First, get the audio track out of the video. Then, clean up the pacing by removing the awkward long pauses according to our standard pacing guidelines. Finally, format the output file exactly according to our station's transmission specs (bitrate, sample rate, etc.) and save the result as `podcast_master.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "interview_raw.mp4",
+                    "description": "A raw video recording (MP4) of a CEO interview. The visual track is static or talking head. The audio track contains clear speech but is interspersed with multiple long pauses (silences > 1s) that need to be removed for better listening flow."
+                }
+            ]
+        },
+        {
+            "task_name": "produce_compliant_financial_podcast_assets",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw interview footage into a broadcast-ready audio podcast and a branded video teaser. This involves multi-step video trimming, audio extraction, silence removal for pacing, strict format conversion, and video watermarking, all while adhering to specific naming and quality conventions.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Media Production Engineer",
+                "domain_rules": "1. Audio Delivery Specs: Final podcast audio must be mono, 44.1kHz, and 128kbps MP3. 2. Teaser Requirements: Teasers must be exactly 60 seconds long with the show logo overlay in the top-right corner. 3. File Naming: Output files must follow the schema `[ShowName]_[GuestName]_[AssetType].[ext]` (e.g. `Show_Guest_Podcast.mp3`)."
+            },
+            "user_request": {
+                "user_intro": "I am the producer of 'Market Movers', a leading financial interview series. I just finished recording a session with guest speaker 'Jane Doe'.",
+                "instruction": "I've uploaded the raw recording `raw_footage.mp4` and the show logo `logo.png`. I need you to generate the production assets for this episode.\n\nThe actual interview content starts at 04:30 and ends at 48:30 in the raw file. Please isolate this section first.\n\nThen, produce two deliverables:\n1. The Audio Podcast: Extract the audio track from the interview, tighten the pacing by removing any silences longer than 800ms, and convert it to our standard broadcast audio specs.\n2. The Video Teaser: Create a 60-second video clip starting from the beginning of the isolated interview, with our logo watermarked in the top-right corner.\n\nPlease ensure all filenames follow our standard convention."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_footage.mp4",
+                    "description": "A large 1080p video file (approx. 60 mins). Contains pre-show setup, the main interview, and post-show chatter."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A transparent PNG of the 'Market Movers' logo, suitable for video overlay."
+                }
+            ]
+        }
+    ]
+}

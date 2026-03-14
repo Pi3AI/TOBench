@@ -1,0 +1,131 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Print Flyer for a Local Event",
+        "description": "A local event organizer needs a vibrant A5 flyer for an upcoming music festival. They provide photos from last year's event, the festival's logo, and a Word document with the lineup and event details. The agent acts as a graphic designer, creating a document that professionally lays out the information, incorporates the images, and is suitable for printing.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_event_flyer",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, an event organizer, provides text details in a Word document, a logo, and a photo. The agent must create a new Word document, assemble these elements into a simple flyer, and save it with a specific name.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Graphic Designer",
+                "domain_rules": [
+                    "1. The event logo must be placed at the top of the document.",
+                    "2. The main event title must use the 'Heading 1' style.",
+                    "3. The final output file must be named 'Music_Festival_Flyer.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, and I'm organizing a small, local music festival. I'm not very skilled with design software, so I need some help creating a basic flyer.",
+                "instruction": "Hello, I need a simple flyer for our upcoming 'Summer Groove Fest'. I have put all the necessary text details—the name, date, location, and the bands playing—into a Word file named `event_details.docx`. I also have our festival logo, `logo.png`, and a nice picture from last year's event, `crowd_photo.jpg`. Could you please create a new Word document that I can print? Please put the logo at the top, then the event title, followed by all the other details. You can add the photo somewhere in the flyer as well. Please save the final document as 'Music_Festival_Flyer.docx'."
+            },
+            "input_files": [
+                {
+                    "file_name": "event_details.docx",
+                    "description": "A standard Word document containing the text for the flyer. The content includes the event title 'Summer Groove Fest', the date 'Saturday, August 17th, 2024', the location 'City Park Amphitheater', and the lineup 'The Wandering Souls, Electric Bloom, Rivertown Roots'."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A simple circular logo image with a transparent background. The logo features a stylized sun and musical notes, with the text 'Summer Groove Fest' written around the edge. This image needs to be placed at the top of the flyer."
+                },
+                {
+                    "file_name": "crowd_photo.jpg",
+                    "description": "A vibrant, sunny photograph showing a happy crowd of people enjoying an outdoor concert in a park. The image is intended to convey an energetic and positive atmosphere for the festival."
+                }
+            ]
+        },
+        {
+            "task_name": "create_music_festival_flyer",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a graphic design assistant to create a promotional flyer for a music festival. The task involves reading event details from a Word document, enhancing a provided photo to make it more 'vibrant', and assembling the text and images into a professionally laid-out Word document according to specific design rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Graphic Design Assistant",
+                "domain_rules": "1. The festival logo (`logo.png`) must be placed at the top center of the document. 2. The main event title must use the 'Heading 1' style. 3. The artist lineup must be presented in a two-column table."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the organizer for the 'Sunset Vibes Music Fest'. I'm a bit overwhelmed with logistics and need help creating a promotional flyer.",
+                "instruction": "Hi, I'm Alex, the organizer for the 'Sunset Vibes Music Fest'. I need your help to create a print-ready A5 flyer. I've put all the materials in the current directory. There is a Word document called `event_details.docx` that has all the text content like the lineup, date, and location. I've also included our festival logo, `logo.png`, and a photo from last year, `crowd_photo.jpg`. Please create a new Word document named `festival_flyer.docx`. I want the flyer to be vibrant and professional. Could you make the crowd photo look a bit more lively before you use it? Please arrange all the information and images into a nice layout. The final file should be `festival_flyer.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "event_details.docx",
+                    "description": "A Word document containing the text for the flyer. It includes the festival name 'Sunset Vibes Music Fest', the date 'August 24, 2024', the location 'Golden Gate Park, SF', ticket info 'Tickets available at sunsetvibes.com', and a list of artists under a 'Lineup' heading: 'The Lumineers', 'Glass Animals', 'Odesza', 'Flume'."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A simple, clean logo for the 'Sunset Vibes Music Fest'. It has a transparent background and features a stylized sun setting over waves. This image must be identified as the logo and placed at the top of the flyer."
+                },
+                {
+                    "file_name": "crowd_photo.jpg",
+                    "description": "A photograph of a large, energetic crowd at an outdoor music festival during the day. The colors are slightly muted. The agent is expected to enhance this image's vibrancy (e.g., by increasing saturation) before including it in the flyer."
+                }
+            ]
+        },
+        {
+            "task_name": "create-complex-event-flyer",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a graphic designer to create a promotional flyer. This involves synthesizing information from a Word document (lineup) and a PDF (sponsors), selecting and processing a specific image based on user preference, and assembling everything into a new Word document with a complex, rule-based layout, including a formatted table and brand-consistent coloring.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Freelance Digital Designer",
+                "domain_rules": "1. Branding Consistency: The main title's font color must match the dominant orange color from the `logo.png` file. 2. Lineup Formatting: The artist lineup must be presented in a two-column table. The first three artists listed are headliners and must have their names formatted in bold. 3. Sponsor Hierarchy: When listing sponsors, 'Gold' tier sponsors must always be listed before 'Silver' tier sponsors."
+            },
+            "user_request": {
+                "user_intro": "I'm the organizer for the annual 'SummerGroove Music Fest' and I'm swamped with preparations. I have all the content ready but no time to design the flyer myself.",
+                "instruction": "Hello, I need your help designing an A5 flyer for our music festival. I've uploaded all the materials. Please create a new Word document for the flyer. The main title should be 'SummerGroove Music Fest 2024'. Please place our festival logo from `logo.png` at the top of the document. The artist lineup and event schedule are available in the `Event_Details.docx` file. I also have a list of our official sponsors in the `Sponsors.pdf` file, which you'll need to pull from. For the main visual, I've provided three photos; please use `stage_night.jpg` as it has the best energy. Before you use it, could you make the photo a bit more 'punchy' by enhancing its contrast, and then trim about 150 pixels off the left side to frame the stage better? Please assemble all this information into a professional-looking flyer and save the final file as `SummerGroove_Flyer_Final.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "logo.png",
+                    "description": "The official logo for the 'SummerGroove Music Fest'. The design is modern and features a vibrant orange sun element. The agent must visually identify this dominant orange color to use for the flyer's main title font, as per the agent's domain rules."
+                },
+                {
+                    "file_name": "Event_Details.docx",
+                    "description": "A Word document containing two sections. The first section, titled 'Artist Lineup', lists ten bands in order of appearance. The first three are the headliners. The second section, 'Schedule', contains event timings."
+                },
+                {
+                    "file_name": "Sponsors.pdf",
+                    "description": "A one-page PDF document that lists the festival sponsors. It has two headings: 'Gold Sponsors' with three company names listed, and 'Silver Sponsors' with five company names listed. The agent must extract text from this PDF and respect the sponsor hierarchy."
+                },
+                {
+                    "file_name": "stage_night.jpg",
+                    "description": "A photo of a band performing on a brightly lit stage at night, with an energetic crowd visible. The image dimensions are 1200x800 pixels. The user has specifically requested this image to be used and has instructed the agent to crop 150 pixels from the left edge."
+                },
+                {
+                    "file_name": "crowd_day.jpg",
+                    "description": "A photo of a large, dense crowd at an outdoor festival during the daytime. This is a distractor file and should not be used in the final flyer."
+                },
+                {
+                    "file_name": "artist_closeup.jpg",
+                    "description": "A close-up photograph of a single guitarist performing on stage. This is a distractor file and should not be used in the final flyer."
+                }
+            ]
+        }
+    ]
+}

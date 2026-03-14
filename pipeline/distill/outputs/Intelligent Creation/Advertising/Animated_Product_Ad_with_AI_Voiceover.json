@@ -1,0 +1,133 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Animated Product Ad with AI Voiceover",
+        "description": "A startup founder has a series of screenshots of their new mobile app and a script for a 30-second voiceover. They want to create a simple animated ad where the screenshots are shown sequentially with pan/zoom effects, accompanied by a professional-sounding voiceover. The agent acts as a motion graphics designer, generating the voiceover from the script and creating a video from the static images.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_promo_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Concatenate two short video clips and add a company logo as a persistent watermark to create a simple promotional video.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Video Editor",
+                "domain_rules": "1. The final video file must be named 'promo_video.mp4'.\n2. The company logo must be placed in the top-right corner of the video.\n3. No transitions should be added between the video clips."
+            },
+            "user_request": {
+                "user_intro": "I'm the founder of a new productivity app called 'Zenith Task'. I have recorded a couple of short videos showcasing its main features and have our company logo ready.",
+                "instruction": "Hello! I am the founder of Zenith Task. I have recorded two short screen captures, `feature_A.mp4` and `feature_B.mp4`, that show off my app. I need your help to combine these two videos into a single file for my social media page. Also, I have our company logo, `zenith_logo.png`, which I would like you to place as a small watermark on the video. Please make sure the logo is visible throughout the entire video."
+            },
+            "input_files": [
+                {
+                    "file_name": "feature_A.mp4",
+                    "description": "A 5-second, silent screen recording of a mobile app's task creation feature. The agent needs to use this as the first part of the final video."
+                },
+                {
+                    "file_name": "feature_B.mp4",
+                    "description": "A 5-second, silent screen recording of the same mobile app's calendar view feature. The agent needs to use this as the second part of the final video."
+                },
+                {
+                    "file_name": "zenith_logo.png",
+                    "description": "A simple PNG logo with a transparent background for the 'Zenith Task' app. This image should be used as a watermark on the final video."
+                }
+            ]
+        },
+        {
+            "task_name": "product_ad_video_compilation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble several short app demo video clips into a single promotional video, adding a title, a call-to-action at the end, and a persistent company logo watermark.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Video Editor",
+                "domain_rules": "1. All final videos must be produced in MP4 format.\n2. The company logo watermark must be placed in the top-right corner with 50% opacity.\n3. The title text must be white, font size 48, and displayed for the first 3 seconds of the video."
+            },
+            "user_request": {
+                "user_intro": "I'm the founder of a small startup called 'ConnectSphere'. We've just launched our new social networking app and I've recorded a few short clips of its main features. I need a simple promotional video for our social media pages.",
+                "instruction": "Hello, I need your help creating a short ad. I have three video clips: `clip1_feed.mp4`, `clip2_chat.mp4`, and `clip3_profile.mp4`. Please combine them in that specific order. At the beginning of the combined video, please show the text 'Welcome to ConnectSphere'. At the very end of the video, please display the text 'Download Now!'. I also have our company logo, `logo.png`, which I'd like to have visible throughout the entire video. Please make sure the final video is named `connectsphere_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1_feed.mp4",
+                    "description": "A 5-second silent screen recording of a mobile app's social feed, showing a user scrolling through posts. The video resolution is 1080x1920 (vertical)."
+                },
+                {
+                    "file_name": "clip2_chat.mp4",
+                    "description": "A 5-second silent screen recording of the app's direct messaging feature, showing a brief chat conversation. The video resolution is 1080x1920 (vertical)."
+                },
+                {
+                    "file_name": "clip3_profile.mp4",
+                    "description": "A 5-second silent screen recording of a user customizing their profile page in the app. The video resolution is 1080x1920 (vertical)."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A simple, square company logo for the 'ConnectSphere' brand with a transparent background. The logo consists of a stylized 'C' inside a circle."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_multi_clip_product_ad",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble four silent video clips of varying lengths and resolutions into a single, precisely timed 30-second ad sequence. This involves complex timing calculations, retiming each clip via speed adjustment, standardizing resolution and aspect ratio, concatenating them with transitions, and adding a watermark.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Motion Graphics Designer",
+                "domain_rules": [
+                    "1. Final video output must be in MP4 format with H.264 video codec.",
+                    "2. All intermediate files generated during the editing process must be deleted upon completion.",
+                    "3. Final output filenames must be exactly `final_ad_video.mp4` and `final_voiceover.mp3`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a startup founder and I've recorded four clips of my new app, 'Zenith Task'. I need help assembling them into a professional video sequence for an advertisement. I also have the script ready for the voiceover.",
+                "instruction": "Hello, I need your help creating a polished video sequence from four clips I recorded. I also have a script. Here is the plan:\nFirst, please generate a voiceover from the text in `ad_script.txt` using the `en-US-JennyNeural` voice and save the audio file to `final_voiceover.mp3`.\nNext, I need you to create the main video. The final video must be **exactly 30 seconds long**. The video needs to combine my four clips in their numbered order. I've listed the original clips and their current durations: `clip1_welcome.mp4` (10s), `clip2_dashboard.mp4` (15s), `clip3_newtask.mp4` (12s), and `clip4_analytics.mp4` (10s).\nThe clips need to be retimed to fit the ad's pacing. The first clip (`clip1`) should be 5 seconds long. The last clip (`clip4`) should be 7 seconds long. The middle two clips (`clip2` and `clip3`) must split the remaining time equally. Please speed up or slow down the original clips to fit these new durations.\nBefore you combine them, please make sure all four retimed clips are standardized to 1080p resolution (1920x1080) and a 16:9 aspect ratio. Please use padding with black bars to adjust the aspect ratio so that you do not crop any of the app screen.\nWhen you combine the four clips, please use a 'wipeleft' transition that lasts 0.5 seconds between each clip.\nFinally, please add our company logo from `logo.png` to the bottom-right corner of the entire final video. Please name the final video `final_ad_video.mp4`. I will combine the video and audio files myself later."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1_welcome.mp4",
+                    "description": "A 10-second silent video showing the app's welcome screen. Resolution is 1080x1920 (vertical)."
+                },
+                {
+                    "file_name": "clip2_dashboard.mp4",
+                    "description": "A 15-second silent video showing the main user dashboard. Resolution is 1080x1920 (vertical)."
+                },
+                {
+                    "file_name": "clip3_newtask.mp4",
+                    "description": "A 12-second silent video showing the process of creating a new task. Resolution is 1170x2532 (a different vertical aspect ratio)."
+                },
+                {
+                    "file_name": "clip4_analytics.mp4",
+                    "description": "A 10-second silent video showing the analytics page. Resolution is 1080x1920 (vertical)."
+                },
+                {
+                    "file_name": "ad_script.txt",
+                    "description": "A text file containing the script for the voiceover. The content is: 'Meet Zenith Task, the effortless way to organize your life. From your daily dashboard, see everything at a glance. Creating a new task is simple and intuitive. Track your progress with powerful analytics. Zenith Task: achieve your goals.'"
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A small, transparent PNG image of the 'Zenith Task' company logo, suitable for use as a watermark."
+                }
+            ]
+        }
+    ]
+}

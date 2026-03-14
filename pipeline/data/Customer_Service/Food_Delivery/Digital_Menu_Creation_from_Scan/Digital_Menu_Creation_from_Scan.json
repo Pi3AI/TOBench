@@ -1,0 +1,87 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Digital Menu Creation from Scan",
+        "description": "A restaurant owner uploads a high-resolution image of their new printed lunch menu. The agent acts as a Catalog Manager who reads the items and prices from the image and creates a structured Word document or Excel sheet for the platform upload.",
+        "candidate_mcp": [
+            "word",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "digitize_chalkboard_menu_to_word",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a photo of a handwritten chalkboard menu into a clean, structured Word document using a table layout for items and prices.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Menu Digitization Specialist",
+                "domain_rules": "1. Structure: The menu title found in the image must be created as a 'Heading 1'.\n2. Layout: Menu items and their prices must be extracted and inserted into a 2-column table (Column 1: Item Name, Column 2: Price).\n3. Output: The final file must be saved as 'Spring_Specials.docx'."
+            },
+            "user_request": {
+                "user_intro": "Sarah, the owner of a small local cafe called 'The Daily Grind'. She writes daily specials on a chalkboard but needs a printed version for tables.",
+                "instruction": "I just wrote up our new items on the chalkboard and took a photo (`chalkboard_scan.jpg`). I need to print this out for the tables. Please create a Word document for me that lists all these items and their prices. Make sure it looks organized and professional, with a big title at the top."
+            },
+            "input_files": [
+                {
+                    "file_name": "chalkboard_scan.jpg",
+                    "description": "A clear, high-resolution photo of a chalkboard menu. \nText visible on the board:\n- Top center: 'Spring Specials' (underlined)\n- Item 1: 'Avocado Smash Toast' ..... $12.50\n- Item 2: 'Lavender Honey Latte' ..... $5.50\n- Item 3: 'Berry Acai Bowl' ..... $10.00\n- Item 4: 'Grilled Pesto Panini' ..... $11.50"
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_menu_scan_to_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract menu items from a high-resolution image of a printed menu and organize them into a structured Excel spreadsheet with specific formatting for POS system upload.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Entry Specialist & Catalog Manager",
+                "domain_rules": "1. Data Schema: The Excel sheet must strictly follow this column order: 'Category', 'Item Name', 'Description', 'Price'. 2. Data Sanitization: Price values must be entered as pure numbers (e.g., 14.50) without currency symbols. 3. Formatting: The final data range must be converted into an official Excel Table named 'MenuImport' for system compatibility."
+            },
+            "user_request": {
+                "user_intro": "Mario, the owner of 'Trattoria del Sole'. He has a freshly printed seasonal menu but lost the digital source file. He needs the data digitized to upload it into his new Point of Sale (POS) system.",
+                "instruction": "I need to get our new printed menu into an Excel file for the POS system layout. The file should be named `menu_db.xlsx` and the sheet should be called `LunchMenu`. Please read the items from the attached image `printed_menu_scan.jpg`. I need you to extract the Category (like 'Antipasti', 'Primi', etc.), the Item Name, the Description (ingredients), and the Price. Put them into columns in that order. Once the data is in, please format the whole list as an Excel Table so the system can recognize it automatically."
+            },
+            "input_files": [
+                {
+                    "file_name": "printed_menu_scan.jpg",
+                    "description": "A high-resolution photo of a rustic Italian lunch menu. The menu is divided into distinct sections with centered headers: 'Antipasti', 'Primi Piatti' (Pasta), and 'Dolci' (Desserts). Each menu item is listed with a bold name, a smaller italicized description of ingredients below it, and a price on the right side (e.g., '€ 12'). The agent must visually distinguish these text elements to categorize them correctly."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_menu_with_complex_pricing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Convert an annotated menu image into a structured Excel database, applying pricing overrides from handwritten notes, generating formulas for conditional discounts, and creating a pivot table for analysis.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Inventory & Pricing Analyst",
+                "domain_rules": "1. Data Precedence: Handwritten red annotations on the source image strictly override any original printed text (prices or items). 2. Dynamic Pricing: The 'Happy Hour Price' column must be populated using Excel formulas (e.g., '=C2*0.5' or '=C2-2') relative to the Base Price, not static calculated values. 3. Structural Formatting: The primary data range must be converted into a formal Excel Table to ensure data integrity."
+            },
+            "user_request": {
+                "user_intro": "I am the manager of 'The Rusty Anchor', a seaside pub. We are finalizing our seasonal pricing and I need to digitize my messy markup draft for the POS team.",
+                "instruction": "I have uploaded a scan of our current menu (`menu_markup.jpg`) where I've made several changes in red pen. Please translate this into an Excel workbook named `pricing_master.xlsx` with the following requirements:\n\n1. Create a sheet named 'Price List' containing all items categorized into 'Starters', 'Mains', 'Draft Beer', and 'Wine'.\n2. Use the 'Base Price' from the menu, but ensure you use my red-ink corrections where they exist (some prices went up, and I added 'Garlic Prawns').\n3. Add a column 'Happy Hour Price'. This must be calculated automatically via formulas based on the rules written at the bottom of the menu (discounts apply differently to Starters vs. Beers). If no discount applies, the price remains the same.\n4. Format this entire data set as a styled Excel Table.\n5. On a separate sheet named 'Analysis', create a Pivot Table showing the Average Base Price for each Category."
+            },
+            "input_files": [
+                {
+                    "file_name": "menu_markup.jpg",
+                    "description": "A high-resolution photo of a printed pub menu with handwritten red ink annotations. \n- **Sections**: \n  - 'Starters' (e.g., Calamari $12, Wings $10)\n  - 'Mains' (e.g., Fish & Chips $18, Burger $16)\n  - 'Draft Beer' (e.g., Lager $7, IPA $8)\n  - 'Wine' (e.g., House Red $9).\n- **Red Ink Changes**: \n  - Burger price $16 is crossed out and replaced with '$18'. \n  - A new item 'Garlic Prawns - $14' is handwritten into the Starters section.\n- **Pricing Rule Note**: At the bottom, a handwritten note reads: 'Happy Hour Logic: Starters are 50% off. Draft Beers are $2 off. No discount on Mains or Wine.'"
+                }
+            ]
+        }
+    ]
+}

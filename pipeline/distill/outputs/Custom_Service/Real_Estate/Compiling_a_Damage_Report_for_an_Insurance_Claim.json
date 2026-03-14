@@ -1,0 +1,121 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Compiling a Damage Report for an Insurance Claim",
+        "description": "A property owner needs to document damage for an insurance claim. They have photos of the initial damage and a short video showing the consequences, like water dripping from a ceiling. The agent acts as a claims preparer, creating a formal Word document that embeds the photos, includes a description for each, and references the video file, helping to build a clear and organized claim.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_simple_damage_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as an insurance claims assistant to create a simple Word document. The task involves inserting two photos of property damage with corresponding descriptions and referencing a video file, based on the user's instructions.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Assistant",
+                "domain_rules": "1. The document's main title must be 'Property Damage Claim Report'. 2. Each image must be immediately followed by its descriptive paragraph. 3. The report must conclude with a sentence referencing the provided video file by its full name."
+            },
+            "user_request": {
+                "user_intro": "I am John Miller, a homeowner. My house at 123 Maple Street had a pipe burst. My insurance policy number is HW-456789.",
+                "instruction": "Hello, I need help putting together a report for my insurance company. I'm not very good with computers. I have two photos and a short video. The first photo, `damage_wall.jpg`, shows the initial water stain and crack on the living room wall. The second photo, `damage_floor.jpg`, shows the water that pooled on the hardwood floor. I also have a video, `leaking_ceiling.mp4`, that shows the water actively dripping. Could you please create a Word document for me named 'ClaimReport.docx'? The document should start with my name, address, and policy number. Then, please add the two photos, each with the description I just gave you. Finally, please add a note that the video file shows the active leak."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_wall.jpg",
+                    "description": "A photo of a light-colored interior wall. There is a large, dark water stain spreading from the top-center, and a visible vertical crack running through the stain."
+                },
+                {
+                    "file_name": "damage_floor.jpg",
+                    "description": "A photo showing a section of a polished hardwood floor. A significant puddle of water is visible, reflecting the ceiling lights. The edges of the wood planks appear darkened and slightly warped."
+                },
+                {
+                    "file_name": "leaking_ceiling.mp4",
+                    "description": "A short, silent video showing a close-up of a white ceiling with a steady drip of water falling from a discolored patch. The agent should understand this is a video and not attempt to insert it as a picture."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_insurance_damage_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a claims assistant to compile a formal insurance damage report. This involves enhancing an underexposed photo of the damage, analyzing multiple images to write descriptive captions, and creating a structured Word document that incorporates the images and references a video file.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Preparation Assistant",
+                "domain_rules": "1. Report Title: The main title of the document must be 'Damage Claim Report', styled as 'Title'. 2. Image Sections: Each image must be inserted under a unique 'Heading 2' section (e.g., 'Evidence Photo 1') and must be followed by a paragraph describing the visible damage. 3. Video Reference: The report must conclude with a section titled 'Video Evidence' that explicitly mentions the video file by its full filename."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a homeowner with policy number HW-582930. We recently had a pipe burst under our kitchen sink, causing significant water damage, and I need to prepare documentation for my insurance claim.",
+                "instruction": "Hello, I need your help putting together a damage report for my insurance company. I've gathered a few photos of the damage and a short video of the active leak. Please create a formal Word document for me. For each photo, I need you to write a brief description of the damage you see. One of the pictures, `pipe_leak_dark.jpg`, is very dark; could you please try to brighten it so the crack in the pipe is more visible? At the end of the report, please add a section that refers to the video file, `active_leak.mp4`, as supplementary evidence. Please name the final document `Insurance_Claim_HW-582930.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "pipe_leak_dark.jpg",
+                    "description": "An underexposed photo showing a copper pipe connection under a sink. The image is dark, making details hard to see, but a fine crack and some corrosion are faintly visible on the pipe joint. The agent must enhance the brightness or contrast of this image to make the damage clear before including it in the report."
+                },
+                {
+                    "file_name": "ceiling_stain.jpg",
+                    "description": "A clear, well-lit photo of a white plaster ceiling with a large, yellowish-brown water stain in the center. The paint within the stain is visibly bubbling and peeling, indicating prolonged water exposure."
+                },
+                {
+                    "file_name": "floor_damage.jpg",
+                    "description": "A photo of a section of hardwood flooring. Several planks are warped and buckled upwards, and there is dark discoloration along the seams where the planks meet, consistent with significant water damage."
+                },
+                {
+                    "file_name": "active_leak.mp4",
+                    "description": "A short, 5-second video file. The video shows a close-up of the cracked pipe from `pipe_leak_dark.jpg`, with water audibly and visibly dripping from it at a steady pace. This file should be referenced by name in the report, not embedded."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_insurance_damage_report_compilation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must analyze multiple photos and a video of water damage, enhance a key photo for clarity, crop another for a detail view, and compile a structured, multi-section Word document for an insurance claim, including a summary table and embedded, described evidence.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Preparation Specialist",
+                "domain_rules": "1. Report Structure: The document must start with a summary table (Columns: 'Item', 'Damage Description', 'Photo Reference'), followed by detailed sections for each damaged item. 2. Image Formatting: All embedded images must be centered. Each image must be followed by a caption using the 'Caption' style, formatted as 'Figure X: [Description]'. 3. File Naming Convention: All generated files (enhanced images, final report) must be prefixed with the claim number, e.g., 'AZ-9571_report.docx'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Miller. My property is located at 123 Maple St, Anytown, USA. I am filing a claim under policy number AZ-9571 for an incident that occurred on December 10, 2025.",
+                "instruction": "Hello, I'm John Miller. I had a pipe burst in my kitchen and need your help putting together a damage report for my insurance company. My policy number is AZ-9571, and the incident happened on December 10, 2025, at my home, 123 Maple St, Anytown, USA. I have a few files for you to use. The file `pipe_leak.jpg` shows the initial cracked pipe under the sink. It's a bit dark, so please increase the brightness to make the crack more visible. I also want a close-up view of just the crack itself, so please create a second, cropped image that focuses on that specific detail. Next, the file `wall_damage.jpg` shows the water damage to the drywall next to the sink, and `floor_damage.jpg` shows how the wooden floorboards have warped. Finally, I have `dripping_video.mp4`, which shows water still dripping from the ceiling in the basement directly below the kitchen; this happened a few hours after the initial pipe burst. I know you can't put the video into the document, but please mention the video file by name in the report as evidence of ongoing issues. Please create a formal Word document titled 'Damage Claim AZ-9571'. The report needs to organize all this evidence professionally. Please insert the brightened photo of the pipe and the new cropped detail view into the report, along with the other photos. For each photo you include, please write a short description of what it shows."
+            },
+            "input_files": [
+                {
+                    "file_name": "pipe_leak.jpg",
+                    "description": "A dark, underexposed photo of plumbing under a kitchen sink. A copper pipe in the center has a visible hairline crack with some water residue around it. The low light partially obscures the texture and full extent of the crack, justifying an enhancement action."
+                },
+                {
+                    "file_name": "wall_damage.jpg",
+                    "description": "A clear, well-lit photo showing a large, discolored water stain on a white drywall surface. The paint is visibly bubbling and peeling in the center of the stained area."
+                },
+                {
+                    "file_name": "floor_damage.jpg",
+                    "description": "A photo of a light-colored hardwood floor. Several adjacent floorboards are visibly warped and buckled, creating an uneven surface. Dark water stains are present along the seams between the boards."
+                },
+                {
+                    "file_name": "dripping_video.mp4",
+                    "description": "A short, 10-second video clip with audio. The camera is pointed up at a white ceiling tile in a basement. Water is steadily dripping from the corner of the tile. The distinct sound of water drops hitting a surface below is audible. The agent must reference this file by name in the report."
+                }
+            ]
+        }
+    ]
+}

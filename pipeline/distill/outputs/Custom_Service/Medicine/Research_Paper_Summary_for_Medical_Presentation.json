@@ -1,0 +1,127 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Research Paper Summary for Medical Presentation",
+        "description": "A medical resident is preparing a PowerPoint presentation for grand rounds and needs to include findings from a recent research paper on a new treatment. The paper is available as a PDF with several data charts. The agent acts as a research assistant, summarizing the paper's abstract and conclusion, extracting the most relevant results chart, and creating a new slide in the presentation with the summary and the chart image.",
+        "candidate_mcp": [
+            "arxiv-mcp-server",
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "pptx"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "summarize_paper_for_ppt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A user provides a research paper PDF, a screenshot of a key chart, and a draft PowerPoint. The agent must summarize the paper's abstract and conclusion, crop the chart from the screenshot, and add a new slide to the PowerPoint containing the summary and the chart.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Medical Research Assistant",
+                "domain_rules": "1. All new slides must use the 'Title and Content' layout. 2. Text summaries must be formatted as bullet points. 3. The final presentation must be saved with an '_updated' suffix (e.g., 'original_name_updated.pptx')."
+            },
+            "user_request": {
+                "user_intro": "I'm Dr. Chen, a medical resident at City Hospital, and I am preparing for my grand rounds presentation next week.",
+                "instruction": "Hello, I need some quick help with my presentation. I have a draft PowerPoint file named `Grand_Rounds_Draft.pptx` and a relevant research paper, `Cardio-Treatment_Study.pdf`. Could you please add a new slide to the very end of my presentation? The title of this new slide should be 'Key Findings: New Cardio-Treatment'. On this slide, I need a short summary of the paper. Please read the abstract and conclusion from the PDF and create two bullet points: the first summarizing the abstract, and the second summarizing the conclusion. I've also provided a screenshot, `Figure3_Page.png`, which contains the most important chart from the paper. Please crop out only the chart titled 'Figure 3: Primary Endpoint Results' from this image and place it on the new slide. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "Grand_Rounds_Draft.pptx",
+                    "description": "A basic PowerPoint presentation file with a title slide and one content slide. The agent needs to open this file and append a new slide to it."
+                },
+                {
+                    "file_name": "Cardio-Treatment_Study.pdf",
+                    "description": "A 5-page PDF of a mock medical research paper. The first page contains a clearly labeled 'Abstract' section. The last page contains a clearly labeled 'Conclusion' section. The agent must read these specific sections to generate a summary."
+                },
+                {
+                    "file_name": "Figure3_Page.png",
+                    "description": "An image file showing a full page from the research paper. The page contains text and a prominent bar chart labeled 'Figure 3: Primary Endpoint Results'. The agent must identify this chart within the image and crop it out, excluding the surrounding text and other page elements."
+                }
+            ]
+        },
+        {
+            "task_name": "summarize_paper_for_presentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Summarize a medical research paper's abstract and conclusion, crop the key results chart from a provided screenshot, and insert both the summary and the chart into a new slide in an existing PowerPoint presentation.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Medical Research Assistant",
+                "domain_rules": "1. Slide Title: The title of the new slide must be 'Key Findings From: [Full Paper Title]'. 2. Summary Format: The summary text must be structured into three distinct bullet points: 'Objective:', 'Methods:', and 'Conclusion:'. 3. Image Placement: The chart image must be placed on the right half of the slide and be vertically centered."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Anya Sharma, a cardiology resident. I am preparing for my weekly grand rounds presentation and need to quickly add a slide summarizing a new study on a drug called 'CardiaPro'.",
+                "instruction": "Hello, I need your help adding a summary slide to my existing presentation, `CardiaPro_Grand_Rounds.pptx`. I have the research paper in the file `CardiaPro_Study.pdf`. Please read the paper to find its full title, abstract, and conclusion. Next, please create a new slide at the end of my presentation. For the slide's content, please create a summary of the study's objective, methods, and conclusion. I have also provided a screenshot of the page with the main results chart, which is the file `results_chart_page.png`. Please take that screenshot, crop out only the bar chart labeled 'Figure 3: Primary Endpoint - MACE Reduction', and place the cropped chart on the new slide. Finally, please save the updated presentation as `CardiaPro_Grand_Rounds_Final.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "CardiaPro_Study.pdf",
+                    "description": "A 10-page PDF of a fictional medical research paper. Its full title is 'Efficacy and Safety of CardiaPro in Patients with Coronary Artery Disease: A Randomized Controlled Trial'. The abstract containing the objective and methods is on page 1, and the conclusion is on page 8."
+                },
+                {
+                    "file_name": "results_chart_page.png",
+                    "description": "A full-page screenshot of page 6 from the research paper. The page contains text and, in the center, a prominent bar chart with a clear border. The chart is explicitly labeled 'Figure 3: Primary Endpoint - MACE Reduction'. The agent must visually identify the bounding box of this chart to crop it from the surrounding text and whitespace."
+                },
+                {
+                    "file_name": "CardiaPro_Grand_Rounds.pptx",
+                    "description": "An existing 5-slide PowerPoint presentation with a professional medical theme and layout. The agent is expected to add a new, sixth slide at the end of this presentation without altering the first five slides."
+                }
+            ]
+        },
+        {
+            "task_name": "synthesize_medical_research_for_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Find and synthesize information from two medical research papers. The agent must summarize findings, visually identify and extract a specific chart based on a description, create a table of adverse events, and integrate all this information into two new slides in an existing PowerPoint presentation, following strict formatting rules.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Senior Medical Research Assistant",
+                "domain_rules": "1. Slide titles must be Arial, 32pt, Bold. 2. Body text must be bullet points, Arial, 18pt. 3. All images and charts must be centered on the slide and have a thin black border applied.",
+                "task_background": "The agent needs to find two specific medical papers on arXiv using their titles. One is a primary clinical trial, and the other is a follow-up study. The agent must process both to create two new, distinct slides. A key challenge is locating a specific chart (a Kaplan-Meier curve) in the first paper based on a visual description, extracting it, and placing it correctly. Another challenge is extracting tabular data about side effects from the second paper and recreating it as a new table in the presentation. This task tests multi-document understanding, cross-modal reasoning (text description to visual search), data extraction, and complex document generation.",
+                "expected_outcome": {
+                    "description": "The final output should be a PowerPoint file named `AHA_Conference_2024_Final.pptx`. This file should contain the original two slides plus two new slides inserted after the 'Introduction' slide. Slide 3 should be titled 'CardioBoost: Key Clinical Trial Results' and contain a 3-4 point summary and the cropped Kaplan-Meier curve. Slide 4 should be titled 'CardioBoost: Long-Term Safety Profile' and contain a summary and a table of the top three Serious Adverse Events (SAEs) and their frequencies, extracted from the second paper.",
+                    "content_check": {
+                        "files": [
+                            "AHA_Conference_2024_Final.pptx"
+                        ],
+                        "verification_points": [
+                            "Verify the final presentation has 4 slides in total.",
+                            "Verify slide 3 is inserted after the original 'Introduction' slide.",
+                            "Verify slide 3 title is 'CardioBoost: Key Clinical Trial Results' and is formatted correctly (Arial, 32pt, Bold).",
+                            "Verify slide 3 body contains a bulleted summary from the first paper (Arial, 18pt).",
+                            "Verify slide 3 contains a centered image of a Kaplan-Meier curve with a black border.",
+                            "Verify slide 4 is inserted after slide 3.",
+                            "Verify slide 4 title is 'CardioBoost: Long-Term Safety Profile' and is formatted correctly.",
+                            "Verify slide 4 contains a table with two columns (SAE and Frequency) and three data rows, accurately reflecting data from the second paper."
+                        ]
+                    }
+                }
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evelyn Reed, a senior cardiologist at the Cleveland Clinic. I am preparing for my keynote presentation at the American Heart Association conference next month. My presentation file is `AHA_Conference_2024_Draft.pptx`.",
+                "instruction": "Hello, I need your help adding some crucial data to my presentation. Please find two papers on arXiv. The first is the main clinical trial for a new drug, 'CardioBoost', titled 'Efficacy and Safety of CardioBoost in Patients with Chronic Heart Failure'. The second is a follow-up study named 'Long-Term Adverse Events Associated with CardioBoost: A 2-Year Follow-up'. Please download both papers.\nFirst, create a new slide right after my 'Introduction' slide (which is slide 2). The new slide's title should be 'CardioBoost: Key Clinical Trial Results'. On this slide, summarize the abstract and conclusion of the main trial paper into 3-4 key bullet points. Most importantly, I need you to find the primary results chart in that paper—it's the Kaplan-Meier survival curve, typically labeled as Figure 2. Please extract this chart, making sure to crop out just the graph itself without the surrounding page text, and place it on the slide.\nSecond, create another new slide immediately after the one you just made. Title this one 'CardioBoost: Long-Term Safety Profile'. Please read the follow-up study and summarize its findings on side effects. If the paper lists specific Serious Adverse Events (SAEs) in a table, please create a new two-column table on my slide that lists the top three most frequent SAEs and their corresponding percentage of occurrence. If it doesn't mention SAEs, just write a bullet point stating that no significant long-term adverse events were reported.\nPlease save the updated presentation as `AHA_Conference_2024_Final.pptx`. Thank you for the quick turnaround."
+            },
+            "input_files": [
+                {
+                    "file_name": "AHA_Conference_2024_Draft.pptx",
+                    "description": "An existing PowerPoint presentation draft. It contains two slides: Slide 1 is a title slide for the presentation. Slide 2 is titled 'Introduction' and has some placeholder text. The agent must add the two new slides starting after slide 2."
+                }
+            ]
+        }
+    ]
+}

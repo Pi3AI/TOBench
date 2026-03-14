@@ -1,0 +1,97 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Clarifying Delivery Instructions with a Marked-Up Map",
+        "description": "To avoid confusion at a large apartment complex, a user places an order and uploads a screenshot of a map with a red arrow pointing to the correct building entrance. The agent, acting as a Dispatch Assistant, needs to interpret the annotated image and convert the visual instruction into clear text notes for the driver.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "google_map",
+            "notion"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "add_delivery_note_from_map",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret an annotated map image to identify a specific delivery entrance, and update the corresponding order in a Notion database with clear, text-based instructions for the driver.",
+            "required_mcp": [
+                "filesystem",
+                "notion",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Logistics Dispatch Assistant",
+                "domain_rules": "1. All new delivery notes must be prefixed with 'Driver Note: '. 2. After adding a note, update the order's 'Status' property to 'Instruction Updated'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex. I've placed order #GVA-1025 for delivery to the Grand View Apartments. Drivers frequently get lost in my complex because there are multiple entrances.",
+                "instruction": "Hello, I need some help with my delivery order, number GVA-1025. The official address takes drivers to the main entrance on Pine Avenue, but that's a long walk from my building. I've attached a map screenshot, `delivery_map.png`, where I've drawn a big red arrow pointing to the correct side entrance on Cedar Lane. Could you please find my order and add a clear text note for the driver telling them to use the Cedar Lane entrance? I want to make sure they don't get lost."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_map.png",
+                    "description": "A screenshot of a digital map centered on the 'Grand View Apartments'. The map clearly labels two streets: 'Pine Avenue' on the south side and 'Cedar Lane' on the east side. A large, hand-drawn red arrow points unambiguously to a building entrance located on 'Cedar Lane'. Another main entrance is visible on 'Pine Avenue' but is not indicated by the arrow."
+                }
+            ]
+        },
+        {
+            "task_name": "clarify_delivery_location_with_annotated_map",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret an annotated map image to identify a specific building entrance, use Google Maps to find nearby landmarks for context, and update the corresponding delivery order in a Notion database with precise, textual instructions for the driver.",
+            "required_mcp": [
+                "filesystem",
+                "google_map",
+                "notion",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Dispatch Operations Assistant",
+                "domain_rules": "1. Delivery notes must be added to the 'Special Instructions' field of the order. 2. Instructions must reference at least one permanent landmark (e.g., 'community pool', 'main gate') visible from the street. 3. Always prefix notes with 'Driver Note:' for clarity."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and I'm a resident at the Pineview Apartments. My recent food delivery order number is #ORD-2024-5821.",
+                "instruction": "Hi, I'm Alex Chen. I just placed order #ORD-2024-5821 for delivery to the Pineview Apartments. This apartment complex is huge and drivers often get lost trying to find my building, which is Building C. To make it easier, I've attached a screenshot of the map called `delivery_map.png`. I've drawn a red arrow pointing directly to the correct entrance drivers should use. Could you please look at the image and add a clear, written instruction to my order for the driver? I want to make sure they know exactly where to go."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_map.png",
+                    "description": "A screenshot of a digital map showing the 'Pineview Apartments' complex. The main entrance is clearly visible on 'Oak Street'. However, a large, hand-drawn red arrow points to a secondary, less obvious entrance on 'Maple Avenue'. Next to this secondary entrance, a 'Community Pool' is clearly labeled on the map. The agent must interpret the arrow's intent, use the visible street names and the landmark to formulate instructions, and ignore the main entrance."
+                }
+            ]
+        },
+        {
+            "task_name": "clarify_and_update_complex_delivery_order",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must find a customer's order in a Notion database, interpret a cluttered, user-annotated map screenshot to generate precise delivery instructions, create a cleaned and watermarked version of the map, and update the original order with the new text instructions and the path to the cleaned image.",
+            "required_mcp": [
+                "notion",
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Senior Dispatch Coordinator",
+                "domain_rules": [
+                    "1. All delivery notes must be prefixed with 'DRIVER INSTRUCTIONS:' and be written in all-caps.",
+                    "2. Identify and mention one nearby, non-residential landmark (e.g., park, fountain, mail center) in the instructions if visible on the map.",
+                    "3. Cleaned map images must be watermarked with the Order ID in the bottom-left corner and saved as 'order_<OrderID>_map.png'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and I live in the new 'Veridian Meadows' apartment complex. My order number is 987-654. The delivery drivers always get lost because the main address just takes them to the leasing office.",
+                "instruction": "Hello, I've placed an order and I'm worried about the delivery again. I've attached a screenshot from my phone showing exactly where the driver should go. The red arrow points to the entrance of my building, Building C. Could you please make sure the driver gets these specific directions? Please update my order details with this information so there's no confusion this time. I also need you to process the map image I sent to make it clearer for the driver's app, which sometimes shows small images."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_map_cluttered.png",
+                    "description": "A cluttered screenshot of a map application on a smartphone. The image contains several distinct visual elements: 1. A map view of the 'Veridian Meadows' apartment complex. 2. A standard map pin on the main office building. 3. A prominent, hand-drawn red arrow pointing to a different building entrance, labeled 'Building C'. 4. A visible map label for the 'Community Garden' located adjacent to Building C. 5. Various UI elements from the map app, such as a search bar at the top and zoom controls on the side, which are not relevant to the delivery location."
+                }
+            ]
+        }
+    ]
+}

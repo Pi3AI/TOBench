@@ -1,0 +1,93 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Explaining Policy Renewal Changes from a Document with Charts",
+        "description": "A user receives their annual auto insurance policy renewal as a PDF. The document includes several charts comparing the new premium and coverage levels to the previous year's. The user finds it confusing and asks for a simple explanation. The agent acts as an insurance advisor, analyzing the text and visual data in the PDF to provide a clear, bullet-pointed summary of the key changes.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "summarize_insurance_policy_changes",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an auto insurance renewal PDF containing text and charts, and create a simple Word document summarizing the key changes in premium and coverage.",
+            "required_mcp": [
+                "pdf-tools",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Insurance Advisor",
+                "domain_rules": "1. The summary must begin with a greeting to the user by name (e.g., 'Hello Alex Chen,'). 2. The final summary document must be named 'Policy_Summary_for_[UserName].docx'. 3. All monetary values mentioned in the summary must be formatted with a dollar sign (e.g., $1,350)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a client who has just received my annual auto insurance renewal policy. I find the document dense and would like a quick overview of the important changes.",
+                "instruction": "Hello, my name is Alex Chen. I've attached my auto insurance renewal document, `AutoPolicy_Renewal_AC.pdf`. I find these documents a bit confusing with all the charts and numbers. Could you please take a look and create a simple Word document for me? I just need a straightforward, bullet-pointed summary of the main changes from last year to this year, covering the total cost and my main coverage levels. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "AutoPolicy_Renewal_AC.pdf",
+                    "description": "A one-page PDF document for an auto insurance renewal. The document contains the policyholder's name (Alex Chen). It includes a bar chart titled 'Premium Comparison' showing last year's premium ($1,200) and this year's premium ($1,350). It also contains a simple table detailing 'Coverage Changes', showing increases in Bodily Injury Liability (from $100k/$300k to $150k/$350k) and Property Damage Liability (from $50k to $75k), and a decrease in the Collision Deductible (from $1,000 to $500). The agent must visually interpret the chart and table to extract these specific values and explain the changes."
+                }
+            ]
+        },
+        {
+            "task_name": "summarize_insurance_renewal_changes",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must analyze an auto insurance renewal PDF, which includes text and charts, to identify key policy changes (premium and coverage). It then needs to create a summary of these changes in a new Word document, formatted according to specific rules.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Customer Service Advisor",
+                "domain_rules": [
+                    "1. The summary document must be named 'Policy_Summary_for_Alex_Chen.docx'.",
+                    "2. The summary must begin with a 'Heading 1' style title: 'Your Auto Policy Renewal Summary'.",
+                    "3. All monetary values in the summary must be presented in the format '$XXX.XX' (e.g., $1375.00)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a graphic designer. I just received my auto insurance renewal, and honestly, I don't have time to decipher it. The premium went up, but I'm not sure why. My policy number is AX-582910.",
+                "instruction": "Hello, I've attached my latest auto insurance renewal document, `renewal_2024.pdf`. I find it really confusing with all the charts and text. Could you please take a look and explain the key changes to me compared to last year? I'm mainly interested in why my premium changed and if my coverage is different. Please create a simple, easy-to-read summary for me in a new document. A clear, bullet-pointed breakdown would be great."
+            },
+            "input_files": [
+                {
+                    "file_name": "renewal_2024.pdf",
+                    "description": "A two-page PDF document for an auto insurance policy renewal. Page 1 contains policyholder information (Name: Alex Chen, Policy #: AX-582910) and a summary of the new premium. Page 2 features a section titled 'Your Year-Over-Year Comparison'. This section includes a prominent bar chart that visually compares 'Last Year's Premium' ($1250.50) and 'This Year's Premium' ($1375.00). Below the chart, a paragraph of text explains that the premium increase is due to an enhancement in coverage. A small table then specifies that the Bodily Injury Liability coverage was increased from '$50,000 per person / $100,000 per accident' to '$100,000 per person / $300,000 per accident', while other coverages like Collision and Comprehensive remain unchanged. The agent must connect the visual data from the chart with the textual explanation and table details to create the summary."
+                }
+            ]
+        },
+        {
+            "task_name": "explain_and_reformat_insurance_policy_changes",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a complex insurance renewal PDF containing text, tables, and charts. The agent must synthesize information from these different modalities to create a new, structured Word document that summarizes key policy changes, explains the reasons for a premium increase by finding a note in the fine print, and presents the data in a newly formatted side-by-side comparison table, adhering to strict formatting rules.",
+            "required_mcp": [
+                "pdf-tools",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Insurance Analyst",
+                "domain_rules": "1. The summary document must include a side-by-side comparison table with columns: 'Coverage', 'Previous Year', 'Current Year', and 'Change'.\n2. Key financial figures (premiums, coverage limits) in the explanatory text must be bolded.\n3. Any explanation for a premium increase must be followed by a disclaimer in 10pt font: '*Policy premiums are subject to annual review based on regional data and policyholder driving record.*'"
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a long-time policyholder. My policy number is AX-4589-2023.",
+                "instruction": "Hello, I just received my auto insurance renewal document, `policy_renewal_2024.pdf`. I’m finding it quite confusing. The price went up, and I can see from the charts that some coverages have changed, but I don't really understand the details or why. Could you please help me? I need a simple summary. Please create a new Word document for me. In that document, I'd like a clear table that puts last year's and this year's coverage and costs side-by-side so I can easily compare them. After the table, please write out a simple explanation of the most important changes and, if the document says, why they happened. Please name the final file `Policy_Summary_for_Alex_Chen.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "policy_renewal_2024.pdf",
+                    "description": "A 3-page PDF for an auto insurance policy renewal. Page 1 contains policyholder details and the new total premium. Page 2 features two bar charts: one compares the 'Previous Policy Term' ($850) vs. 'New Policy Term' ($925) total premiums. The second chart breaks down the premium by coverage type. Page 3 contains a detailed table of coverage limits and deductibles for both years. CRITICAL DETAIL: At the bottom of page 3, a fine-print text note reads: 'The increase in your Collision premium is based on updated regional accident frequency data for your vehicle model.' The agent must find this note to explain the 'why' and must extract/synthesize data from all charts and tables to build the requested comparison table in the new Word document."
+                }
+            ]
+        }
+    ]
+}

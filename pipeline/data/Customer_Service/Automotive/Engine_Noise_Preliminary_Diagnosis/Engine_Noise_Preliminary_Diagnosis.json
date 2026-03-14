@@ -1,0 +1,92 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Engine Noise Preliminary Diagnosis",
+        "description": "A user hears a strange noise coming from their engine and uploads an audio recording. The agent acts as a virtual diagnostic mechanic, analyzing the audio characteristics, cross-referencing with known issues via video tutorials, and generating a text report of potential causes.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "youtube",
+            "word",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "engine_noise_diagnosis_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a car engine video, search YouTube for potential causes of the specific noise, and compile a summary report in a Word document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "youtube",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Automotive Diagnostics Assistant",
+                "domain_rules": "1. Report Header: The Word document must start with a Level 1 Heading titled 'Preliminary Noise Diagnosis'.\n2. Content Structure: The report must list exactly 3 potential causes derived from the search results."
+            },
+            "user_request": {
+                "user_intro": "A daily commuter with limited mechanical knowledge who is worried about a new sound coming from their car engine.",
+                "instruction": "I recorded this video `engine_video.mp4` because my car started making a rhythmic ticking sound today. I need your help with two things:\n\nFirst, please extract just the audio track from the video and save it as an MP3 file named `engine_audio.mp3` so I can share it with my mechanic.\n\nSecond, search on YouTube for what causes this kind of 'engine ticking noise'. Create a Word document named `diagnosis.docx` that lists 3 possible causes you find, along with the links to the videos. This will help me explain the issue when I go to the shop."
+            },
+            "input_files": [
+                {
+                    "file_name": "engine_video.mp4",
+                    "description": "A 15-second video recording taken under the open hood of a sedan. Visually, the engine block vibrates slightly. The audio track is dominated by a loud, sharp, rhythmic 'ticking' or 'tapping' sound that stands out against the background hum of the engine."
+                }
+            ]
+        },
+        {
+            "task_name": "engine_noise_diagnosis_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from an engine video, research potential causes for the specific sound on YouTube, and generate a structured Word report containing a table of causes and reference video links.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "youtube",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Automotive Diagnostic Consultant",
+                "domain_rules": "1. Audio Extraction: The isolated audio track must be saved as `engine_noise.mp3`. 2. Report Formatting: The output Word document (`Diagnosis_Report.docx`) must contain a Title \"Engine Noise Analysis\" and a table with columns for \"Potential Cause\" and \"Reference Video URL\". 3. Content Verification: The table must list at least 3 distinct potential causes found via YouTube search."
+            },
+            "user_request": {
+                "user_intro": "I am a daily commuter who knows very little about cars. My vehicle started making a worrying sound this morning, and I want to understand the potential severity before going to a mechanic.",
+                "instruction": "I recorded a video (`engine_bay_noise.mp4`) of my car engine making a strange rhythmic ticking sound. First, please extract the audio from this video and save it as an MP3 so I can share it easily. Next, search YouTube to identify what mechanical issues typically cause this specific type of ticking noise. Finally, create a Word document diagnosis report that lists the potential causes you discovered, along with links to the YouTube videos you used for reference, so I can compare the sounds myself."
+            },
+            "input_files": [
+                {
+                    "file_name": "engine_bay_noise.mp4",
+                    "description": "A 15-second video recording of a car engine bay. Visually, the engine vibrates slightly. Audio-wise, there is a prominent, high-pitched, rhythmic metallic ticking sound (resembling a sewing machine) that is clearly audible over the background idle hum."
+                }
+            ]
+        },
+        {
+            "task_name": "engine_noise_differential_diagnosis",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract and standardize audio from a user's engine video, research differential diagnoses (costs/symptoms) and reference videos, and compile a structured Word report with comparison tables and footnotes.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "youtube",
+                "google-search",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Automotive Diagnostic Consultant",
+                "domain_rules": "1. Audio Standard: Any isolated diagnostic audio must be saved at exactly 44100Hz sample rate for clarity. 2. Report Structure: The differential diagnosis must be presented in a Word table with columns for 'Potential Issue', 'Urgency', and 'Estimated Cost'. 3. Citations: Reference video URLs must be inserted as formal footnotes, not pasted directly into the body text."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelance designer who relies on her 2015 Honda Civic for work. She is anxious about a new engine noise and needs organized evidence to present to a mechanic.",
+                "instruction": "My 2015 Honda Civic started making a scary ticking noise today. I recorded a video of the engine bay, `engine_noise_video.mp4`. My neighbor thinks it's either a 'Rod Knock' or just 'Valve Chatter', but I need to be sure before I go to the shop.\n\nPlease prepare a diagnostic packet for me. First, extract the audio from my video and save it as `diagnostic_audio.mp3`; ensure the sample rate is set to 44100Hz so the mechanic can hear the details clearly. \n\nNext, research these two potential issues (Rod Knock vs. Valve Chatter) for my specific car model. Create a `Diagnostic_Report.docx` that includes a comparison table showing the Urgency and Estimated Repair Cost for each. Finally, find one good YouTube example video for *each* of these sounds and cite them as footnotes in the report so I can prove I've done my homework."
+            },
+            "input_files": [
+                {
+                    "file_name": "engine_noise_video.mp4",
+                    "description": "A 30-second video recording of a 2015 Honda Civic engine bay. Visually, the engine vibrates slightly. The audio track captures a distinct, rhythmic metallic clicking sound that is crucial for the diagnosis."
+                }
+            ]
+        }
+    ]
+}

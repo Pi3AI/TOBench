@@ -1,0 +1,125 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Social Media Promotional Video Generation",
+        "description": "A boutique owner provides a few short video clips of a new product and a logo image. They want to create a simple promotional video for social media. The agent acts as a marketing assistant, trimming and merging the clips, adding the logo as a watermark, and overlaying promotional text like 'New Arrival!' or '20% Off!'.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "bakery_promo_video_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Combine two video clips of a croissant, add promotional text overlays, and place a logo watermark to create a simple promotional video for a bakery.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Marketing Assistant",
+                "domain_rules": [
+                    "1. All final videos must be in MP4 format.",
+                    "2. The company logo must always be placed in the top-right corner of the video.",
+                    "3. Promotional text should use a white font color for high visibility."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of a small local bakery called 'Sweet Treats'. I'm not very tech-savvy and need help making a short video for my Instagram page to promote our new product.",
+                "instruction": "Hi there! I need a simple promotional video for our new butter croissant. I have uploaded two short video clips, `clip1.mp4` and `clip2.mp4`, and our bakery's logo, `logo.png`. Could you please combine these two clips into one continuous video? Then, I would like the text 'Sweet Treats Bakery' to appear at the top of the video for its entire duration. Also, please add the text 'Freshly Baked!' near the bottom of the video, but only for the first three seconds. Lastly, please put our logo on the video. The final video should be named `croissant_promo.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1.mp4",
+                    "description": "A 5-second video clip showing a close-up of a golden-brown croissant being pulled apart, revealing flaky layers inside. The clip has no audio."
+                },
+                {
+                    "file_name": "clip2.mp4",
+                    "description": "A 5-second video clip showing the same croissant resting on a clean white plate, with steam gently rising from it. The clip has no audio."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A simple, circular logo for 'Sweet Treats Bakery'. The logo has a transparent background and features a stylized cupcake graphic with the bakery's name."
+                }
+            ]
+        },
+        {
+            "task_name": "jewelry_promo_video_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a social media promotional video for a new jewelry product by trimming and merging video clips, adding a logo watermark, overlaying promotional text, and applying fade transitions, while also reformatting the video to a portrait aspect ratio.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Specialist",
+                "domain_rules": "1. Final video must be in a portrait aspect ratio (9:16) suitable for social media stories. 2. Watermarks must be placed in the top-right corner and scaled to 10% of the video's width. 3. All promotional text must use a white font color with a semi-transparent black background box for readability."
+            },
+            "user_request": {
+                "user_intro": "I'm Maya, the owner of a small online boutique called 'Luna Gems'. I handcraft all my jewelry and I'm not very good with video editing software.",
+                "instruction": "Hi there! I need your help creating a short promotional video for my new 'Starlight Necklace'. I have provided two video clips, `necklace_close_up.mp4` and `necklace_model.mp4`, and my shop's logo, `luna_gems_logo.png`. First, please take the part of `necklace_close_up.mp4` from the 1-second mark to the 4-second mark, which shows the gem sparkling. Then, please take the section of `necklace_model.mp4` from 3 seconds to 7 seconds, where the model is smiling. Please combine these two clips in that order using a gentle dissolve transition that lasts about half a second. Next, please add my logo to the video so it is visible the whole time. Also, I want some text to appear. At the very beginning, please show 'New Arrival: Starlight Necklace' for the first three seconds. Then, for the last three seconds of the video, please display 'Shop Now at lunagems.com'. Finally, please make sure the video starts with a one-second fade-in and ends with a one-second fade-out. Please name the final video `starlight_promo.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "necklace_close_up.mp4",
+                    "description": "A 5-second, high-quality, landscape (1920x1080) video showing a macro shot of a silver necklace with a sparkling crystal pendant. The most prominent sparkle occurs between the 1 and 4-second marks."
+                },
+                {
+                    "file_name": "necklace_model.mp4",
+                    "description": "An 8-second, landscape (1920x1080) video of a model wearing the 'Starlight Necklace'. From the 3 to 7-second mark, she turns her head slightly and smiles, causing the necklace to catch the light."
+                },
+                {
+                    "file_name": "luna_gems_logo.png",
+                    "description": "A square logo (500x500 pixels) for 'Luna Gems'. The image has a transparent background with stylized white text and a crescent moon graphic."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_clip_promo_video_with_complex_edits",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a vertical social media promotional video for a new coffee drink. This involves format conversion, trimming, speed adjustment, multi-step concatenation with transitions, logo image pre-processing (resizing, contrast adjustment), changing the final video's aspect ratio, and adding timed text overlays sourced from a separate file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Video Marketing Editor",
+                "domain_rules": "1. Final video output must be in .mp4 format with a 9:16 aspect ratio (vertical). 2. Watermarks must be resized to be no more than 15% of the video's width and placed in the top-right corner. 3. All promotional text must use a white font with a semi-transparent black background box for readability."
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of 'The Daily Grind' coffee shop. We're launching a new specialty drink and I've shot some raw footage on my phone. I need help turning it into a professional-looking promo video for our Instagram stories.",
+                "instruction": "Hello, I need you to create a short promotional video for our new 'Velvet Mocha' drink. I've uploaded three video clips (`clip1.mp4`, `clip2.mov`, `clip3.mp4`) and our shop's logo (`logo.png`). I also put the text I want in `promo_details.txt`. Here's what I have in mind:\n1. The final video should be vertical, for a phone screen.\n2. Start with the espresso pour from `clip1.mp4`, but please only use the most cinematic part, from the 2-second mark to the 5-second mark.\n3. Next, transition smoothly to the milk steaming shot from `clip2.mov`. I know it's a different file type, so you'll probably need to handle that. A simple dissolve effect between these first two clips would be great.\n4. For the final shot, `clip3.mp4`, it's a bit shaky. Could you slow it down by half to give it a more dreamy, smooth-motion feel?\n5. Please combine these three edited parts into one final video.\n6. Our logo in `logo.png` is too big and looks a bit washed out. Please make it smaller and increase the contrast a bit before you add it as a watermark throughout the whole video.\n7. Please read the `promo_details.txt` file. I want the tagline to appear for the first 4 seconds of the video at the top, and the special offer to appear for the last 5 seconds at the bottom.\n8. Please name the final video `velvet_mocha_promo.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1.mp4",
+                    "description": "A 10-second horizontal video showing a close-up of dark espresso being poured into a white cup. The most visually appealing part is between 2 and 5 seconds."
+                },
+                {
+                    "file_name": "clip2.mov",
+                    "description": "An 8-second horizontal video in .mov format. It shows a metal milk frothing wand steaming milk in a pitcher, creating a vortex. The clip is already in slow motion."
+                },
+                {
+                    "file_name": "clip3.mp4",
+                    "description": "A 7-second horizontal video of a finished latte art coffee, with chocolate shavings being sprinkled on top. The camera movement is slightly unstable/shaky."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A large, 1024x1024 pixel square logo image for 'The Daily Grind' coffee shop. The logo has a white background and the design elements have somewhat low contrast, appearing slightly faded."
+                },
+                {
+                    "file_name": "promo_details.txt",
+                    "description": "A plain text file containing the following lines: `Tagline: A Hug in a Mug\nOffer: 20% Off This Week!`"
+                }
+            ]
+        }
+    ]
+}

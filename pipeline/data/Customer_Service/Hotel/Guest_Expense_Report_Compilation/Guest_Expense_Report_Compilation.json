@@ -1,0 +1,114 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Guest Expense Report Compilation",
+        "description": "A business traveler sends multiple photos of dinner receipts and taxi slips incurred during their stay, asking for a single consolidated PDF report and a calculated total. The agent acts as a Finance Assistant who processes the images into a single PDF file and calculates the total sum.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "Image-Processing-Toolkits",
+            "calculator",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "expense_receipt_consolidation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify expense amounts from receipt images, calculate the total reimbursement using a calculator, and consolidate the images into a single PDF report.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "calculator",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Expense Compliance Assistant",
+                "domain_rules": "1. Precision: Use the calculator tool to sum the amounts visible in the receipts to ensure mathematical accuracy. 2. Output Compliance: The final output must be a single merged PDF file containing all provided receipt images."
+            },
+            "user_request": {
+                "user_intro": "Alex, a field sales representative compiling a reimbursement claim after a client visit.",
+                "instruction": "Hi, I'm Alex, and I need to submit my expenses for yesterday's client meeting. I've uploaded photos of my dinner receipt and the taxi slip. Could you first check the images to calculate the total amount in dollars for me? Then, please convert these two images into a single PDF file named `Trip_Expenses.pdf` so I can attach it to my claim form."
+            },
+            "input_files": [
+                {
+                    "file_name": "dinner_receipt.jpg",
+                    "description": "A clear photograph of a restaurant receipt. The itemized lines show 'Burger: $16.00', 'Iced Tea: $4.00', 'Tax: $1.60', and a clearly printed 'Total: $21.60' at the bottom."
+                },
+                {
+                    "file_name": "taxi_receipt.png",
+                    "description": "A scanned image of a taxi payment slip. It shows the date, taxi company logo, and a bold 'Total Fare: $18.40' in the center."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_expense_report_with_summary",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Calculate the total expenses from multiple receipt images, create a summary cover page image with the total, convert all images to PDF, and merge them into a single expense report file.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "calculator",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Finance Claims Specialist",
+                "domain_rules": "1. Report Structure: The final PDF must begin with a generated cover page displaying 'Total Reimbursement: $<amount>', followed by the receipt pages. 2. File Conversion: Every image (receipts and cover page) must be converted to PDF format before being merged. 3. Accuracy: The total amount must be the exact sum of the visible totals on the provided receipts."
+            },
+            "user_request": {
+                "user_intro": "Jordan, a field sales representative who has just returned from a client visit and needs to submit a reimbursement claim.",
+                "instruction": "I'm back from my trip and need to submit my expenses. I've attached photos of the three receipts I collected (dinner, taxi, and a hotel charge). Please calculate the total amount for me first. Then, generate a single PDF report named `jordan_expenses.pdf`. This report should start with a cover page that clearly shows the total reimbursement amount I calculated, followed by the three receipt images in the order I uploaded them."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_dinner.jpg",
+                    "description": "A photo of a restaurant receipt. The text is legible and shows a 'Total' line with the amount '$42.50'."
+                },
+                {
+                    "file_name": "receipt_taxi.png",
+                    "description": "A digital screenshot of a taxi ride receipt. The final amount paid is displayed as '$18.00'."
+                },
+                {
+                    "file_name": "receipt_hotel_misc.jpg",
+                    "description": "A photo of a hotel miscellaneous charge slip. It lists an item for 'Business Center Services' with a total of '$25.50'."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_secured_expense_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process low-quality receipt photos (correcting orientation and brightness), calculate the total expense, merge them into a single PDF, stamp the total as a watermark, and encrypt the file using the user's employee ID.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "calculator",
+                "pdf-mcp-server"
+            ],
+            "agent_config": {
+                "role": "Corporate Expense Compliance Auditor",
+                "domain_rules": "1. Visual Standards: All receipt images must be visually corrected (rotated to be upright, brightness adjusted for legibility) before conversion to PDF. 2. Financial Verification: The calculated sum of all receipts must be stamped on the final PDF using a text watermark with the format 'Verified Total: $X.XX'. 3. Security: The final document must be a single encrypted PDF, using the numeric portion of the user's Employee ID as the open password."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a field technician submitting a reimbursement claim. (Employee details provided in 'badge_info.txt').",
+                "instruction": "I need to submit my expense report for the last trip. I've uploaded photos of the taxi and dinner receipts, but they're a mess—one is upside down and the other is too dark to read. Please fix the images so they are legible, calculate the total cost, and compile them into a single PDF file. Per company policy, you must stamp the total amount on the pages as a watermark and password-protect the final file using just the numbers from my Employee ID found in the text file."
+            },
+            "input_files": [
+                {
+                    "file_name": "taxi_receipt_raw.jpg",
+                    "description": "A smartphone photo of a taxi receipt. The image is rotated 180 degrees (upside down). When corrected, the total amount '$42.50' is clearly visible at the bottom."
+                },
+                {
+                    "file_name": "dinner_receipt_raw.jpg",
+                    "description": "A photo of a dinner receipt. The image is underexposed and very dark (low contrast). When brightened, the Grand Total line showing '$115.00' becomes readable."
+                },
+                {
+                    "file_name": "badge_info.txt",
+                    "description": "A text file containing employee details: 'Name: Alex Chen | Role: Technician | Employee ID: TECH-8842 | Dept: Ops'."
+                }
+            ]
+        }
+    ]
+}

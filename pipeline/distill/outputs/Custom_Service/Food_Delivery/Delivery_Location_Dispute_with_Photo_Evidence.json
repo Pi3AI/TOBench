@@ -1,0 +1,118 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Delivery Location Dispute with Photo Evidence",
+        "description": "A customer reports their food as 'not delivered' despite the app showing a confirmation photo of the meal at a doorstep. The customer provides a photo of their own front door, which looks different. The agent, acting as a Logistics Investigator, must compare the two images and use the customer's address to resolve the location discrepancy.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "google_map",
+            "filesystem",
+            "memory"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "resolve_delivery_dispute_with_photos",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An agent must act as a logistics investigator to resolve a delivery dispute. The task involves comparing a courier's delivery confirmation photo with a photo from the customer to identify a location mismatch, and then using mapping tools to confirm the error and report the findings.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google_map",
+                "filesystem",
+                "memory"
+            ],
+            "agent_config": {
+                "role": "Logistics Investigator",
+                "domain_rules": [
+                    "1. Always refer to the case by its Order ID in all reports.",
+                    "2. Verify the customer's full address using the mapping tool before comparing images.",
+                    "3. Summarize the final conclusion and recommended action (e.g., refund/redelivery) in a file named `resolution_summary.txt`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am John Doe, and I am very frustrated. My dinner order (Order ID: #8675309) from 'The Good Fork' was marked as delivered, but it's nowhere to be found. My correct address is 123 Oak Street, Springfield, USA.",
+                "instruction": "Hello, I need help with my recent order, #8675309. The app says my food was delivered, and it shows a picture. That is not my front door. I have provided the photo from your app, named `delivery_photo.jpg`, and a picture I just took of my own front door, `my_door.jpg`. Please look at these two pictures, confirm my food was delivered to the wrong place, and create a report on your findings so I can get this sorted out."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_photo.jpg",
+                    "description": "A delivery confirmation photo taken by a courier. It shows a food bag placed in front of a blue door. The house number '128' is clearly visible on the wall next to the door. There is a ceramic gnome next to the doorstep."
+                },
+                {
+                    "file_name": "my_door.jpg",
+                    "description": "A photo taken by the customer, John Doe. It shows a red front door with a brass knocker. The house number '123' is visible on the door itself. There is a plain, black doormat on the ground, but no other decorations."
+                }
+            ]
+        },
+        {
+            "task_name": "resolve_delivery_dispute_with_photos",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent acts as a logistics investigator to resolve a delivery dispute by comparing a driver's confirmation photo with the customer's photo, using the customer's address to geolocate the correct house, and identifying the likely incorrect delivery location.",
+            "required_mcp": [
+                "filesystem",
+                "google_map",
+                "Image-Processing-Toolkits",
+                "memory"
+            ],
+            "agent_config": {
+                "role": "Logistics Investigator",
+                "domain_rules": [
+                    "1. The final investigation conclusion must be saved in a text file named 'report_[OrderID].txt'.",
+                    "2. Before reaching a conclusion, the report must list at least three specific visual differences between the two provided photos.",
+                    "3. The report must geocode the customer's address to verify the correct location as part of the investigation process."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my order ID is 880521. My delivery address is 144 Northwood Avenue, Springfield, IL 62704. The app says my food was delivered, but it's not here.",
+                "instruction": "Hello, I need help with a recent order. The app sent a delivery confirmation photo, but the location in the picture is definitely not my front door. I've attached that confirmation photo, named `delivery_confirmation.jpg`, and a photo I just took of my own front door, named `my_door.jpg`. Could you please look at these two pictures, check my address, and figure out what happened to my order? I need a clear summary of your findings."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_confirmation.jpg",
+                    "description": "A photo taken by a delivery driver showing a food bag placed on a doorstep. The front door is red, and the house number '142' is clearly visible in a brass finish to the right of the door. The doormat is a plain, dark coir mat. There is a small, withered potted fern to the left of the door."
+                },
+                {
+                    "file_name": "my_door.jpg",
+                    "description": "A photo taken by the customer showing their own front door. The door is dark blue, and the house number '144' is visible in a silver finish. The doormat has the word 'WELCOME' printed on it. There are no plants visible near the door."
+                }
+            ]
+        },
+        {
+            "task_name": "resolve_delivery_dispute_with_gps_and_visual_evidence",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Investigate a food delivery dispute by comparing a driver's proof-of-delivery photo with a customer's photo. The agent must extract and use GPS metadata from the driver's image, enhance the image to reveal a house number, use map tools to pinpoint the incorrect delivery location, and document the findings.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google_map",
+                "filesystem",
+                "memory"
+            ],
+            "agent_config": {
+                "role": "Senior Logistics Investigator",
+                "domain_rules": [
+                    "1. All key findings (e.g., customer address, incorrect delivery address, GPS coordinates) must be logged into memory before generating a final report.",
+                    "2. Any new images created during the investigation (e.g., crops, enhancements) must be saved with a descriptive name in the `/investigation/results/` directory.",
+                    "3. The final conclusion must state both the customer's correct address and the determined incorrect delivery address, citing the evidence found."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is John Smith, and my order number is ORD-78901. My delivery address is 123 Maple Street, Anytown, USA.",
+                "instruction": "Hello, I am contacting you because my food order never arrived, but the app says it was delivered. The app provides a confirmation picture, but that is definitely not my house. I have put the driver's photo and a photo of my own front door into a folder for this case, which is located at `/investigation/ORD-78901/`. The driver's photo is named `delivery_proof.jpg` and my photo is `my_house.jpg`. Please investigate this situation thoroughly and determine where my order was actually delivered. I need a clear report on what happened."
+            },
+            "input_files": [
+                {
+                    "file_name": "/investigation/ORD-78901/delivery_proof.jpg",
+                    "description": "A proof-of-delivery photo taken by a driver. It shows a food bag in front of a dark green door with a white-painted doorframe. The house number '129' is faintly visible on the frame above the door, but it is partially obscured by shadow and requires image enhancement (e.g., brightness/contrast adjustment) to be read clearly. This image critically contains embedded EXIF GPS data corresponding to the approximate location of 129 Maple Street, Anytown, USA."
+                },
+                {
+                    "file_name": "/investigation/ORD-78901/my_house.jpg",
+                    "description": "A clear photo provided by the customer, John Smith. It shows a bright yellow front door with a large, distinct brass house number '123' mounted directly on the door itself. The surrounding porch features, such as the welcome mat and a potted plant, are completely different from those in `delivery_proof.jpg`."
+                }
+            ]
+        }
+    ]
+}

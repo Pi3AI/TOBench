@@ -1,0 +1,100 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "VIP Guest Welcome Presentation",
+        "description": "The hotel manager wants to prepare a personalized welcome presentation for a VIP. They provide a photo of the guest and some key interests. The agent, as a VIP relations assistant, creates a short, elegant PowerPoint presentation including the guest's photo, a welcome message, and images of local attractions tailored to their interests.",
+        "candidate_mcp": [
+            "pptx",
+            "google-image-search",
+            "Image-Processing-Toolkits",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_vip_welcome_presentation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a personalized welcome PowerPoint presentation for a VIP hotel guest, including their photo, a welcome message, and images of local attractions based on their stated interests.",
+            "required_mcp": [
+                "pptx",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "VIP Relations Assistant",
+                "domain_rules": "1. The presentation must use a 'modern_blue' color scheme. 2. The first slide is a title slide with the guest's name and photo. 3. Each subsequent slide must feature one local attraction with its image and a brief title."
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, the General Manager of the Grand Starlight Hotel. We have a very important guest, Mr. David Miller, arriving tomorrow.",
+                "instruction": "Hello, I need your help to prepare a personalized welcome presentation for a VIP guest, Mr. David Miller. I have attached a photo of him, `miller_photo.jpg`. Mr. Miller is very interested in modern art and fine dining. Please create a short and elegant PowerPoint. The first page should welcome Mr. Miller by name and include his picture. Then, please add two more slides: one showcasing a local modern art museum and another showing a top-rated fine dining restaurant. Please find some nice pictures for those places. Please save the final file as `Welcome_Mr_Miller.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "miller_photo.jpg",
+                    "description": "A professional headshot of a middle-aged man, Mr. David Miller. The photo is well-lit and has a neutral background, making it suitable for a welcome presentation. The agent may need to resize or crop the image to fit elegantly onto a title slide."
+                }
+            ]
+        },
+        {
+            "task_name": "create_vip_welcome_presentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "As a hotel's VIP relations assistant, create a personalized PowerPoint presentation for a guest. This involves processing the guest's photo, searching for local attractions based on their interests, and assembling a polished, multi-slide presentation according to specific branding rules.",
+            "required_mcp": [
+                "pptx",
+                "google-image-search",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "VIP Relations Assistant",
+                "domain_rules": [
+                    "1. Title Slide: Must contain the guest's full name and the hotel's name ('The Grand Horizon Hotel').",
+                    "2. Guest Photo Style: The guest's photo on the title slide must be cropped to a 1:1 aspect ratio (a square) and have a soft edge effect applied.",
+                    "3. Content Slides: Each slide must feature one high-quality image of a local attraction and its name as the slide title."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am the manager at The Grand Horizon Hotel in Chicago. A very important guest, Dr. Eleanor Vance, is arriving tomorrow.",
+                "instruction": "Hello, I need a professional welcome presentation for Dr. Eleanor Vance. I have attached her photo, which is named `dr_vance.jpg`. Could you please create a short PowerPoint presentation? The first slide should be a welcome message. I want her photo on that first slide to look very polished, maybe with a stylish crop. Dr. Vance is interested in modern architecture and fine dining, so please add a couple of separate slides showing some famous Chicago examples for each of those interests. Please name the final file `Welcome_Dr_Vance.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "dr_vance.jpg",
+                    "description": "A professional-looking, rectangular portrait photo of a woman with a standard 3:4 aspect ratio. The agent must crop this image into a square (1:1 ratio) before inserting it into the presentation and then apply a visual effect to soften the edges, as per the specified domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "create_vip_welcome_package",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a comprehensive welcome package for a VIP hotel guest. This involves reading the guest's profile from a Word document, enhancing their photo, creating a personalized PowerPoint presentation with images of local attractions based on their interests, and generating a complementary itinerary in a separate Word document.",
+            "required_mcp": [
+                "pptx",
+                "google-image-search",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "VIP Relations Concierge",
+                "domain_rules": "1. Presentation Style: Use the 'modern_blue' color scheme for the presentation and ensure all images of attractions are framed with a soft shadow effect. 2. Photo Presentation: The guest's profile photo on the title slide must be presented within a circular frame. 3. Itinerary Document: The Word itinerary must have a title, a brief welcome paragraph, and each recommended location must be listed under a 'Heading 2' style."
+            },
+            "user_request": {
+                "user_intro": "I am the general manager of a luxury hotel in Tokyo. We have a very important guest, Mr. Alex Chen, arriving soon. I need your help to prepare a personalized digital welcome package to be displayed in his suite.",
+                "instruction": "Hello, I'm the hotel manager. We need to prepare a special welcome for a VIP guest, Mr. Alex Chen. I've put all the details about his interests and some specific requests in a Word document named `guest_brief.docx`. I've also attached his photo, `alex_chen.jpg`, but it's a bit casual, so please make it look more polished for the presentation. Your main task is to create an elegant PowerPoint presentation. The first slide should be a title slide with his enhanced photo and a warm welcome message. Following that, please create at least two more slides showcasing local attractions that align with his interests mentioned in the brief. Find some high-quality, appealing photos for these attractions. Finally, to complement the presentation, please also create a simple itinerary in a Word document. This document should list the attractions you've chosen with a short description for each, so he has something to reference. Please name the final files `Welcome_Alex_Chen.pptx` and `Itinerary_Alex_Chen.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "guest_brief.docx",
+                    "description": "A Word document containing the VIP guest's details. The document text is: 'Guest Name: Mr. Alex Chen. Interests: Contemporary architecture and traditional Japanese gardens. Special Request: He is a minimalist, so please keep the presentation design clean and uncluttered. Focus on high-impact visuals.'"
+                },
+                {
+                    "file_name": "alex_chen.jpg",
+                    "description": "A high-quality, casual portrait photo of the guest, Mr. Alex Chen. The photo is a standard rectangular portrait. The agent is expected to interpret the request 'make it look more polished' by potentially adjusting brightness or contrast before inserting it into the presentation and applying the circular frame as per domain rules."
+                }
+            ]
+        }
+    ]
+}

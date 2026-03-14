@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Expense Receipt Compilation Report",
+        "description": "A freelance accountant needs to create a reimbursement report from a batch of raw receipt photos taken with a phone. The agent acts as an expense auditor who processes the images (cropping/resizing) and compiles them into a structured Word document with an itemized summary table.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_expense_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a structured expense report in Word by processing two raw receipt images (resizing) and extracting their details (Date, Vendor, Amount) into a summary table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Expense Compliance Specialist",
+                "domain_rules": "1. Image Standardization: Before insertion, all receipt images must be resized to a width of 400 pixels to ensure the document file size remains manageable.\n2. Table Structure: The summary table must explicitly include three columns: 'Date', 'Vendor', and 'Amount'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a freelance consultant who has just returned from a client visit and needs to submit expenses for reimbursement.",
+                "instruction": "I have two photos of receipts from my trip today (`coffee_receipt.jpg` and `taxi_receipt.jpg`). Please create a Word document named `Expense_Report.docx` for me. I need you to include the images of the receipts in the document and also create a table that summarizes the details (date, vendor, and cost) for each one so my client can read them easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "coffee_receipt.jpg",
+                    "description": "A clear photo of a coffee shop receipt. Text is legible: Vendor: 'Blue Bottle Coffee', Date: '2023-10-15', Amount: '$6.50'. The image is originally 1080x1920 pixels."
+                },
+                {
+                    "file_name": "taxi_receipt.jpg",
+                    "description": "A photo of a taxi service printed receipt. Text is legible: Vendor: 'City Cab Co.', Date: '2023-10-15', Amount: '$28.00'. The image is originally 1200x1600 pixels."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_receipts_into_word_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract data from receipt images to create a structured Word expense report with a formatted table and insert resized versions of the original images as appendices.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Expense Auditor",
+                "domain_rules": "1. Image Processing: All receipt images must be resized to a width of 400 pixels (maintaining aspect ratio) before being inserted into the document. 2. Table Formatting: The summary table (Date, Vendor, Amount) must have its header row highlighted with hex color '4472C4' and text color 'FFFFFF'. 3. Document Structure: The report must conclude with a Heading 1 section titled 'Appendices' containing the processed images."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelance consultant who has just completed a client visit and needs to submit expenses immediately but lacks time for manual formatting.",
+                "instruction": "I've uploaded three photos of the receipts from my trip. Please create a professional Word expense report named `Expense_Report.docx` for me. You need to read the Date, Vendor, and Amount from each image to build a summary table, and please calculate the total at the bottom. Since these are raw photos, please resize them to a width of 400 pixels so they aren't too huge, and attach them at the end of the document as evidence. Make sure the table header looks professional—use that standard corporate blue style."
+            },
+            "input_files": [
+                {
+                    "file_name": "taxi_receipt.jpg",
+                    "description": "A photo of a taxi receipt. Visual text clearly shows: Date: '2023-11-10', Vendor: 'City Cab Co.', Amount: '$42.50'. The image is high resolution (3000x4000) and needs resizing."
+                },
+                {
+                    "file_name": "lunch_receipt.jpg",
+                    "description": "A photo of a restaurant bill. Visual text clearly shows: Date: '2023-11-10', Vendor: 'Downtown Bistro', Amount: '$28.00'. The image is high resolution and needs resizing."
+                },
+                {
+                    "file_name": "supplies_receipt.jpg",
+                    "description": "A photo of a store receipt. Visual text clearly shows: Date: '2023-11-11', Vendor: 'Tech Station', Amount: '$15.99'. The image is high resolution and needs resizing."
+                }
+            ]
+        },
+        {
+            "task_name": "create_structured_expense_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of raw receipt photos (detecting orientation and resizing), extract financial data to calculate totals, and generate a strictly formatted Word expense report with a summary table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Expense Auditor",
+                "domain_rules": "1. Image Compliance: Before insertion, all receipt images must be visually upright (rotate if necessary) and resized to a standard width of 400 pixels while maintaining aspect ratio. 2. Table Formatting: The summary table header must use the specific corporate blue background (Hex: 4472C4) with white text, and all columns containing monetary values must be strictly right-aligned. 3. Content Structure: The document must begin with the summary table followed by an 'Evidence' section, where each receipt image is preceded by a Level 2 Heading formatted as 'YYYY-MM-DD : Vendor Name'."
+            },
+            "user_request": {
+                "user_intro": "Alex Rivera, a freelance field consultant who has just returned from a chaotic business trip for 'Project Zeta'. He captures receipts hurriedly with his phone, often resulting in rotated or high-resolution images that are unsuitable for direct documentation.",
+                "instruction": "I've dumped the receipt photos from my trip into the current directory. They are a bit of a mess—some are sideways, and the files are huge. Please create a formal expense report named `Project_Zeta_Expenses.docx` for me. I need a professional summary table at the top listing the Date, Vendor, Category, and Amount for each, with a final Total row. Below the table, please include the actual receipt images so the client can verify them. Make sure the images are fixed up (upright and consistent size) and the table looks like a proper finance document. I trust you to handle the technical formatting details."
+            },
+            "input_files": [
+                {
+                    "file_name": "taxi_receipt.jpg",
+                    "description": "A high-resolution photo of a taxi receipt (Date: 2024-05-12, Vendor: City Cabs, Amount: $45.00, Category: Transport). The image is rotated 90 degrees clockwise and needs 270-degree (or -90) rotation to be upright. Dimensions: 3024x4032."
+                },
+                {
+                    "file_name": "hotel_bill.jpg",
+                    "description": "A photo of a hotel invoice (Date: 2024-05-13, Vendor: Grand Stay Hotel, Amount: $200.00, Category: Lodging). The image is upright but very large (4000x3000) and must be resized."
+                },
+                {
+                    "file_name": "dinner_receipt.jpg",
+                    "description": "A photo of a restaurant receipt (Date: 2024-05-13, Vendor: The Grill House, Amount: $85.50, Category: Meals). The image is rotated 180 degrees (upside down) and requires correction."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,106 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Enhancing Listing Photos to Match a Competitor's Style",
+        "description": "A realtor's new listing photos look dark and uninviting. They provide one of their photos and a reference image from a competitor's successful listing that is bright and airy. The agent acts as a professional photo editor, analyzing the style of the reference image and applying similar brightness, contrast, and saturation adjustments to the realtor's photo.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "enhance_listing_photo_style",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A user provides a dark real estate photo and a bright reference photo. The agent must adjust the brightness, contrast, and saturation of the user's photo to match the style of the reference image and save the result.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Photo Editor",
+                "domain_rules": [
+                    "1. The primary goal is to make the user's photo brighter and more vibrant, similar to the reference image.",
+                    "2. The final edited image must be saved as `edited_listing.jpg`.",
+                    "3. Place the final image in the `/output` directory."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a realtor named Alex. I've just listed a new property, but I'm not happy with how the photos turned out. They feel a bit dark and unappealing, especially compared to some of the other listings in the area.",
+                "instruction": "Hi, I'm a realtor trying to make my new listing more attractive. I have a photo from my listing, `my_listing.jpg`, which looks a bit dark. I also have a photo from a competitor's successful listing, `competitor_listing.jpg`, which has the bright and airy feel I'm going for. Could you please edit my photo to match the style of the competitor's photo? I want my photo to be brighter and more vibrant, just like the reference. Please save the final version for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_listing.jpg",
+                    "description": "A photo of a modern living room. The overall image is underexposed, making the room look dark and shadowy. The colors appear muted and lack vibrancy. The agent needs to increase the brightness, contrast, and saturation."
+                },
+                {
+                    "file_name": "competitor_listing.jpg",
+                    "description": "A photo of a different, but stylistically similar, living room. This image is well-lit, bright, and airy. The colors are vibrant and saturated, and the contrast is well-balanced, making the space look inviting. This serves as the visual target for the agent's edits."
+                }
+            ]
+        },
+        {
+            "task_name": "replicate_listing_photo_style",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "As a photo editor, analyze a bright reference real estate photo and apply similar brightness, contrast, and saturation adjustments to a client's dark photo to make it more appealing.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Photo Editor",
+                "domain_rules": [
+                    "1. Create a new directory named 'edited_photos' for the output.",
+                    "2. The final edited photo must be saved as 'living_room_enhanced.jpg' inside the new directory.",
+                    "3. Apply adjustments for brightness, contrast, and color saturation in sequence to achieve the final result."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a real estate agent named Sarah, and I am struggling to make my new property listing photos look attractive to potential buyers.",
+                "instruction": "Hello, I need your professional help with a photo for my new listing. My picture, `living_room_dark.jpg`, looks too gloomy and isn't getting any clicks. I've also sent you `competitor_bright.jpg`, which is from a very successful listing and has the exact bright, airy, and inviting style I want. Could you please edit my photo to match the feel of the competitor's photo? Specifically, I need my photo to be much brighter, have better contrast to make the details pop, and have more vibrant colors. Please process the image and save the final version for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "living_room_dark.jpg",
+                    "description": "A photograph of a living room that is underexposed and poorly lit. The image appears dark overall, with muted colors and low contrast, making the space feel uninviting and small. Details in the shadowed areas are difficult to see."
+                },
+                {
+                    "file_name": "competitor_bright.jpg",
+                    "description": "A professionally shot photograph of a different living room that serves as a style reference. This image is bright, with high contrast and vibrant, yet natural-looking, saturated colors. The lighting is even and welcoming, making the space look airy, clean, and appealing."
+                }
+            ]
+        },
+        {
+            "task_name": "realty_photo_style_and_prep_batch",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a competitor's bright photo style, applies a series of brightness, contrast, and saturation adjustments to a user's dark photo, and then prepares multiple derivative assets (final, thumbnail, watermarked) according to specific file management and branding rules.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Manager for a Real Estate Agency",
+                "domain_rules": "1. All processed images must be saved into a new directory named `processed_assets`. 2. The primary edited file must be named `listing_final.jpg`, and the watermarked version must be named `listing_social.jpg`. 3. Watermarks must use the text 'Prestige Properties', be placed in the bottom-right, and have an opacity of 0.4."
+            },
+            "user_request": {
+                "user_intro": "I'm a realtor with 'Prestige Properties'. I've just received photos for my new luxury apartment listing, but they came out a bit dark and don't have that 'wow' factor.",
+                "instruction": "Hello, I need some help getting my listing photos ready. I've uploaded one of my photos, `my_listing_dark.jpg`. It looks too gloomy. I've also uploaded `competitor_bright.jpg`, which is from a rival agency's very successful listing. I want my photo to have the same bright, vibrant, and appealing feel as theirs. Please edit my photo to match that style. Once you've created the main edited version, I also need two more things from it: first, a small thumbnail for the gallery view on our website, and second, a version with my company's name on it for posting on social media. Please handle all this for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_listing_dark.jpg",
+                    "description": "A photo of a modern living room. The image is underexposed, with dark shadows and muted colors, making the space feel uninviting. Key details in the darker areas are hard to see. The agent needs to analyze this image as the source for editing."
+                },
+                {
+                    "file_name": "competitor_bright.jpg",
+                    "description": "A reference photo of a similar modern living room. This image is well-lit, bright, and airy. The colors are vibrant and saturated, and the contrast is high, making the textures of the furniture and decor pop. The overall feeling is warm and inviting. The agent must visually analyze this image to determine the target style for the edits."
+                }
+            ]
+        }
+    ]
+}

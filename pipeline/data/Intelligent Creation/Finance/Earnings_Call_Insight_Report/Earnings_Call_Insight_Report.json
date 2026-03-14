@@ -1,0 +1,93 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Earnings Call Insight Report",
+        "description": "An equity researcher wants to quickly summarize a company's latest earnings call available on YouTube. The agent acts as a research assistant who retrieves the video transcript, extracts key financial metrics, and drafts a Word report summarizing the sentiment and key takeaways.",
+        "candidate_mcp": [
+            "youtube",
+            "youtube-transcript",
+            "word",
+            "yfinance-mcp-server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "earnings_call_summary_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a Word document report summarizing a specific company earnings call video, including the company logo and a table of real-time financial metrics fetched via tools.",
+            "required_mcp": [
+                "youtube-transcript",
+                "yfinance-mcp-server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Financial Research Assistant",
+                "domain_rules": "1. Report Structure: The document must follow this order strictly: Company Logo -> Heading 1 Title -> Financial Metrics Table -> Transcript Summary.\n2. Metrics Table: Must include exactly three rows of data: 'Current Price', 'Market Cap', and 'P/E Ratio'."
+            },
+            "user_request": {
+                "user_intro": "I am a junior portfolio manager tracking Microsoft (MSFT). I have a team meeting shortly and need a quick briefing note based on their latest earnings call.",
+                "instruction": "I have saved the Microsoft logo as `msft_logo.png`. Please generate a Word report named `MSFT_Earnings_Brief.docx` for me.\n\nFirst, access the transcript of the earnings call video at `https://www.youtube.com/watch?v=RCd32jQ` and summarize the key takeaways. \n\nThen, use your financial tools to fetch the latest market data for Microsoft (MSFT). \n\nCombine these into the document following this layout: insert the logo at the very top, followed by the title 'Earnings Summary: Microsoft'. Below the title, insert a table containing the Current Price, Market Cap, and P/E Ratio. Finally, add the summary of the call transcript."
+            },
+            "input_files": [
+                {
+                    "file_name": "msft_logo.png",
+                    "description": "A PNG image file containing the official Microsoft logo. This image must be inserted into the Word document as the header image."
+                }
+            ]
+        },
+        {
+            "task_name": "earnings_call_analysis_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a company's earnings call from a video thumbnail image, retrieve the transcript via YouTube search, fetch current financial metrics, and compile a structured Word report.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "yfinance-mcp-server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Equity Research Assistant",
+                "domain_rules": "1. Report Structure: The document must start with a Title (Heading 1) identifying the company and quarter, followed immediately by a 'Financial Snapshot' table. 2. Financial Data: The Snapshot table must contain exactly three rows: Current Stock Price, Market Cap, and Average Analyst Price Target. 3. Content: The transcript summary must be organized into clear paragraphs after the financial table."
+            },
+            "user_request": {
+                "user_intro": "A Portfolio Manager at a tech-focused hedge fund who needs quick briefings on missed earnings calls.",
+                "instruction": "I missed the livestream for the earnings call shown in the attached thumbnail image `call_thumbnail.png`. Please prepare a research note for me in a Word document. You'll need to find this specific recording on YouTube to access the transcript and summarize the key takeaways. Before the summary, I want to see the company's current market status—specifically the live stock price, market cap, and what analysts are targeting for the price. Organize this financial data in a table at the top of the doc so I can see it first."
+            },
+            "input_files": [
+                {
+                    "file_name": "call_thumbnail.png",
+                    "description": "A screenshot of a video thumbnail containing the text 'Microsoft Fiscal Year 2024 Third Quarter Earnings Conference Call' alongside the Microsoft logo. The visual text provides the necessary keywords (Company: Microsoft, Period: FY24 Q3) to search for the correct video and stock ticker (MSFT)."
+                }
+            ]
+        },
+        {
+            "task_name": "earnings_reality_check_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a company's latest earnings call by correlating executive sentiment from the YouTube transcript with post-call market performance from YFinance, and generate a Word report formatted according to a visual style guide.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "yfinance-mcp-server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Equity Research Analyst & Compliance Officer",
+                "domain_rules": "1. Data Correlation: The report must explicitly link qualitative claims (from the transcript) with quantitative market reaction (stock price delta 5 days post-call). 2. Visual Compliance: All tables must strictly adhere to the corporate color scheme defined in the style guide (Header Hex: 4472C4, Alternating Rows: F2F2F2). 3. Source Integrity: Direct quotes from the management team must be italicized."
+            },
+            "user_request": {
+                "user_intro": "Jordan, a portfolio manager at a quantitative hedge fund who values data-driven insights over generic summaries. He needs to determine if management's optimism aligns with market reality.",
+                "instruction": "I need a 'Reality Check' report for Tesla's (TSLA) most recent quarterly earnings call. \n\nFirst, locate the official earnings call recording on YouTube to establish the exact date of the event. From the transcript, extract Elon Musk's specific comments regarding the 'Robotaxi' timeline and 'FSD' licensing revenue.\n\nNext, use that event date to pull the actual stock price history for the 5 trading days immediately following the call. \n\nFinally, compile a Word document named `TSLA_Reality_Check.docx`. It should contain an Executive Summary of the extracted quotes and a 'Market Reaction' data table showing the Daily Close prices and Volume for that 5-day period. \n\nCrucially, the table must not be plain; refer to the attached `style_ref.png` and apply that exact table styling (header color and alternating row shades) to the data table in the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "style_ref.png",
+                    "description": "A screenshot of a corporate report template. It focuses on a data table style featuring a 'Medium Blue' header row (Visual analysis reveals Hex code #4472C4) with white text, and body rows that alternate between White (#FFFFFF) and very light gray (#F2F2F2). The font used in the header is bolded."
+                }
+            ]
+        }
+    ]
+}

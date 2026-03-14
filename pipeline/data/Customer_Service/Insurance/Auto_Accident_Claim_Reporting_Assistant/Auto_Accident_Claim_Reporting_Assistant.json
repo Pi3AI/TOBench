@@ -1,0 +1,111 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Auto Accident Claim Reporting Assistant",
+        "description": "A policyholder involved in a car accident has dashcam footage and smartphone photos of the damage. They need to submit a formal accident report document and ensure the video evidence is in the correct format. The agent acts as a Claims Assistant who processes the media files, verifies weather conditions at the scene, and drafts a structured Word report.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "weather",
+            "google_map",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_accident_claim_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a dashcam video to a compatible format, retrieve historical weather data for the accident time, and compile a structured Word report containing the accident details, weather conditions, and evidence photo.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "weather",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Processing Specialist",
+                "domain_rules": "1. Video Standardization: All submitted video evidence must be converted to 'mp4' format.\n2. Document Structure: The claim report must begin with a 'Heading 1' title and the evidence photo must be inserted at the bottom of the document.\n3. Context Verification: You must retrieve and explicitly mention the weather conditions for the specific date and location of the accident in the report text."
+            },
+            "user_request": {
+                "user_intro": "John Doe, a policyholder who was involved in a minor car accident yesterday and needs to submit a formal claim package to his insurance portal.",
+                "instruction": "I need help preparing my insurance claim. I have a dashcam video `dashcam.mov`, but the upload portal only accepts MP4 files, so please convert that for me first. Then, create a Word document named `claim_report.docx`. Read the details from `accident_notes.txt` and write a report that includes a title and the description of what happened. I also need you to check the actual weather for Seattle on that specific date and add a sentence about the conditions (e.g., 'The weather was clear') to the description. Finally, insert the photo `damage_photo.jpg` into the document so they can see the bumper damage."
+            },
+            "input_files": [
+                {
+                    "file_name": "accident_notes.txt",
+                    "description": "A text file containing key accident details.\nContent:\nDate: 2024-05-15\nTime: 14:30\nLocation: Seattle\nDescription: I was stopped at a red light on 4th Ave when a blue sedan rear-ended my vehicle. There were no injuries, but my rear bumper was damaged."
+                },
+                {
+                    "file_name": "dashcam.mov",
+                    "description": "A 15-second video file recorded by the car's dashcam in QuickTime format (.mov). It shows the rear-view perspective of the collision."
+                },
+                {
+                    "file_name": "damage_photo.jpg",
+                    "description": "A smartphone photo showing the dented rear bumper of the user's car. The lighting is overcast."
+                }
+            ]
+        },
+        {
+            "task_name": "accident_claim_evidence_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw dashcam footage (trim and extract audio), verify historical weather conditions for the accident time, and compile a structured Word report containing the verified data and damage photos.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "weather",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Specialist",
+                "domain_rules": "1. Document Structure: The report must start with a Heading 1 title 'Accident Claim Report'. 2. Media Separation: Video evidence must be trimmed to the specific incident duration, and its audio track must be saved as a separate file for transcription purposes. 3. Contextual Accuracy: The report must explicitly state the weather conditions retrieved from the weather service for the accident time, rather than relying solely on the user's description."
+            },
+            "user_request": {
+                "user_intro": "I am a logistics coordinator filing a formal incident report for one of our delivery drivers involved in a minor collision.",
+                "instruction": "The accident occurred on October 15, 2024, in San Francisco, at approximately 14:30. I have uploaded the raw dashcam video `dashcam_footage.mp4` and a photo of the damage `rear_impact.jpg`. The actual collision and aftermath happen from the 05:15 mark to the 05:45 mark in the video. Please help me process the evidence and draft the submission document:\n\n1. Trim the video to exactly that 30-second window and save it as `incident_clip.mp4`.\n2. Extract the audio from this trimmed clip and save it as `incident_audio.mp3` so we can transcribe the conversation later.\n3. Check the historical weather data for San Francisco on that date to confirm the visibility conditions.\n4. Create a Word document named `Claim_Submission.docx`. Use the required title format, then add a paragraph detailing the date, time, and the official weather conditions you found. Finally, insert the `rear_impact.jpg` image at the bottom of the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_footage.mp4",
+                    "description": "A 10-minute raw video file (1080p) from a dashboard camera. The relevant accident event occurs between timestamp 00:05:15 and 00:05:45."
+                },
+                {
+                    "file_name": "rear_impact.jpg",
+                    "description": "A high-resolution smartphone photo showing dents and scratches on the vehicle's rear bumper, serving as visual proof of damage."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_verified_accident_dossier",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Verify incident environmental conditions using weather data, process raw dashcam footage to specific technical standards, and compile a structured, legally compliant Word report with verified data and multimedia evidence.",
+            "required_mcp": [
+                "weather",
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Certified Forensic Claims Specialist",
+                "domain_rules": "1. Document Formatting: The report title must use 'Heading 1' style; the body paragraph must be strictly formatted as 'Times New Roman', 12pt. 2. Evidence Standards: Video evidence must be processed to exactly '1280x720' resolution and 'mp4' format to meet portal requirements. 3. Data Integrity: The report must explicitly include officially retrieved weather data (Description and Temperature) corresponding to the incident's date and location."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Jenkins, a policyholder (Policy #99-8877) filing a claim for an accident that occurred in Seattle, WA on 2024-05-15 at 14:30. I have the raw evidence files but need them professionally prepared for the formal submission portal.",
+                "instruction": "Please prepare my claim package with the following steps:\n\n1. Retrieve the official weather conditions (specifically the description and temperature) for Seattle at the time of the accident to validate my claim about visibility.\n\n2. The dashcam video `dashcam_raw.mov` is too long and high-quality for the portal. Please trim it to the specific incident timeframe (00:02:10 to 00:02:40), resize the resolution to 1280x720, and ensure it is in MP4 format. Save the final file as `evidence_clip.mp4`.\n\n3. Create a formal Word document named `Claim_Submission.docx`. It must start with the title 'Incident Report'. Follow this with a summary table containing four rows: Date, Time, Location, and the Weather Conditions you found. Below the table, write a formal statement: 'The insured vehicle was proceeding through the intersection when struck by a third party.' Finally, insert the image `damage.jpg` at the bottom of the document to show the impact point.\n\nEnsure all text and media meet the strict formatting standards required for legal documents."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_raw.mov",
+                    "description": "A raw 4K MOV video file (10 minutes long). The relevant accident footage is located between 00:02:10 and 00:02:40."
+                },
+                {
+                    "file_name": "damage.jpg",
+                    "description": "A high-resolution JPEG photo showing significant denting and scratch marks on the rear bumper of a silver sedan."
+                }
+            ]
+        }
+    ]
+}

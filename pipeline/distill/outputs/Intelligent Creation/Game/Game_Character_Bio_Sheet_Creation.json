@@ -1,0 +1,112 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Game Character Bio Sheet Creation",
+        "description": "A hobbyist RPG developer has a pencil sketch of their main character and scattered notes on their backstory. They need to create a polished, one-page character bio sheet for their Game Design Document (GDD). The agent acts as a game design assistant, capable of structuring the bio, generating a clean version of the artwork, and laying it out professionally in a document.",
+        "candidate_mcp": [
+            "word",
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_character_bio",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will read a text file containing a character's bio and a pencil sketch image. It will then generate a colored version of the sketch and combine the new art and text into a simple Word document bio sheet.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Design Assistant",
+                "domain_rules": [
+                    "1. The final document must be named using the character's name, like 'CharacterName_Bio.docx'.",
+                    "2. The character's name must be a 'Title' style heading in the document.",
+                    "3. The generated character art must be placed immediately below the title."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an indie game developer. I'm working on a small RPG and have the basic concept for my main character, but my notes are scattered.",
+                "instruction": "Hi, could you help me put together a proper character bio sheet? I have a text file, `character_notes.txt`, with all the story details. I also have a quick pencil sketch in `character_sketch.png`. I'd like you to create a more polished, colored version of the artwork, perhaps in a simple digital painting style. After that, please create a Word document that has the character's name as a title, the new artwork right below it, and then all the notes from my text file organized underneath. Thank you for the help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "character_notes.txt",
+                    "description": "A plain text file. The first line is the character's name: 'Kaelen'. The following paragraphs describe his backstory, personality, and abilities. The agent must extract 'Kaelen' to use for the document title and filename, and copy the rest of the text into the document."
+                },
+                {
+                    "file_name": "character_sketch.png",
+                    "description": "A simple, black-and-white pencil sketch of a male fantasy character with pointy ears, short spiky hair, and a light tunic. The image provides the visual foundation for the agent to generate a colored, polished version. The agent needs to interpret these visual features (e.g., gender, hair, clothing style) to create the new artwork."
+                }
+            ]
+        },
+        {
+            "task_name": "create_game_character_bio_sheet",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process a character sketch and text notes to generate a polished digital artwork and a structured character bio sheet in a Word document, including a stats table.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Game Design Assistant",
+                "domain_rules": "1. The character's name must be a Level 1 Heading. 2. The character art must be placed at the top of the document, before any text. 3. Character stats (Strength, Magic, etc.) must be presented in a 2-column table."
+            },
+            "user_request": {
+                "user_intro": "I'm an indie game developer working on a new fantasy RPG. I have a main character concept but my materials are a bit messy and I need help putting them together professionally.",
+                "instruction": "Hello, I need some help creating a professional-looking character bio sheet for my game design document. I've attached a pencil sketch of my character, named 'Kaelen', in the file `kaelen_sketch.png`. I've also put all my notes about him into `character_notes.txt`. Could you please take my sketch and turn it into a clean, colored piece of digital art? Then, please create a one-page bio sheet in a Word document. The document should include the new artwork and all the information from my notes, but organized nicely into sections like 'Appearance', 'Backstory', and 'Stats'. Please name the final document `Kaelen_Bio_Sheet.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "kaelen_sketch.png",
+                    "description": "A simple, uncolored pencil sketch of a male fantasy character. The character has pointed ears, long white hair, and is wearing light leather armor while holding a glowing staff. The style is rough concept art. This image needs to be transformed into a polished, colored digital artwork in a fantasy style."
+                },
+                {
+                    "file_name": "character_notes.txt",
+                    "description": "A plain text file containing unstructured notes for the character Kaelen. The file contains the following information, which needs to be parsed and organized by the agent:\n'**Full Name:** Kaelen Nightwind\n**Class:** Spellweaver\n**Appearance:** As seen in the sketch. Tall, slender elf with long silver hair and piercing blue eyes. Wears enchanted leather armor that shimmers faintly.\n**Backstory:** Kaelen was an archivist in the Silverwood library who discovered a forbidden tome of ancient magic. Exiled for his pursuit of knowledge, he now wanders the land, seeking to undo a curse he inadvertently unleashed. He is quiet, observant, and fiercely protective of ancient lore.\n**Stats:**\n- Strength: 8\n- Dexterity: 14\n- Constitution: 10\n- Intelligence: 18\n- Wisdom: 16\n- Charisma: 12'\nThe agent must extract the name, class, appearance description, backstory, and stats, then format them into appropriate sections in the Word document, including a table for the stats."
+                }
+            ]
+        },
+        {
+            "task_name": "create_gdd_character_bio_sheet",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a character sketch and handwritten notes, generate polished character art based on combined visual and textual descriptions, and create a professionally formatted Game Design Document (GDD) bio sheet in Word, including a complex stat table with conditional formatting and a footnote.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Game Design Assistant",
+                "domain_rules": [
+                    "1. File Naming: All generated assets must be prefixed with the character's name (e.g., Kaelen_artwork.png, Kaelen_bio.docx).",
+                    "2. Document Structure: The bio sheet must contain a main title (Character Name), followed by the character image, and then sections for 'Backstory', 'Personality', and a 'Character Stats' table.",
+                    "3. Stat Table Formatting: The stats table header row must have a light grey background ('E0E0E0'). For any stat with a value of 12 or higher, the cell containing the number must be formatted in bold."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an indie developer working on a fantasy RPG called 'Aethelgard's Shadow'. I've got the concept for my main character, but my art skills are basic and my notes are all over the place.",
+                "instruction": "I need your help creating a professional-looking bio sheet for my character, Kaelen. I've uploaded a pencil sketch of him (`character_sketch.jpg`) and a page from my notebook with his details (`handwritten_notes.jpg`). Please do the following: 1. Read my notes to get his backstory, personality, and stats. 2. Take my sketch and turn it into a polished, full-color digital painting in a dark, 'souls-like' fantasy style. My notes say he has glowing red eyes, so please make sure the final art includes this detail, even though it's not in my sketch. The final artwork should be a square image. 3. Create a Word document for the bio sheet. The title should be just his name, 'Kaelen'. 4. Place the generated artwork below the title. 5. Add his 'Backstory' and 'Personality' sections based on the notes. 6. Create a two-column table for his 'Character Stats'. The first column is the attribute name, and the second is its value. 7. For his special ability, 'Shadow Weave', please add a footnote to the document explaining that its cooldown is 'Once per encounter'. The footnote marker should appear right after the ability's name in the table. 8. Please save the final document and any images you create according to your professional standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "character_sketch.jpg",
+                    "description": "A rough, monochrome pencil sketch on lined paper of a male character named Kaelen. He wears a dark, hooded cloak and light armor. His face is partially obscured by shadow. There are no glowing eyes depicted. The drawing is basic and uncolored, serving as a structural reference."
+                },
+                {
+                    "file_name": "handwritten_notes.jpg",
+                    "description": "An image of a handwritten page of notes. The text is legible but not perfectly neat, requiring OCR. It contains the following information: 'Name: Kaelen. Backstory: Once a royal mage, Kaelen delved into forbidden shadow magic to save his kingdom, but was exiled for it. He now wanders as a mercenary, hiding his true power and his glowing red eyes. Personality: Cynical and brooding, but with a hidden sense of justice. Distrustful of authority. Stats: Strength: 7, Dexterity: 12, Constitution: 9, Intelligence: 16, Wisdom: 14, Charisma: 6. Special Ability: Shadow Weave.'"
+                }
+            ]
+        }
+    ]
+}

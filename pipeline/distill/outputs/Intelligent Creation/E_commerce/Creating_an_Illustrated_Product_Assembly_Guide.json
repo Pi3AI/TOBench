@@ -1,0 +1,136 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Creating an Illustrated Product Assembly Guide",
+        "description": "A furniture seller needs to create a simple, easy-to-follow assembly guide for a new flat-pack chair. They have filmed a short video demonstrating the assembly process. The agent acts as a technical writer, extracting key steps from the video as still images, arranging them in a Word document, and adding step-by-step text instructions to create a printable PDF guide.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_chair_assembly_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a video and pre-extracted images of a chair assembly process. The agent must create a Word document guide, ordering the images correctly and writing a brief instruction for each step based on the video.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Documentation Assistant",
+                "domain_rules": "1. Each step must have a heading in the format 'Step X: [Brief Title]'. 2. Images should be inserted immediately after the step heading. 3. The final document must be named `Chair_Assembly_Guide.docx`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small online furniture store called 'FlatPack Friends'. We've just launched a new minimalist wooden chair and need a simple guide for our customers.",
+                "instruction": "Hi there, I'm Alex from FlatPack Friends. We need some help creating an assembly guide for our new product. I've recorded a short video, `assembly_video.mp4`, showing how to put the chair together. I also pulled out the four most important frames as separate pictures: `step1.png`, `step2.png`, `step3.png`, and `step4.png`. Could you please create a simple instruction manual in a document? The document should have a main title, 'Minimalist Chair Assembly Guide'. Then, for each of the four steps, please add a title, the correct picture, and a short sentence explaining what to do. You can figure out the order of the steps and the explanation for each one by watching the video. Please save the final manual for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "assembly_video.mp4",
+                    "description": "A 30-second, silent video showing a person assembling a simple wooden chair. The video clearly shows four distinct steps in sequence: 1. Attaching the backrest to one side of the legs. 2. Attaching the other side of the legs to complete the frame. 3. Screwing in the seat base. 4. Flipping the chair upright. The agent must understand the sequence of these actions to correctly order the provided images and write the instructions."
+                },
+                {
+                    "file_name": "step1.png",
+                    "description": "A still image showing the chair's backrest being attached to the first set of side legs. This corresponds to the first major action in `assembly_video.mp4`."
+                },
+                {
+                    "file_name": "step2.png",
+                    "description": "A still image showing the second set of side legs being attached to the backrest/legs assembly. This corresponds to the second major action in `assembly_video.mp4`."
+                },
+                {
+                    "file_name": "step3.png",
+                    "description": "A still image showing the square wooden seat being placed and screwed onto the completed leg frame. This corresponds to the third major action in `assembly_video.mp4`."
+                },
+                {
+                    "file_name": "step4.png",
+                    "description": "A still image showing the fully assembled chair being turned over to stand upright. This corresponds to the final action in `assembly_video.mp4`."
+                }
+            ]
+        },
+        {
+            "task_name": "create_assembly_guide_from_video_and_images",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a video showing the correct assembly sequence for a chair and a set of unordered images corresponding to the key steps. The agent must watch the video to determine the correct order of assembly, then create a Word document guide by arranging the provided images in the right sequence and adding descriptive text for each step.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Document Specialist",
+                "domain_rules": "1. The document's title must be 'Nordic Chair Assembly Guide'. 2. Each step must begin with a 'Step X' heading (e.g., 'Step 1', 'Step 2'). 3. For each step, the corresponding image must be placed directly below the heading, followed by a concise paragraph describing the action."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small online furniture store. I'm preparing documentation for our new product line.",
+                "instruction": "Hello, I need help creating an assembly guide for our new 'Nordic Chair'. I've recorded a short video, `chair_assembly.mp4`, that shows the entire process in the correct order. I also have several photos for the guide—`step_A.jpg`, `step_B.jpg`, `step_C.jpg`, and `step_D.jpg`—but they are not in the right sequence. Could you please create a Word document for me? You will need to watch the video to understand the correct order of the steps. Then, lay out the guide by inserting the correct photo for each step and writing a brief, clear instruction underneath it. Please name the final document `Chair_Assembly_Guide.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "chair_assembly.mp4",
+                    "description": "A short, 40-second video demonstrating the four key steps to assemble a simple chair. The sequence is clear and linear: 1. Attach the backrest to the seat base. 2. Screw in the first pair of legs. 3. Screw in the second pair of legs. 4. A final view of the completed chair. There is no audio narration."
+                },
+                {
+                    "file_name": "step_A.jpg",
+                    "description": "A clear, well-lit photo showing the third step of the assembly: screwing the second pair of legs into the chair base. This image clearly corresponds to the third action in the `chair_assembly.mp4` video."
+                },
+                {
+                    "file_name": "step_B.jpg",
+                    "description": "A clear, well-lit photo showing the fully assembled Nordic Chair. This image corresponds to the final, fourth step shown in the `chair_assembly.mp4` video."
+                },
+                {
+                    "file_name": "step_C.jpg",
+                    "description": "A clear, well-lit photo showing the first step of the assembly: attaching the backrest to the seat base using four screws. This image corresponds to the first action in the `chair_assembly.mp4` video."
+                },
+                {
+                    "file_name": "step_D.jpg",
+                    "description": "A clear, well-lit photo showing the second step of the assembly: screwing the first pair of legs into the chair base. This image corresponds to the second action in the `chair_assembly.mp4` video."
+                }
+            ]
+        },
+        {
+            "task_name": "create_furniture_assembly_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a technical writer to create a detailed product assembly guide in a Word document. This involves transcribing a parts list from an image into a formatted table, arranging provided step-by-step assembly images with their corresponding instructions, and applying specific formatting rules for headings, warnings, and table styles.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Documentation Specialist",
+                "domain_rules": "1. Document Structure: The guide must begin with a Level 1 Heading 'Safety Warnings', followed by a Level 1 Heading 'Parts Included', and finally a Level 1 Heading 'Assembly Steps'.\n2. Step Formatting: Each assembly step must use a Level 2 Heading (e.g., 'Step 1: Attach Legs') followed immediately by the corresponding image, and then the descriptive paragraph.\n3. Table Style: The 'Parts Included' table must have its header row formatted with a dark blue background (#4472C4) and white text (#FFFFFF)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small online furniture shop called 'Oak & Anvil'. We've just launched a new minimalist oak chair, model 'OAC-2024', and I need a professional-looking assembly guide for my customers. I'm not great with document formatting, so I need your help making a Word document.",
+                "instruction": "Hello, I need help creating an assembly guide for our new chair, the 'OAC-2024'. I have all the materials ready. Please create a new Word document named `OAC-2024_Assembly_Guide.docx` and set the author as 'Oak & Anvil'.\nFirst, I need a prominent safety section at the very top of the document. The text for this section should be: 'WARNING: Always assemble on a soft surface to avoid scratching. Keep small parts away from children.'\nNext, please create a section listing all the included parts. I have provided an image, `parts_list.png`, that shows all the components with their names, letter identifiers, and quantities. Please turn this information into a two-column table in the document.\nAfter the parts list, please add the main assembly instructions. I have taken photos for the four main steps, which are named `step1.png`, `step2.png`, `step3.png`, and `step4.png`. Please arrange them in numerical order. The descriptive text for each step is as follows:\n- For the first image, the text is 'Attach the four legs (A) to the seat base (B) using the long screws (C). Do not fully tighten yet.'\n- For the second image, the text is 'Connect the lower crossbars (D) between the front and back legs as shown, using the short screws (E).'\n- For the third image, the text is 'Place the backrest (F) into the slots on the seat base and secure it from underneath with the medium screws (G).'\n- For the fourth and final image, the text is 'Once all parts are in place, go back and fully tighten all screws with the provided Allen key (H). Your chair is now ready.'\nPlease make sure the final document looks clean and professional, following all my instructions."
+            },
+            "input_files": [
+                {
+                    "file_name": "parts_list.png",
+                    "description": "An image showing the various components of the flat-pack chair laid out on a white background. Each component type is labeled with a letter identifier, a name, and the quantity. For example, a chair leg is shown with the text '(A) Leg x4' underneath it. The agent must accurately extract all this information (ID, Name, Quantity) for every part shown in the image and structure it into a table."
+                },
+                {
+                    "file_name": "step1.png",
+                    "description": "A clear, well-lit photo showing four wooden legs being attached to the underside of a wooden chair seat with screws."
+                },
+                {
+                    "file_name": "step2.png",
+                    "description": "A clear, well-lit photo showing wooden crossbar pieces being screwed into place between the legs of the partially assembled chair."
+                },
+                {
+                    "file_name": "step3.png",
+                    "description": "A clear, well-lit photo showing the chair's backrest component being fitted onto the main seat base."
+                },
+                {
+                    "file_name": "step4.png",
+                    "description": "A clear, well-lit photo showing a close-up of a hand using an Allen key to tighten a screw on the fully assembled chair."
+                }
+            ]
+        }
+    ]
+}

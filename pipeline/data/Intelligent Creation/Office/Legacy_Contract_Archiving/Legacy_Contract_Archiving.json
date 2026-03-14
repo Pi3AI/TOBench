@@ -1,0 +1,86 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Legacy Contract Archiving",
+        "description": "A legal assistant scans a stack of paper contracts into a single large PDF. The agent acts as a Digital Archivist who reads the document content to identify start/end pages of individual contracts, splits the PDF accordingly, and renames files based on the client name found in the text.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "split_and_rename_contracts",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Visually inspect a scanned PDF containing two consecutive contracts to identify their page ranges, split the PDF into two separate files, and rename them based on the client names visible in the document headers.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Archivist",
+                "domain_rules": "1. Visual Verification: You must convert PDF pages to images to visually confirm where one contract ends and the next begins before splitting. 2. Naming Convention: Output files must be named exactly `[Client Name]_Contract.pdf` based on the client name found in the document header."
+            },
+            "user_request": {
+                "user_intro": "I am a legal assistant organizing a backlog of paper contracts. I often scan multiple short agreements into a single batch file to save time, but they need to be filed individually.",
+                "instruction": "I just scanned a batch of documents into `batch_scan_001.pdf`. This file actually contains two separate service agreements: the first one is for 'Summit Systems', and the one immediately following it is for 'Apex Logistics'. Could you please split this PDF into two separate files for me? I need you to find where the first one ends and the second one starts, split them up, and rename the files to match the client names."
+            },
+            "input_files": [
+                {
+                    "file_name": "batch_scan_001.pdf",
+                    "description": "A 4-page PDF document simulating a scanned batch. Pages 1-2 contain a contract with the clear header 'Service Agreement - Summit Systems'. Pages 3-4 contain a separate contract with the clear header 'Service Agreement - Apex Logistics'. The text is legible, and the layout clearly distinguishes the start of the new document on page 3."
+                }
+            ]
+        },
+        {
+            "task_name": "legal_contract_batch_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a scanned PDF containing multiple contracts to identify page ranges, split them into separate files named by client and year, and apply a confidentiality watermark.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Legal Archivist",
+                "domain_rules": "1. Naming Convention: Files must be named `[Client_Name]_Service_Agreement_[Year].pdf` (e.g., Acme_Corp_Service_Agreement_2024.pdf). 2. Security: Apply a diagonal text watermark 'CONFIDENTIAL' to every page of the separated files (Color: Red, Opacity: 0.1). 3. Integrity: Ensure the split ranges precisely capture the start and end of each contract without mixing pages."
+            },
+            "user_request": {
+                "user_intro": "I am a paralegal at a busy law firm. I've just scanned a stack of signed service agreements from a recent client meeting into a single batch file.",
+                "instruction": "I have a file named `raw_scans.pdf` that contains three separate service agreements merged together. I need you to digitize and organize them. Please read the document content to identify where each contract starts and ends (each begins with a 'Service Agreement' header), and who the client is. Split the PDF into individual files, naming them using the Client's Name and the Agreement Year found in the text. Finally, to ensure security compliance, stamp a red 'CONFIDENTIAL' watermark on every page of the new individual files."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_scans.pdf",
+                    "description": "A 7-page PDF document containing 3 distinct contracts scanned sequentially. \n- Pages 1-2: Contract for 'TechFlow Solutions', dated 2024. Page 1 has a clear 'SERVICE AGREEMENT' header.\n- Pages 3-5: Contract for 'GreenLeaf Logistics', dated 2023. Page 3 has a clear 'SERVICE AGREEMENT' header.\n- Pages 6-7: Contract for 'Orbit Systems', dated 2024. Page 6 has a clear 'SERVICE AGREEMENT' header.\nThe agent must visually analyze the pages (e.g., by converting to images) to determine the split ranges and extraction details, as the file is a 'scan'."
+                }
+            ]
+        },
+        {
+            "task_name": "process_mixed_legal_scan_batch",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a scanned PDF containing multiple merged contracts to identify page ranges and metadata. Split the PDF into individual files, organize them into 'Active' or 'Archived' folders based on expiration dates derived from the text, rename them according to client names, and encrypt the active contracts.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Digital Archivist",
+                "domain_rules": "1. Classification Standard: Contracts expiring after January 1, 2025, are 'Active'; all others are 'Archived'.\n2. Naming Convention: Files must be named `{Status}_{ClientName}.pdf` (e.g., `Active_CorpName.pdf`).\n3. Security Policy: All 'Active' contracts must be encrypted with a user password following the pattern `secure_{ClientName}`."
+            },
+            "user_request": {
+                "user_intro": "I am the Operations Manager at a law firm digitizing legacy paper files. I have a batch scan that needs immediate sorting.",
+                "instruction": "I have uploaded a file named `raw_scan_batch.pdf`. This file actually contains three separate signed contracts that were scanned together in one go. I need you to separate them into individual PDF files.\n\nYou will need to read through the pages to find where one contract ends and the next begins, as well as the Client Name and Contract Term (duration) to calculate the expiration date.\n\nPlease organize the separated files into two new directories: `Active_Contracts` and `Archived_Contracts`, based on whether they are still valid after the start of 2025. Rename each file using the client's name. Finally, for security, apply password protection to any file ending up in the `Active_Contracts` folder using the standard security pattern. Do not encrypt the archived ones."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_scan_batch.pdf",
+                    "description": "A 6-page scanned PDF document containing three distinct contracts merged sequentially.\n- Pages 1-2: 'Service Agreement' with client 'SummitHoldings'. The text states 'Signed on: January 10, 2024' and 'Term: Valid for 36 months'. (Expires Jan 2027 -> Active).\n- Page 3: 'Non-Disclosure Agreement' with client 'LegacyMotors'. The text states 'Date: May 5, 2020' and 'Duration: 1 year'. (Expires May 2021 -> Archived).\n- Pages 4-6: 'Licensing Contract' with client 'ApexInnovations'. The text states 'Effective Date: Dec 1, 2024' and 'Term: 2 years'. (Expires Dec 2026 -> Active)."
+                }
+            ]
+        }
+    ]
+}

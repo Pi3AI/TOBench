@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Event Venue Setup Proposal",
+        "description": "An event planner sends a rough hand-drawn sketch (image) of a wedding seating arrangement. The agent acts as an Event Coordinator who interprets the sketch to create a professional table inventory list in Excel and a formal proposal document outlining the setup.",
+        "candidate_mcp": [
+            "excel",
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "event_layout_proposal_generation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a text file for inventory counts and an image for orientation correction, then generate an Excel inventory list and a Word proposal document containing the corrected image.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Event Coordinator Assistant",
+                "domain_rules": "1. All Excel data lists must start with a clearly defined header row. 2. Main titles in Word documents must be applied using the 'Heading 1' style."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance wedding planner organizing the Miller Wedding and need help preparing the initial venue documentation.",
+                "instruction": "I have the furniture requirements in `requirements.txt` and a floor plan sketch `sketch_upsidedown.jpg`. Please complete the following workflow: First, read the text file to identify the furniture items and their quantities. Second, the sketch is currently upside down; please rotate it 180 degrees and save the corrected version as `sketch_fixed.jpg`. Third, create an Excel file named `inventory.xlsx` and list the furniture items and quantities found in the text file. Finally, create a Word document named `proposal.docx` with the title 'Miller Wedding Proposal', and insert the `sketch_fixed.jpg` image below the title."
+            },
+            "input_files": [
+                {
+                    "file_name": "requirements.txt",
+                    "description": "A plain text file containing the inventory list. Content: 'Item: Round Tables, Quantity: 8\nItem: Banquet Chairs, Quantity: 64\nItem: Serving Stations, Quantity: 2'."
+                },
+                {
+                    "file_name": "sketch_upsidedown.jpg",
+                    "description": "A hand-drawn image of a wedding reception layout. The image is currently rotated 180 degrees (upside down) relative to the correct viewing orientation."
+                }
+            ]
+        },
+        {
+            "task_name": "wedding_venue_proposal_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Interpret a hand-drawn seating chart to calculate furniture inventory, generate a cost spreadsheet with formulas, and compile a formal proposal document with the sketch and budget table.",
+            "required_mcp": [
+                "excel",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Event Coordinator",
+                "domain_rules": "1. Inventory & Pricing: Standard rates are $25 for Round Tables, $30 for Rectangular Tables, and $5 per Chair. The Excel sheet must use formulas to calculate row totals and the grand total.\n2. Visual Presentation: The sketch image must be resized to exactly 400px width before insertion into the Word document to ensure proper fitting.\n3. Document Formatting: The Word proposal must use 'Heading 1' for main sections ('Proposed Layout', 'Cost Estimate') and contain the exact data derived from the Excel calculation."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a freelance wedding planner preparing a rush proposal for the Johnson-Smith reception.",
+                "instruction": "I have a rough floor plan for the Johnson-Smith wedding in `layout_sketch.jpg` and I need to formalize it. Please look at the sketch to count the furniture (circles are round tables seating 8; rectangles are head tables seating 6). \n\nFirst, create an Excel file `wedding_budget.xlsx`. List the items (tables and chairs), quantities, unit prices, and total costs. Make sure to use actual Excel formulas for the calculations so I can update it later.\n\nNext, generate a Word document `Johnson_Proposal.docx`. It needs a 'Proposed Layout' section showing the sketch (please resize the image to 400 pixels wide first so it's not too huge) and a 'Cost Estimate' section that includes the breakdown table from your Excel sheet."
+            },
+            "input_files": [
+                {
+                    "file_name": "layout_sketch.jpg",
+                    "description": "A hand-drawn black and white floor plan image. It depicts 6 circles (Round Tables) and 2 rectangles (Rectangular Head Tables). Small tick marks around the perimeter of the shapes indicate seating: 8 marks per circle and 6 marks per rectangle. The text 'Entrance' is written at the bottom."
+                }
+            ]
+        },
+        {
+            "task_name": "wedding_venue_proposal_workflow",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw hand-drawn sketch and a price list text file to generate a professional proposal package. This involves image cleanup (rotation/cropping), visual data extraction (counting items), Excel budget generation with dynamic formulas, and a formatted Word proposal.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Event Coordinator & Proposal Specialist",
+                "domain_rules": "1. Professional Formatting: All section headers in the Word proposal must use 'Heading 1' style and be colored Navy Blue (#000080). 2. Data Integrity: Financial tables in Excel must use formulas (e.g., =Quantity*Price) for row totals and grand totals, ensuring values update dynamically. 3. Visual Presentation: Images inserted into formal documents must be oriented correctly (upright) and cropped to exclude irrelevant background surroundings (e.g., desk surfaces)."
+            },
+            "user_request": {
+                "user_intro": "Sarah, an independent wedding planner working on the 'Johnson-Doe Wedding'. She is currently mobile and has uploaded raw capture data from her site visit.",
+                "instruction": "I need you to prepare the initial proposal package for the Johnson-Doe wedding based on the materials I just uploaded. \n\nFirst, clean up the site sketch (`site_sketch.jpg`). I took the photo in a rush, so it's rotated 90 degrees counter-clockwise and shows too much of the desk it was sitting on. Please rotate it upright and crop it tightly to the paper so it looks professional enough for the client, saving it as `layout_final.jpg`.\n\nNext, count the furniture in the sketch to build our inventory. Note that 'G' circles are Guest Tables (seating 10) and 'H' rectangles are Head Tables (seating 8). Every table requires a Floral Centerpiece. You also need to calculate the total number of chairs required based on these seating capacities.\n\nUsing the costs found in `pricing_2024.txt`, create a spreadsheet `budget.xlsx` with columns for Item, Quantity, Unit Price, and Total. Ensure the math is formula-based so I can tweak prices later. Include a Grand Total at the bottom.\n\nFinally, generate the formal `proposal.docx`. Start with the cleaned layout image, followed by a summary header and the detailed budget table (replicating the data from the Excel file). Ensure the document looks official."
+            },
+            "input_files": [
+                {
+                    "file_name": "site_sketch.jpg",
+                    "description": "A high-resolution photo of a hand-drawn seating chart on white paper, photographed against a dark wooden desk. The image is rotated 90 degrees counter-clockwise. The drawing clearly depicts 6 circular tables labeled 'G' and 2 rectangular tables labeled 'H'. The desk background occupies a significant margin (approx 15% on all sides) that needs cropping."
+                },
+                {
+                    "file_name": "pricing_2024.txt",
+                    "description": "A plain text file containing the current rental rates: 'Guest Table: $55.00', 'Head Table: $80.00', 'Standard Chair: $6.50', 'Floral Centerpiece: $135.00'."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Expense Reimbursement Automation",
+        "description": "An employee submits a batch of photographed receipts from a business trip. The agent acts as an Expense Compliance Officer who identifies merchants, dates, and amounts from the images, validates the data, and logs the transactions into a standardized Excel template.",
+        "candidate_mcp": [
+            "filesystem",
+            "excel",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "fix_and_log_receipt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must rotate an upside-down receipt image to correct its orientation, extract key transaction details, and log them into a specific row in an Excel expense report.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Expense Compliance Officer",
+                "domain_rules": "1. Date Format: All dates must be standardized to YYYY-MM-DD format. 2. Amount Format: Record numerical values only (e.g., 12.50), excluding currency symbols like '$'. 3. Merchant Name: Ensure merchant names are written in Title Case."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a sales representative organizing my travel expenses after a recent business trip.",
+                "instruction": "I have a receipt image `receipt_upside_down.jpg` for a client lunch, but I accidentally took the photo upside down. Please rotate the image 180 degrees to fix it and save the result as `receipt_corrected.jpg`. Once fixed, read the Date, Merchant Name, and Total Amount from the image and log this information into my Excel file `expenses.xlsx`. Please write the data into 'Sheet1' starting at cell A2, in the order of Date, Merchant, and Amount."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt_upside_down.jpg",
+                    "description": "A high-quality photo of a restaurant receipt rotated 180 degrees (upside down). The text is legible when corrected. The receipt details are: Merchant: 'CITY DINER', Date: 'November 15, 2023', Total: '$48.20'."
+                },
+                {
+                    "file_name": "expenses.xlsx",
+                    "description": "A basic Excel workbook containing a worksheet named 'Sheet1'. Row 1 contains headers: 'Date', 'Merchant', 'Amount'. The rest of the sheet is empty."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_expense_report_and_standardize_images",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract transaction details from receipt images into a formatted Excel report with validation logic, and standardize the orientation of the image files.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Expense Compliance Officer",
+                "domain_rules": "1. Report Schema: Create 'expenses.xlsx' containing columns [Date, Merchant, Amount, Status]. Dates must be YYYY-MM-DD. 2. Validation Policy: If Amount > $100, set Status to 'Audit'; otherwise set to 'Approved'. 3. Image Compliance: All receipt images must be in landscape orientation (Width >= Height) for archiving. If an image is Portrait (Width < Height), rotate it -90 degrees."
+            },
+            "user_request": {
+                "user_intro": "Alex, a field sales representative who uploads batch receipts from business trips.",
+                "instruction": "I've uploaded three receipt photos from my recent trip to the current folder. Please process them for reimbursement. First, extract the details into an Excel report named 'expenses.xlsx' following our compliance status rules (amounts over $100 need auditing). Second, I noticed I took some photos vertically; please check the image dimensions and rotate any vertical images to be horizontal so they display consistently in the archive."
+            },
+            "input_files": [
+                {
+                    "file_name": "taxi_receipt.jpg",
+                    "description": "A landscape photo of a taxi receipt. Visual text includes: 'City Cab Co.', Date: '2023-11-15', Amount: '$45.00'. Dimensions: 1024x768 (Landscape)."
+                },
+                {
+                    "file_name": "hotel_invoice.jpg",
+                    "description": "A portrait-oriented photo of a hotel invoice. Visual text includes: 'Grand Plaza Hotel', Date: '2023-11-16', Amount: '$250.00'. Dimensions: 768x1024 (Portrait). This file requires rotation."
+                },
+                {
+                    "file_name": "lunch_receipt.jpg",
+                    "description": "A landscape photo of a restaurant bill. Visual text includes: 'Corner Bistro', Date: '2023-11-17', Amount: '$85.50'. Dimensions: 1024x768 (Landscape)."
+                }
+            ]
+        },
+        {
+            "task_name": "receipt_batch_processing_and_audit",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a batch of messy receipt images (cropping, rotating, anonymizing) and generate a validated Excel expense report with conditional formatting for policy violations.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Expense Compliance Officer",
+                "domain_rules": "1. Data Privacy: Any visible credit card numbers (16 digits) on receipts must be anonymized using the mosaic/pixelation effect before saving. 2. Image Standardization: Multi-receipt images must be cropped into individual files; inverted images must be rotated upright. 3. Audit Policy: In the Excel log, any 'Meals' category expense exceeding $100 must have its Amount cell background highlighted in Red."
+            },
+            "user_request": {
+                "user_intro": "Jordan Lee, a Field Sales Representative who just returned from a client visit with a folder full of disorganized receipt photos.",
+                "instruction": "I've uploaded my trip receipts to the `raw_receipts` folder, but it's a mess. One photo has two receipts side-by-side, another is upside down, and I think my credit card number is visible on the dinner receipt—please pixelate that part so it's secure. First, clean up the images: crop them into separate files if needed, fix the rotation, and apply the privacy fix. Save these finalized images to a `processed` folder. Then, generate an Excel report named `expenses.xlsx` with columns for Date, Merchant, Category, and Amount. Log all the expenses there. Finally, per company policy, if any meal expense is over $100, make sure to highlight that cell in red so I can spot it easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_receipts/combo_lunch_taxi.jpg",
+                    "description": "A high-resolution photo showing two distinct receipts placed side-by-side on a desk. Left Receipt: 'City Taxi', Date: 2023-11-15, Amount: $24.50, Category: Transport. Right Receipt: 'Burger Joint', Date: 2023-11-15, Amount: $18.00, Category: Meals. The agent must detect the two regions and crop them into separate files."
+                },
+                {
+                    "file_name": "raw_receipts/dinner_upside_down.jpg",
+                    "description": "A photo of a receipt rotated 180 degrees. Text reads: 'Prime Steakhouse', Date: 2023-11-16, Amount: $145.00, Category: Meals. At the bottom, the full credit card number '4532 1234 5678 9010' is clearly visible. The agent must rotate the image upright and apply a mosaic filter over the credit card number region."
+                },
+                {
+                    "file_name": "raw_receipts/hotel_invoice.jpg",
+                    "description": "A clear, properly oriented photo of a hotel invoice. 'Grand Stay Hotel', Date: 2023-11-17, Amount: $280.00, Category: Lodging. No sensitive information visible."
+                }
+            ]
+        }
+    ]
+}

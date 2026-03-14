@@ -1,0 +1,115 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Update Presentation Chart based on New Excel Data",
+        "description": "A financial analyst has updated quarterly sales figures in an Excel spreadsheet. They need to update a specific bar chart in an existing PowerPoint presentation to reflect this new data. They also provide an image of a chart with the desired visual style. The agent acts as a data visualization expert, updating the chart data and matching the requested aesthetic.",
+        "candidate_mcp": [
+            "pptx",
+            "excel",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "update_ppt_chart_from_excel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Update a bar chart in a PowerPoint presentation with new data from an Excel file and adjust the chart's color scheme to match a reference image.",
+            "required_mcp": [
+                "pptx",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Data Visualization Assistant",
+                "domain_rules": "1. Always save the updated presentation to a new file, appending '_updated' to the original filename. 2. Ensure chart data labels are not enabled to maintain a clean look."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a financial analyst. I am preparing for our quarterly review meeting and need to update our presentation with the latest sales numbers.",
+                "instruction": "Hi there, I need some help with a presentation. I have the final sales figures for Q4 in an Excel file named `Sales_Q4_updated.xlsx`. Could you please take this data and update the sales chart in my PowerPoint presentation, `Quarterly_Report_Q3.pptx`? The chart is on the second slide. Also, I have attached an image, `style_reference.png`, which shows the color scheme I would like for the new chart. Please make the chart in the presentation match that style. Once you are done, please save the final version."
+            },
+            "input_files": [
+                {
+                    "file_name": "Sales_Q4_updated.xlsx",
+                    "description": "An Excel spreadsheet with a single sheet named 'Q4-Data'. The sheet contains two columns: 'Product Category' (cell A1) and 'Sales (Millions)' (cell B1). There are four rows of data for categories like 'Software', 'Hardware', 'Services', and 'Consulting', with their corresponding numerical sales figures for Q4."
+                },
+                {
+                    "file_name": "Quarterly_Report_Q3.pptx",
+                    "description": "A simple PowerPoint presentation. Slide 1 is a title slide. Slide 2, titled 'Q3 Sales Performance', contains a single bar chart showing sales data for the previous quarter (Q3). This is the chart that needs to be updated with the new Q4 data."
+                },
+                {
+                    "file_name": "style_reference.png",
+                    "description": "An image of a simple bar chart. The chart has a title 'Q4 Sales Performance' and features bars colored in a consistent, modern blue shade. The background is white, and the axes are black. This image serves as a visual guide for the desired color scheme."
+                }
+            ]
+        },
+        {
+            "task_name": "update_sales_chart_with_new_style",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Update a bar chart in a PowerPoint presentation with new data from an Excel file, and then restyle the chart to match the aesthetic of a provided example image.",
+            "required_mcp": [
+                "pptx",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Presentation Specialist",
+                "domain_rules": "1. The chart title must be updated to 'Q3 2024 Sales Performance'. 2. Data labels showing the value must be present on each bar in the final chart. 3. Save the final output as `Q3_Sales_Report_Updated.pptx`."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a Financial Analyst at a tech company. I am preparing a presentation for our quarterly review meeting and I am short on time.",
+                "instruction": "Hello, I need your help with a presentation. I need to update a chart in my sales report. I have the current presentation file, `Q2_Sales_Report.pptx`, and an Excel file with the new figures, `Q3_Sales_Data.xlsx`. The new data is located in the 'SalesData' sheet of the Excel file. Please find the bar chart on the second slide of the presentation, which shows sales by region, and update this chart with the new data. Additionally, I want the chart to have a more modern and professional look. I have attached an image, `chart_style_example.png`, which shows the visual style I like. Please adjust the chart's appearance to match that style. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "Q2_Sales_Report.pptx",
+                    "description": "A PowerPoint presentation containing two slides. The second slide, titled 'Sales Performance', includes a basic bar chart with the title 'Q2 Sales Performance'. The chart displays sales data for four regions: North, South, East, and West, using old Q2 data."
+                },
+                {
+                    "file_name": "Q3_Sales_Data.xlsx",
+                    "description": "An Excel spreadsheet containing a single sheet named 'SalesData'. This sheet has a table with two columns, 'Region' and 'Sales (Millions)', listing the new Q3 sales figures for the North, South, East, and West regions."
+                },
+                {
+                    "file_name": "chart_style_example.png",
+                    "description": "An image of a professionally designed bar chart. The chart features a clean, modern aesthetic with a consistent color palette (e.g., shades of blue and gray), clear sans-serif typography, and visible data labels on top of each bar. The agent must visually interpret this style and apply it to the chart in the presentation."
+                }
+            ]
+        },
+        {
+            "task_name": "update_presentation_chart_with_new_data_and_style",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Update a specific chart in a PowerPoint presentation with new data from an Excel file, restyle the chart's slide to match a visual reference and specific rules, and save the result as a new file.",
+            "required_mcp": [
+                "pptx",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Data Visualization Specialist",
+                "domain_rules": "1. The final chart's title must be updated to 'Q4 2024 Sales Performance'.\n2. All updated charts must use the 'modern_blue' color scheme for a professional look.\n3. The final output presentation must be saved with an '_updated' suffix (e.g., 'report_updated.pptx')."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a financial analyst at a consulting firm. I'm rushing to prepare for a client meeting and need to update our quarterly report presentation with the latest sales figures.",
+                "instruction": "Hello, I need some urgent help with a presentation. I have our Q3 sales report, which is the `Sales_Report_Q3.pptx` file. Inside that presentation, there is a slide with a 'Regional Sales Breakdown' chart that needs to be updated. The final Q4 numbers are in the `Final_Sales_Data.xlsx` file, under the sheet named 'Q4-Data'. Please use that data to update the chart. Also, I'd like to improve the visual style. I've attached an image, `style_reference.png`, which shows the aesthetic I am going for. Please apply a similar professional blue color theme to the chart's slide and make sure the chart's title reflects that it's for the fourth quarter. Once you are done, please save the modified presentation as a new file so I don't lose the original."
+            },
+            "input_files": [
+                {
+                    "file_name": "Sales_Report_Q3.pptx",
+                    "description": "A multi-slide PowerPoint presentation. The agent must locate the specific slide containing a bar chart titled 'Regional Sales Breakdown'. This chart displays placeholder data for Q3 that needs to be replaced. The slide's main title is a placeholder that also needs to be updated."
+                },
+                {
+                    "file_name": "Final_Sales_Data.xlsx",
+                    "description": "An Excel workbook containing multiple sheets. The correct data is located in a sheet named 'Q4-Data'. Within this sheet, the data for the chart is in the range A2:B6, with 'Region' as the category and 'Q4 Sales' as the value. The agent must correctly parse this specific range."
+                },
+                {
+                    "file_name": "style_reference.png",
+                    "description": "An image of a professionally designed bar chart. It features a distinct dark blue and gray color palette, clear data labels, and a clean, modern aesthetic. The agent cannot analyze this image directly but must interpret the user's instruction ('professional blue color theme') in the context of this visual example to select the correct styling parameters from its tools."
+                }
+            ]
+        }
+    ]
+}

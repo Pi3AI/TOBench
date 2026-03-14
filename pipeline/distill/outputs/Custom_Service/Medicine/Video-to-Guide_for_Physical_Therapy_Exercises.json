@@ -1,0 +1,123 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Video-to-Guide for Physical Therapy Exercises",
+        "description": "A physical therapist has a short video demonstrating a specific recovery exercise. To help the patient remember, they want to create a printable PDF guide. The agent acts as a patient support specialist, extracting key frames from the video (start, middle, end positions), adding instructive captions for each image, and compiling them into a simple, clear Word document.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "word",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_physical_therapy_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Assemble a patient exercise guide in Word by arranging provided keyframe images and adding corresponding instructional captions based on user instructions.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Patient Support Specialist",
+                "domain_rules": "1. The document title must be 'Home Exercise Program' and formatted as a Level 1 Heading. 2. All image captions must be centered. 3. The final filename must follow the format 'PatientID_ExerciseName.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am a physical therapist at a rehabilitation clinic. I'm preparing materials for my patient, whose ID is PT-4821. The exercise is called 'Knee Extension'.",
+                "instruction": "Hello, I need your help creating a simple exercise guide for a patient. I have a video, `knee_extension_demo.mp4`, that shows the entire movement for context. I have also prepared three key images: `start_pose.jpg`, `middle_pose.jpg`, and `end_pose.jpg`. Please create a new Word document. First, set the main title of the document. Then, please insert the `start_pose.jpg` and add the caption '1. Sit upright in a chair with your feet flat on the floor.' directly below it. Next, insert the `middle_pose.jpg` and, under it, write the caption '2. Slowly extend one leg until it is straight.'. Finally, add the `end_pose.jpg` with the caption '3. Hold for 5 seconds, then slowly lower your leg. Repeat 10 times.'. Please ensure all the captions are centered underneath their respective images. Once finished, please save the document using the patient's ID and the name of the exercise."
+            },
+            "input_files": [
+                {
+                    "file_name": "knee_extension_demo.mp4",
+                    "description": "A short, 15-second video showing a person sitting in a chair and performing a seated knee extension exercise. The video provides overall context for the exercise but does not require direct editing by the agent."
+                },
+                {
+                    "file_name": "start_pose.jpg",
+                    "description": "A still image of a person sitting upright in a chair. Their back is straight, and both feet are flat on the floor. This represents the starting position of the exercise."
+                },
+                {
+                    "file_name": "middle_pose.jpg",
+                    "description": "A still image of the same person from the same angle, but with their right leg fully extended horizontally, parallel to the floor. This shows the peak of the exercise motion."
+                },
+                {
+                    "file_name": "end_pose.jpg",
+                    "description": "A still image visually identical to 'middle_pose.jpg', representing the holding phase at the end of the movement before the leg is lowered."
+                }
+            ]
+        },
+        {
+            "task_name": "create_physical_therapy_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a physical therapy exercise guide in a Word document. The agent needs to understand a demonstration video to write instructive captions for three keyframe images (provided separately), resize the images to a standard width, and format the document according to specific rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Patient Support Specialist",
+                "domain_rules": "1. Guide Title: Use 'Home Exercise Program', formatted with 'Heading 1' style. 2. Image Standards: All exercise images must be resized to a width of 400 pixels, maintaining the aspect ratio. 3. Caption Format: Each image caption must begin with 'Step X:' and describe the posture shown."
+            },
+            "user_request": {
+                "user_intro": "I am a physical therapist, and I'm creating some take-home materials for my patients. I'm a bit swamped and need help putting together a simple guide for one of my patients, Mrs. Davis.",
+                "instruction": "Hello, I need your help creating an exercise guide. I have a video named `cat_cow_stretch.mp4` that demonstrates the full 'Cat-Cow Stretch' movement. I also have three separate images that show the key poses: `start_pose.jpg`, `cat_pose.jpg`, and `cow_pose.jpg`. Could you please create a Word document for me named `Cat_Cow_Guide_Davis.docx`? The document should have a main title and a brief introductory sentence like 'Here is the exercise we discussed during your visit.' Then, please add the three images in the correct sequence. Below each image, write a short, clear description of what the patient should be doing in that pose. You can watch the video to understand the movement and write the descriptions. Finally, please make sure the images look neat and uniform in the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "cat_cow_stretch.mp4",
+                    "description": "A 15-second video demonstrating the 'Cat-Cow Stretch'. A person on a yoga mat starts on all fours with a neutral spine, then arches their back upwards into the 'cat' position while exhaling, and finally dips their back downwards and looks up into the 'cow' position while inhaling. The video shows the smooth transition between these poses twice. This video provides the necessary context for the agent to understand the exercise flow and write accurate captions."
+                },
+                {
+                    "file_name": "start_pose.jpg",
+                    "description": "A clear, static image of a person on all fours with their back flat and spine in a neutral position. This corresponds to the starting and ending position of the exercise."
+                },
+                {
+                    "file_name": "cat_pose.jpg",
+                    "description": "A clear, static image of a person at the peak of the 'cat' pose, with their back arched up towards the ceiling and their head tucked down."
+                },
+                {
+                    "file_name": "cow_pose.jpg",
+                    "description": "A clear, static image of a person at the peak of the 'cow' pose, with their back sagging towards the floor, belly dropped, and head looking upwards."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_video_guide_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a physical therapy exercise video to identify key stages, generate descriptive captions, and create an enhanced instructional video with text overlays and a watermark. Also, produce a supplementary Word document with a title, a numbered list of steps, and a disclaimer.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Patient Support Specialist",
+                "domain_rules": [
+                    "1. All generated documents must start with the title format: 'Personalized Recovery Plan: [Patient Name]'.",
+                    "2. Instructional text (in video or document) must be phrased as clear, direct commands (e.g., 'Raise your arm,' not 'The arm is raised').",
+                    "3. The final video file must be named using the format: '[PatientName]_[ExerciseName]_Guide.mp4'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Anya Sharma, a physical therapist. I'm preparing materials for my patient, John Doe, who is recovering from a shoulder injury.",
+                "instruction": "Hello, I need your help creating some materials for my patient, John Doe. I have a video called `shoulder_stretch.mp4` that demonstrates a three-stage recovery exercise. First, I need you to enhance this video. Please watch the video and identify the three main parts of the stretch. For each part, add a simple instruction on the screen. The text should appear at the top of the video and have a slightly transparent black box behind it to make sure it is easy to read. Also, please add my clinic's logo, `clinic_logo.png`, as a small, faded watermark in the bottom-right corner for the whole video. Please save the final video as `John_Doe_Shoulder_Stretch_Guide.mp4`. Second, I need a simple Word document to go with the video. The document's title should be 'Personalized Recovery Plan: John Doe'. In the document, please list out the three steps of the exercise in a numbered list. Also, add a note telling him to watch the video file for a proper demonstration. Finally, please add a 'Disclaimer' section at the end of the document with the text: 'This guide is for supplemental use only. Follow the exercise plan as discussed during your session and stop if you feel any sharp pain.' Please name this document `John_Doe_Plan.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "shoulder_stretch.mp4",
+                    "description": "A 30-second video showing a person from the side performing a shoulder elevation stretch. The video clearly shows three phases: 1. Slowly raising one arm forward and up (approx. 0-8 seconds). 2. Holding the arm at the highest comfortable point (approx. 8-23 seconds). 3. Slowly lowering the arm back down (approx. 23-30 seconds). The agent must analyze these visual cues to determine the timing and content for the instructional overlays. The video has no audio."
+                },
+                {
+                    "file_name": "clinic_logo.png",
+                    "description": "A simple square logo for 'HealWell Physiotherapy Clinic'. It features a stylized green leaf and the clinic's name. The agent needs to use this image as a watermark on the video."
+                }
+            ]
+        }
+    ]
+}

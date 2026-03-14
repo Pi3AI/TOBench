@@ -1,0 +1,114 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Classroom Notes Digitization",
+        "description": "A student uploads multiple photos of whiteboard notes after a chemistry seminar. The agent acts as an Academic Support Assistant who enhances the contrast of the images to improve legibility and compiles them into a structured PowerPoint presentation for review.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "digitize_chemistry_notes",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Enhance the contrast of three faint whiteboard photos and compile them into a new PowerPoint presentation, ensuring one slide per photo with appropriate titles.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Support Assistant",
+                "domain_rules": "1. Visual Legibility: Always increase the contrast of whiteboard photos by a factor of 1.5 before adding them to slides.\n2. Presentation Structure: Create exactly one slide per image. Title each slide sequentially (e.g., 'Seminar Notes - Part 1', 'Seminar Notes - Part 2')."
+            },
+            "user_request": {
+                "user_intro": "Alex, a chemistry undergraduate who attends fast-paced seminars and relies on taking photos of the whiteboard for review.",
+                "instruction": "I just got back from the Organic Chemistry seminar. I took three photos of the whiteboard (`board_p1.jpg`, `board_p2.jpg`, `board_p3.jpg`), but the marker was running out of ink, so they look really faint and washed out. \n\nPlease help me organize these for my study session. First, make the photos readable by enhancing their contrast. Then, create a new PowerPoint file named `Organic_Chem_Notes.pptx`. Add a slide for each photo, putting the enhanced image on the slide. Please label the slides in order so I know which part is which."
+            },
+            "input_files": [
+                {
+                    "file_name": "board_p1.jpg",
+                    "description": "A photo of a whiteboard containing the first part of a chemical reaction mechanism. The lighting is poor and the marker strokes are faint/low-contrast."
+                },
+                {
+                    "file_name": "board_p2.jpg",
+                    "description": "A photo of a whiteboard showing the intermediate steps of the reaction. The image is legible but lacks contrast, making it hard to read quickly."
+                },
+                {
+                    "file_name": "board_p3.jpg",
+                    "description": "A photo of a whiteboard with the final product structure and summary notes. The text is faint against the white background."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_whiteboard_notes_to_pptx",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a set of raw, low-quality whiteboard photos by correcting orientation and enhancing contrast, then compile them into a structured PowerPoint presentation with a title slide.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Study Assistant",
+                "domain_rules": "1. Visual Optimization: All whiteboard images must undergo contrast enhancement (e.g., contrast factor > 1.0) to ensure the marker text is legible against the board. 2. Orientation Standards: Any image that is visually rotated must be corrected to an upright orientation before being added to the presentation. 3. File Hygiene: Processed intermediate images should be saved with distinct filenames to avoid overwriting originals before being inserted into slides."
+            },
+            "user_request": {
+                "user_intro": "Alex Doe, a chemistry undergraduate who just attended a seminar on 'Advanced Polymer Chemistry'. The lighting in the seminar room was poor, and he had to take photos hurriedly.",
+                "instruction": "I have three photos of the whiteboard from today's lecture (`note_1.jpg`, `note_2.jpg`, `note_3.jpg`). They are quite dim and hard to read, and I realized `note_2.jpg` was taken sideways (rotated 90 degrees). Please fix the orientation for that one, and enhance the brightness and contrast for all of them so the writing stands out clearly. Once they are processed, compile them into a PowerPoint presentation named `Polymer_Notes.pptx`. The first slide should be a title slide saying 'Advanced Polymer Chemistry' with my name 'Alex Doe', and the processed notes should follow on separate slides."
+            },
+            "input_files": [
+                {
+                    "file_name": "note_1.jpg",
+                    "description": "A photo of a whiteboard with chemical equations. The lighting is dim, resulting in low contrast between the marker and the board."
+                },
+                {
+                    "file_name": "note_2.jpg",
+                    "description": "A photo of the next section of the whiteboard. This image is rotated 90 degrees clockwise relative to the upright position and also suffers from low contrast."
+                },
+                {
+                    "file_name": "note_3.jpg",
+                    "description": "The final photo of the whiteboard notes. It is upright but gray and dark, requiring brightness and contrast adjustment for better legibility."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_and_structure_chemistry_notes",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process three low-quality whiteboard photos (requiring rotation, contrast enhancement, and cropping) and compile them into a structured PowerPoint presentation. The agent must interpret the handwritten headers in the images to create text annotations alongside the images in a specific split-screen layout.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Archivist & Educational Resource Specialist",
+                "domain_rules": "1. Visual Clarity Standard: Before inclusion, all whiteboard images must be legible and professional—rotate orientation to upright, maximize contrast for readability, and crop out non-whiteboard backgrounds. 2. Split-Layout Requirement: Slides must follow a strict layout: place the processed image on the left half of the slide (Left: 0.5, Width: 4.5) and the corresponding extracted text note on the right half (Left: 5.5). 3. Text Consistency: All text annotations must be set to Arial, 24pt, Bold."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Chemistry undergraduate student who just finished an intense seminar on Organic Synthesis. He takes photos of the whiteboard but is terrible at photography.",
+                "instruction": "I need to turn my messy seminar photos into a clean revision deck. I have three images: `mech.jpg` (which I took sideways), `cond.jpg` (which is way too dark), and `yield.jpg` (which has too much of the classroom wall showing). First, please fix these images so they look like proper scanned documents (orient them correctly, fix the lighting, and crop to just the board). Then, create a PowerPoint called `Organic_Synthesis_Review.pptx`. For each photo, create a slide where the image is on the left side. On the right side, I need you to read the main heading written in marker on that specific whiteboard and type it out as a text note so I can search for it later. Please make sure the font is big and bold."
+            },
+            "input_files": [
+                {
+                    "file_name": "mech.jpg",
+                    "description": "A photo of a whiteboard showing a chemical reaction diagram. The image is rotated 90 degrees clockwise (needs counter-clockwise rotation). The handwritten text in the center clearly reads 'SN2 Reaction Mechanism'."
+                },
+                {
+                    "file_name": "cond.jpg",
+                    "description": "A photo of a whiteboard listing reaction conditions. The image is underexposed and very dark gray (needs brightness/contrast adjustment). The handwritten text clearly reads 'Solvent: Polar Aprotic'."
+                },
+                {
+                    "file_name": "yield.jpg",
+                    "description": "A wide-angle photo where the whiteboard only occupies the center 50% of the image, with irrelevant classroom walls visible on the sides (needs cropping). The handwritten text clearly reads 'Final Yield: 85%'."
+                }
+            ]
+        }
+    ]
+}

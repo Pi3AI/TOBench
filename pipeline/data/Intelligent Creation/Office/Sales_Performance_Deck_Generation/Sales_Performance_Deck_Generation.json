@@ -1,0 +1,102 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Sales Performance Deck Generation",
+        "description": "A regional director provides a quarterly sales Excel file and a voice memo explaining qualitative highlights. The agent acts as a Business Analyst who analyzes the data to create charts and generates a PowerPoint presentation that incorporates the charts and bullet points from the audio commentary.",
+        "candidate_mcp": [
+            "excel",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_q3_sales_summary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 2-slide PowerPoint presentation by extracting sales data from an Excel file to generate a chart and interpreting an audio voice memo to populate bullet points.",
+            "required_mcp": [
+                "excel",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Sales Operations Analyst",
+                "domain_rules": "1. Font Consistency: All slide titles must use the 'Arial' font. 2. Data Visualization: All charts must have 'Has Data Labels' set to true to show exact values. 3. Structure: The presentation must strictly follow a Title Slide -> Chart Slide -> Text Slide flow."
+            },
+            "user_request": {
+                "user_intro": "I am the Regional Sales Director preparing for the Q3 board meeting. I have the raw numbers and some qualitative thoughts, but I don't have time to format slides.",
+                "instruction": "I've uploaded the Q3 sales figures in `regional_revenue.xlsx` and a voice memo of my key takeaways in `highlights.mp3`. Please create a professional PowerPoint presentation for me. First, read the Excel file to create a column chart comparing revenue across different regions on one slide. Second, listen to my voice memo and transcribe the three main points I mentioned into a bulleted list on the next slide. Make sure the chart shows the actual numbers on the bars so they are easy to read."
+            },
+            "input_files": [
+                {
+                    "file_name": "regional_revenue.xlsx",
+                    "description": "A simple Excel workbook with one sheet named 'Sheet1'. It contains two columns: 'Region' (North, South, East, West) and 'Revenue' (numeric values representing sales in USD)."
+                },
+                {
+                    "file_name": "highlights.mp3",
+                    "description": "A clear audio recording of the director speaking. The content is: 'Here are the key takeaways for Q3. First, the East region outperformed targets by 15% due to the new marketing campaign. Second, the West region faced supply chain delays that impacted revenue. Third, we successfully reduced operational costs by 5% globally.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_sales_presentation_from_multimodal_data",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze sales data from an Excel file and qualitative insights from an audio commentary to generate a professional PowerPoint presentation containing a chart and summarized bullet points.",
+            "required_mcp": [
+                "excel",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Sales Operations Analyst",
+                "domain_rules": "1. Visual Consistency: Apply the 'modern_blue' color scheme to all slides and charts to ensure corporate branding. 2. Content Synthesis: Qualitative insights from audio/text inputs must be summarized into concise bullet points (do not transcribe verbatim). 3. Chart Clarity: Every chart must include a descriptive title and appropriate axis labels."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, the Regional Sales Director preparing for the Q3 Quarterly Business Review. I have the raw numbers and some verbal notes, but I don't have time to build the slide deck myself.",
+                "instruction": "Please create a Q3 Sales Review presentation (`Q3_Review.pptx`) for me based on the attached files. \n\nFirst, read the data from `q3_sales_summary.xlsx` and create a slide with a Column Chart showing the 'Revenue' by 'Region'. \n\nSecond, listen to my voice note (`director_commentary.mp3`) to understand the context behind the numbers. Create a 'Key Highlights' slide that summarizes my main points into a bulleted list.\n\nEnsure the presentation looks professional and follows our blue color theme."
+            },
+            "input_files": [
+                {
+                    "file_name": "q3_sales_summary.xlsx",
+                    "description": "An Excel workbook containing a sheet named 'Summary'. It has two columns: 'Region' (North, South, East, West) and 'Revenue' (numeric values representing sales in millions). This data is clean and ready for charting."
+                },
+                {
+                    "file_name": "director_commentary.mp3",
+                    "description": "An audio recording of the director. The content is clear speech: 'Overall performance was strong. The North region exceeded expectations due to the new Enterprise software launch. However, the South region struggled because of the supply chain disruption in August. We need to focus on inventory management next quarter.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_sales_deck_from_raw_data_and_audio",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Aggregate raw Excel transaction data to calculate key metrics, extract strategic narratives from a voice memo, and generate a professional PowerPoint presentation containing specific charts, tables, and summarized insights adhering to strict layout constraints.",
+            "required_mcp": [
+                "excel",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Sales Operations Analyst",
+                "domain_rules": "1. Visual Standard: All charts generated must explicitly use the 'modern_blue' color scheme. 2. Slide Structure: Every slide (excluding the Title Slide) must include a distinct text box at the bottom-right labeled 'Key Takeaway' containing a one-sentence summary of that slide. 3. Data Formatting: All financial figures appearing in text or tables must be formatted as currency (e.g., $1,250.00)."
+            },
+            "user_request": {
+                "user_intro": "Marcus Thorne, Regional Sales Director. He is preparing for a high-stakes Q4 review board meeting. He provides raw materials and strategic context but expects his analyst to handle all data crunching and presentation formatting autonomously.",
+                "instruction": "I've uploaded the raw Q4 transaction records (`q4_raw_transactions.xlsx`) and my voice memo (`strategic_brief.mp3`) covering the qualitative context. Please generate the `Q4_Performance_Review.pptx` deck for the board meeting.\n\nFirst, you need to process the raw Excel data to determine the Total Revenue by Region and identify the Top 5 Sales Reps by revenue. I don't want the raw rows in the deck, just the aggregated insights.\n\nThe presentation must follow this exact flow:\n1. **Title Slide**: 'Q4 2024 Sales Performance Review'.\n2. **Regional Performance**: A Column Chart displaying the total revenue for each region.\n3. **Top Talent**: A detailed Table listing the Top 5 reps and their total revenue.\n4. **Strategic Context**: Listen to my voice memo. I discuss 'Supply Chain Challenges' and 'Q1 Outlook' separately. Create one slide for each of these topics (two slides total), summarizing my points into clear bullet points.\n\nEnsure you strictly follow the operational domain rules regarding chart styling and slide layout—I need those 'Key Takeaway' boxes on every slide to keep the board focused."
+            },
+            "input_files": [
+                {
+                    "file_name": "q4_raw_transactions.xlsx",
+                    "description": "A spreadsheet containing approximately 100 rows of raw transactional data. Columns include: 'Date', 'Region' (North, South, East, West), 'Sales_Rep', 'Product_Category', and 'Revenue'. The data is not pre-aggregated; the agent must calculate totals by Region and by Sales Rep to fulfill the request."
+                },
+                {
+                    "file_name": "strategic_brief.mp3",
+                    "description": "A 1-minute audio recording of the director. In the first half, he explicitly details three specific supply chain bottlenecks affecting the North region. In the second half, he outlines two key focus areas for the Q1 Outlook. The agent must transcribe or interpret this audio to generate the content for the final two slides."
+                }
+            ]
+        }
+    ]
+}

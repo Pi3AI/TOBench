@@ -1,0 +1,110 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Admissions Document Verification & Merging",
+        "description": "An international applicant sends multiple photos of their high school transcripts and diplomas. The agent acts as an Admissions Support Specialist who needs to crop extraneous backgrounds, enhance readability, and merge these images into a single professional PDF for the application file.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_admission_documents",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw photos of a passport and transcript by applying specific crop and brightness adjustments, then convert and merge them into a single PDF application packet.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Admissions Document Specialist",
+                "domain_rules": "1. Final Output: The final file must be a single PDF named `application_packet.pdf`. 2. Page Order: The Passport/ID document must always appear as the first page. 3. Processing Sequence: Images must be visually corrected (cropped/enhanced) before being converted to PDF."
+            },
+            "user_request": {
+                "user_intro": "I am an international student preparing my application documents for university admission. I have raw photos of my documents but they need to be professionalized.",
+                "instruction": "I have two photos that need to be fixed and combined. \n\nFirst, my passport photo (`passport.jpg`) has a lot of desk background showing. Please crop it to the document area: I measured the coordinates, starting at x=200, y=150 with a width of 600 and height of 400 pixels.\n\nSecond, my transcript photo (`transcript.jpg`) is too dark to read clearly. Please increase its brightness by 50%.\n\nOnce the images are fixed, please convert them both to PDF format and merge them into a single file named `application_packet.pdf`. Make sure the passport is on the first page."
+            },
+            "input_files": [
+                {
+                    "file_name": "passport.jpg",
+                    "description": "A photo of a passport lying on a wooden desk. The relevant document area is centered but surrounded by irrelevant background table texture. It requires cropping to x=200, y=150, w=600, h=400 to look professional."
+                },
+                {
+                    "file_name": "transcript.jpg",
+                    "description": "A photo of a high school transcript. The text is legible but the image is overall underexposed (dark), requiring a brightness boost (factor 1.5) to meet submission standards."
+                }
+            ]
+        },
+        {
+            "task_name": "admissions_transcript_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw photos of academic documents by cropping backgrounds and enhancing legibility, then convert and merge them into a single professional PDF for an application.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Admissions Document Verification Specialist",
+                "domain_rules": "1. Visual Standards: All document images must be cropped to remove extraneous backgrounds (tables, walls) and converted to grayscale (saturation 0) with increased contrast to simulate a clean scan. 2. Output Requirement: Intermediate processed images must be converted to PDF format and then merged into a single file named 'Full_Application_Package.pdf'."
+            },
+            "user_request": {
+                "user_intro": "Maria Gonzalez, an international applicant for a Master's program who lacks access to a scanner and had to photograph her documents using a smartphone.",
+                "instruction": "I need help preparing my application files. I've uploaded photos of my two transcript pages and my diploma, but they look unprofessional because you can see my kitchen table in the background and the lighting is uneven. Please clean these up for me: crop out the table so only the paper is visible, make them look like black-and-white scanned documents (remove the color and boost the contrast), and finally combine all three into a single PDF file named 'Full_Application_Package.pdf' so I can upload it to the portal."
+            },
+            "input_files": [
+                {
+                    "file_name": "transcript_page1.jpg",
+                    "description": "A smartphone photo of the first page of an academic transcript lying on a wooden table. The document occupies about 70% of the image, with visible wooden texture around the borders. The lighting is slightly yellow."
+                },
+                {
+                    "file_name": "transcript_page2.jpg",
+                    "description": "A smartphone photo of the second page of the transcript. Similar to the first, but slightly rotated. The table background is clearly visible and needs to be cropped out."
+                },
+                {
+                    "file_name": "diploma.jpg",
+                    "description": "A wide-angle photo of a university diploma. The document has a landscape orientation. Shadows are visible in the corners, and the image includes parts of a messy desk that must be removed."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_admission_dossier_compilation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw applicant document photos (correcting orientation, enhancing brightness, and resizing), convert them to PDF, merge into a single file, and apply strict security and watermarking protocols.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server"
+            ],
+            "agent_config": {
+                "role": "Senior Admissions Processing Officer",
+                "domain_rules": "1. Standardization: All processed document images must be resized to a standard width of 1600 pixels (maintaining aspect ratio) before conversion. 2. Visual Quality: Any document image that is underexposed or dark must be brightened (brightness factor 1.2) and contrast enhanced (factor 1.1) to ensure readability. 3. Security Protocol: Final dossiers must be watermarked with 'OFFICIAL REVIEW' (center position) and encrypted using the Applicant ID as the 'user_password' (permissions: allow printing, disallow modifying)."
+            },
+            "user_request": {
+                "user_intro": "Raj Patel, an international graduate applicant (Applicant ID: RP-2024-X) who is currently traveling and only has access to a mobile phone to send document photos.",
+                "instruction": "I need to submit my application dossier immediately. I've uploaded photos of my two transcript pages and my diploma to the 'raw_docs' folder. Please process them into a single professional PDF named 'RP-2024-X_Dossier.pdf'. \n\nThe photos are a bit messy—some are sideways or upside down, and the lighting is poor on the transcripts. Please fix the orientation so they are upright, improve the readability where needed, and ensure they are all a consistent, standard viewing size. Since this is an official submission, please ensure the final file is watermarked and secured according to your department's standard protocols."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_docs/transcript_p1.jpg",
+                    "description": "A photo of the first page of a transcript. The image is rotated 90 degrees clockwise and is significantly underexposed (dark), requiring both rotation and brightness correction."
+                },
+                {
+                    "file_name": "raw_docs/transcript_p2.jpg",
+                    "description": "A photo of the second page of a transcript. The image is upside down (rotated 180 degrees) but has acceptable lighting. It requires rotation correction."
+                },
+                {
+                    "file_name": "raw_docs/diploma.png",
+                    "description": "A high-resolution scan of a diploma. The orientation and lighting are correct, but the image width is 4000 pixels, which is significantly larger than the standard requirement."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,105 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Visual Recipe Card Layout",
+        "description": "A food blogger has a recipe written out and a photo of the finished dish. They need to format this into a visually appealing recipe card for their blog. The agent acts as a layout specialist, organizing the ingredients and instructions in a clear format and placing the photo attractively within a document.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_recipe_card",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Format a plain text recipe and an image into a structured and visually appealing Word document for a food blog.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Food Blog Layout Specialist",
+                "domain_rules": "1. Document Structure: The final document must follow this order: Title (Heading 1), Image, 'Ingredients' (Heading 2), Ingredients List, 'Instructions' (Heading 2), Instructions List. 2. Image Formatting: The dish image must be inserted with a width of 450 points."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a new food blogger who needs help with content formatting. I have my recipe text and a photo ready but I'm not good with document design.",
+                "instruction": "Hi, I'm getting my new food blog ready and I've just perfected a recipe for a 'Classic Lemon Tart'. I need your help to format it into a nice recipe card. I have the recipe text in a file called `lemon_tart_recipe.txt` and a photo of the final dish named `lemon_tart_photo.jpg`. Could you please create a new Word document for me named `lemon_tart_recipe_card.docx`? In the document, please start with the title 'Classic Lemon Tart'. Right below the title, please place the photo of the tart. After the photo, create a section for 'Ingredients' and list all the ingredients from my text file. Finally, add another section for 'Instructions' and list all the cooking steps as a numbered list. Thank you for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "lemon_tart_recipe.txt",
+                    "description": "A plain text file containing the recipe for a lemon tart. The file starts with the heading 'Ingredients:', followed by a bulleted list of ingredients. This is followed by the heading 'Instructions:', which is followed by a numbered list of steps. The agent must parse these two sections to correctly populate the recipe card."
+                },
+                {
+                    "file_name": "lemon_tart_photo.jpg",
+                    "description": "A clear, well-lit photograph of a finished classic lemon tart, sliced to show the filling, and placed on a white plate. This image is intended to be the main visual for the recipe card."
+                }
+            ]
+        },
+        {
+            "task_name": "create_visual_recipe_card",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "A food blogger wants to convert a raw recipe from a text file and a dish photograph into a formatted Word document. The task involves minor image enhancement and specific document structuring.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Layout Specialist",
+                "domain_rules": "1. The recipe title must be styled as 'Heading 1'. 2. The main dish photo must be placed immediately below the title. 3. 'Ingredients' and 'Instructions' section titles must be styled as 'Heading 2'."
+            },
+            "user_request": {
+                "user_intro": "My name is Chloe, and I run a food blog called 'Chloe's Kitchen'. I've just finished writing a new recipe for Lemon Herb Roast Chicken and took a photo of the final dish.",
+                "instruction": "Hello! I'm Chloe from the 'Chloe's Kitchen' blog. I need your help formatting a new recipe for my website. I have the full recipe text in a file called `recipe.txt` and a photo of the finished dish named `chicken_photo.jpg`. Could you please create a new Word document for me, named `Lemon_Chicken_Recipe.docx`? Inside the document, I'd like the recipe title placed at the very top. Directly under the title, please add the photo. The photo is a bit dark, so if you could make it brighter and enhance the contrast a bit, that would be wonderful. Below the photo, please add the 'Ingredients' section from my text file, followed by the 'Instructions' section. The instructions need to be a numbered list so they are easy for my readers to follow. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "recipe.txt",
+                    "description": "A plain text file containing the recipe. The content is structured with clear sections. It starts with the title 'Lemon Herb Roast Chicken', followed by an 'Ingredients' section where each item is on a new line, and finally an 'Instructions' section where each step is on a new line."
+                },
+                {
+                    "file_name": "chicken_photo.jpg",
+                    "description": "A photograph of a golden-brown roasted chicken on a platter, garnished with lemon slices and fresh herbs. The overall lighting is slightly dim, and the colors are a bit muted. The image requires brightness and contrast adjustments to look more vibrant and appetizing for a food blog."
+                }
+            ]
+        },
+        {
+            "task_name": "create-complex-recipe-card-from-sketch",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a food blogger, provides a photo of handwritten recipe notes, a photo of the finished dish, and a hand-drawn sketch of the desired layout. The agent must interpret all three images, perform OCR on the notes, edit the dish photo, and create a Word document that replicates the complex two-column layout shown in the sketch using available tools.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Layout Specialist",
+                "domain_rules": "1. All recipe cards must use a two-column layout, which should be implemented using a borderless table. 2. The blog's branding watermark ('Savory Bites') must be added to the bottom-left of every dish photo. 3. Section titles ('Ingredients', 'Instructions') must be formatted using 'Trebuchet MS' font, size 14, and bold."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a food blogger for 'Savory Bites'. I'm trying to create a standard, professional look for all my recipes, but I'm short on time.",
+                "instruction": "Hi, I need your help creating a new recipe card for my blog. I have been so busy that I just snapped a picture of my handwritten notes for the recipe, which you can find in the file named `recipe_notes.jpg`. I also have a photo of the final dish in `dish_photo.jpg`, but the photo looks a bit dark, so please brighten the photo a little. Most importantly, I want the final document to follow the structure I sketched out in `layout_sketch.png`. Please put everything together into a new Word document called `SpaghettiCarbonara_RecipeCard.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "recipe_notes.jpg",
+                    "description": "An image of a handwritten recipe on lined paper. The text is clearly legible. The content includes a title 'Classic Spaghetti Carbonara', a section for 'Ingredients' with a bulleted list (e.g., - 200g Spaghetti, - 100g Pancetta, - 2 large eggs, - 50g Pecorino cheese, - Black pepper), and a section for 'Instructions' with a numbered list (e.g., 1. Cook pancetta until crisp., 2. Whisk eggs and cheese., etc.). The agent must extract and structure this text."
+                },
+                {
+                    "file_name": "dish_photo.jpg",
+                    "description": "A photo of a finished plate of spaghetti carbonara. The overall lighting is slightly dim, making the dish appear less vibrant than it should. The image requires a brightness adjustment to improve its visual appeal."
+                },
+                {
+                    "file_name": "layout_sketch.png",
+                    "description": "A simple, clear hand-drawn sketch on a white background that dictates the document structure. It shows a large rectangle representing the page. A title 'RECIPE NAME' is centered at the very top. Below the title, the page is divided by a vertical line. The left column contains a box at the top labeled 'Photo', and below it, another box labeled 'Ingredients'. The right column is a single, taller box labeled 'Instructions'. This visual guide must be interpreted to create a two-column layout."
+                }
+            ]
+        }
+    ]
+}

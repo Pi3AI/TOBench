@@ -1,0 +1,93 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Verifying a Software License Key from a Photo",
+        "description": "A customer is unable to activate their new software and suspects they are misreading the license key from the product sticker. They send a clear photo of the sticker for verification. The agent acts as an activation support specialist, using visual recognition on the image to accurately read the key and identify any potential typos (e.g., mistaking 'O' for '0').",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "google-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "verify_license_key_from_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "An agent, acting as a support specialist, must read a software license key from a user-provided photo, correctly transcribe it, and save it to a text file, paying attention to potentially ambiguous characters.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Software Activation Support Specialist",
+                "domain_rules": "1. Always confirm the software name with the user before proceeding. 2. Present the final key in a `XXXXX-XXXXX-XXXXX-XXXXX` format. 3. Save the verified key into a file named `verified_key.txt`."
+            },
+            "user_request": {
+                "user_intro": "Alex, a customer who recently purchased 'PixelPerfect' photo editing software and is having trouble with the activation key.",
+                "instruction": "Hello, I'm Alex. I just bought your 'PixelPerfect' software, but I can't get it to activate. I keep getting an 'invalid key' error and I suspect I'm misreading the sticker on the box. I've attached a photo, `license_photo.jpg`. Could you please look at the photo and provide the correct license key for me? Please also save the correct key into a text file so I can easily copy and paste it."
+            },
+            "input_files": [
+                {
+                    "file_name": "license_photo.jpg",
+                    "description": "A clear, well-lit photograph of a software license sticker on a product box. The sticker is for 'PixelPerfect v3.0' and displays the license key: `G5V0S-Q8I1L-B9OZA-HWMEP`. The font used makes characters like 'O' and '0', or 'I' and '1' visually similar, requiring careful transcription by the agent."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_blurry_license_key",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "An agent must enhance a poorly lit photo of a software license key, accurately transcribe the key, verify its format using a web search, and save the correct key to a text file.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Software Activation Support Specialist",
+                "domain_rules": "1. Always improve image quality (e.g., brightness, contrast, sharpness) before reading text to ensure maximum accuracy. 2. License keys must be written to a file named `verified_key.txt`. 3. If the software name is known, perform a quick search to confirm the key's typical format (e.g., number of characters, use of hyphens)."
+            },
+            "user_request": {
+                "user_intro": "I'm David, a retired photographer trying to install 'PhotoMagic Pro' on my new computer. My customer ID is D-789012.",
+                "instruction": "Hello, I need some help. I'm trying to activate my new 'PhotoMagic Pro' software, but the license key isn't working. I think I'm typing it in wrong because my eyesight isn't what it used to be. I took a photo of the sticker on the back of the CD case, which I've uploaded as `license_photo.jpg`. The lighting in my office isn't great, so the photo is a bit dark and blurry. Could you please examine the image, figure out the correct license key, and provide the key to me in a simple text file?"
+            },
+            "input_files": [
+                {
+                    "file_name": "license_photo.jpg",
+                    "description": "A photo of a software license key sticker. The image is intentionally underexposed and slightly out of focus, making the text difficult to read without enhancement. The sticker contains the text 'PhotoMagic Pro License Key:' followed by the key. The key contains alphanumeric characters that are visually similar, such as 'O' and '0', and 'S' and '5'. The ground truth for the license key is 'PMAG-S80G-I1O0-K5S2'."
+                }
+            ]
+        },
+        {
+            "task_name": "validate_and_correct_obscured_license_key",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must identify a software product from a photo of its packaging, research its specific license key format online to resolve ambiguities (glare, similar-looking characters), correct the user's mistyped key, and then generate a corrected image and text file for the user's records.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Software Activation Specialist",
+                "domain_rules": "1. All verified license keys must be saved to a plain text file named `corrected_key.txt`. 2. For user records, create a new image named `corrected_sticker.png` by annotating the correct key clearly over the original sticker area. 3. When explaining the solution, you must explicitly reference the specific invalid characters the user entered and why they were incorrect."
+            },
+            "user_request": {
+                "user_intro": "I'm a photographer and I just bought a second-hand copy of 'RetroFilter v2.0'. I'm trying to install it on my computer, but the activation process keeps failing.",
+                "instruction": "Hello, I need some help. I'm trying to activate my 'RetroFilter v2.0' software, but it says my license key is invalid. I think I'm typing it in correctly, but I'm not sure because the sticker on the box is a bit worn and has a bright glare on it. I've attached a photo of the sticker (`product_sticker.jpg`) and a text file (`my_attempt.txt`) with the key I've been trying to use. Could you please check the photo, figure out the correct key for me, and explain what I might have been doing wrong? It would be great if you could also give me a clean file with the correct key and maybe even a fixed-up image of the sticker so I don't lose it again."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_sticker.jpg",
+                    "description": "A photo of a software product sticker on its packaging. The product name 'RetroFilter v2.0' is clearly visible. The sticker contains a license key printed in a font where '1', 'I', and 'l' are visually similar, and '0' and 'O' are also similar. The correct key is 'RF2-G91T-5W8P-M1V0-K4FB'. A bright camera flash glare partially obscures the character '0' in the fourth block of the key, making it look like an 'O' or a 'D'."
+                },
+                {
+                    "file_name": "my_attempt.txt",
+                    "description": "A plain text file containing the user's incorrect attempt at typing the license key. The content of the file is: 'RF2-G9IT-5W8P-MlVO-K4FB'. This version incorrectly uses 'I' and 'l' instead of '1', and 'O' instead of '0', which are common transcription errors the agent must identify and correct."
+                }
+            ]
+        }
+    ]
+}

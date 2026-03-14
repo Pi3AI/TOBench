@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Asset Inventory Visualization",
+        "description": "A bank's asset manager has a directory of photos representing physical assets (gold bars, real estate keys, machinery) and needs a catalog. The agent acts as an inventory clerk who generates thumbnails of these large images and logs the file details into an Excel inventory list.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_asset_thumbnails_and_log",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate 150px thumbnails for a set of asset images and create an Excel inventory log containing filenames, visual descriptions, and thumbnail paths.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Inventory Documentation Clerk",
+                "domain_rules": "1. Thumbnail Specification: Max dimension must be 150px; save in a 'thumbnails' subfolder. 2. Inventory Log: Create 'inventory.xlsx' with headers [Filename, Description, Thumbnail Path]. 3. Description Style: Brief visual summary (under 15 words) based on the image content."
+            },
+            "user_request": {
+                "user_intro": "I am a warehouse manager at a bank, processing new physical assets for the digital catalog.",
+                "instruction": "I've uploaded some photos of our new assets to the `assets` folder. Please help me organize them. First, create a `thumbnails` folder inside `assets`. Then, for each image, generate a thumbnail sized 150px. Finally, create an Excel file named `inventory.xlsx` in the root directory that lists each asset's filename, a short visual description of what you see in the photo, and the relative path to its thumbnail."
+            },
+            "input_files": [
+                {
+                    "file_name": "assets/gold_bars.jpg",
+                    "description": "A clear photo of three stacked gold bullion bars on a dark velvet surface."
+                },
+                {
+                    "file_name": "assets/antique_vase.jpg",
+                    "description": "A photo of a blue and white porcelain vase with intricate floral patterns."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_asset_thumbnails_and_log",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Scan a directory of high-resolution asset images, generate standardized thumbnails for a web portal, and compile a technical metadata log (Format, Dimensions) into an Excel workbook.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Digital Asset Archivist",
+                "domain_rules": "1. Organization: All generated low-resolution images must be saved in a subdirectory named 'thumbnails' to keep the root folder clean. 2. Metadata Log: The Excel log must record the *original* file's properties (Format, Width, Height), not the thumbnail's properties. 3. Presentation: The header row of the Excel log must be bolded to distinguish it from the data."
+            },
+            "user_request": {
+                "user_intro": "I am the IT Manager for the bank's Secure Storage Division. We are migrating our physical asset photos to a new lightweight web portal.",
+                "instruction": "I have a folder named `raw_assets` containing high-resolution photos of our stored items. I need to prepare these for the web. Please scan the folder and do two things for every image: First, generate a thumbnail sized to 128px on the longest side and save it in a `thumbnails` folder. Second, create an Excel file named `asset_manifest.xlsx` that lists the filename, the original file format (e.g., JPEG, PNG), and the original dimensions (formatted as 'Width x Height'). Make sure the Excel headers are bold so I can read them easily."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_assets/gold_ingot_stack.jpg",
+                    "description": "A high-resolution (4000x3000) JPEG photo of stacked gold bars. The agent must successfully read its metadata (JPEG, 4000x3000) before processing it."
+                },
+                {
+                    "file_name": "raw_assets/antique_coin_collection.png",
+                    "description": "A large PNG scan of rare coins. The agent needs to handle the PNG format correctly during thumbnail generation and info extraction."
+                },
+                {
+                    "file_name": "raw_assets/land_deed_scan.tiff",
+                    "description": "A TIFF format scan of a property deed. This tests the agent's ability to handle less common web formats and extract metadata correctly."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_confidential_asset_inventory",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a directory of raw asset photos to create watermarked thumbnails and generate a comprehensive, formatted Excel inventory log containing image metadata.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Senior Asset Data Compliance Officer",
+                "domain_rules": "1. Thumbnail Compliance: All preview images must be generated in a `thumbnails/` directory, resized to a maximum of 200px on the longest side, and overlaid with a 'CONFIDENTIAL' watermark (opacity 0.5, position: center). 2. Inventory Schema: The Excel log must contain exactly these columns: 'Asset ID' (filename without extension), 'Original Resolution' (WxH), 'File Size (KB)', and 'Thumbnail Path'. 3. Formatting Standards: The Excel data range must be converted into a formal Table (e.g., TableStyleMedium9) with bold headers for professional auditing."
+            },
+            "user_request": {
+                "user_intro": "I am the vault manager at City Central Bank. We've just completed a physical audit and dumped the high-resolution photos of the new gold reserves and safe deposit boxes into the `raw_assets` folder.",
+                "instruction": "I need to submit a digital inventory report for these assets immediately. Please go through the photos in the `raw_assets` folder and create a secure preview library in a new folder named `thumbnails`. Since these are sensitive, every thumbnail needs to be small (max 200px) and stamped with a semi-transparent 'CONFIDENTIAL' watermark in the center. Once processed, generate an Excel file named `inventory_audit.xlsx`. In this sheet, list the Asset ID, the original photo's resolution and file size (in KB), and the path to its corresponding thumbnail. Finally, format the list as a proper Excel table with bold headers so the auditors can easily filter the data."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_assets/gold_reserve_batch_04.jpg",
+                    "description": "High-resolution photograph (4000x3000px) of stacked gold bars. File size approx 4MB. Requires processing to extract metadata and generate a watermarked thumbnail."
+                },
+                {
+                    "file_name": "raw_assets/safe_deposit_box_row_C.jpg",
+                    "description": "High-resolution photograph (3000x4000px) of a row of safe deposit boxes. File size approx 3.5MB. Requires processing to extract metadata and generate a watermarked thumbnail."
+                }
+            ]
+        }
+    ]
+}

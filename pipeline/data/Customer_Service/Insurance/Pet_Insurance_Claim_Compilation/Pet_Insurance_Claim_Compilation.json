@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Pet Insurance Claim Compilation",
+        "description": "A pet owner needs to submit a claim for a veterinary surgery, providing photos of the detailed invoice and a PDF of the pet's medical history. The agent acts as a Veterinary Claims Processor, combining the different file types into a single, organized submission dossier.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_pet_claim_pdf",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize an invoice image, convert it to PDF format, and merge it with a medical history PDF to create a single claim submission file.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Veterinary Claims Specialist",
+                "domain_rules": "1. Submission Format: The final output must be a single PDF file named `[PetName]_Claim.pdf`. 2. Content Order: The Medical History PDF must appear before the Invoice in the merged document. 3. Optimization: High-resolution images must be resized to a width of 1000px (maintaining aspect ratio) before conversion to ensure the file size is manageable."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a pet owner trying to submit an insurance claim for my cat, Whiskers, who recently had dental surgery. The insurance portal is very strict and only accepts a single PDF file for the entire claim.",
+                "instruction": "I have the medical history notes in `whiskers_history.pdf` and a photo of the bill in `invoice_photo.jpg`. Please process these for me: first, resize the invoice photo to 1000px width so it's not too big, then convert it to a PDF. Finally, combine them into one file called `Whiskers_Claim.pdf`, making sure the medical history pages come first."
+            },
+            "input_files": [
+                {
+                    "file_name": "whiskers_history.pdf",
+                    "description": "A 2-page PDF document containing the veterinarian's clinical notes and diagnosis for Whiskers."
+                },
+                {
+                    "file_name": "invoice_photo.jpg",
+                    "description": "A high-resolution (4000x3000px) photo of the veterinary clinic invoice. The text is legible but the file size is large, requiring resizing before inclusion in the dossier."
+                }
+            ]
+        },
+        {
+            "task_name": "compile_pet_insurance_claim",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw invoice photo and a medical history PDF into a single, watermarked PDF submission for an insurance claim.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Veterinary Claims Processor",
+                "domain_rules": "1. Submission Format: All claim materials must be combined into a single PDF file, with the invoice appearing as the first page. 2. Standardization: All image evidence must be resized to a width of 1024px to ensure file size compliance before merging. 3. Security: The final submission document must include a visible watermark to verify its status."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a pet owner submitting an insurance claim for her Golden Retriever, Max, who recently underwent ACL surgery.",
+                "instruction": "I need to submit the insurance claim for Max's surgery. I have a photo of the invoice (`invoice.jpg`) and the full medical history (`medical_history.pdf`). The portal requires one single PDF file. Please resize the invoice photo to 1024px width (it's too big right now) and convert it so it can be part of the PDF. Then, extract only the last 2 pages (pages 4 and 5) from the medical history file, as those cover the surgery. Merge them together into a single file named `Max_Claim_Submission.pdf`, with the invoice on top. Finally, add a text watermark saying 'INSURANCE CLAIM' to the entire document."
+            },
+            "input_files": [
+                {
+                    "file_name": "invoice.jpg",
+                    "description": "A high-resolution (4032x3024) photo of a veterinary surgical invoice. The text is legible, but the file size is large and needs resizing and format conversion (to PDF) to be merged with other documents."
+                },
+                {
+                    "file_name": "medical_history.pdf",
+                    "description": "A 5-page PDF document containing Max's vaccination records (pages 1-3) and the recent surgery notes (pages 4-5). Only the surgery notes are needed for this claim."
+                }
+            ]
+        },
+        {
+            "task_name": "process_luna_pet_claim",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific pages from a mixed medical history PDF, correct the orientation and size of an invoice photo, and apply strict formatting and security watermarks according to domain rules, organizing all output into a dedicated claim folder.",
+            "required_mcp": [
+                "filesystem",
+                "pdf-mcp-server",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Veterinary Claims Processor",
+                "domain_rules": "1. File Naming: All claim documents must be prefixed with the pet's name (e.g., 'Luna_Invoice.jpg'). 2. Image Standards: Invoice photos must be upright (vertical text) and resized to a standard width of 1000px. 3. Security: All PDF submissions must have a text watermark 'INSURANCE ONLY' (opacity 0.1)."
+            },
+            "user_request": {
+                "user_intro": "I am Luna's owner, trying to submit a pet insurance claim. I have a shared PDF document for all my pets and a raw photo of the invoice I took with my phone.",
+                "instruction": "I need your help organizing the claim files for my cat, Luna. I've uploaded `records.pdf`, which contains records for both my pets—Luna's records are only on pages 1 through 3, so please extract just those. I also uploaded `invoice.jpg`, but I noticed it's sideways (the top of the page is pointing to the right) and the file size is huge. Please process these files to meet your standard submission requirements (fix the rotation, resize the image, apply the required confidential watermark to the PDF, and ensure correct naming). Finally, put the two ready-to-submit files into a new folder named `Luna_Claim_Submission`."
+            },
+            "input_files": [
+                {
+                    "file_name": "records.pdf",
+                    "description": "A 5-page PDF document containing medical history. Pages 1-3 correspond to the pet 'Luna', while pages 4-5 belong to a different pet."
+                },
+                {
+                    "file_name": "invoice.jpg",
+                    "description": "A high-resolution (4032x3024) photo of a veterinary invoice. The image is rotated 90 degrees clockwise (the text runs top-to-bottom instead of left-to-right)."
+                }
+            ]
+        }
+    ]
+}

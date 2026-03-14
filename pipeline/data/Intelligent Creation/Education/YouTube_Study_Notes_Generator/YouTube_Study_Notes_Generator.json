@@ -1,0 +1,93 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "YouTube Study Notes Generator",
+        "description": "A student is studying from an educational YouTube documentary. They need a textual summary of the video content and a full transcript saved to a Word document for revision. The agent acts as a smart note-taker.",
+        "candidate_mcp": [
+            "youtube",
+            "youtube-transcript",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "video_to_study_notes",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a documentary from a screenshot, retrieve its transcript, and create a structured Word document containing a generated summary and the full transcript.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Study Assistant",
+                "domain_rules": "1. Document Structure: The Word file must contain exactly two sections titled 'Summary' and 'Transcript', both using 'Heading 1' style.\n2. Formatting: The Summary section must present key points as a list, where each item starts with a hyphen ('- ')."
+            },
+            "user_request": {
+                "user_intro": "I am a high school student revising for my physics final exams. I learn best by reading notes rather than just watching videos.",
+                "instruction": "I'm trying to study from this documentary, but I don't have time to transcribe it myself. I've attached a screenshot of the video I'm watching. Please find the video on YouTube and create a Word document named 'Chaos_Theory_Notes.docx' for me. Inside, I need a brief bullet-point summary of the main concepts covered, followed by the full transcript of the video so I can reference the exact text."
+            },
+            "input_files": [
+                {
+                    "file_name": "video_screenshot.jpg",
+                    "description": "A clear screenshot of a YouTube video player interface. The video title is prominent and reads 'The Secret Life of Chaos'. The channel name 'BBC Four' is visible below the video. The progress bar is at the beginning."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_video_study_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific educational YouTube video from a screenshot, retrieve its transcript, summarize key points, and compile everything into a structured Word document.",
+            "required_mcp": [
+                "youtube",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Educational Content Curator",
+                "domain_rules": "1. Document Structure: Must strictly follow the order: Heading 1 (Video Title) -> Heading 2 ('Key Concepts') -> Heading 2 ('Full Transcript'). 2. Key Concepts: This section must use a numbered list format for 3-5 summary points. 3. Filename: The output file must be named `Study_Guide_<VideoTitle>.docx` (with spaces replaced by underscores)."
+            },
+            "user_request": {
+                "user_intro": "I am a high school physics student working on a research paper about quantum computing basics.",
+                "instruction": "I found a great explanation video for my topic, but I don't have time to transcribe it manually. I've attached a screenshot of the video player (`video_frame.png`). Please find this specific video on YouTube, and create a Word document study guide for me. The guide should start with the video title, followed by a numbered list of the most important concepts summarized from the content, and finally the full transcript text at the end for my reference."
+            },
+            "input_files": [
+                {
+                    "file_name": "video_frame.png",
+                    "description": "A high-quality screenshot of a YouTube video player. The video title 'Quantum Computers Explained – Limits of Human Technology' is clearly visible in large text at the bottom or top of the frame. The channel name 'Kurzgesagt – In a Nutshell' is also visible. The agent must OCR or interpret this text to perform the search."
+                }
+            ]
+        },
+        {
+            "task_name": "video_comparison_styled_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Search for YouTube videos on a specific topic, synthesize their transcripts into a comparative Word document, and strictly apply complex visual formatting rules derived from a provided reference image.",
+            "required_mcp": [
+                "youtube",
+                "youtube-transcript",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Content Strategist & Document Specialist",
+                "domain_rules": "1. Visual Fidelity: Document styling (fonts, color schemes, table layouts) must strictly mirror the visual cues in the provided reference image. 2. Synthesis over Transcription: Do not paste raw transcripts; analyze content to produce concise summaries and comparison points."
+            },
+            "user_request": {
+                "user_intro": "I am a technology columnist writing a comparative piece on 'The Risks and Benefits of AGI' (Artificial General Intelligence). I need to synthesize views from different sources into a structured briefing document for my editor.",
+                "instruction": "I need you to prepare a research briefing. First, search YouTube for two distinct, high-quality documentary or analysis videos discussing 'The Risks and Benefits of AGI'.\n\nCreate a Word document named `AGI_Briefing.docx`. In this document:\n1. Provide a short 'Executive Summary' combining insights from both videos.\n2. Create a comparison table with columns for 'Video Title', 'Key Risks Identified', and 'Key Benefits Identified'. Fill this using the content from the video transcripts.\n3. Add a 'Detailed Notes' section with a subsection for each video.\n\nCritically, the document must adhere to my publication's visual identity. Please look at the attached `style_reference.png` and replicate its styling exactly in the Word document. Specifically, match the font style and color of the main headers, and apply the exact table design (header row background color, text color, and the alternating row shading) shown in the image."
+            },
+            "input_files": [
+                {
+                    "file_name": "style_reference.png",
+                    "description": "A screenshot of a corporate report. It displays:\n1. Heading 1 Style: Sans-serif font (Arial-like), size 16, Bold, colored Dark Blue (#1F4E79).\n2. Table Style: A structured table where the Header Row has a solid Blue background (#4472C4) with White text. The body rows use alternating shading: odd rows are White (#FFFFFF) and even rows are Light Grey (#F2F2F2). Borders are thin and grey."
+                }
+            ]
+        }
+    ]
+}

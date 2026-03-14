@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Presentation File Recovery",
+        "description": "A sales engineer has lost the source file for a pitch deck but retains a PDF version. The agent acts as an Administrative Support Specialist who extracts the text and structure from the PDF and recreates the presentation in PowerPoint format so it can be updated.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "recover_pitch_deck_from_pdf",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract text content from a 2-page PDF pitch deck and recreate it as a PowerPoint presentation using standard layouts.",
+            "required_mcp": [
+                "pdf-tools",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Administrative Support Specialist",
+                "domain_rules": "1. Slide Layouts: Use Layout 0 (Title Slide) for the first page and Layout 1 (Title and Content) for the second page.\n2. Styling: Apply the 'modern_blue' color scheme to all new slides."
+            },
+            "user_request": {
+                "user_intro": "I am a Sales Engineer who accidentally deleted the PowerPoint source file for an upcoming pitch, leaving me with only a PDF export.",
+                "instruction": "I have a PDF file named 'Project_Alpha_Pitch.pdf' in the current directory. I need you to recreate the PowerPoint presentation from it so I can make edits. Please extract the text and bullet points from the PDF and save the new presentation as 'Project_Alpha_Pitch.pptx'. The first page is the title slide, and the second page contains the market analysis points."
+            },
+            "input_files": [
+                {
+                    "file_name": "Project_Alpha_Pitch.pdf",
+                    "description": "A simple 2-page PDF document. Page 1 contains the main title 'Project Alpha' and subtitle 'Q3 Sales Strategy'. Page 2 has the header 'Market Analysis' and three bullet points: 'Competitor A saturation reached', 'Emerging market growth at 15%', and 'Primary focus: Enterprise clients'."
+                }
+            ]
+        },
+        {
+            "task_name": "recover_pitch_deck_from_pdf",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Recover the text content and structure from a PDF export of a lost presentation and recreate it as an editable PowerPoint file using specific layout rules.",
+            "required_mcp": [
+                "pdf-tools",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Administrative Support Specialist",
+                "domain_rules": "1. Structure Mapping: For every page extracted from the PDF, the first line of text must be set as the Slide Title, and all subsequent lines must be added as bullet points in the content body. 2. Design Consistency: The new presentation must use the 'modern_blue' color scheme. The first slide must use the 'Title Slide' layout, and all subsequent slides must use the 'Title and Content' layout."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Sales Engineer who has an urgent client meeting tomorrow morning.",
+                "instruction": "I'm in a bit of a panic—I accidentally deleted the source .pptx file for my Q3 pitch deck, and all I have left is the PDF export `Q3_Sales_Pitch.pdf`. I need to update the text for tomorrow's meeting, so I need this converted back into an editable PowerPoint. Please read the content from the PDF and recreate the presentation as `Q3_Sales_Pitch_Recovered.pptx`. I don't need the images reconstructed right now, but please ensure the text is correctly separated into titles and bullet points on the slides, and apply a professional blue theme so it looks ready to present."
+            },
+            "input_files": [
+                {
+                    "file_name": "Q3_Sales_Pitch.pdf",
+                    "description": "A 5-page PDF document representing a sales presentation. Page 1 contains the main presentation title and subtitle. Pages 2-5 contain a clear header (Title) followed by 3-5 distinct lines of text (Bullet points) discussing sales metrics, Q3 goals, and roadmap items. The text is selectable and machine-readable."
+                }
+            ]
+        },
+        {
+            "task_name": "reconstruct_pitch_deck_structure",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Reconstruct a lost PowerPoint presentation by extracting text and data from a PDF, rebuilding specific elements (tables, charts) using structured data, and integrating raw image assets with specific enhancements.",
+            "required_mcp": [
+                "pdf-tools",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Presentation Specialist",
+                "domain_rules": "1. Branding Consistency: Use the 'modern_blue' color scheme for the presentation; Main Titles must be Arial 36pt Bold; Body text must be Arial 18pt. 2. Data Structure: Tables and Charts found in source documents must be reconstructed as editable objects (using add_table/add_chart) with correct data points, not inserted as screenshots. 3. Visual Polish: All inserted images must be processed with brightness=1.1 and contrast=1.1 to ensure visual pop."
+            },
+            "user_request": {
+                "user_intro": "Jordan, a Sales Engineer who accidentally deleted the source .pptx file for the Q3 Quarterly Review just before a management meeting, retaining only the PDF export and a folder of raw images.",
+                "instruction": "I have a major problem. I lost the source file for my 'Q3_Review.pdf', and I need to make edits for tomorrow's meeting. I've managed to find the raw 'architecture_diagram.png' used on slide 2 in the `assets` folder, but the rest needs to be rebuilt strictly from the PDF content.\n\nPlease create a new presentation named `Q3_Recovered.pptx`. You need to read the PDF to get the content and layout structure for each slide:\n- Slide 1: Title and Subtitle.\n- Slide 2: The 'System Architecture' slide. Use the bullet points from the PDF and insert the image from the assets folder (make sure to apply the visual polish rules).\n- Slide 3: Contains a data table of 'Regional Performance'. Rebuild this as a proper, editable table.\n- Slide 4: Contains a summary of 'Growth Metrics'. Use the data listed in the text to create a Bar Chart.\n\nEnsure strictly that all fonts, colors, and image enhancements follow the specialist branding guidelines."
+            },
+            "input_files": [
+                {
+                    "file_name": "Q3_Review.pdf",
+                    "description": "A 4-page PDF document containing the content of the lost presentation.\n- Page 1: Title 'Q3 Quarterly Review', Subtitle 'Enterprise Sales Team'.\n- Page 2: Title 'System Architecture'. Text bullets: 'Cloud-native design', '99.9% Uptime', 'Scalable API'.\n- Page 3: Title 'Regional Performance'. Contains a text-based table with headers [Region, Revenue, YoY] and rows: [North, 1.2M, +5%], [South, 0.8M, -2%], [East, 1.5M, +10%], [West, 1.1M, +4%].\n- Page 4: Title 'Growth Metrics'. Text explicitly lists data for a chart: 'Q1: 100 users', 'Q2: 150 users', 'Q3: 300 users', 'Q4: 500 users'."
+                },
+                {
+                    "file_name": "assets/architecture_diagram.png",
+                    "description": "A PNG image showing a cloud architecture diagram, needed for Slide 2. The image is raw and requires the brightness/contrast enhancement specified in the domain rules."
+                }
+            ]
+        }
+    ]
+}

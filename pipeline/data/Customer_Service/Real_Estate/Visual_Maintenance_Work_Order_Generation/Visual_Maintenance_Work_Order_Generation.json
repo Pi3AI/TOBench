@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Visual Maintenance Work Order Generation",
+        "description": "A tenant has emailed a wide-angle photo of a kitchen showing a specific leaking pipe under the sink. The maintenance coordinator needs to crop the image to focus solely on the leak and insert it into a formal Word-based work order to send to the plumbing contractor.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_maintenance_work_order",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Crop a maintenance photo based on specific coordinates provided by the user and generate a formal Word work order document containing the cropped image and issue description.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Maintenance Coordinator",
+                "domain_rules": "1. Header Format: The document must begin with the title 'Maintenance Work Order' styled as Heading 1.\n2. Visual Documentation: The cropped evidence photo must be inserted immediately following the issue description text."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a Property Manager handling urgent repair requests for a residential complex.",
+                "instruction": "I received a repair request from the tenant in Unit 4B regarding a plumbing issue. They sent a wide photo, `sink_leak.jpg`, but I need to isolate the problem area for the contractor. Please crop the photo using the coordinates x=1200, y=850, width=600, height=600 to focus on the pipes. Afterwards, generate a Word document named `Work_Order_4B.docx`. Start with the title 'Maintenance Work Order', then add the description: 'Issue: Leaking P-trap under the kitchen sink. Priority: High.' Finally, insert the cropped image below the text to complete the order."
+            },
+            "input_files": [
+                {
+                    "file_name": "sink_leak.jpg",
+                    "description": "A high-resolution (3000x4000) wide-angle photo of a kitchen interior. The image shows the sink area and open cabinet doors revealing white PVC plumbing pipes. The specific area of interest (the P-trap) is located within the coordinates specified in the instruction."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_maintenance_work_order",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw site photo by cropping it to the specific defect and resizing it, then generate a Word document work order featuring a structured table and the processed image.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Maintenance Operations Coordinator",
+                "domain_rules": "1. Evidence Image Standards: Photos must be cropped to focus exclusively on the specific defect (removing surroundings) and resized to a width of 400 pixels for file size optimization.\n2. Work Order Layout: The document must begin with a 2-row, 2-column table. The first row contains 'Issue Description' and 'Location'. The second row must be merged into a single cell to contain the evidence photo."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, Property Manager for Westview Apartments, managing urgent maintenance requests.",
+                "instruction": "I received a complaint from Unit 302 about a leak. The tenant sent this wide photo `sink_cabinet.jpg`, but it's cluttered with cleaning supplies. The actual leak is coming from the white U-bend pipe in the center. Please prepare a formal work order named `WO_Unit302_Plumbing.docx`. In the table, list the Issue as 'Leaking U-bend trap' and Location as 'Unit 302 Kitchen'. Ensure the photo is processed according to our standards (cropped to just the pipe and resized) before adding it to the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "sink_cabinet.jpg",
+                    "description": "A 1200x1200 px image of an open under-sink cabinet. The image is cluttered with bottles on the left and right. In the visual center (approx x=400, y=400, w=400, h=400), there is a white PVC U-bend pipe with a visible water drop. The agent must visually identify this pipe to define the crop coordinates."
+                }
+            ]
+        },
+        {
+            "task_name": "urgent_maintenance_work_order_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a low-quality maintenance photo (brighten and crop) and generate a formally styled Word document work order with a specific table layout and custom formatting.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Facility Maintenance Coordinator",
+                "domain_rules": "1. Visual Clarity: All maintenance photos must be brightened (brightness factor > 1.2) to reveal details and cropped to a square (1:1 aspect ratio) focusing strictly on the defect. 2. Document Styling: Work orders must use a 2-column table for details; the left column (Labels) must have a 'Light Blue' (E7F1FF) background and Bold text. 3. File Naming: The final file must follow the pattern `WO_[UnitNumber]_Urgent.docx`."
+            },
+            "user_request": {
+                "user_intro": "I am Jordan, the property manager for a high-end apartment complex. I am currently handling an emergency maintenance request while on the move and cannot access my laptop's editing software.",
+                "instruction": "I just received a photo from the tenant in Unit 704 showing a leaking pipe under their sink. The photo is way too dark and shows a lot of their cleaning supplies, which violates our privacy policy for vendor documents. Please prepare a formal work order for 'City Plumbing Services'. First, fix the image: brighten it significantly so the leak is visible, and crop it to a square to focus only on the pipe trap, cutting out the surrounding clutter. Then, create a new Word document containing a table with the following rows: 'Date' (today), 'Unit' (704), 'Priority' (Emergency), 'Description' (Leaking P-trap), and 'Reference Photo'. Insert the processed image into the right cell of the 'Reference Photo' row. Ensure the table follows our strict styling rules for labels (bold + background color) so it looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "sink_leak_dark.jpg",
+                    "description": "A 1600x1200 JPEG image taken under a kitchen sink in low light. The subject (a white PVC P-trap with a visible water droplet) is in the center but obscured by shadows. To the left and right of the pipe are distracting elements: a red bucket and various cleaning spray bottles. The agent must interpret the visual data to define crop coordinates that isolate the central pipe while maintaining a 1:1 aspect ratio."
+                }
+            ]
+        }
+    ]
+}

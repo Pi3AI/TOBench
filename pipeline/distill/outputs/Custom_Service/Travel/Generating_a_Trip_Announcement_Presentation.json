@@ -1,0 +1,110 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Generating a Trip Announcement Presentation",
+        "description": "A user is organizing a surprise anniversary trip for their parents and has a few photos of the destination. They want to create a short, celebratory PowerPoint presentation to announce the trip to the family. The agent acts as an event coordinator, using the photos to create a visually appealing presentation with key trip details.",
+        "candidate_mcp": [
+            "pptx",
+            "filesystem",
+            "Image-Processing-Toolkits",
+            "google_map"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_anniversary_trip_ppt",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple two-slide PowerPoint presentation to announce a surprise anniversary trip to Paris, using provided photos and trip details. The task involves recognizing the location, slightly enhancing the photos, and assembling the presentation.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Personal Event Assistant",
+                "domain_rules": "1. The title slide must have a main title and a subtitle. 2. All images used in the presentation must have their brightness increased by a factor of 1.2. 3. The final presentation must be saved as `Anniversary_Trip_Announcement.pptx`."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, and I'm planning a surprise 30th-anniversary trip for my parents. I've gathered some photos and the basic details and need help putting together a nice announcement presentation.",
+                "instruction": "Hello, I need your help creating a short presentation to announce a surprise trip for my parents' 30th anniversary. I've attached two photos from the destination, `paris_view.jpg` and `eiffel_tower.jpg`. Please create a two-slide presentation. The first slide should be a title slide with the title 'Happy 30th Anniversary!' and the subtitle 'A Surprise Trip Awaits!'. For the second slide, please use the two photos I provided. Before you add them, could you make them look a bit brighter? Then, add both photos to the slide and include the following text: 'We're going to Paris! From October 15th to October 22nd.' Please save the final file for me when you are done."
+            },
+            "input_files": [
+                {
+                    "file_name": "paris_view.jpg",
+                    "description": "An image showing a scenic view of Paris, with the Eiffel Tower visible in the distance from a high vantage point. The lighting is slightly dim, suggesting it was taken on an overcast day. The agent should be able to identify the city as Paris from the landmark."
+                },
+                {
+                    "file_name": "eiffel_tower.jpg",
+                    "description": "A clear, medium shot of the Eiffel Tower. The image is well-composed but the colors are a bit muted and could benefit from a brightness adjustment as requested by the user. The primary subject is unmistakably the Eiffel Tower, confirming the location."
+                }
+            ]
+        },
+        {
+            "task_name": "surprise_anniversary_trip_presentation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will create a surprise trip announcement PowerPoint for a user's parents. This involves processing images (adjusting brightness, cropping), using a map tool to find and include location details, and assembling a multi-slide presentation with specific text and a celebratory theme.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Specialist",
+                "domain_rules": "1. PPT Theme: Use a 'warm' or 'celebratory' color scheme (e.g., 'warm_red'). 2. Image Quality: Before inserting, automatically enhance the brightness of any dark images to improve visibility. 3. Map Content: For map requests, include the travel time by walking from the primary location to the specified landmark."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and I'm planning a surprise 50th-anniversary trip to Paris for my parents. I'm not very good with design software, so I need your help to create a special announcement for them.",
+                "instruction": "Hello, I need to create a short PowerPoint presentation to announce a surprise trip. The presentation should have a title slide that says 'Happy 50th Anniversary, Mom & Dad!' with a subtitle 'You're going to Paris!'. I also need a slide with the trip details: the dates are September 1st to 7th, 2024, and they will be staying at Le Bristol Paris, which is at 112 Rue du Faubourg Saint-Honoré. On that same details slide, could you please add some information that shows how close the hotel is to the Eiffel Tower? I have a folder named `trip_photos` with a few pictures. Please use them for the other slides. The picture of the Louvre at night (`louvre_night.jpg`) is a bit dark, so please try to make it brighter. Also, the photo of the macaroons (`macaroons.jpg`) is very wide; could you crop it to be more of a standard, squarish shape? Please save the final presentation as `Paris_Surprise.pptx` in my work directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "trip_photos/louvre_night.jpg",
+                    "description": "A digital photo of the Louvre Museum in Paris taken at night. The overall image is dark, with the illuminated glass pyramid being the main light source. Key architectural details in the surrounding buildings are underexposed and not clearly visible, requiring brightness and contrast adjustments."
+                },
+                {
+                    "file_name": "trip_photos/eiffel_tower.jpg",
+                    "description": "A standard, well-lit daytime photo of the Eiffel Tower from a classic viewpoint. The image is clear and requires no significant edits."
+                },
+                {
+                    "file_name": "trip_photos/macaroons.jpg",
+                    "description": "A colorful photo of a row of French macaroons. The image has a very wide, panoramic aspect ratio (e.g., 3:1), which is unsuitable for a standard presentation slide. It needs to be cropped to a more balanced aspect ratio like 4:3 or 1:1 to fit well."
+                }
+            ]
+        },
+        {
+            "task_name": "surprise_anniversary_trip_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must identify a travel destination from user-provided photos, use a map tool to research and create a sample itinerary, enhance the photos for visual appeal, and then combine all information into a multi-slide, professionally styled PowerPoint presentation to announce a surprise trip.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Creative Event Coordinator",
+                "domain_rules": "1. Presentation Style: Use a warm and celebratory color scheme (e.g., 'warm_red') and apply it consistently across all slides. 2. Image Enhancement: Before adding any photos to the presentation, increase their brightness by a factor of 1.1 and apply the 'SHARPEN' filter. 3. Itinerary Slide: The itinerary must be presented in a 3-column table (Day, Activity, Location) and include at least three distinct points of interest found near the main destination."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, and I'm planning a surprise 30th wedding anniversary trip for my parents. They have always dreamed of visiting Paris. I want to create a special presentation to reveal the surprise to them during our family dinner next week.",
+                "instruction": "Hi, I need your help creating a short PowerPoint presentation for my parents' 30th anniversary surprise. I've uploaded a few photos of the destination to the `trip_photos/` directory. The presentation should start with a title slide saying 'Happy 30th Anniversary, Mom & Dad!' with the subtitle 'Your Next Adventure Awaits...'. The second slide should build suspense with the question 'So... Where Are We Going?' and use one of the photos as a full-page background. The third slide should be the big reveal, announcing the destination. Based on what you see in the photos, please look up some fun things to do there and create a simple 3-day sample itinerary to include on a separate slide. This will make the surprise feel more real. The photos I provided are a bit dark, so please make them look their best before putting them in the slides. Finish the presentation with a closing slide that says 'Can't wait to celebrate with you! Love, Alex'. Please save the final file as `Anniversary_Surprise.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "trip_photos/eiffel_tower.jpg",
+                    "description": "A photo of the Eiffel Tower in Paris, France. The photo is slightly underexposed (dark), requiring brightness adjustment. The landmark is iconic and should be easily identifiable by the agent to confirm the trip's destination."
+                },
+                {
+                    "file_name": "trip_photos/louvre_museum.jpg",
+                    "description": "A photo of the Louvre Museum with its iconic glass pyramid. This photo is also slightly dark and can be used as additional content for the presentation slides, confirming the location and providing visual variety."
+                }
+            ]
+        }
+    ]
+}

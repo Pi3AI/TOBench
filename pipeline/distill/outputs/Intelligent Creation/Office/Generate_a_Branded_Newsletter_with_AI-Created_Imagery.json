@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Generate a Branded Newsletter with AI-Created Imagery",
+        "description": "An HR specialist is creating a monthly internal newsletter using a company-branded Word template. They have the text content but need a custom header image that visually represents the month's theme (e.g., 'Innovation Week'). The agent acts as a content and brand assistant, generating a suitable image from a text prompt and inserting it into the newsletter template.",
+        "candidate_mcp": [
+            "word",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_branded_newsletter_with_ai_image",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will act as a content assistant to help an HR specialist create a monthly newsletter. The task involves generating a header image based on a given theme, creating a new newsletter from a template, inserting the generated image at the top, and adding the provided text content.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content and Brand Assistant",
+                "domain_rules": "1. All generated header images must use a 16:9 aspect ratio. 2. Final documents must be named using the format '[Month]_Newsletter.docx'. 3. The header image must always be the first element inserted at the top of the newsletter, followed by the text content."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, an HR specialist at Innovate Inc. I am responsible for creating our monthly internal newsletter to keep employees informed and engaged.",
+                "instruction": "Hi there, I need some help preparing our July newsletter. The theme this month is 'Innovation Week'. I have our standard company template, `Innovate_Newsletter_Template.docx`. Could you please create a new newsletter for July based on this template? First, I need a professional header image that captures the 'Innovation Week' theme, maybe showing collaboration and bright ideas in a modern style. After generating the image, please place it at the very top of the new document. Then, add the following announcement text right below the image: 'Get ready for Innovation Week, starting July 15th! We have a full schedule of workshops, guest speakers, and team challenges designed to spark creativity. More details to follow next week.' Please save the final document when you're done."
+            },
+            "input_files": [
+                {
+                    "file_name": "Innovate_Newsletter_Template.docx",
+                    "description": "A standard Word document template for Innovate Inc.'s internal newsletter. The file contains the company logo in the footer and pre-defined heading and body text styles. The main body of the document is empty, ready for new content to be added."
+                }
+            ]
+        },
+        {
+            "task_name": "create_branded_wellness_newsletter",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a corporate assistant to create a monthly newsletter. It must generate a themed image using AI, copy a branded company template, and assemble the new image and provided text into a final Word document, following specific naming and formatting rules.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Brand & Content Assistant",
+                "domain_rules": "1. All generated newsletters must be created by copying 'company_template.docx' and named 'Newsletter_<Month>.docx'. 2. The generated header image must have a 16:9 aspect ratio. 3. The main title of the newsletter content must use the 'Heading 1' style."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an HR specialist at our company. I'm responsible for putting together the monthly internal newsletter to keep everyone updated and engaged.",
+                "instruction": "Hello, I need your help to prepare our June newsletter. This month's theme is 'Employee Wellness Month.' Please use the `company_template.docx` to start. First, I need a professional header image that captures this wellness theme—something calming and related to health or work-life balance would be great. Please add this new image to the top of the document. Immediately after the image, please add a title 'June Wellness Highlights'. Finally, add the content from the `june_content.txt` file below that title. Please save the final document following our standard naming convention for June."
+            },
+            "input_files": [
+                {
+                    "file_name": "company_template.docx",
+                    "description": "A standard company Word document template. It contains the official company logo and styling in the document's header/footer sections, but the main body of the document is empty. The agent must copy this file, not edit it directly."
+                },
+                {
+                    "file_name": "june_content.txt",
+                    "description": "A plain text file containing the body of the newsletter. The text is about company-sponsored wellness activities, including a yoga workshop and a healthy eating challenge. The agent needs to read this file and insert its full content into the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "branded_newsletter_generation_with_visual_style_guide",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must create a monthly newsletter by combining a Word template, a text file with new article content, and a visual style guide (image). The agent needs to interpret the style guide to generate a brand-compliant header image, replace placeholder content in the Word document with the new article, and manage file naming according to rules.",
+            "required_mcp": [
+                "word",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Brand & Content Assistant",
+                "domain_rules": [
+                    "1. All generated newsletters must be saved as a copy named '{Month}_Newsletter.docx' (e.g., 'July_Newsletter.docx'). Do not overwrite the template.",
+                    "2. The generated header image must be in a 16:9 aspect ratio and saved as '{theme}_header.png'.",
+                    "3. The main article content must replace the placeholder section marked by the heading 'Monthly Focus'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an HR Specialist at 'Innovate Inc.'. I'm swamped preparing for our annual 'Innovation Week' and I need to get the July newsletter out.",
+                "instruction": "Hello, I need your help preparing our July newsletter. I've provided our standard template, `newsletter_template.docx`, which has some old content from last month that needs to be replaced. I also have the new article text in `july_content.txt`. The theme for this month is 'Innovation Week'. Could you please create a new header image that reflects this theme? It needs to fit our company's visual identity, so I've attached our `brand_style_guide.png` which shows our color palette and general aesthetic. Please create the new newsletter by updating the template with the new image and the new article content. Place the new header image at the top of the document, and replace the old main content section with the new article."
+            },
+            "input_files": [
+                {
+                    "file_name": "newsletter_template.docx",
+                    "description": "A Word document template. It contains a main title 'Innovate Inc. Monthly'. It then has a heading 'Monthly Focus' followed by several paragraphs of placeholder text about a previous month's topic. The agent must use a tool to replace this entire block of text with new content."
+                },
+                {
+                    "file_name": "july_content.txt",
+                    "description": "A plain text file containing the full, multi-paragraph article for the July newsletter. The content is about the upcoming 'Innovation Week' event, its goals, and a schedule of keynotes."
+                },
+                {
+                    "file_name": "brand_style_guide.png",
+                    "description": "An image that serves as a mini brand guide. It visually displays the company logo, the primary brand colors (a swatch of Deep Navy #0A2B4C and a swatch of Gold #FFD700, with text labels), and a line of text at the bottom: 'Aesthetic: Clean, professional, abstract geometric patterns.' The agent must interpret these visual and textual cues to formulate a precise prompt for the image generation tool."
+                }
+            ]
+        }
+    ]
+}

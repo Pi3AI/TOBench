@@ -1,0 +1,108 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Automated Data Entry from Scanned Invoices",
+        "description": "An accounts payable clerk has a PDF file containing a scanned image of a supplier's invoice. They need to extract the invoice number, date, and total amount from the image and enter this data into a new row in a master Excel tracking sheet. The agent acts as a diligent data entry clerk with OCR capabilities, automating the process of reading and recording financial data.",
+        "candidate_mcp": [
+            "excel",
+            "pdf-tools",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "invoice_data_entry_to_excel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract key details (invoice number, date, total amount) from a scanned invoice PDF and add them as a new entry into an Excel tracking sheet.",
+            "required_mcp": [
+                "excel",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Accounts Payable Data Entry Clerk",
+                "domain_rules": "1. Invoice data must be entered in the order: Invoice Number, Date, Total Amount. 2. The date format in the Excel sheet must be YYYY-MM-DD. 3. Do not leave any empty rows between entries in the Excel sheet."
+            },
+            "user_request": {
+                "user_intro": "I am an accounts payable clerk at a small business. I handle dozens of supplier invoices every week and need help speeding up my data entry process.",
+                "instruction": "Hello, I need some help with my bookkeeping. I have a new invoice from a supplier that just came in, located in the file `invoice_01.pdf`. Could you please find the invoice number, the date of the invoice, and the final total amount from the document? After you get that information, please add it as a new line in my tracking spreadsheet, which is `invoice_tracker.xlsx`. Just find the first empty row and put the data there."
+            },
+            "input_files": [
+                {
+                    "file_name": "invoice_01.pdf",
+                    "description": "A single-page PDF document containing a scanned image of a business invoice. The PDF contains no selectable text, only the image. The invoice has a clear layout with fields for 'Invoice Number' (value: INV-2024-101), 'Date' (value: October 25, 2024), and 'Total' (value: $450.75). The information is legible and not obscured."
+                },
+                {
+                    "file_name": "invoice_tracker.xlsx",
+                    "description": "An Excel spreadsheet with one sheet named 'Invoices'. The sheet has three columns: 'Invoice Number', 'Date', and 'Total Amount'. There are already a few rows of data filled in, ending at row 5. The agent must find the first empty row after the existing data (row 6) to add the new entry."
+                }
+            ]
+        },
+        {
+            "task_name": "process_multi_invoice_scans_to_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process two invoice image files, one of which is inverted. It needs to extract the invoice number, date, and total amount from each, and append this data into the next available rows of a master Excel tracking sheet, ensuring correct data formatting and source tracking.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Automated Accounting Clerk",
+                "domain_rules": "1. All extracted invoice dates must be formatted as YYYY-MM-DD in the Excel sheet. 2. The 'Source' column in the Excel sheet must be populated with the original filename of the invoice image. 3. If an invoice image is rotated, it must be corrected to be upright before data extraction."
+            },
+            "user_request": {
+                "user_intro": "I'm an office manager at a small construction company. I'm swamped with paperwork and need help with our accounts payable. I've scanned a couple of recent supplier invoices and our main tracking file is ready.",
+                "instruction": "Hi, I need your help with some data entry. I have two invoice scans, `invoice_A.png` and `invoice_B.png`, that need to be logged. Could you please extract the key information from these images and add them as new lines in our master tracking sheet, `invoices.xlsx`? For each invoice, I need you to pull the invoice number, the date of the invoice, and the final total amount. Please also make a note of which file each entry came from by putting the filename in the last column. Just add them to the bottom of the current list. Thanks for handling this for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "invoices.xlsx",
+                    "description": "An Excel workbook containing a single sheet named 'AP_Tracking'. The sheet has four columns with headers: 'Invoice_ID', 'Date', 'Amount', and 'Source'. It already contains three rows of data, so the agent must identify the first empty row (row 5) to append the new entries."
+                },
+                {
+                    "file_name": "invoice_A.png",
+                    "description": "A clear, upright digital image of a supplier invoice. It has a distinct layout and contains the following key information: Invoice Number 'INV-2024-001', Date 'October 5, 2024', and Total Amount '$1,250.75'. The agent must correctly identify and extract these fields."
+                },
+                {
+                    "file_name": "invoice_B.png",
+                    "description": "A digital image of an invoice from a different supplier, which is oriented upside-down (rotated 180 degrees). It has a different visual layout from invoice_A.png. It contains the following key information: Invoice No. 'HCI-9834', Date '10/08/2024' (US MM/DD/YYYY format), and a Balance Due of '£345.00'. The agent must first correct the image's orientation before extracting and standardizing the data."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_invoice_processing_with_image_correction",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a multi-page PDF of scanned invoices, correct a skewed invoice image using image processing tools, extract key details from each invoice, and log them into a master Excel tracking sheet while applying conditional categorization rules and specific data formatting.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Accounts Payable Automation Specialist",
+                "domain_rules": "1. All dates recorded in the Excel sheet must be standardized to 'YYYY-MM-DD' format. 2. Invoices from 'Innovate Tech Inc.' must be categorized as 'IT Services'; all others are categorized as 'General Supplies'. 3. Any intermediate image files created during processing must be deleted before finalizing the task."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an accounts payable clerk at a growing startup. We're transitioning to a digital system, but we still receive a lot of scanned invoices from our suppliers. I'm swamped with manual data entry.",
+                "instruction": "Hi, I need your help with processing our latest batch of supplier invoices. I've combined them into a single PDF file named `supplier_invoices.pdf`. Could you please extract the invoice number, the supplier's name, the invoice date, and the total amount from each invoice in that document? Please record this information in our tracking spreadsheet, `invoice_tracker.xlsx`. You should start entering the data on the first empty row you find in the 'Q4 Invoices' sheet. Also, I noticed the invoice from 'Global Office Mart' looks a bit crooked; please make sure you can read it correctly. One last thing, our manager wants us to categorize our spending, so please fill in the 'Category' column in the spreadsheet based on the supplier."
+            },
+            "input_files": [
+                {
+                    "file_name": "supplier_invoices.pdf",
+                    "description": "A three-page PDF where each page is a scanned image of an invoice. Page 1 (Innovate Tech Inc.) and Page 3 (Creative Solutions LLC) are clear and upright. Page 2 (Global Office Mart) is a scanned invoice that is noticeably skewed by about 15 degrees, requiring image rotation for accurate OCR. The invoices contain varied date formats (e.g., '2024-10-25', '28-OCT-2024', '11/01/2024') that need to be standardized."
+                },
+                {
+                    "file_name": "invoice_tracker.xlsx",
+                    "description": "The master spreadsheet for tracking invoices. It contains a worksheet named 'Q4 Invoices' with the headers: 'Invoice ID', 'Supplier', 'Date', 'Total Amount', and 'Category'. The sheet already has a header and a few rows of data, requiring the agent to find the next empty row to append the new entries without overwriting existing records."
+                }
+            ]
+        }
+    ]
+}

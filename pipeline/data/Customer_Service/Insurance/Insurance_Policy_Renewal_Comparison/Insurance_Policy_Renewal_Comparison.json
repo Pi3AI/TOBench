@@ -1,0 +1,105 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Insurance Policy Renewal Comparison",
+        "description": "A user receives a renewal offer letter in the mail and takes a photo of it, wanting to compare the new terms with their existing digital policy PDF. The agent acts as a Policy Analyst, extracting key figures to create a side-by-side comparison table in Excel.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "excel",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compare_insurance_renewal",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract key financial figures from a digital insurance policy PDF and a photo of a renewal letter, then generate a side-by-side comparison table in an Excel spreadsheet.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Policy Analyst",
+                "domain_rules": "1. Table Structure: The Excel table must include columns for 'Category', 'Current', 'Renewal', and 'Difference'.\n2. Formatting: All monetary values in the Excel sheet must be formatted as Currency/Accounting."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner reviewing my annual household expenses. I prefer viewing financial data in organized spreadsheets rather than reading through documents.",
+                "instruction": "I just received my home insurance renewal offer in the mail and want to compare it against my current policy. I have uploaded my existing policy as `current_policy.pdf` and a photo of the new offer letter as `renewal_letter.jpg`. Please read both files to find the 'Annual Premium', 'Dwelling Coverage', and 'Personal Liability' amounts. Then, create an Excel file named `policy_comparison.xlsx`. Inside, make a table that lists these three categories, showing the values from the current policy, the renewal offer, and the mathematical difference (Renewal - Current) for each."
+            },
+            "input_files": [
+                {
+                    "file_name": "current_policy.pdf",
+                    "description": "A text-based digital PDF of an existing insurance policy. Key Data: Annual Premium: $1,200; Dwelling Coverage: $250,000; Personal Liability: $100,000."
+                },
+                {
+                    "file_name": "renewal_letter.jpg",
+                    "description": "A clear, legible smartphone photo of a mailed renewal offer letter. Key Data: Annual Premium: $1,450; Dwelling Coverage: $280,000; Personal Liability: $100,000."
+                }
+            ]
+        },
+        {
+            "task_name": "insurance_renewal_comparison_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Correct the orientation of a renewal letter photo, extract key insurance figures from it and a current policy PDF, and generate a formatted Excel comparison table with formulas.",
+            "required_mcp": [
+                "pdf-tools",
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Insurance Policy Analyst",
+                "domain_rules": "1. Image Preparation: Ensure all input images are oriented correctly (upright) before data extraction to ensure accuracy. 2. Formula Usage: Financial differences in the report must be calculated using Excel formulas (e.g., `=C2-B2`) rather than hardcoded static numbers. 3. Presentation: The header row of any generated table must be bolded and have a distinct background color (e.g., 'silver') for readability."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a homeowner reviewing her annual insurance expenses who wants to verify the rate increases before contacting her agent.",
+                "instruction": "I just received my home insurance renewal in the mail, and the price seems to have jumped significantly. I took a picture of the letter (`renewal_letter.jpg`), but I was in a rush and the photo is rotated sideways. Could you first rotate the image so it's upright and easier to check? Then, please read my current policy (`current_policy.pdf`) and the new letter to create a side-by-side comparison in an Excel sheet named `comparison.xlsx`. \n\nI specifically need to compare 'Annual Premium', 'Deductible', and 'Dwelling Coverage'. Please set up columns for 'Current Terms', 'Renewal Offer', and the 'Difference'. Use Excel formulas to calculate the differences automatically, and format the top header row so it looks professional and distinct."
+            },
+            "input_files": [
+                {
+                    "file_name": "renewal_letter.jpg",
+                    "description": "A clear photo of the renewal offer letter, currently rotated 90 degrees clockwise (needs -90 or 270 degree rotation to be upright). Visible text includes: 'Renewal Offer', 'Annual Premium: $1,450.00', 'Deductible: $2,500', and 'Dwelling Coverage: $350,000'."
+                },
+                {
+                    "file_name": "current_policy.pdf",
+                    "description": "A text-based PDF document of the existing policy declarations page. Key figures contained in the text: 'Policy Period: 2023-2024', 'Annual Premium: $1,200.00', 'Deductible: $1,000', and 'Dwelling Coverage: $300,000'."
+                }
+            ]
+        },
+        {
+            "task_name": "insurance_renewal_analysis_and_archiving",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Pre-process a low-quality photo of an insurance renewal letter to create a clean digital archive, then extract key figures from it and a current policy PDF to generate a comparative analysis Excel spreadsheet with formulas and conditional highlighting.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "pdf-tools",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Insurance Policy Analyst & Digital Archivist",
+                "domain_rules": "1. Digital Archiving Standards: All input document photos must be corrected to upright orientation and enhanced for high contrast before data extraction. 2. Financial Precision: The output Excel sheet must use active formulas for all calculated fields (differences and percentages) and format currency values appropriately. 3. Risk Visualization: Any financial disadvantage to the client (premium increase or coverage decrease) must be visually flagged with a red background in the comparison table."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a meticulous homeowner reviewing annual expenses. He keeps digital records of all contracts but hastily took a photo of the new mail offer.",
+                "instruction": "I just got my home insurance renewal letter in the mail, and I'm worried about the rates. I snapped a picture (`renewal_letter_raw.jpg`), but I was in a rush—it's sideways and pretty dark. \n\nFirst, please fix the photo for my records: rotate it so it's upright and adjust the brightness/contrast so it looks like a clean scan. Save this improved version as `archived_renewal.jpg`.\n\nNext, compare the terms in that letter against my current policy (`current_policy_dec_page.pdf`). I need an Excel file named `policy_comparison.xlsx` that lists the Premium, Dwelling Coverage, and Deductible side-by-side. Include columns for the difference in dollars and the percentage change. Use Excel formulas for the math. If the price went up or the coverage/deductible got worse, highlight those specific rows in red so I can spot them immediately."
+            },
+            "input_files": [
+                {
+                    "file_name": "renewal_letter_raw.jpg",
+                    "description": "A photo of the renewal offer letter. It is rotated 90 degrees clockwise and has low lighting (requires brightness/contrast adjustment). Key visible text figures: 'Annual Premium: $2,400', 'Dwelling Coverage: $350,000', 'All Peril Deductible: $2,500'."
+                },
+                {
+                    "file_name": "current_policy_dec_page.pdf",
+                    "description": "A standard digital PDF of the current policy declarations page. Key text figures: 'Annual Premium: $2,100', 'Dwelling Coverage: $350,000', 'All Peril Deductible: $1,000'."
+                }
+            ]
+        }
+    ]
+}

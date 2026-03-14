@@ -1,0 +1,2066 @@
+[
+    {
+        "category": "Custom_Service",
+        "subcategory": "Technical_Suport",
+        "domains": [
+            {
+                "name": "Fixing Corrupted Word Document Table",
+                "description": "A user is trying to finalize a report, but a table in their Word document has become corrupted, showing garbled text and broken formatting. They provide a screenshot of the malfunctioning table. The agent acts as a document repair specialist, analyzing the screenshot to understand the visual error, then using Word tools to access and repair the table formatting in the provided document.",
+                "candidate_mcp": [
+                    "word",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Troubleshooting Software Installation from Screen Recording",
+                "description": "A user is struggling to install a new application and repeatedly encounters an error message. They provide a short screen recording of their installation attempt, showing all the steps they took. The agent acts as a technical support specialist, watching the video to identify the step where the user went wrong, looking up the error message shown, and providing corrected instructions.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "google-search",
+                    "filesystem",
+                    "word"
+                ]
+            },
+            {
+                "name": "Creating a Bug Report from User Media",
+                "description": "A beta tester has discovered a visual glitch in an application. They provide a screenshot of the issue and a voice memo describing the steps to reproduce it. The agent acts as a QA assistant, analyzing the screenshot and processing the audio to create a structured bug report in a Notion database for the development team.",
+                "candidate_mcp": [
+                    "notion",
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "video_audio_editor_toolkits"
+                ]
+            },
+            {
+                "name": "Diagnosing Presentation Display Issues",
+                "description": "An employee is preparing for a presentation, but an important diagram looks distorted and pixelated when projected. They send the PowerPoint file along with a photo of the projected slide. The agent, acting as a presentation specialist, examines the original diagram within the PPTX and compares it to the photo to diagnose a resolution or aspect ratio mismatch, then fixes the issue.",
+                "candidate_mcp": [
+                    "pptx",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Generating a How-To Video Guide",
+                "description": "A new user is confused about how to use a specific feature in a software and sends a screenshot of the UI, asking for help. The agent acts as a technical trainer, creating a short instructional video that highlights the correct buttons on the user's screenshot and adds a simple voiceover explaining the steps.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Diagnosing Hardware Failure from Beep Codes",
+                "description": "A user's computer fails to boot and emits a specific sequence of beeps. The user records this sound and sends the audio file for help. The agent acts as a hardware technician, analyzing the audio to determine the beep pattern, searching online for that POST code, and advising the user on the likely hardware issue (e.g., RAM or video card failure).",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "google-search",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Migrating Data from a Scanned Manual",
+                "description": "A technician needs to update a maintenance log using a new Word template, but the required specifications are in a scanned, non-searchable PDF of an old manual. They provide both files. The agent acts as a data entry specialist, using its visual understanding to interpret the table from the scanned PDF and accurately populate the Word document template.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Fixing Website Display on Mobile",
+                "description": "A customer reports that the company's homepage looks broken on their phone and sends a screenshot showing overlapping text and images. The agent acts as a frontend web troubleshooter, analyzing the screenshot to identify the visual bug, then using a browser tool to inspect the live site's CSS on a mobile viewport to diagnose and suggest a fix.",
+                "candidate_mcp": [
+                    "playwright_with_chunk",
+                    "Image-Processing-Toolkits",
+                    "google-search"
+                ]
+            },
+            {
+                "name": "Creating a Troubleshooting Guide from Video",
+                "description": "A senior technician has recorded a screen capture video showing how to resolve a recurring server error. They need this turned into a formal troubleshooting guide for the knowledge base. The agent acts as a technical writer, processing the video to extract key steps, capturing frames as screenshots, and compiling them into a structured Word document with clear instructions.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Verifying a Software License Key from a Photo",
+                "description": "A customer is unable to activate their new software and suspects they are misreading the license key from the product sticker. They send a clear photo of the sticker for verification. The agent acts as an activation support specialist, using visual recognition on the image to accurately read the key and identify any potential typos (e.g., mistaking 'O' for '0').",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "google-search",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "E_commerce",
+        "domains": [
+            {
+                "name": "E-commerce Product Listing Document Creation",
+                "description": "A small online shop owner has taken several photos of a new product and has a text file with its description and price. They need a professional-looking product information sheet to upload. The agent acts as an e-commerce assistant, selecting the best photo, resizing and watermarking it with the shop's logo, and then compiling the polished image and formatted text into a Word document.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Damaged Product Return Processing",
+                "description": "A customer sends a short video to customer service showing a product that arrived broken. The user, a support agent, needs to process the return. The agent acts as a support specialist, extracting a clear still frame from the video as proof, generating a formal return authorization PDF with instructions, and logging the incident with the image in a Notion database.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "pdf-tools",
+                    "notion",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Social Media Promotional Video Generation",
+                "description": "A boutique owner provides a few short video clips of a new product and a logo image. They want to create a simple promotional video for social media. The agent acts as a marketing assistant, trimming and merging the clips, adding the logo as a watermark, and overlaying promotional text like 'New Arrival!' or '20% Off!'.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Generating a Custom Product Mockup",
+                "description": "A customer for a print-on-demand service uploads their company logo image and wants to see how it would look on a mug before placing a bulk order. The agent acts as a design assistant, using image-to-image generation to create a realistic mockup of the logo on a mug and inserting it into a Word-based price quote.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Visual 'How-To' Guide Creation",
+                "description": "A seller of a self-assembly product needs to create a simple instruction guide. They provide a series of photos demonstrating each assembly step. The agent acts as a technical writer, arranging the images in sequence within a Word document and adding numbered text instructions for each photo to create a user-friendly guide.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "pdf-tools"
+                ]
+            },
+            {
+                "name": "Compiling Customer Testimonials Slide",
+                "description": "An e-commerce manager has screenshots of positive customer reviews from social media. They want to create a visually appealing slide for a marketing presentation. The agent acts as a marketing content creator, cropping the screenshots to highlight the praise and arranging them neatly on a PowerPoint slide with a title.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "pptx",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Weekly Sales Report with Product Visuals",
+                "description": "A store manager needs a visual weekly sales report. They provide an Excel file with sales data and a folder of product images. The agent acts as a data analyst, creating a summary chart in Excel, then generating a Word document that combines the chart with images of the top-selling products and their sales figures.",
+                "candidate_mcp": [
+                    "excel",
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating Audio Descriptions for Accessibility",
+                "description": "An online store wants to make its product pages more accessible. The user provides an image of a product and a text description. The agent acts as an accessibility specialist, creating a concise audio narration based on the visual and textual information, and saving it as an MP3 file to be embedded on the product page.",
+                "candidate_mcp": [
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Generating Product Lifestyle Images",
+                "description": "A seller has a standard product photo on a plain white background. To make their marketing more engaging, they need a lifestyle image. The agent acts as a virtual photographer, using the product photo as a base to generate a new image that shows the product in a real-world context, such as on a kitchen counter or in a garden.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Analyzing Competitor Review Video",
+                "description": "A product manager provides a YouTube link to an influencer's review of a competitor's product. They need a quick summary of the feedback. The agent acts as a market research assistant, fetching the video's transcript, identifying key pros and cons mentioned, and compiling a summary in a Word document.",
+                "candidate_mcp": [
+                    "youtube-transcript",
+                    "word",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Insurance",
+        "domains": [
+            {
+                "name": "Auto Insurance Claim Submission from Dashcam Footage",
+                "description": "A driver was involved in a minor traffic accident and captured the event on their dashcam. They need to submit a formal claim report. The agent acts as a claims assistant, analyzing the provided video footage to extract key moments (like the point of impact), capturing still frames as evidence, and compiling everything into a structured incident report.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Home Insurance Damage Report from Walkthrough Video",
+                "description": "After a severe storm, a homeowner discovers water damage in their attic. They take a video walkthrough showing the leaky roof, stained ceiling, and damaged items. The agent acts as a property claims specialist, reviewing the video to create a detailed damage log, extracting key photo evidence from the footage, and preparing a formal claim document.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Renter's Insurance Theft Claim Inventory",
+                "description": "A student's apartment was burglarized, and several electronics were stolen. The student has photos of the stolen items and scanned PDF receipts. The agent acts as a contents insurance advisor, creating an itemized inventory in a Word document, embedding the photos of the items, and extracting purchase details from the receipts to complete the claim.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Vehicle Condition Verification for New Policy",
+                "description": "To insure a classic car, the owner needs to submit a detailed vehicle condition report. The owner provides a set of photos showing the car's exterior, interior, odometer, and VIN plate. The agent acts as an underwriting assistant, assembling the photos into a standardized report, ensuring all required angles are present, and adding annotations like date and time.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Health Insurance Reimbursement from a Photo of a Bill",
+                "description": "A patient has a photo of a complex, itemized medical bill from a recent hospital visit and needs to file for reimbursement. The agent acts as a health claims administrator, using its vision capabilities to 'read' the service codes, dates, and costs from the bill image and accurately populate a reimbursement form in a Word document.",
+                "candidate_mcp": [
+                    "word",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Verbal Witness Statement Transcription for a Claim",
+                "description": "Following a workplace incident, a manager has an audio recording of a witness's verbal statement. They need this statement transcribed and formally documented. The agent acts as a claims intake processor, transcribing the audio recording and formatting it into an official witness statement document, ready to be attached to the insurance claim.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Generating an Accident Scene Diagram for a Report",
+                "description": "After a fender-bender in a parking lot, a driver needs to supplement their insurance claim with a clear diagram of the scene. They provide a photo of the cars' final positions and a verbal description of events. The agent acts as an accident reconstruction assistant, interpreting the visual and textual information to generate a simple, clear diagram and inserting it into the formal incident report.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Visual Home Inventory for a New Homeowner's Policy",
+                "description": "A new homeowner needs to create a detailed inventory of their valuable possessions (e.g., art, jewelry, electronics) to get adequate insurance coverage. They provide photos of each item. The agent acts as an insurance documentation specialist, organizing the photos into a table within a Word document along with fields for description and estimated value.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Explaining Policy Renewal Changes from a Document with Charts",
+                "description": "A user receives their annual auto insurance policy renewal as a PDF. The document includes several charts comparing the new premium and coverage levels to the previous year's. The user finds it confusing and asks for a simple explanation. The agent acts as an insurance advisor, analyzing the text and visual data in the PDF to provide a clear, bullet-pointed summary of the key changes.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Travel Insurance Claim for Lost Luggage",
+                "description": "A traveler's luggage was lost by an airline, and they need to file a claim with their travel insurance. They have photos of the valuable items that were in the bag and a photo of the baggage claim receipt. The agent acts as a travel claims handler, helping the user create an itemized list of lost items with their corresponding photos and drafting a formal claim letter.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Medicine",
+        "domains": [
+            {
+                "name": "New Patient Intake and Record Creation",
+                "description": "A busy medical clinic receptionist has a scanned image of a new patient's handwritten intake form and a photo of their insurance card. They need to quickly create a digital patient record. The agent acts as a medical data entry assistant, responsible for interpreting the form, extracting patient details, and creating a structured summary document.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "excel"
+                ]
+            },
+            {
+                "name": "Consultation Audio Transcription to SOAP Note",
+                "description": "A family doctor has an audio recording of a recent patient visit and needs a structured SOAP (Subjective, Objective, Assessment, Plan) note for the patient's file. The agent acts as a medical scribe, transcribing the conversation, identifying key symptoms and diagnoses, and drafting a formal SOAP note in a Word document.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "memory"
+                ]
+            },
+            {
+                "name": "Patient Education Leaflet Creation",
+                "description": "A nurse practitioner needs to create a one-page educational leaflet for a patient diagnosed with hypertension. They have a complex medical textbook PDF with a useful diagram of the cardiovascular system. The agent acts as a medical communication assistant, simplifying the textbook's explanation, extracting and labeling the diagram, and creating a patient-friendly leaflet in a Word document.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "google-image-search"
+                ]
+            },
+            {
+                "name": "Research Paper Summary for Medical Presentation",
+                "description": "A medical resident is preparing a PowerPoint presentation for grand rounds and needs to include findings from a recent research paper on a new treatment. The paper is available as a PDF with several data charts. The agent acts as a research assistant, summarizing the paper's abstract and conclusion, extracting the most relevant results chart, and creating a new slide in the presentation with the summary and the chart image.",
+                "candidate_mcp": [
+                    "arxiv-mcp-server",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "pptx"
+                ]
+            },
+            {
+                "name": "Dermatological Photo Report Generation",
+                "description": "A dermatologist is tracking the progress of a patient's skin condition and has a folder of photos taken on different dates. They need a consolidated report for the patient's file. The agent acts as a clinical documentation assistant, organizing the photos chronologically, inserting them into a Word document, and adding a placeholder for notes next to each image.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "time"
+                ]
+            },
+            {
+                "name": "Video-to-Guide for Physical Therapy Exercises",
+                "description": "A physical therapist has a short video demonstrating a specific recovery exercise. To help the patient remember, they want to create a printable PDF guide. The agent acts as a patient support specialist, extracting key frames from the video (start, middle, end positions), adding instructive captions for each image, and compiling them into a simple, clear Word document.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "pdf-tools"
+                ]
+            },
+            {
+                "name": "Preliminary Radiology Report Preparation",
+                "description": "A radiologist's assistant receives a chest X-ray image and a brief audio note from the referring doctor pointing out a potential shadow. The assistant needs to prepare a draft report. The agent acts as a radiology support technician, inserting the X-ray image into a standardized Word report template, transcribing the doctor's audio note into the findings section, and pre-filling patient metadata.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "video_audio_editor_toolkits"
+                ]
+            },
+            {
+                "name": "Lab Result PDF to Excel Log",
+                "description": "A primary care office receives a patient's lab results as a PDF file containing several tables of data. A medical assistant needs to update the patient's longitudinal tracking sheet in Excel. The agent acts as a data entry specialist, reading the tables from the PDF, extracting key metrics (e.g., Cholesterol, Glucose), and entering them into the correct columns in the patient's Excel file.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "excel"
+                ]
+            },
+            {
+                "name": "Telehealth Video Call Patient Summary",
+                "description": "Following a telehealth video consultation where a doctor shared their screen to show a diagram, the doctor wants to send a follow-up summary to the patient. The agent acts as a virtual medical assistant, processing the video recording to extract a transcript of the doctor's key recommendations, capturing a screenshot of the diagram that was shared, and compiling both into a clear summary Word document for the patient.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Medical Referral Letter with EKG Image",
+                "description": "A general practitioner needs to refer a patient to a cardiologist. They need to draft a referral letter that includes a summary of the patient's symptoms and attaches a recent EKG image from the patient's file. The agent acts as a medical administrative assistant, using a standard referral letter template in Word, populating it with the patient's information, and inserting the provided EKG image into the document.",
+                "candidate_mcp": [
+                    "word",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Real_Estate",
+        "domains": [
+            {
+                "name": "Property Listing Flyer Creation",
+                "description": "A real estate agent has taken several photos of a new property and has a text description. They need a professional-looking flyer for an open house. The agent acts as a marketing assistant, enhancing the provided photos for vibrancy and creating a well-formatted flyer in a Word document that includes the property images, description, and agent contact details.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Virtual Property Tour Video Assembly",
+                "description": "An agent has multiple short video clips from a property walkthrough. They need a polished virtual tour video for online listings. The agent acts as a video editor, stitching the clips together, adding text overlays with room dimensions, trimming awkward pauses, and adding a suitable background music track.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Generating a Home Inspection Report from Visuals",
+                "description": "A home inspector has short video clips showing issues like a leaky faucet or a cracked wall. They need to create a formal inspection report. The agent acts as a report assistant, extracting still frames from the videos, embedding them into a structured Word document, and adding the inspector's text notes next to each image.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Neighborhood Amenity Showcase",
+                "description": "To attract buyers, a realtor wants to create a one-page highlight for their listing brochure, showcasing local amenities. They provide a photo of a nearby park and a screenshot of a map with a school circled. The agent acts as a local marketing specialist, finding better stock images of the amenities, creating a clean map graphic, and designing an appealing page in a Word document.",
+                "candidate_mcp": [
+                    "word",
+                    "google_map",
+                    "google-image-search",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Populating a Rental Application with Tenant Documents",
+                "description": "A property manager has a standard rental application in a Word template. A prospective tenant has submitted their photo for the file and their latest pay stub as a PDF. The agent acts as an administrative assistant, extracting income details from the PDF to fill in the application form and inserting the tenant's photo in the designated placeholder.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Preparing an Investment Property Presentation",
+                "description": "A commercial real estate agent is pitching a property to an investor and needs a compelling presentation. They have property photos, a floor plan image, and financial projections in an Excel file. The agent acts as an investment proposal designer, creating a PowerPoint presentation that incorporates the photos, floor plan, and key financial data formatted into charts and tables.",
+                "candidate_mcp": [
+                    "pptx",
+                    "excel",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Voiceover for a Property Video",
+                "description": "An agent has a visually appealing but silent video walkthrough of a luxury apartment. They have a written script detailing the features of each room. The agent acts as a media producer, converting the text script into a professional-sounding audio voiceover and merging it with the silent video file to create a complete, narrated tour.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Enhancing Listing Photos to Match a Competitor's Style",
+                "description": "A realtor's new listing photos look dark and uninviting. They provide one of their photos and a reference image from a competitor's successful listing that is bright and airy. The agent acts as a professional photo editor, analyzing the style of the reference image and applying similar brightness, contrast, and saturation adjustments to the realtor's photo.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Compiling a Damage Report for an Insurance Claim",
+                "description": "A property owner needs to document damage for an insurance claim. They have photos of the initial damage and a short video showing the consequences, like water dripping from a ceiling. The agent acts as a claims preparer, creating a formal Word document that embeds the photos, includes a description for each, and references the video file, helping to build a clear and organized claim.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Social Media Teaser Video from Clips",
+                "description": "An agent wants to post a short teaser for a new property on Instagram. They have several 2-3 second video clips of the home's best features (e.g., the modern kitchen, the backyard view). The agent acts as a social media content creator, combining these clips into a single, fast-paced video, adding the property address as a text overlay, and setting it to trendy background music.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Food_Delivery",
+        "domains": [
+            {
+                "name": "Wrong Order Complaint Verification",
+                "description": "A customer ordered a vegetarian pizza but received one with pepperoni. They've uploaded a photo of the incorrect pizza and their digital receipt. The agent acts as a Customer Support Specialist, needing to visually verify the toppings in the photo against the order details on the receipt to process a refund.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "google-image-search",
+                    "notion"
+                ]
+            },
+            {
+                "name": "Damaged Food and Packaging Report",
+                "description": "A user's order arrived with the container crushed and the food spilled inside the delivery bag. They've sent a short video panning over the damaged items. The agent, in the role of a Quality Assurance Analyst, must review the video to assess the extent of the damage and determine the appropriate compensation.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem",
+                    "word",
+                    "memory"
+                ]
+            },
+            {
+                "name": "Delivery Location Dispute with Photo Evidence",
+                "description": "A customer reports their food as 'not delivered' despite the app showing a confirmation photo of the meal at a doorstep. The customer provides a photo of their own front door, which looks different. The agent, acting as a Logistics Investigator, must compare the two images and use the customer's address to resolve the location discrepancy.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "google_map",
+                    "filesystem",
+                    "memory"
+                ]
+            },
+            {
+                "name": "Missing Item Claim Documentation",
+                "description": "A customer claims a drink is missing from their combo meal. They provide a photo showing all the food items they received laid out on their table. The agent's role is an Order Verification Specialist, tasked with identifying the items in the photo and comparing them against the order list to confirm the missing drink.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "google-search",
+                    "notion"
+                ]
+            },
+            {
+                "name": "Investigating Delivery Driver Misconduct from Security Footage",
+                "description": "A user has doorbell camera footage showing a delivery driver carelessly tossing their food package onto the porch. They want to file a formal complaint. The agent, as an Incident Report Analyst, must review the video, note the time and nature of the incident, and draft a formal report for escalation.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "filesystem",
+                    "time"
+                ]
+            },
+            {
+                "name": "Reporting Misleading Menu Item Photo",
+                "description": "A customer is upset because the gourmet burger they received looks nothing like the promotional photo in the app. They've sent a single image showing the app's photo and their actual burger side-by-side. The agent acts as a Restaurant Partner Liaison, analyzing the visual discrepancy to report misleading advertising to the restaurant.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "word",
+                    "notion"
+                ]
+            },
+            {
+                "name": "Urgent Allergy Incident Report via Audio",
+                "description": "A distressed customer with a severe peanut allergy sends a frantic voice message after having an allergic reaction, explaining they found peanuts in their 'nut-free' labeled dish. The agent, as an Urgent Response Specialist, must process the audio to capture critical details and immediately escalate a high-priority safety report.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "memory",
+                    "google-search"
+                ]
+            },
+            {
+                "name": "Clarifying Delivery Instructions with a Marked-Up Map",
+                "description": "To avoid confusion at a large apartment complex, a user places an order and uploads a screenshot of a map with a red arrow pointing to the correct building entrance. The agent, acting as a Dispatch Assistant, needs to interpret the annotated image and convert the visual instruction into clear text notes for the driver.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "google_map",
+                    "notion"
+                ]
+            },
+            {
+                "name": "Verifying a Coupon from a Physical Flyer Photo",
+                "description": "A customer is trying to use a discount code from a paper flyer, but it's not working in the app. They send a clear photo of the coupon. The agent, in a Promotions Support role, must use OCR to extract the code from the image, check its validity in the system, and guide the user on how to apply it.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "notion",
+                    "memory"
+                ]
+            },
+            {
+                "name": "Compiling a Complaint Report with Delivery Delay Evidence",
+                "description": "A user's food was an hour late and arrived cold. They provide a video of the cold, congealed food and mention the delivery was delayed due to a sudden storm. The agent, acting as a Senior Support Agent, must analyze the video, check the weather conditions for that time and location, and compile a comprehensive report in a Word document to justify a full refund and a voucher.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "weather",
+                    "google_map",
+                    "word",
+                    "time"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Finance",
+        "domains": [
+            {
+                "name": "Insurance Claim Initiation from Video Evidence",
+                "description": "A user has been in a minor car accident and has a short video walkthrough of the damage to their vehicle. They need to start the insurance claim process. The agent acts as a claims intake specialist, analyzing the video to identify the make/model and damaged areas, extracting key frames as images, and generating a preliminary incident report in a Word document.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "filesystem",
+                    "pdf-tools"
+                ]
+            },
+            {
+                "name": "Mortgage Application Document Processing",
+                "description": "A first-time home buyer is applying for a mortgage and needs to submit their proof of income and identity. They upload a scanned PDF of their last paystub, which is slightly skewed, and a photo of their driver's license. The agent acts as a loan officer assistant, correcting the skewed PDF, cropping the ID photo to standard dimensions, extracting financial figures, and populating a pre-formatted loan application in Excel.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "excel",
+                    "filesystem",
+                    "word"
+                ]
+            },
+            {
+                "name": "Disputed Transaction Investigation",
+                "description": "A bank customer has found a suspicious charge on their account. They upload a screenshot of the transaction from their mobile banking app and a brief audio recording explaining why they believe it's fraudulent. The agent acts as a fraud analyst, transcribing the audio, using OCR on the screenshot to get transaction details, and drafting a formal dispute claim form for the customer to review.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "pdf-tools",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Photo-Based Check Deposit",
+                "description": "A user wants to deposit a handwritten check using their phone. They submit a photo of the front and back of the check, but the image is taken at an angle with poor lighting. The agent acts as a digital bank teller, applying perspective correction to the check image, enhancing its clarity, verifying the amount, and generating a PDF deposit confirmation slip.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "pdf-tools",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Automated Expense Report from Receipt Photos",
+                "description": "A consultant returning from a business trip has a collection of photos of their taxi, meal, and hotel receipts. They need to file an expense report. The agent acts as an administrative assistant, processing each receipt image to extract the vendor, date, and amount, compiling the data into an Excel spreadsheet, and generating a formatted PDF report for submission.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "excel",
+                    "pdf-tools",
+                    "filesystem",
+                    "calculator"
+                ]
+            },
+            {
+                "name": "Visual Financial Health Summary from Bank Statements",
+                "description": "A user wants to understand their spending habits and uploads several months of PDF bank statements. The statements contain tables and some decorative images. The agent acts as a personal finance analyst, extracting transactional data from the PDFs, categorizing the spending, creating visual charts (e.g., pie charts for spending categories), and assembling a summary report in a Word document.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "excel",
+                    "word",
+                    "Image-Generation_Server"
+                ]
+            },
+            {
+                "name": "Wealth Management Onboarding from Video Call",
+                "description": "A financial advisor has just finished an initial video consultation with a new client. The recorded video call contains the client's financial goals, risk tolerance, and existing assets. The agent acts as a wealth management onboarding assistant, transcribing the conversation from the video, summarizing key financial points, and creating a new client profile in a Notion database with the summarized information.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "notion",
+                    "memory",
+                    "word"
+                ]
+            },
+            {
+                "name": "Investment Portfolio Update with Market News Context",
+                "description": "An investor sends a voice message asking for an update on their portfolio, specifically mentioning a stock they saw in a news clip (provided as an image). The agent acts as a junior financial analyst, transcribing the audio, identifying the stock from the news clip image, pulling the latest performance data for the entire portfolio, and creating a PowerPoint presentation with performance charts and a summary.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "yfinance-mcp-server",
+                    "excel",
+                    "pptx"
+                ]
+            },
+            {
+                "name": "Small Business Loan Application Support",
+                "description": "A small business owner is applying for a loan and has a business plan in a PDF that includes charts and images. They also have a short video tour of their shop. The agent acts as a loan application advisor, extracting text and financial projections from the PDF, analyzing the video for business assets, and creating a condensed, professional-looking loan summary document for the bank.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "excel",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Financial Literacy Video for Social Media",
+                "description": "A financial influencer wants to create a short educational video about 'compound interest'. They provide a voice recording of the script and a stock image of a growing tree. The agent acts as a video production assistant, generating a simple animation or a series of slides based on the script, setting the user's audio as the voiceover, adding the tree image as a visual metaphor, and overlaying key numbers and text.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "Image-Processing-Toolkits",
+                    "pptx",
+                    "calculator"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Education",
+        "domains": [
+            {
+                "name": "Video Lecture Study Guide Creation",
+                "description": "A university student has a 2-hour video lecture and a corresponding PDF of the slides. They need a consolidated study guide in a Word document. The agent acts as a teaching assistant, transcribing the professor's audio, summarizing key concepts, and inserting relevant slide images from the PDF next to the corresponding summary.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Research Paper to Presentation Conversion",
+                "description": "A researcher needs to create a professional PowerPoint presentation for a conference based on their published research paper (PDF), which contains text, charts, and diagrams. The agent acts as a research communication assistant, summarizing the paper's sections into bullet points, extracting charts and diagrams as images, and arranging them into a cohesive slide deck.",
+                "candidate_mcp": [
+                    "pptx",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Educational Video Assembly",
+                "description": "A history teacher wants to create a short educational video for their class about a specific historical event. They have several video clips, historical photos, and a script they've written. The agent acts as a video production assistant, combining the video clips, adding the photos as overlays at specific timestamps mentioned in the script, and generating a voice-over from the text.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Lab Report with Visual Evidence",
+                "description": "A biology student needs to write a formal lab report in Word. They have photos of their experimental setup and resulting microscope images. The agent acts as a lab assistant, helping to structure the report, inserting the setup photo in the 'Methodology' section and the microscope images in the 'Results' section with appropriate captions.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Interactive Study Flashcards from Textbook",
+                "description": "A student has a PDF of a textbook chapter and wants to create interactive study materials in Notion. The chapter contains text, diagrams, and key terms. The agent acts as a study partner, summarizing paragraphs, extracting diagrams as images, and creating a new Notion page with the summary, embedded images, and a toggle-list of key terms and definitions.",
+                "candidate_mcp": [
+                    "notion",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Tutorial from Screen Recording",
+                "description": "A software instructor has a screen recording (video) demonstrating a complex workflow. They need to create a step-by-step written tutorial in a Word document for their students. The agent acts as a technical writer, analyzing the video to capture key steps, taking screenshots at each action, and compiling them with descriptive text into a clear, sequential guide.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Art History Analysis Presentation",
+                "description": "An art history student is analyzing a famous painting and has a high-resolution image file. They need to create a presentation that highlights and explains specific details within the artwork. The agent acts as a curatorial assistant, cropping sections of the image that the student describes and placing them on separate slides with the student's analytical notes.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "YouTube Educational Content Repurposing",
+                "description": "A student is using a popular educational YouTube video to study for an exam. They need a summary of the video's content, including key visual aids like diagrams shown on screen. The agent acts as a research assistant, fetching the video's transcript, summarizing the content, and capturing screenshots of important visuals to create a study sheet in Word.",
+                "candidate_mcp": [
+                    "youtube",
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Visualizing Survey Data for a Report",
+                "description": "A sociology student has collected survey data in an Excel sheet and has a few photos from their field interviews. They need to write a report in Word that presents the data visually. The agent acts as a data analyst, creating charts from the Excel data, inserting them into the Word document, and adding the interview photos to provide qualitative context.",
+                "candidate_mcp": [
+                    "word",
+                    "excel",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Project Plan from a Brainstorming Session",
+                "description": "A student project group recorded their brainstorming session (audio file) and took a photo of their whiteboard mind map. They need to create a formal project plan in a Notion database. The agent acts as a project manager, transcribing the audio discussion, interpreting the mind map photo to extract tasks and deadlines, and organizing everything into a structured Notion board.",
+                "candidate_mcp": [
+                    "notion",
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Automotive",
+        "domains": [
+            {
+                "name": "Initial Car Insurance Claim Filing",
+                "description": "A user has been in a minor car accident and needs to file an initial damage report for their insurance. They provide photos and a short walk-around video of the damaged vehicle. The agent acts as an insurance claims assistant, analyzing the visual evidence to identify dents, scratches, and broken parts, and then generates a preliminary claim document.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "pdf-tools"
+                ]
+            },
+            {
+                "name": "Auto Repair Cost Estimation",
+                "description": "A car owner has a noticeable scratch on their car's door and wants a preliminary repair estimate. They provide a photo of the scratch and another photo of the car's VIN sticker. The agent acts as a virtual service advisor, assessing the damage severity from the image, identifying the vehicle's make and model from the VIN, and preparing a cost estimate in a spreadsheet.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "excel",
+                    "google-search"
+                ]
+            },
+            {
+                "name": "Dashboard Warning Light Diagnosis",
+                "description": "A driver is concerned about an unfamiliar warning light that has appeared on their dashboard. They take a clear photo of the illuminated symbol. The agent acts as a virtual technician, identifying the symbol from the image, explaining its meaning and urgency, and suggesting nearby certified repair shops.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "google-image-search",
+                    "google_map",
+                    "word"
+                ]
+            },
+            {
+                "name": "Engine Noise Preliminary Diagnosis",
+                "description": "A user is worried about a new, strange noise coming from their car's engine. They record a short audio clip or video of the sound. The agent acts as a virtual mechanic, analyzing the audio to classify the sound (e.g., clicking, grinding, squealing) and provide a list of possible causes and recommended next steps.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "video_audio_editor_toolkits",
+                    "memory",
+                    "google-search"
+                ]
+            },
+            {
+                "name": "Vehicle Trade-In Value Appraisal",
+                "description": "A user wants to get a preliminary appraisal for their car before trading it in. They provide a set of photos showing the car's exterior, interior, a close-up of the odometer, and the VIN. The agent acts as a used car appraiser, evaluating the vehicle's condition from the images, reading the mileage, and generating a valuation report.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "excel",
+                    "google-search"
+                ]
+            },
+            {
+                "name": "Pre-rental Car Condition Report",
+                "description": "A customer is about to drive a rental car and wants to document its existing condition to avoid disputes later. They take a walk-around video of the car. The agent acts as a documentation assistant, processing the video to create a timestamped report with still images highlighting any pre-existing scratches, dents, or other damage.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "video_audio_editor_toolkits",
+                    "time",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "DIY Replacement Part Identification",
+                "description": "A DIY mechanic has a small, broken plastic part from their car's interior but doesn't know its name or part number. They provide a photo of the broken part and another photo showing where it came from. The agent acts as an auto parts specialist, using the images to identify the part and find purchase links online.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "google-image-search",
+                    "google-search",
+                    "browser_with_chunker"
+                ]
+            },
+            {
+                "name": "Lease-End Wear and Tear Check",
+                "description": "A user is preparing to return their leased vehicle and is concerned about minor damages. They provide photos of a wheel scuff and a small upholstery tear, along with the PDF lease agreement that outlines wear-and-tear standards. The agent acts as a lease return advisor, comparing the user's photos to the guidelines in the PDF to predict potential fees.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "word"
+                ]
+            },
+            {
+                "name": "Used Car Sale Listing Creation",
+                "description": "A user wants to sell their car and has a folder of photos and a PDF containing the vehicle's maintenance history. They need help creating an appealing online sales post. The agent acts as a sales assistant, selecting the best photos, extracting key service records from the PDF, and drafting a compelling vehicle description.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "pdf-tools",
+                    "word",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Car Customization Mockup",
+                "description": "A car enthusiast wants to visualize how their vehicle would look with a new set of wheels and a vinyl wrap. They upload a photo of their car and an image of the desired wheel style. The agent acts as a customization consultant, generating a mockup image of the car with the new wheels and wrap applied.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "google-image-search"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Hotel",
+        "domains": [
+            {
+                "name": "Room Maintenance Request and Reporting",
+                "description": "A hotel guest discovers a leaking pipe under the sink and sends a short video of the issue to the front desk. The agent acts as a virtual hotel manager, tasked with creating a formal maintenance work order, extracting a key frame from the video as photo evidence, and logging the incident in the hotel's internal system.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "notion",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Lost and Found Item Registration",
+                "description": "A guest has lost their watch and provides a photo of it to the hotel concierge. The agent, acting as a Lost & Found coordinator, needs to log the item in the hotel's database, using the guest's photo and description to create a detailed record for the housekeeping team to reference.",
+                "candidate_mcp": [
+                    "notion",
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "word"
+                ]
+            },
+            {
+                "name": "Custom Birthday Amenity Request",
+                "description": "A guest wants to surprise their partner with a custom birthday cake and sends a photo of the desired design. The agent, acting as a room service coordinator, must create a detailed order form for the hotel's pastry chef, including the reference image, guest details, and delivery time.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "VIP Guest Welcome Presentation",
+                "description": "The hotel manager wants to prepare a personalized welcome presentation for a VIP. They provide a photo of the guest and some key interests. The agent, as a VIP relations assistant, creates a short, elegant PowerPoint presentation including the guest's photo, a welcome message, and images of local attractions tailored to their interests.",
+                "candidate_mcp": [
+                    "pptx",
+                    "google-image-search",
+                    "Image-Processing-Toolkits",
+                    "word"
+                ]
+            },
+            {
+                "name": "Noise Complaint Documentation",
+                "description": "A guest is being disturbed by loud noises from the adjacent room and submits a 30-second audio recording as evidence. The agent, acting as the on-duty manager, must create a formal incident report in a Word document, noting the time and room number, and link the audio file as evidence for follow-up.",
+                "candidate_mcp": [
+                    "word",
+                    "filesystem",
+                    "notion",
+                    "video_audio_editor_toolkits"
+                ]
+            },
+            {
+                "name": "Personalized Event Itinerary Creation",
+                "description": "A couple celebrating their anniversary at the hotel provides a favorite photo of themselves and asks for a printed itinerary for their special dinner and spa day. The agent, as an event planner, designs a beautiful, single-page Word document that includes their photo, the schedule, and contact information.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "pdf-tools"
+                ]
+            },
+            {
+                "name": "Updating In-Room Dining Menu",
+                "description": "The head chef has created a new seasonal dish and provides a high-quality photo. The agent, acting as a Food & Beverage assistant, is tasked with updating the in-room dining menu (a Word document), which involves cropping and color-correcting the photo and inserting it into the correct section of the menu.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Custom Walking Tour Guide",
+                "description": "A tourist staying at the hotel sends a picture of a historic building they are interested in and asks for a simple walking tour guide starting from there. The agent, in the role of a virtual concierge, creates a two-page PDF guide featuring a map, turn-by-turn directions, and photos of nearby points of interest.",
+                "candidate_mcp": [
+                    "google_map",
+                    "word",
+                    "pdf-tools",
+                    "google-image-search",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Documenting Vehicle Damage for Valet Service",
+                "description": "A guest reports a scratch on their car from the valet service and provides a video where they point out the damage. The agent, acting as a risk manager, must create an official damage claim report, extract a clear still image of the scratch from the video, and attach it to the report.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "filesystem",
+                    "notion"
+                ]
+            },
+            {
+                "name": "Special Accommodations Request",
+                "description": "A guest with specific accessibility needs sends a photo of their medical equipment to illustrate the space required in their room. The agent, as a guest services specialist, must create a note for the guest's reservation, attach the photo for reference, and draft a confirmation email to the guest.",
+                "candidate_mcp": [
+                    "notion",
+                    "word",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Government_Service",
+        "domains": [
+            {
+                "name": "Passport Photo Compliance Assistance",
+                "description": "A citizen is applying for a new passport and has a casual digital photo. They need to ensure it meets strict government regulations (e.g., specific dimensions, plain white background, neutral expression). The agent acts as a government service clerk, guiding the user to crop, resize, and adjust their photo to be compliant before attaching it to the official application form.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "pdf-tools",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "City Maintenance Issue Reporting",
+                "description": "A resident wants to report a broken streetlight and a large pothole on their street. They have a photo of the streetlight and a short video showing the pothole's location and depth. The agent acts as a city service coordinator, processing the visual evidence, using it to pinpoint the exact location, and filing a formal maintenance request.",
+                "candidate_mcp": [
+                    "google_map",
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Small Business Permit Application with Site Plan",
+                "description": "An entrepreneur is applying for a permit to open a new food truck. The application requires a simple sketch of the truck's internal layout and a photo of the vehicle. The agent acts as a local commerce department official, helping the applicant embed their sketch and photo into the official permit application document.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Noise Complaint Filing with Audio-Visual Evidence",
+                "description": "A resident needs to file a formal noise complaint about ongoing construction happening outside of permitted hours. They have a video recording that captures both the loud noise and the time of day shown on a clock in the frame. The agent acts as a by-law enforcement intake officer, using the video to create a formal report, extracting the audio as evidence, and logging the incident time.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "word",
+                    "pdf-tools",
+                    "time",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Accessible Public Health Announcement Creation",
+                "description": "A public health department needs to create a simple, accessible video announcement about a new vaccination clinic. They provide an informational graphic (image) and a text script. The agent acts as a communications assistant, converting the script to a voiceover, adding the graphic as a visual, and overlaying key text for accessibility.",
+                "candidate_mcp": [
+                    "edge-tts-mcp",
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Documenting Property Damage for Disaster Relief Application",
+                "description": "A homeowner affected by a recent storm needs to apply for government disaster relief funds. They have multiple photos of the damage to their property and a scanned PDF of a contractor's repair estimate. The agent acts as a relief program administrator, helping the user compile the photos and the estimate details into a structured claim report.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Historical Landmark Nomination Package",
+                "description": "A local historian wants to nominate a historic building for landmark status. They have current photos of the building, a scanned copy of an old photograph of the site, and a text document with the building's history. The agent acts as a preservation committee assistant, assembling the text and images into a formal, standardized nomination package.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "pdf-tools",
+                    "filesystem",
+                    "google-search"
+                ]
+            },
+            {
+                "name": "Municipal Grant Proposal for a Community Park",
+                "description": "A neighborhood association is applying for a city grant to revitalize a local park. Their proposal includes a hand-drawn map of the proposed new layout and several photos of the park's current rundown state. The agent acts as a grant application advisor, helping them integrate these visuals into a professional and persuasive grant proposal document.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "google_map",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Verifying a Posted Construction Permit",
+                "description": "A resident sees a construction permit notice on a neighboring property and wants to verify its authenticity and scope. They take a photo of the notice, which includes a QR code and a permit number. The agent acts as a municipal planning clerk, extracting the permit number from the image, looking up the details in the city's public database, and summarizing the approved work.",
+                "candidate_mcp": [
+                    "playwright_with_chunk",
+                    "google-search",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating an Emergency Preparedness Guide",
+                "description": "A local emergency management agency wants to create a simple, visual guide for hurricane preparedness. They provide a text outline and have found a short public domain video clip of a storm. The agent acts as a public information officer, creating a Word document that includes key preparedness steps, screenshots from the video as illustrations, and a link to the full video.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "filesystem",
+                    "google-search"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Custom_Service",
+        "subcategory": "Travel",
+        "domains": [
+            {
+                "name": "Travel Itinerary from a Vlog",
+                "description": "A user watched an inspiring travel vlog on YouTube and wants to plan a similar trip. They provide the video URL and ask for a detailed day-by-day itinerary based on the locations and activities shown. The agent acts as a travel planner, extracting key landmarks from the video, planning a logical route, and compiling it into a shareable document.",
+                "candidate_mcp": [
+                    "youtube",
+                    "youtube-transcript",
+                    "google_map",
+                    "word",
+                    "google-search"
+                ]
+            },
+            {
+                "name": "Creating a Travel Photo Diary",
+                "description": "After returning from a vacation in Italy, a user has a folder full of photos. They want to create a beautiful travel diary in a Word document, with each photo placed alongside a short description of the location and date. The agent acts as a digital scrapbooker, organizing the photos chronologically and laying them out in a narrative format.",
+                "candidate_mcp": [
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "google_map"
+                ]
+            },
+            {
+                "name": "Hotel Complaint with Photo Evidence",
+                "description": "A traveler had a disappointing hotel stay and took a photo of the unclean room as evidence. They need to write a formal complaint letter to the hotel's customer service to request a refund. The agent acts as a customer service advocate, drafting a professional letter that incorporates the photographic evidence to support the claim.",
+                "candidate_mcp": [
+                    "word",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Planning a Road Trip from a Map Screenshot",
+                "description": "A user planning a national park road trip took a screenshot of a map with several points of interest circled. They need a practical itinerary that connects these points efficiently, including driving times and nearby accommodation suggestions. The agent acts as a road trip coordinator, interpreting the marked-up map image to build a logical and detailed travel plan.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "google_map",
+                    "google-search",
+                    "word",
+                    "weather"
+                ]
+            },
+            {
+                "name": "Verifying Visa Photo Compliance",
+                "description": "A user applying for a tourist visa has a digital headshot and the embassy's PDF guide detailing strict photo requirements (e.g., background color, dimensions, head size). They need to ensure their photo is compliant and ready for submission. The agent acts as a visa application assistant, analyzing the photo against the rules in the PDF and cropping it to the exact specifications.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Vacation Highlight Reel",
+                "description": "A user has a collection of short video clips from their recent beach vacation. They want to create a simple 1-minute highlight reel to share with family, including text overlays indicating the location of each clip. The agent acts as a video editor, trimming and concatenating the clips and adding descriptive text.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Identifying a Landmark from a Vacation Photo",
+                "description": "A user found an old family vacation photo featuring an unfamiliar European cathedral. They want to identify the landmark and find out a few key facts about it to add to their digital photo album. The agent acts as a travel guide, using the image to identify the location and gathering relevant historical information.",
+                "candidate_mcp": [
+                    "google-image-search",
+                    "google-search",
+                    "word",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Trip Budgeting from a Tour Brochure PDF",
+                "description": "A user received a colorful PDF brochure for a guided tour package. They need to extract the pricing table, tour schedule, and included activities to create a comprehensive personal budget in Excel, adding their own estimates for flights and souvenirs. The agent acts as a travel budget analyst, parsing the mixed-content PDF to populate a structured spreadsheet.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "excel",
+                    "google-search",
+                    "calculator"
+                ]
+            },
+            {
+                "name": "Generating a Trip Announcement Presentation",
+                "description": "A user is organizing a surprise anniversary trip for their parents and has a few photos of the destination. They want to create a short, celebratory PowerPoint presentation to announce the trip to the family. The agent acts as an event coordinator, using the photos to create a visually appealing presentation with key trip details.",
+                "candidate_mcp": [
+                    "pptx",
+                    "filesystem",
+                    "Image-Processing-Toolkits",
+                    "google_map"
+                ]
+            },
+            {
+                "name": "Creating a 'How-to-Get-There' Audio Guide",
+                "description": "A user's friend sent them a short video showing the walking route from a subway station to a hidden local restaurant. The user wants a simple MP3 audio file they can listen to with turn-by-turn directions based on the visual landmarks in the video. The agent acts as a local guide, transcribing the visual journey into an audio guide.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Education",
+        "domains": [
+            {
+                "name": "Student Lab Report Creation",
+                "description": "A biology student needs to create a formal lab report. They have several photos of their experiment's results (e.g., petri dish cultures) and a PDF of the lab manual outlining the required structure. The agent acts as a lab assistant, helping to format the Word document, correctly place and caption the images, and structure the report according to scientific standards.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "History Class Presentation Assembly",
+                "description": "A high school student is creating a presentation about a historical event. They have a video documentary they want to cite and a historical map image. The agent acts as a presentation designer, tasked with creating a compelling PowerPoint, trimming a relevant clip from the video, inserting it into a slide, and integrating the map with annotations.",
+                "candidate_mcp": [
+                    "pptx",
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Language Learning Study Guide",
+                "description": "A student learning a new language has a folder of images corresponding to vocabulary words. They need to create a visual study guide in a Word document. The agent acts as a language tutor's assistant, organizing the images with their corresponding terms and generating and embedding an audio clip for the pronunciation of each word.",
+                "candidate_mcp": [
+                    "word",
+                    "edge-tts-mcp",
+                    "filesystem",
+                    "google-image-search"
+                ]
+            },
+            {
+                "name": "Interactive Quiz Creation for Classroom",
+                "description": "A teacher wants to create an engaging quiz as a PowerPoint presentation. They provide a folder of images (e.g., historical artifacts, scientific diagrams) and short audio clips (e.g., animal sounds, musical notes) and need the agent to assemble them into multiple-choice question slides.",
+                "candidate_mcp": [
+                    "pptx",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Video Lecture to Structured Study Notes",
+                "description": "A college student has a recorded video of a long lecture. They need to create a structured summary in a Word document. The agent acts as a diligent notetaker, transcribing the lecture's audio, capturing key diagrams from the video as screenshots, and organizing the text and images into a coherent study guide.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Illustrated Book Report for a Young Student",
+                "description": "An elementary school student is writing a book report and has drawn a picture for the cover. They need help formatting their report and creating additional illustrations for key scenes. The agent acts as a creative assistant, scanning or cleaning up the student's drawing, placing it on the title page, and generating new images based on the student's descriptions to place within the report.",
+                "candidate_mcp": [
+                    "word",
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Science Fair Poster from Research Data",
+                "description": "A middle schooler is preparing for a science fair. They have their research typed in a Word document, their results in an Excel spreadsheet, and photos of their experiment. The agent acts as a science fair coach, helping to synthesize this information into a single, well-designed presentation slide that can be printed as a poster, including charts from the Excel data and captioned photos.",
+                "candidate_mcp": [
+                    "pptx",
+                    "word",
+                    "excel",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Creating a Video Tutorial from a Screen Recording",
+                "description": "An educator has a screen recording of themselves solving a complex problem on a digital whiteboard, but the recording has long pauses and no narration. They need to turn it into a polished tutorial. The agent acts as a video editor, trimming the silent segments, adding text overlays to highlight key steps, and generating a clear voice-over based on a provided script.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Graduate Research Paper Summary Presentation",
+                "description": "A graduate student needs to present a summary of a dense academic paper they found on ArXiv, which is a PDF full of complex charts. The agent acts as a research assistant, extracting the key text and charts from the PDF, simplifying the charts for clarity, and assembling a concise PowerPoint presentation that explains the paper's main contributions.",
+                "candidate_mcp": [
+                    "pptx",
+                    "arxiv-mcp-server",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits",
+                    "excel"
+                ]
+            },
+            {
+                "name": "Creating a Geography Project Report",
+                "description": "A student is creating a report on a specific city. They provide their written text in a Word document and a personal photo taken at a landmark. The agent acts as a research assistant, integrating the student's photo, finding and inserting a relevant map image of the city, and adding a small, formatted section with the city's current weather data.",
+                "candidate_mcp": [
+                    "word",
+                    "google_map",
+                    "weather",
+                    "google-image-search",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "E_commerce",
+        "domains": [
+            {
+                "name": "E-commerce Product Listing Creation",
+                "description": "A small business owner has just received a new product and has taken several raw photos of it on their phone. They need to create a compelling product listing for their online store. The agent acts as an e-commerce content specialist, tasked with processing the raw photos (cropping, resizing, background enhancement) and incorporating them into a well-formatted product description document based on the owner's notes.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Short-Form Product Video Ad Generation",
+                "description": "A digital marketer needs to create a short, engaging video ad for a social media campaign. They have a few raw video clips of the product in use, the company logo as a PNG file, and some ad copy. The agent acts as a video editor, combining the clips, overlaying the logo as a watermark, adding text overlays, and generating a suitable background audio track to produce a finalized ad.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "AI-Powered Lifestyle Image Generation",
+                "description": "An e-commerce manager has a high-quality product photo with a plain white background. To improve marketing, they need to create several 'lifestyle' images showing the product in a natural context (e.g., a watch on someone's wrist, a backpack on a hiking trail). The agent acts as an AI photoshoot director, using the original product image to generate new, realistic lifestyle scenes.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "google-image-search",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating an Illustrated Product Assembly Guide",
+                "description": "A furniture seller needs to create a simple, easy-to-follow assembly guide for a new flat-pack chair. They have filmed a short video demonstrating the assembly process. The agent acts as a technical writer, extracting key steps from the video as still images, arranging them in a Word document, and adding step-by-step text instructions to create a printable PDF guide.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "pdf-tools",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Generating a Seasonal Product Catalog",
+                "description": "A clothing brand manager wants to create a digital PDF catalog for their new summer collection. They have an Excel sheet with product names, SKUs, prices, and descriptions, along with a folder of professional photos for each item. The agent acts as a catalog designer, laying out the product information and images from the Excel sheet and photo folder into a visually appealing multi-page Word document, then converting it to a PDF.",
+                "candidate_mcp": [
+                    "word",
+                    "excel",
+                    "pdf-mcp-server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating Product Mockups for a Print-on-Demand Store",
+                "description": "A graphic designer has created a new artistic pattern as a PNG file and wants to sell it on merchandise. They need to create realistic mockup images showing the pattern on various items like t-shirts and tote bags, using a photo of a plain white t-shirt as a reference. The agent acts as a mockup artist, applying the pattern to the reference product image to generate compelling store listings.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Sales Pitch Deck for a Retail Partner",
+                "description": "A sales manager needs to create a persuasive PowerPoint presentation to pitch a new product line to a major retailer. They have product photos, a company logo, and an Excel file containing sales projections and key features. The agent acts as a sales deck specialist, creating a professional presentation that visualizes the sales data with charts and effectively showcases the product images.",
+                "candidate_mcp": [
+                    "pptx",
+                    "excel",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Competitor Product Launch Analysis Report",
+                "description": "A market research analyst needs to compile a report on a competitor's recent product launch. They have a link to the competitor's YouTube launch video and their product landing page. The agent acts as a research assistant, extracting the video transcript, analyzing the content and visuals on the webpage, and summarizing the key marketing messages and product features into a consolidated Word document.",
+                "candidate_mcp": [
+                    "word",
+                    "youtube-transcript",
+                    "playwright_with_chunk",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Generating Ad Creatives for A/B Testing",
+                "description": "A performance marketer wants to test different ad styles for a new skincare product. They provide a single, high-quality photo of the product bottle. The agent's role is a creative director, who must generate two distinct banner ads from the photo: one with a clean, minimalist aesthetic and another with a vibrant, nature-inspired background to see which performs better.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Updating Product Listings with User-Generated Content",
+                "description": "An e-commerce social media manager finds a customer's public Instagram post featuring a high-quality photo of their product in use. They want to leverage this authentic content. The agent acts as a content manager, tasked with downloading the image, getting it properly cropped and formatted, and adding it to the product's official page in their Notion-based CMS to enhance social proof.",
+                "candidate_mcp": [
+                    "notion",
+                    "Image-Processing-Toolkits",
+                    "google-image-search",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Social",
+        "domains": [
+            {
+                "name": "Repurposing a Travel Vlog into a Blog Post",
+                "description": "A travel vlogger wants to expand their audience by turning a recently uploaded video into a detailed blog post. They provide the video file and need an agent to act as a Content Repurposing Specialist. The agent should transcribe the video's narration, select compelling still frames as illustrations, and structure the content into a Word document ready for publishing.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "youtube-transcript",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Personalized Birthday Party Invitation Card",
+                "description": "A parent is planning their child's birthday party and wants to create a unique digital invitation. They provide a favorite photo of their child and key event details (date, time, location). The agent acts as an Event Invitation Designer, creating a visually appealing invitation in a PowerPoint slide, incorporating the photo and text, which can then be saved as an image to be shared with guests.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Short Video Ad for Social Media",
+                "description": "A small e-commerce store owner has a simple, 30-second video showcasing their new product. They need to turn it into a captivating 15-second Instagram Reel ad with trending background music and overlay text highlighting a '20% OFF' promotion. The agent acts as a Social Media Video Editor, trimming the video, adding the text overlay, and preparing it for social sharing.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Weekly Community Event Summary for Notion",
+                "description": "A community manager for a tech startup has a video recording of their latest online webinar. They need to create a summary post for their public Notion page, including key takeaways, speaker quotes, and a few screenshots of important slides. The agent acts as a Community Manager's Assistant, analyzing the video to extract this information and draft the Notion page.",
+                "candidate_mcp": [
+                    "notion",
+                    "video_audio_editor_toolkits",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Podcast Episode Production from an Interview",
+                "description": "A podcast host has just finished a remote interview and has the raw audio recording. They need the audio cleaned up, with long pauses removed, and their standard intro/outro music added to create the final episode file. The agent acts as a Podcast Producer, processing the raw audio files to deliver a polished MP3 ready for distribution.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Branded Quote Image for Instagram",
+                "description": "A motivational speaker wants to post daily quote images on Instagram. They provide a quote and a brand logo image. They want the agent to find a suitable, non-distracting background image and create a professional-looking graphic with the quote and logo. The agent acts as a Social Content Designer, sourcing a background and composing the final image in a PowerPoint slide.",
+                "candidate_mcp": [
+                    "google-image-search",
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Team Offsite Event Recap Document",
+                "description": "A project manager wants to create a fun, informal recap of a recent team-building event to share internally. They have a folder of photos and a few short video clips. The agent's role is an Internal Communications Assistant, tasked with creating a Word document that includes a written summary, a selection of the best photos, and a key photo from one of the videos.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Generating a Presentation from an Audio Lecture",
+                "description": "A professor has an audio recording of a guest lecture and wants to create a PowerPoint presentation from it for students who missed the session. The agent acts as a Teaching Assistant, transcribing the audio, identifying key topics to serve as slide titles, summarizing content for bullet points, and assembling the presentation.",
+                "candidate_mcp": [
+                    "pptx",
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Professional Social Media Profile Banner",
+                "description": "A freelance consultant wants to create a professional banner for their LinkedIn profile. They provide a headshot photo and a short tagline about their services. The agent acts as a Personal Branding Designer, cropping the headshot appropriately, incorporating it into a correctly-sized banner template in PowerPoint, and adding the tagline in a clean, professional font.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "How-To Guide Video Tutorial Creation",
+                "description": "An IT support specialist has written a Word document that explains how to use a new software tool, complete with screenshots. To make it more accessible, they want to convert this guide into a short video tutorial. The agent acts as a Training Material Creator, extracting the text and images, using text-to-speech for narration, and assembling the images into a video sequence with the audio.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Advertising",
+        "domains": [
+            {
+                "name": "Social Media Video Ad from Product Clips",
+                "description": "An e-commerce store owner has several raw video clips of their new product and a background music track. They need a punchy 15-second video ad for Instagram Stories. The agent acts as a social media video editor, capable of trimming and combining clips, overlaying text with the product name, adding a logo, and syncing the video to the provided audio.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Print Flyer for a Local Event",
+                "description": "A local event organizer needs a vibrant A5 flyer for an upcoming music festival. They provide photos from last year's event, the festival's logo, and a Word document with the lineup and event details. The agent acts as a graphic designer, creating a document that professionally lays out the information, incorporates the images, and is suitable for printing.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "pdf-tools"
+                ]
+            },
+            {
+                "name": "Animated Product Ad with AI Voiceover",
+                "description": "A startup founder has a series of screenshots of their new mobile app and a script for a 30-second voiceover. They want to create a simple animated ad where the screenshots are shown sequentially with pan/zoom effects, accompanied by a professional-sounding voiceover. The agent acts as a motion graphics designer, generating the voiceover from the script and creating a video from the static images.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "A/B Testing Digital Banner Ads",
+                "description": "A marketing manager wants to run an A/B test for a new campaign. They provide a core product image and need two versions of a banner ad with different taglines to see which performs better. The agent acts as a digital ad designer, creating two visually consistent banner ads based on the same image but with different text overlays.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "Image_Generation_Server"
+                ]
+            },
+            {
+                "name": "Repurposing Ad Copy into a Video",
+                "description": "A content marketer has a successful ad copy document that includes several illustrative images. They want to repurpose it into a short, engaging video for social media. The agent acts as a content creator, summarizing the key points from the document, generating a voiceover, and compiling the provided images into a simple, shareable video.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Ad Campaign Pitch Deck Creation",
+                "description": "An advertising agency junior executive needs to create a compelling pitch deck for a potential client. They have a mood board of images, a few video clips of competitor ads, and a brief outlining the campaign goals. The agent acts as a presentation specialist, structuring the pitch, embedding the images, extracting and inserting key frames from the competitor videos, and creating a professional presentation.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "video_audio_editor_toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Restaurant Daily Special Social Media Post",
+                "description": "A restaurant owner takes a photo of their 'daily special' dish and records a quick voice memo describing it. They need an attractive graphic for their social media pages that features the photo and the description as text. The agent acts as a food promotion designer, enhancing the photo, transcribing the audio into text, and creating a well-designed graphic post.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "word",
+                    "filesystem",
+                    "edge-tts-mcp"
+                ]
+            },
+            {
+                "name": "Generating Ad Visuals from a Product Mockup",
+                "description": "A product designer has a detailed design mockup for a new product (e.g., a new watch) as a high-resolution image. They need to generate several lifestyle advertisement images showing the product in different real-world scenes (e.g., on a person's wrist at a business meeting). The agent acts as a creative AI artist, using the mockup image as a reference to generate realistic and context-aware ad visuals.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Customer Testimonial Video Ad",
+                "description": "A marketing team has collected several short video testimonials from happy customers. They want to compile these into a single, cohesive 60-second ad, adding the company logo, intro/outro text slides, and some light background music. The agent acts as a video producer, editing the clips together, adding transitions, and branding the final video.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem",
+                    "pptx"
+                ]
+            },
+            {
+                "name": "Organizing Ad Campaign Assets in Notion",
+                "description": "A campaign manager has a folder of creative assets for a new launch, including banner ad images, video storyboards as a PDF, and ad copy variations. They need to organize all of this into a structured campaign plan in Notion for the team to review. The agent acts as a project manager assistant, creating a new Notion database and creating entries for each ad variant with its corresponding visual and copy.",
+                "candidate_mcp": [
+                    "notion",
+                    "filesystem",
+                    "pdf-tools",
+                    "Image-Processing-Toolkits"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Finance",
+        "domains": [
+            {
+                "name": "Quarterly Performance Report with Audio Memo",
+                "description": "A junior financial analyst needs to draft a quarterly performance report. They have raw sales data in an Excel file, charts of key metrics as PNG images, and an audio memo from their manager dictating the main takeaways and narrative for the report. The agent acts as a reporting assistant, tasked with transcribing the audio, structuring the report in a Word document, embedding the charts, and summarizing the Excel data.",
+                "candidate_mcp": [
+                    "word",
+                    "excel",
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Investment Pitch Deck Creation",
+                "description": "A startup founder is preparing an investment pitch deck. They have a business plan in a Word document, financial projections in Excel, a company logo as a PNG, and a short MP4 video demonstrating their product. The agent acts as a business presentation specialist, creating a professional PowerPoint presentation that synthesizes the information, incorporates the branding and video, and generates compelling data visualizations from the Excel file.",
+                "candidate_mcp": [
+                    "pptx",
+                    "word",
+                    "excel",
+                    "video_audio_editor_toolkits"
+                ]
+            },
+            {
+                "name": "Stock Analysis from Financial News Clip",
+                "description": "A retail investor saw a financial news segment on YouTube discussing a promising tech stock. They've taken a screenshot of a key comparison chart shown in the video. They need a summary document analyzing the stock. The agent acts as a stock research assistant, transcribing the key points from the YouTube clip, pulling the latest financial data for the company, incorporating the user's screenshot, and compiling a concise analysis in a Word document.",
+                "candidate_mcp": [
+                    "youtube",
+                    "yfinance-mcp-server",
+                    "word",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Real Estate Investment Proposal",
+                "description": "A real estate analyst is evaluating a commercial property and needs to create a proposal for investors. They have a PDF brochure of the property which includes photos, floor plans, and key statistics. The agent acts as a real estate investment analyst, extracting the data and images from the PDF, using mapping tools to analyze the location's potential, and generating a comprehensive investment proposal presentation.",
+                "candidate_mcp": [
+                    "pdf-tools",
+                    "pptx",
+                    "google_map",
+                    "excel"
+                ]
+            },
+            {
+                "name": "Expense Report from Scanned Receipts",
+                "description": "A consultant returning from a business trip has a folder of scanned receipts as JPG and PDF files. They need to create a formal expense report in an Excel spreadsheet, categorizing each expense and calculating totals. The agent acts as an administrative assistant, processing the images and PDFs to extract vendor names, dates, and amounts, and populating the expense report template.",
+                "candidate_mcp": [
+                    "excel",
+                    "pdf-tools",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Insurance Claim Documentation",
+                "description": "A user needs to file a property damage insurance claim. They have several photos and a short video clip showing the extent of the damage, along with a PDF of their policy document. The agent acts as an insurance claim assistant, helping the user draft a formal claim letter, embedding the photographic evidence, and referencing the relevant clauses from the policy document.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-tools",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Competitor Financial Analysis Presentation",
+                "description": "A market analyst needs to prepare a presentation comparing their company's financial performance against a key competitor. They have the competitor's latest annual report as a PDF, which contains numerous charts and tables. The agent acts as a competitive intelligence analyst, extracting key financial data and charts from the competitor's report, pulling their own company's data, and creating a side-by-side comparative presentation.",
+                "candidate_mcp": [
+                    "pptx",
+                    "pdf-tools",
+                    "yfinance-mcp-server",
+                    "excel"
+                ]
+            },
+            {
+                "name": "Creating a Market Update Video with Voiceover",
+                "description": "A financial advisor wants to create a short weekly market update video for their clients. They have a written script, a few key charts as images, and their firm's logo. The agent acts as a video production assistant, generating a voiceover from the script, creating a simple video that displays the charts and logo at appropriate times, and compiling the final MP4 file.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Loan Application Package Assembly",
+                "description": "A small business owner is applying for a loan and needs to assemble a complete application package. They have their business registration as a PDF, bank statements as PDFs, and a photo of their government-issued ID. The agent acts as a loan application assistant, helping to draft a cover letter and merging all the required documents and the ID photo into a single, organized PDF package for submission.",
+                "candidate_mcp": [
+                    "word",
+                    "pdf-mcp-server",
+                    "filesystem",
+                    "pdf-tools"
+                ]
+            },
+            {
+                "name": "Financial Whitepaper on a Quant Model",
+                "description": "A quantitative analyst is writing a whitepaper on a new trading model, based on research from an academic paper on arXiv. The academic paper (a PDF) contains complex mathematical formulas and a key diagram illustrating the model's architecture. The agent acts as a research assistant, helping to format the whitepaper in a Word document, accurately transcribing the formulas, and recreating the architectural diagram for inclusion.",
+                "candidate_mcp": [
+                    "arxiv-mcp-server",
+                    "word",
+                    "pdf-tools",
+                    "Image-Generation_Server"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Office",
+        "domains": [
+            {
+                "name": "Meeting Summary and Report Generation",
+                "description": "A project manager has a video recording of a team brainstorming session and a photo of the whiteboard covered in notes and diagrams. The user needs a concise summary of the meeting formatted in a Word document, with key decisions, action items, and an embedded, cleaned-up image of the whiteboard. The agent acts as an executive assistant, capable of transcribing discussions and interpreting visual notes to produce a professional report.",
+                "candidate_mcp": [
+                    "word",
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Create Presentation from a Word Document Outline",
+                "description": "A business analyst has drafted a comprehensive report in a Word document, which includes text, data tables, and embedded images. They need to convert this long-form document into a compelling PowerPoint presentation for an executive meeting. The agent acts as a presentation designer, tasked with structuring the slides, extracting key content, and appropriately placing text, tables, and images from the source document.",
+                "candidate_mcp": [
+                    "word",
+                    "pptx",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Transcribe and Subtitle a Training Video",
+                "description": "A corporate trainer has a screen-recorded software tutorial video. To improve accessibility for all employees, they need to generate accurate subtitles for the video. The agent acts as a video accessibility specialist, responsible for transcribing the spoken audio from the video and burning the text into the video as synchronized subtitles.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem",
+                    "edge-tts-mcp"
+                ]
+            },
+            {
+                "name": "Generate a Branded Newsletter with AI-Created Imagery",
+                "description": "An HR specialist is creating a monthly internal newsletter using a company-branded Word template. They have the text content but need a custom header image that visually represents the month's theme (e.g., 'Innovation Week'). The agent acts as a content and brand assistant, generating a suitable image from a text prompt and inserting it into the newsletter template.",
+                "candidate_mcp": [
+                    "word",
+                    "Image_Generation_Server",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Automated Data Entry from Scanned Invoices",
+                "description": "An accounts payable clerk has a PDF file containing a scanned image of a supplier's invoice. They need to extract the invoice number, date, and total amount from the image and enter this data into a new row in a master Excel tracking sheet. The agent acts as a diligent data entry clerk with OCR capabilities, automating the process of reading and recording financial data.",
+                "candidate_mcp": [
+                    "excel",
+                    "pdf-tools",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Create a Blog Post from a YouTube Tutorial",
+                "description": "A content marketer wants to repurpose a successful YouTube video tutorial into a text-based blog post for the company's website. They provide the YouTube video URL. The agent acts as a content repurposing specialist, who will get the video's transcript, summarize it into a blog post, and download the video's thumbnail to use as the post's header image.",
+                "candidate_mcp": [
+                    "youtube",
+                    "word",
+                    "google-image-search",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Update Presentation Chart based on New Excel Data",
+                "description": "A financial analyst has updated quarterly sales figures in an Excel spreadsheet. They need to update a specific bar chart in an existing PowerPoint presentation to reflect this new data. They also provide an image of a chart with the desired visual style. The agent acts as a data visualization expert, updating the chart data and matching the requested aesthetic.",
+                "candidate_mcp": [
+                    "pptx",
+                    "excel",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Generate a Sales Report from a Voice Memo",
+                "description": "A salesperson on the go has recorded a voice memo summarizing a client meeting, including key discussion points and follow-up tasks. They also took a photo of the client's business card. They need this information compiled into a formal sales report in Word. The agent acts as a sales assistant, transcribing the audio, extracting contact info from the business card image, and structuring the final report.",
+                "candidate_mcp": [
+                    "word",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Create Onboarding Materials for a New Hire",
+                "description": "An HR manager needs to personalize an onboarding presentation for a new employee. They have the standard company PowerPoint template, the new hire's professional headshot, and an introductory audio message from the team manager. The agent acts as an onboarding coordinator, inserting the headshot and name into the title slide and adding the audio clip to the 'Welcome' slide.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "edge-tts-mcp"
+                ]
+            },
+            {
+                "name": "Build a Project Status Report from a Notion Board",
+                "description": "A project lead tracks their team's progress in a Notion database, where each task has a description and an attached design mockup image. For a weekly stakeholder update, they need a formal Word report that summarizes all tasks marked 'Complete' and includes the associated mockup images. The agent acts as a project reporting assistant, querying Notion, retrieving the text and images, and assembling the document.",
+                "candidate_mcp": [
+                    "notion",
+                    "word",
+                    "terminal",
+                    "filesystem"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Decoration",
+        "domains": [
+            {
+                "name": "Personalized Birthday Invitation Card Creation",
+                "description": "A parent is planning a child's birthday party and wants to create a unique invitation. They provide a favorite photo of their child and the party details (date, time, location). The agent acts as a graphic designer, cropping the photo, maybe generating a themed background, and laying out the text to create a beautiful invitation document.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "Image_Generation_Server",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Branded Social Media Video Clip",
+                "description": "A small business owner has a short video of their new product and their company logo as a PNG file. They need a simple, branded video clip for social media. The agent acts as a video editor, overlaying the logo as a watermark and adding text captions highlighting the product's features.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Professional Report Cover Page Design",
+                "description": "An analyst has completed a business report in a Word document but the cover page is plain text. They provide the company logo and want a professional and visually appealing cover page. The agent acts as a document designer, inserting the logo, formatting the title and author information, and perhaps adding a subtle design element.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Vacation Photo Slideshow Creation",
+                "description": "A user has just returned from a trip with a folder of photos and wants to create a simple PowerPoint slideshow to share with family. The agent acts as a presentation assistant, importing the photos into separate slides and adding placeholder text boxes for the user to write captions.",
+                "candidate_mcp": [
+                    "pptx",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            },
+            {
+                "name": "Custom Holiday E-Card Design",
+                "description": "A user wants to create a digital holiday e-card using a family photo. They want to add a festive border and a 'Happy Holidays' message. The agent acts as a card designer, using the photo, generating a festive border, and composing them into a single, shareable image or slide.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "pptx",
+                    "Image_Generation_Server",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Adding Watermarks to a Photography Portfolio",
+                "description": "A photographer needs to protect a portfolio of their images before uploading them online. They have their signature as a transparent PNG file. The agent acts as a photo editing assistant, batch-applying the signature as a semi-transparent watermark to each photo in the portfolio folder.",
+                "candidate_mcp": [
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Visual Recipe Card Layout",
+                "description": "A food blogger has a recipe written out and a photo of the finished dish. They need to format this into a visually appealing recipe card for their blog. The agent acts as a layout specialist, organizing the ingredients and instructions in a clear format and placing the photo attractively within a document.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Creating a Tutorial Video with Voiceover",
+                "description": "An instructor has a silent screen-recording of a software tutorial and a typed script explaining the steps. They need to combine these into a narrated video. The agent acts as a video producer, converting the text script to speech and merging it as an audio track with the screen-recording video.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Designing a Certificate of Achievement",
+                "description": "An event organizer has a graphical template for a certificate (with borders and a seal) as a JPEG file. They need to add the winner's name, event title, and date. The agent acts as a designer, overlaying the text neatly onto the certificate template image and saving it as a new file.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Enhancing a Presentation with Themed Icons",
+                "description": "A user has created a text-heavy presentation and wants to make it more engaging by adding icons. They provide the presentation and a list of keywords for each slide. The agent acts as a presentation designer, searching for stylistically consistent icons for each keyword and inserting them into the appropriate slides.",
+                "candidate_mcp": [
+                    "pptx",
+                    "google-image-search",
+                    "filesystem",
+                    "Image-Processing-Toolkits"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "Intelligent Creation",
+        "subcategory": "Game",
+        "domains": [
+            {
+                "name": "Game Character Bio Sheet Creation",
+                "description": "A hobbyist RPG developer has a pencil sketch of their main character and scattered notes on their backstory. They need to create a polished, one-page character bio sheet for their Game Design Document (GDD). The agent acts as a game design assistant, capable of structuring the bio, generating a clean version of the artwork, and laying it out professionally in a document.",
+                "candidate_mcp": [
+                    "word",
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "In-Game Item Icon Creation from Photos",
+                "description": "An indie developer is creating a fantasy mobile game and has taken photos of various real-world objects (a rustic cup for a potion, a letter opener for a dagger). They need a set of stylized, consistent 64x64 pixel icons based on these photos. The agent acts as a game asset artist, able to interpret the photos and generate painterly-style icons that fit a fantasy theme.",
+                "candidate_mcp": [
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "google-image-search"
+                ]
+            },
+            {
+                "name": "Game Idea Pitch Deck Assembly",
+                "description": "A game design student has several pieces of concept art for a sci-fi exploration game and a text outline of its core features. They need to create a professional 5-slide pitch deck to present their idea. The agent acts as a pitch deck specialist, organizing the content and art into a compelling narrative flow within a presentation.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Illustrated Board Game Rulebook",
+                "description": "A first-time board game designer has a text document with the rules and a photo of their handmade prototype in play. They need to create a clear, illustrated rulebook for playtesters. The agent acts as a technical writer and graphic designer, formatting the rules and using the photo to help create helpful diagrams and visual aids.",
+                "candidate_mcp": [
+                    "word",
+                    "Image-Processing-Toolkits",
+                    "pdf-mcp-server",
+                    "Image_Generation_Server"
+                ]
+            },
+            {
+                "name": "Character Dialogue Prototyping with Voice",
+                "description": "A solo developer working on a visual novel has a script and a final character portrait. They want to generate placeholder audio to test a scene's pacing. The agent acts as a voice director, interpreting the character's appearance from the portrait to select an appropriate text-to-speech voice and delivery style.",
+                "candidate_mcp": [
+                    "edge-tts-mcp",
+                    "filesystem",
+                    "word"
+                ]
+            },
+            {
+                "name": "Mobile Game Tutorial Video Production",
+                "description": "A small game studio has a 1-minute screen recording of their new puzzle game's first level. They need to turn this raw footage into a guided tutorial video for the app store. The agent acts as a video editor, capable of trimming the footage, adding explanatory text overlays, and generating a clear voiceover from a script.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "edge-tts-mcp",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Cutscene Storyboard Generation",
+                "description": "A game writer has a script for a dramatic 30-second cutscene and a single reference image establishing the moody, cyberpunk art style. They need a visual storyboard to communicate the scene to an animator. The agent acts as a storyboard artist, generating a sequence of keyframe images from the script that match the art style, and arranging them in a presentation.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image_Generation_Server",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "UI Mockup from a Napkin Sketch",
+                "description": "A game jam participant has sketched the layout for their game's main menu on a napkin and photographed it. They need a clean digital mockup to guide implementation. The agent acts as a UI/UX assistant, interpreting the sketch to create a formal layout document, generating clean button icons, and adding annotations for functionality.",
+                "candidate_mcp": [
+                    "pptx",
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "RPG Lore Book Compilation",
+                "description": "A dungeon master for a tabletop RPG has written extensive lore and has a hand-drawn map of their world. They want to compile this into an immersive lore book for their players. The agent acts as a world-building assistant, stylizing the map, generating illustrations for key locations described in the text, and formatting it all into a rich document.",
+                "candidate_mcp": [
+                    "word",
+                    "Image_Generation_Server",
+                    "Image-Processing-Toolkits",
+                    "filesystem"
+                ]
+            },
+            {
+                "name": "Game Asset Pack Preparation",
+                "description": "A level designer has recorded various ambient sounds (wind, birds) and taken photos for textures. They need to process these raw assets into a game-ready asset pack. The agent acts as a game asset technician, who knows standard formats for game audio (e.g., looping .ogg) and textures (e.g., seamless, power-of-two dimensions) and can process the provided files accordingly.",
+                "candidate_mcp": [
+                    "video_audio_editor_toolkits",
+                    "Image-Processing-Toolkits",
+                    "filesystem",
+                    "terminal"
+                ]
+            }
+        ]
+    }
+]

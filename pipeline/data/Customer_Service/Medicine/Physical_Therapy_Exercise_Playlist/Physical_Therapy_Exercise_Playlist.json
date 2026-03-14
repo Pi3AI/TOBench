@@ -1,0 +1,93 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Physical Therapy Exercise Playlist",
+        "description": "A patient recovering from shoulder surgery sends a video showing their current limited range of motion and asks for appropriate rehabilitation exercises. The agent acts as a Rehab Assistant who analyzes the video context and curates a list of relevant YouTube demonstration videos.",
+        "candidate_mcp": [
+            "youtube",
+            "notion",
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "shoulder_rehab_exercise_selection",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a patient's range-of-motion video to determine the appropriate rehabilitation exercise based on specific constraints, then curate relevant YouTube tutorials into a Notion database.",
+            "required_mcp": [
+                "youtube",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Virtual Rehabilitation Assistant",
+                "domain_rules": "1. Assessment Protocol: Strictly adhere to the doctor's criteria based on visual evidence (ROM < 90° = Pendulum Exercises; ROM ≥ 90° = Wall Climbing). 2. Documentation: Each entry in Notion must explicitly contain the video Title and the direct YouTube URL."
+            },
+            "user_request": {
+                "user_intro": "I am a patient recovering from shoulder surgery (Week 3), trying to follow my physiotherapist's home care instructions safely.",
+                "instruction": "I have uploaded a video file named `current_rom.mp4` that shows my current arm movement capability. My doctor gave me a strict rule: if I cannot lift my arm to shoulder height (90 degrees) yet, I must strictly do 'Pendulum Exercises'; if I can lift it above shoulder height, I should switch to 'Wall Climbing'. Please watch the video to assess my range of motion and decide which exercise is appropriate for me right now. Once you have identified the correct exercise type, search for 2 high-quality tutorial videos for it on YouTube. Finally, save the titles and links of these videos into my Notion database named 'Recovery Plan'."
+            },
+            "input_files": [
+                {
+                    "file_name": "current_rom.mp4",
+                    "description": "A 10-second video showing the user standing against a plain wall attempting to perform a shoulder abduction (lifting arm sideways). The video clearly shows the user's arm rising slowly and stopping at approximately a 45-degree angle (significantly below the horizontal shoulder level) due to stiffness, indicating they do not meet the 90-degree threshold."
+                }
+            ]
+        },
+        {
+            "task_name": "shoulder_rehab_playlist_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract user's verbal symptom log from a video, analyze the visual range-of-motion limitation, search for matching professional rehab videos on YouTube, and document the assessment and playlist in Notion.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "youtube",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Remote Rehabilitation Assistant",
+                "domain_rules": "1. Source Credibility: Selected YouTube videos must come from verifiable physical therapy channels (e.g., 'Bob & Brad', 'AskDoctorJo', 'Physio Tutors') to ensure safety. 2. Assessment Logging: The Notion page must include a 'Visual Assessment' section explicitly stating the observed movement limitation (e.g., 'Left arm flexion limited to 90 degrees'). 3. Audio Archival: The audio extracted from the user's video must be saved as an MP3 file in the same directory."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a 45-year-old recovering from rotator cuff surgery, is recording her weekly progress update at home.",
+                "instruction": "I just recorded `progress_check.mp4` showing my current arm movement. In the video, I talk about the specific pain points while moving. First, please extract the audio from this video and save it as `symptoms_log.mp3` so I can keep a voice record. Then, watch the video to see exactly which movement I'm struggling with and how high I can go. Based on that visual limitation, find 3 specific rehabilitation exercise videos from trustworthy physical therapy channels on YouTube that target improving that exact range of motion. Finally, create a new page in my Notion workspace titled 'Week 6 Rehab Plan', write down your visual assessment of my movement, and list the 3 videos you found."
+            },
+            "input_files": [
+                {
+                    "file_name": "progress_check.mp4",
+                    "description": "A 15-second video of the user standing in a living room. Visually, she attempts to lift her RIGHT arm out to the side (abduction). The arm rises smoothly but stops abruptly at shoulder height (90 degrees, parallel to the floor) due to stiffness, while she grimaces. Her left arm moves normally. Audio contains her voice saying, 'I can get it to here, but it feels stuck and pulls sharply if I try to go higher.'"
+                }
+            ]
+        },
+        {
+            "task_name": "rehab_multimedia_protocol_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw therapy session video into audio notes and a labeled video clip, research relevant exercises on YouTube, and compile everything into a structured Notion patient record.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "youtube",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Rehabilitation Content Manager",
+                "domain_rules": "1. Visual Standards: When adding text overlays to video, use white text ('font_color': 'white') positioned at the bottom-left (x=50, y='h-th-50').\n2. Content Verification: YouTube video summaries in Notion must be derived from the video's transcript (using 'transcripts_getTranscript') to ensure instructional accuracy.\n3. Data Integrity: You must log the absolute file paths of all generated local media files in the Notion page."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Alistair, a senior physiotherapist specializing in post-operative shoulder recovery. I have just finished an initial consultation with a patient and recorded the session.",
+                "instruction": "I need to prepare the digital file for this patient. Please process the raw recording `consultation_raw.mp4`. \n\nFirst, I need the audio track extracted as `dr_notes.mp3` for my transcriptionist. \n\nSecond, create a shortened reference video named `range_of_motion.mp4` consisting of the first 30 seconds of the raw file. On this new clip, add a text overlay 'Initial Assessment: May 12' that appears for the entire duration (0-30s), adhering to the visual standards defined in your guidelines.\n\nThird, search YouTube for two high-quality videos demonstrating 'shoulder pendulum exercises' suitable for this patient. \n\nFinally, create a new page in my 'Patient Resources' Notion database. In that page, list the absolute paths to the two local files you created (`dr_notes.mp3` and `range_of_motion.mp4`) and add a section for the YouTube recommendations. For each YouTube video, provide the title, link, and a brief summary of the instructions based on what is actually said in the transcript."
+            },
+            "input_files": [
+                {
+                    "file_name": "consultation_raw.mp4",
+                    "description": "A 2-minute video recording of a physical therapy consultation. The video contains dialogue between doctor and patient (audio) and visual demonstrations of arm movements (video). Resolution: 1920x1080."
+                }
+            ]
+        }
+    ]
+}

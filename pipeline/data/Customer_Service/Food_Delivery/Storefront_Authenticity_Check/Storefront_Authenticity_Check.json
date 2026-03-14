@@ -1,0 +1,92 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Storefront Authenticity Check",
+        "description": "A new restaurant applies to join the platform and uploads a photo of their storefront. The agent acts as an Onboarding Specialist who checks the business name and location against Google Maps data to verify legitimacy before creating their profile.",
+        "candidate_mcp": [
+            "google_map",
+            "google-search",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "storefront_lookup_and_log",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a business name from a storefront image, retrieve its official address using Google Maps, and log the verified details into an Excel registry.",
+            "required_mcp": [
+                "google_map",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Onboarding Verification Specialist",
+                "domain_rules": "1. Data Accuracy: The address recorded must be the exact 'formatted_address' returned by the Google Maps tool. \n2. Excel Formatting: Write the data into `new_partners.xlsx`, `Sheet1`, starting at cell A2. The row format must be: [Business Name, Official Address, Verification Status]."
+            },
+            "user_request": {
+                "user_intro": "A restaurant owner in Seattle looking to register their business on a food delivery platform.",
+                "instruction": "I have attached a photo of my restaurant's signage. Please read the business name from the image, find our official location in Seattle using Google Maps to confirm the address, and then add our Name, Official Address, and the status 'Verified' to the `new_partners.xlsx` file."
+            },
+            "input_files": [
+                {
+                    "file_name": "storefront.jpg",
+                    "description": "A clear, daytime photograph of a restaurant storefront. A large wooden sign above the entrance reads 'Pike Place Chowder' in distinctive white lettering. The surroundings imply a busy market atmosphere typical of Seattle."
+                },
+                {
+                    "file_name": "new_partners.xlsx",
+                    "description": "An Excel workbook for tracking new business registrations. Sheet1 contains headers in Row 1: 'Business Name', 'Address', and 'Status'. The rest of the sheet is empty."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_storefront_and_log",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Verify the authenticity of a restaurant applicant by cross-referencing a storefront photo with Google Maps data, then log the verified details into a formatted Excel report.",
+            "required_mcp": [
+                "google_map",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Merchant Onboarding Specialist",
+                "domain_rules": "1. Verification Criteria: The business name in the provided photo must match the name returned by location services for the specific address. 2. Data Logging: Verified entries must be logged with headers [Date, Business Name, Address, Status]. 3. Visual Formatting: The 'Status' cell must be highlighted with a green background (#90EE90) to indicate successful verification."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, an Operations Manager at 'LocalEats', a food delivery platform. I'm processing the daily batch of new merchant applications to filter out fraudulent listings.",
+                "instruction": "I have a new application from 'Blue Bottle Coffee' claiming to be located at 315 Linden St, San Francisco, CA. I've attached the storefront photo they submitted. Please verify if this business legitimately exists at that address by checking map data and ensuring the signage in the photo matches the actual location details. If they pass verification, please create a new Excel tracking file named `verified_partners.xlsx`, log their details (use today's date), and ensure the status is clearly marked as 'Verified' with the required highlighting."
+            },
+            "input_files": [
+                {
+                    "file_name": "storefront_photo.jpg",
+                    "description": "A clear, daytime photograph of a cafe storefront. A hanging sign above the entrance clearly reads 'Blue Bottle Coffee'. The building has a distinctive white garage-door style entrance and is located on a paved pedestrian alley."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_and_benchmark_restaurant_location",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Verify a restaurant's physical existence and details from a photo using Google Maps, identify local competitors, and generate a multi-sheet Excel report containing cross-sheet verification formulas and a comparison chart.",
+            "required_mcp": [
+                "google_map",
+                "excel",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Senior Market Verification Analyst",
+                "domain_rules": "1. Data Integrity: Critical decision metrics (e.g., status flags) must be calculated using live Excel formulas, not hardcoded text. 2. Formatting: Report headers must be bold to distinguish them from data. 3. Verification: Visual evidence from the provided image (e.g., signage) must be cross-referenced with map data before logging."
+            },
+            "user_request": {
+                "user_intro": "I am the Regional Operations Manager for 'FoodieFast', a delivery platform expanding into Manhattan. We have a strict vetting process for new high-profile restaurant partners.",
+                "instruction": "I received an application for a restaurant called 'The Rustic Spoon' claiming to be at 880 Broadway, New York, NY 10003. I've attached a photo of their storefront (`storefront.jpg`) to this request. I need you to verify their legitimacy and benchmark them against the local market.\n\nPlease perform the following steps:\n1. Confirm the restaurant actually exists at the claimed address using Google Maps and retrieve its current star rating.\n2. Identify 3 other restaurants within a 500-meter radius of that location to serve as a benchmark group.\n3. Create an Excel verification report named `verification_analysis.xlsx` with the following structure:\n   - Sheet 'Applicant': Log the Restaurant Name, Verified Address, and Rating.\n   - Sheet 'Benchmark': List the 3 identified competitors and their ratings.\n   - Sheet 'Applicant': In a column named 'Performance', apply an Excel formula that returns \"Priority\" if the applicant's rating is strictly higher than the average rating of the 3 competitors on the Benchmark sheet; otherwise, it should return \"Standard\".\n   - Apply bold formatting to the header rows on both sheets.\n   - Sheet 'Benchmark': Create a Column Chart visualizing the ratings of the 3 competitors to see the local standard."
+            },
+            "input_files": [
+                {
+                    "file_name": "storefront.jpg",
+                    "description": "A street-level photograph of a restaurant exterior. The awning clearly displays 'The Rustic Spoon' in stylized text. The building number '880' is visible on the doorframe, and a small Zagat rating sticker is visible on the window."
+                }
+            ]
+        }
+    ]
+}

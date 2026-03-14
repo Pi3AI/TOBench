@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Product Lifestyle Mockup Generation",
+        "description": "A furniture retailer has a studio photo of a chair on a white background. They need to generate a new version showing the chair in a 'cozy living room' setting to increase conversion rates. The agent acts as a visual merchandiser using generative AI to create lifestyle contexts.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "lifestyle_furniture_mockup",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a studio product photo into a lifestyle mockup image using a specific style prompt and format constraints.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Visual Merchandiser",
+                "domain_rules": "1. Aspect Ratio: All lifestyle mockups intended for social media must use a \"1:1\" aspect ratio. 2. File Naming: The generated image must be saved as `mockup_<original_name>.png` (e.g., if input is chair.jpg, output is mockup_chair.png)."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, the social media manager for 'Nordic Home', a boutique furniture brand. We are preparing a campaign for our new dining chair collection.",
+                "instruction": "I have a product shot named `modern_oak_chair.jpg` in the current directory. I need you to generate a lifestyle version of this image for our Instagram feed. Please place the chair in a 'cozy, sunlit Scandinavian living room with soft textures and indoor plants' and save the result here."
+            },
+            "input_files": [
+                {
+                    "file_name": "modern_oak_chair.jpg",
+                    "description": "A high-quality studio photograph of a light oak dining chair centered on a pure white background. This image serves as the structural reference for the generation."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_autumn_lifestyle_mockup",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read a marketing style guide to extract visual context requirements, then use an image-to-image generation tool to transform a studio product photo into a lifestyle mockup suitable for social media.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Visual Merchandiser & GenAI Specialist",
+                "domain_rules": "1. Social Media Format: All generated assets for social media campaigns must use a '1:1' aspect ratio. 2. Quality Control: Prompts must explicitly include 'photorealistic, 8k resolution, cinematic lighting' to ensure high fidelity. 3. Output Naming: The final file must be named using the format '[product_name]_[campaign_season]_mockup.png' (lowercase)."
+            },
+            "user_request": {
+                "user_intro": "Sarah, Marketing Manager at 'Hygge Home', a furniture startup preparing for their Fall collection launch.",
+                "instruction": "I need your help creating a promotional image for our new 'NordicAccent' chair. I have uploaded the studio photo as `nordic_chair_studio.jpg` and the creative brief as `autumn_campaign.txt`. Please read the brief to understand the required mood and setting elements. Then, generate a lifestyle visualization of the chair that fits this description perfectly. Make sure the output is ready for our Instagram feed."
+            },
+            "input_files": [
+                {
+                    "file_name": "nordic_chair_studio.jpg",
+                    "description": "A high-resolution product photo of a beige armchair on a pure white background. The chair has wooden legs and textured fabric. This is the source image for the transformation."
+                },
+                {
+                    "file_name": "autumn_campaign.txt",
+                    "description": "A text file containing the creative brief. It specifies the setting: 'a cozy living room corner with a large window', 'warm golden hour sunlight', and specific props: 'a knit blanket draped over the armrest' and 'dried maple leaves in a vase nearby'."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_generate_regional_lifestyle_mockups",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Read campaign configuration files to create a specific directory structure, generate region-specific lifestyle product images using an uploaded studio shot, and create a manifest file listing all generated assets.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "e-Commerce Visual Assets Coordinator",
+                "domain_rules": "1. Aspect Ratio Standard: All lifestyle campaign images must be generated with a \"4:3\" aspect ratio to fit the web layout. 2. Quality Control: Append \", photorealistic, 8k resolution, soft natural lighting\" to all user-provided prompts to ensure visual consistency. 3. Safety: Always verify or create the destination directory structure before attempting to generate images."
+            },
+            "user_request": {
+                "user_intro": "I am the Launch Manager for the 'Zenith' furniture line. We are preparing assets for our global Q4 marketing push.",
+                "instruction": "I have uploaded the product studio shot (`zenith_chair.png`) and the campaign data files. Please read `campaign_regions.json` to identify our target markets and their specific style descriptions. Then, generate a lifestyle mockup for each region using the product photo. You must strictly follow the folder structure and file naming conventions defined in `asset_standards.txt`. Once all images are generated, create the summary manifest file as requested in the standards document."
+            },
+            "input_files": [
+                {
+                    "file_name": "zenith_chair.png",
+                    "description": "A high-quality studio photograph of a beige armchair on a pure white background. This is the source image for all `image2image` transformations."
+                },
+                {
+                    "file_name": "campaign_regions.json",
+                    "description": "A JSON file containing an array of objects for the campaign. Example content: `[{\"region_code\": \"NY\", \"style_prompt\": \"industrial loft apartment with brick walls\"}, {\"region_code\": \"KYOTO\", \"style_prompt\": \"serene tatami room with garden view\"}]`."
+                },
+                {
+                    "file_name": "asset_standards.txt",
+                    "description": "A text file defining the required output structure. Content requirement: 'All images must be saved in `campaign_2024/{region_code}/` and named `lifestyle_view.png`. After generation, a file named `manifest.txt` must be created in `campaign_2024/` listing the relative paths of all generated images.'"
+                }
+            ]
+        }
+    ]
+}

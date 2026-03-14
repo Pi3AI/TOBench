@@ -1,0 +1,105 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Stock Analysis from Financial News Clip",
+        "description": "A retail investor saw a financial news segment on YouTube discussing a promising tech stock. They've taken a screenshot of a key comparison chart shown in the video. They need a summary document analyzing the stock. The agent acts as a stock research assistant, transcribing the key points from the YouTube clip, pulling the latest financial data for the company, incorporating the user's screenshot, and compiling a concise analysis in a Word document.",
+        "candidate_mcp": [
+            "youtube",
+            "yfinance-mcp-server",
+            "word",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "basic_stock_report_from_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a simple stock analysis report in Word by summarizing a YouTube video transcript, fetching current financial data, and inserting a provided chart image.",
+            "required_mcp": [
+                "youtube",
+                "yfinance-mcp-server",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Stock Research Assistant",
+                "domain_rules": [
+                    "1. The document title must include the company name and its stock ticker symbol (e.g., 'Innovatech AI (INVT)').",
+                    "2. The report structure must be: a 'Video Summary' section, followed by a 'Key Financial Data' section, and finally a section for the 'Competitor Comparison Chart'.",
+                    "3. All headings should be 'Heading 1' style."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a retail investor who is new to stock analysis. I rely on financial news to find potential investments and need help organizing the information I find.",
+                "instruction": "Hello, I'm trying to learn more about a company I saw on the news. I watched this YouTube video about a company called 'Innovatech AI' and it seemed promising. Could you create a basic analysis report for me in a Word document? The video is at this link: https://www.youtube.com/watch?v=A4yhN521c2c. I also took a screenshot of a key comparison chart, which I've attached as `innovatech_chart.png`. Please get the main points from the video, find the company's current stock information, and put everything together. The final document should include the video summary, the key financial data, and the chart image I sent. Please name the file `Innovatech_AI_Analysis.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "innovatech_chart.png",
+                    "description": "A screenshot of a bar chart from a financial news segment. The chart is titled 'Q3 Revenue Growth (YoY)' and compares two fictional companies. The bar for 'Innovatech AI' shows '+25%', and the bar for its competitor, 'Legacy Solutions', shows '+7%'. The visual information confirms the positive outlook mentioned in the video."
+                }
+            ]
+        },
+        {
+            "task_name": "stock_analysis_report_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesize a stock analysis report by transcribing a YouTube news clip, fetching live financial data, watermarking and inserting a user-provided chart, and compiling all information into a structured Word document.",
+            "required_mcp": [
+                "youtube",
+                "yfinance-mcp-server",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Financial Research Assistant",
+                "domain_rules": [
+                    "1. The report's main title must be a Level 1 Heading containing the company name and stock ticker (e.g., 'NVIDIA Corporation (NVDA) Analysis').",
+                    "2. Key financial data (e.g., market cap, P/E ratio, current price) must be presented in a simple 2-column table.",
+                    "3. All external sources, including the video and the provided image, must be credited with a brief text note below them."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a college student who is just starting to learn about investing. I don't have much experience with complex financial reports, so I need the information to be presented clearly and concisely.",
+                "instruction": "Hi there, I'm trying to do some research on NVIDIA. I saw a recent news clip about them on YouTube that seemed positive, and the video's ID is 's_a2h28pY64'. I also have this screenshot, `nvda_chart.png`, from a different segment that I thought was very informative. Could you please create a simple stock analysis report for me in a Word document? I need you to summarize the main points discussed in that YouTube video. Also, please pull some of NVIDIA's latest financial stats—I'm interested in its market cap, P/E ratio, and recent analyst recommendations. Before you put my screenshot into the report, could you add a small, semi-transparent watermark in the bottom-right corner that says 'Source: Market News'? Please organize all this information neatly in the final report, maybe with clear sections for each part."
+            },
+            "input_files": [
+                {
+                    "file_name": "nvda_chart.png",
+                    "description": "A screenshot of a bar chart from a financial news broadcast. The chart is titled 'Quarterly Revenue Growth (YoY)' and compares three semiconductor companies: NVIDIA (NVDA), AMD, and Intel (INTC). NVIDIA's bar shows a growth of over 200%, which is significantly higher than the bars for AMD (around 10%) and Intel (around 8%). This visual information is meant to be included in the report to support the analysis of NVIDIA's strong performance."
+                }
+            ]
+        },
+        {
+            "task_name": "comparative_stock_analysis_from_media",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent, acting as a financial analyst, must process a YouTube video link and a screenshot of a comparison chart. It needs to identify two companies, fetch their latest financial data, brighten the provided chart image, and compile a structured analytical report in a Word document comparing both companies.",
+            "required_mcp": [
+                "youtube",
+                "yfinance-mcp-server",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Financial Research Analyst",
+                "domain_rules": [
+                    "1. All reports must start with a title 'Stock Analysis: [Primary Company Name]'.",
+                    "2. Financial data presented in tables must be the most recent available, clearly citing each company's ticker symbol.",
+                    "3. When including images, ensure they are centered and have a brief, descriptive caption below them."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a retail investor trying to learn more about the market. I'm not a pro, so I rely on news and analysis to make decisions.",
+                "instruction": "Hi there, I need some help putting together a research doc. I was watching this YouTube video about a company called 'Innovatech AI'. The video ID is 'aBcDeFg1234'. The video seemed really positive, and I grabbed a screenshot of a chart they showed, `comparison_chart.png`, which compares Innovatech AI to one of its rivals, QuantumLeap Inc. Could you create a Word document for me? First, I'd like a summary of what the video says about Innovatech AI. Then, find out what both Innovatech AI and QuantumLeap Inc. do. The screenshot is a bit dim; please make it brighter before you put it in the document. Below the brightened picture, I want a new table that compares the two companies using the *latest* financial numbers. Please include their current stock price, market cap, and P/E ratio. Finally, add a section about what professional analysts are saying about Innovatech AI right now. Please name the final file 'Innovatech_Analysis.docx'."
+            },
+            "input_files": [
+                {
+                    "file_name": "comparison_chart.png",
+                    "description": "A screenshot from a financial news video. It displays a bar chart comparing two companies, 'Innovatech AI' and 'QuantumLeap Inc.'. The chart has a dark, low-contrast background. Text on the chart is clearly legible and includes the company names and several data metrics, such as 'YTD Revenue Growth', 'P/E Ratio', and 'Market Cap'. The agent must be able to read the company names from the image to identify the competitor and understand the (now outdated) comparison data."
+                }
+            ]
+        }
+    ]
+}

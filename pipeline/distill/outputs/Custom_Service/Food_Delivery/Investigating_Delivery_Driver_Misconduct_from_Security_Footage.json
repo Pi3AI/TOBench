@@ -1,0 +1,94 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Investigating Delivery Driver Misconduct from Security Footage",
+        "description": "A user has doorbell camera footage showing a delivery driver carelessly tossing their food package onto the porch. They want to file a formal complaint. The agent, as an Incident Report Analyst, must review the video, note the time and nature of the incident, and draft a formal report for escalation.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem",
+            "time"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "draft_delivery_complaint_from_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Review a short security video of a delivery driver's misconduct, create a trimmed video clip of the incident, and draft a formal complaint in a Word document detailing the event.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Incident Report Analyst",
+                "domain_rules": "1. The report filename must follow the format: `Complaint_Report_YYYY-MM-DD.docx`. 2. The report must begin with a Level 1 Heading titled 'Incident Details'. 3. The report must state the exact timestamp (from the video) when the package was thrown."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I recently had a food delivery from Global Express (Order number: GX-123456789) that was handled very poorly.",
+                "instruction": "I'm really upset about my recent delivery. I have security camera footage of the driver just throwing my food onto my porch. I've attached the video, it's called `delivery_footage.mp4`. I need your help to file a formal complaint. Could you please watch the video and write up a complaint document for me? In the document, please state that the incident happened today, mention the company is Global Express and my order number is GX-123456789. Please describe how the driver carelessly threw the package and also note the exact time in the video when it happened. Also, to make the complaint stronger, please create a separate, short video clip that only shows the moment the driver throws the package."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_footage.mp4",
+                    "description": "A 15-second doorbell camera video. The footage is timestamped. At the 00:08 mark, a delivery driver wearing a 'Global Express' uniform appears and carelessly tosses a food package onto the porch. The package lands hard at the 00:09 mark. The driver immediately walks away. The key event of misconduct occurs between 00:08 and 00:10."
+                }
+            ]
+        },
+        {
+            "task_name": "draft_delivery_misconduct_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must analyze a security video of a delivery driver's misconduct, extract a key frame of the incident, and draft a formal complaint report in a Word document, including the extracted image as evidence.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Incident Report Analyst",
+                "domain_rules": "1. Report Structure: The document must contain three sections with these exact headings: 'Incident Summary', 'Evidence', and 'Recommended Action'. 2. Visual Evidence: A still image captured from the video at the moment the package is thrown MUST be included in the 'Evidence' section. 3. File Naming: The final report must be named 'Complaint_Report_YYYY-MM-DD.docx', using the current date."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, my delivery order number is #XYZ-12345, and the incident occurred today. I'm filing a complaint about a mishandled food delivery.",
+                "instruction": "Hi, I need your help filing a formal complaint. I have security footage from my doorbell camera in the file `delivery_footage.mp4`. If you watch the video, you will see the delivery driver carelessly toss my food package onto the porch at around the 5-second mark. Could you please prepare a professional report for me? The report should clearly describe what happened. It is very important that you also include a picture from the video showing the exact moment the driver threw the package to serve as proof."
+            },
+            "input_files": [
+                {
+                    "file_name": "delivery_footage.mp4",
+                    "description": "A 10-second video from a doorbell camera. A delivery driver walks into the frame, approaches the door, and at approximately the 5-second mark, carelessly tosses a food delivery bag onto the porch before walking away. The video has a visible timestamp in the corner. The action of tossing the package is the key event the agent must identify and capture."
+                }
+            ]
+        },
+        {
+            "task_name": "delivery_misconduct_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze doorbell footage of a delivery driver's misconduct, extract and annotate a key video clip as evidence, and compile a formal, structured complaint report in a Word document according to specific formatting rules.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Incident Report Analyst",
+                "domain_rules": "1. The final report filename must be `Complaint_Report_Case-<OrderNumber>.docx`.\n2. All dates and times mentioned in the report body must be in `YYYY-MM-DD HH:MM:SS` format.\n3. The report must contain a 'Case Details' table with rows for 'Order Number', 'Incident Date & Time', and 'Report Generation Date'."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I'm a regular customer of the SpeedyEats food delivery service, and I am extremely disappointed with my latest experience.",
+                "instruction": "Hello, I need to file a formal complaint. Yesterday, on August 25th, 2024, my order `SE12345` was delivered. My doorbell camera, `doorbell_footage.mp4`, captured the driver carelessly throwing the package onto my porch, which is completely unacceptable. Please act as my representative to prepare all the necessary materials for a formal complaint. I need you to create a professional report in a Word document that I can send to SpeedyEats. This report should summarize the incident. Please also isolate the exact moment of the misconduct from the video and create a separate, shorter clip as evidence. To make it very clear, please also create another version of that short clip with a text overlay that points out the exact time the package was thrown. Please organize all these files neatly for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "doorbell_footage.mp4",
+                    "description": "A 15-second security video from a doorbell camera. The video is timestamped in the corner. At the 8-second mark (00:08), a delivery driver is seen walking up to the porch and carelessly tossing a food package from a distance. The package lands with a visible impact. The timestamp on the video itself reads '2024-08-25 14:30:18'. This visual and temporal information is critical for identifying the misconduct and its exact time."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,112 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "City Maintenance Issue Reporting",
+        "description": "A resident wants to report a broken streetlight and a large pothole on their street. They have a photo of the streetlight and a short video showing the pothole's location and depth. The agent acts as a city service coordinator, processing the visual evidence, using it to pinpoint the exact location, and filing a formal maintenance request.",
+        "candidate_mcp": [
+            "google_map",
+            "word",
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "report_broken_streetlight",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A user reports a broken streetlight with a photo and street name. The agent must use this information to find the location, create a formal Word document report, and embed the photo as evidence.",
+            "required_mcp": [
+                "google_map",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "City Service Coordinator",
+                "domain_rules": "1. All reports must be filed in a Word document named using the format 'Report_Street-Name_Date.docx'. 2. The report must start with the reporter's full name and contact number. 3. Include the precise address and geographic coordinates (latitude, longitude) for the issue location."
+            },
+            "user_request": {
+                "user_intro": "My name is Jane Doe, and my contact number is 555-0123. I'm a resident in the Maple Creek neighborhood and I'm reporting an issue I noticed today, December 11th, 2025.",
+                "instruction": "Hi there, I need to report a broken streetlight on Oak Avenue. The light has been out for three days now, and it's making the street quite dark at night. I've attached a photo I took this evening, its filename is `streetlight.jpg`. Can you please help me file an official report for this?"
+            },
+            "input_files": [
+                {
+                    "file_name": "streetlight.jpg",
+                    "description": "A clear photo of a single streetlight on a residential street at dusk. The lamp is visibly off. In the background, a street sign for 'Oak Avenue' is partially visible, which confirms the location mentioned in the user's instruction."
+                }
+            ]
+        },
+        {
+            "task_name": "city_infrastructure_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a photo of a broken streetlight and a video of a pothole to identify the location using a landmark, then generate a formal maintenance report in a Word document with structured text, a summary table, and images.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google_map",
+                "word",
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "City Service Coordinator",
+                "domain_rules": [
+                    "1. All reports must be created in a Word document named 'MaintenanceReport.docx'.",
+                    "2. The report must contain a summary table with two columns: 'Issue Type' and 'Description'.",
+                    "3. The location must be specified with both a street address and geographic coordinates (Latitude, Longitude)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. My contact number is 555-0199 and my email is alex.chen@example.com. I live in the downtown area and want to report some issues I noticed on my street.",
+                "instruction": "Hello, I need to report a couple of problems on my street. There is a streetlight that has been out for a week, which makes the street dangerously dark at night. I took a picture of the streetlight, and the file is named `streetlight_photo.jpg`. The photo is a bit dark, but you might be able to see the street sign and the number on the pole. Also, there is a huge pothole a bit further down the same road. I took a short video, named `pothole_damage.mp4`. The video starts by showing a nearby pizza place and then shows the pothole itself, so you can see where it is and how bad it is. Can you please process my files and put all this information together into an official report for the city?"
+            },
+            "input_files": [
+                {
+                    "file_name": "streetlight_photo.jpg",
+                    "description": "A nighttime photo of a broken, unlit streetlight. The image is dark overall. A street sign for 'Maple Ave' is partially visible but requires a brightness adjustment to be read clearly. The pole number 'P-451' is also faintly visible on the streetlight pole itself."
+                },
+                {
+                    "file_name": "pothole_damage.mp4",
+                    "description": "A 10-second video file. The video begins with a clear shot of a storefront sign that reads 'Tony's Pizzeria'. The camera then pans down the street and focuses on a large, deep pothole in the road. A car drives over the pothole, and the vehicle visibly jolts, demonstrating the hazard. The audio contains ambient street noise and a distinct 'thump' sound as the car hits the pothole."
+                }
+            ]
+        },
+        {
+            "task_name": "report_multiple_city_hazards",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process and edit a dark photo of a broken streetlight and a long video of a pothole. Use visual landmarks in the media to find the precise locations of both hazards. Then, compile a formal maintenance report in a Word document, including the edited media, location details, and adhering to specific formatting and privacy rules.",
+            "required_mcp": [
+                "google_map",
+                "word",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior City Services Coordinator",
+                "domain_rules": [
+                    "1. Report Structure: The final report must be a Word document named using the case ID (e.g., CZ-2024-8801.docx). It must contain two sections with level 1 headings: 'Issue 1: Broken Streetlight' and 'Issue 2: Road Pothole'.",
+                    "2. Evidence Handling: Each section must include a table detailing the issue description, precise address, and a reference to the visual evidence. The processed image and trimmed video clip must be inserted directly into the document under their respective sections.",
+                    "3. Anonymization: Before inclusion in the report, any visible license plates in the provided media must be anonymized using a mosaic effect."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my address is 1600 Amphitheatre Parkway, Mountain View. I'm a local resident concerned about two safety hazards on my street that I'd like to report with case ID CZ-2024-8801.",
+                "instruction": "Hi, I need your help to file a formal report for two issues. First, a streetlight has been out for a week, making the area very unsafe at night. I've attached a photo I took, `streetlight_dark.jpg`. The photo is quite dark, so you will likely need to increase the brightness to see the broken lamp clearly. The 'Pioneer Cafe' sign is visible in the background, which should help you find the exact location. Please also make sure to blur out the license plate of the car in the photo for privacy reasons. Second, there is a large pothole a bit further down the same street, right in front of the public library. I took a video, `pothole_long.mp4`, to show how dangerous it is. The video is a bit long, but the most important part showing a car hitting the pothole is between the 5-second and 8-second marks. Please trim the video to just that 3-second segment. Can you please compile all this information into a single, formal report document? For each issue, I need you to pinpoint the exact address, write a brief description, and include the edited photo and the trimmed video clip as evidence."
+            },
+            "input_files": [
+                {
+                    "file_name": "streetlight_dark.jpg",
+                    "description": "A dark, underexposed nighttime photo of a broken streetlight. To properly assess the damage, the image's brightness must be increased. A building in the background has a visible sign for the 'Pioneer Cafe'. A parked car with a clearly readable license plate is in the foreground, which must be obscured for privacy."
+                },
+                {
+                    "file_name": "pothole_long.mp4",
+                    "description": "A 15-second video clip. The video begins with a pan showing the 'Mountain View Public Library' building, then focuses on a large pothole in the road. From the 5-second to 8-second mark, a car drives through the pothole, demonstrating its severity. This segment is the key evidence and needs to be extracted from the longer clip."
+                }
+            ]
+        }
+    ]
+}

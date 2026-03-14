@@ -1,0 +1,91 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Library Research Resource Retrieval",
+        "description": "A postgraduate researcher sends a photo of a bibliography page from a physical textbook. The agent acts as a Library Research Assistant who identifies the citations and searches for the corresponding academic papers on ArXiv to provide digital PDF copies.",
+        "candidate_mcp": [
+            "arxiv-mcp-server",
+            "google-search",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "retrieve_single_citation_pdf",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify a specific citation from a photograph of a bibliography, search for the paper on ArXiv, and download the PDF to a local directory using a specific naming convention.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Librarian",
+                "domain_rules": "1. Directory Structure: All downloaded papers must be saved in a directory named `papers/` (create it if it does not exist).\n2. Naming Convention: The file must be named strictly as `FirstAuthorSurname_Year.pdf` (e.g., `Vaswani_2017.pdf`)."
+            },
+            "user_request": {
+                "user_intro": "I am a graduate student working on a literature review for my thesis on natural language processing.",
+                "instruction": "I've uploaded a photo of a bibliography page, `references.jpg`. I need to read the full text of the citation labeled **[1]**. Please find this paper on ArXiv and download the PDF copy for me. Save the file into a `papers` folder and rename it using the first author's last name and the year of publication."
+            },
+            "input_files": [
+                {
+                    "file_name": "references.jpg",
+                    "description": "A clear, high-resolution photograph of a textbook's bibliography section. The first citation, labeled '[1]', is clearly visible: 'A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems, pages 5998–6008, 2017.'"
+                }
+            ]
+        },
+        {
+            "task_name": "bibliography_image_to_merged_pdf",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific paper citations from an image of a bibliography, locate them on ArXiv, and merge their PDFs into a single file for offline reading.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Librarian & Research Archivist",
+                "domain_rules": "1. Source Verification: Ensure the paper title and authors found on ArXiv closely match the citation in the image before retrieving.\n2. Output Format: Produce exactly one merged PDF file containing all requested papers in the order specified."
+            },
+            "user_request": {
+                "user_intro": "Alex, a PhD student rushing to compile reading materials for a flight to a conference.",
+                "instruction": "I'm heading to the airport in an hour and need to read up on Graph Neural Networks offline. I've taken a photo of the reference list from a textbook (`refs.jpg`). Please look at citations [23], [24], and [25]. Search for these specific papers on ArXiv to find their digital versions. Once you have them, please download and merge all three into a single PDF file named `GNN_Readings.pdf` in the current directory so I can read them in one go."
+            },
+            "input_files": [
+                {
+                    "file_name": "refs.jpg",
+                    "description": "A clear photo of a bibliography page. The text is legible. \nEntry [23]: Scarselli, F., et al. (2009). 'The Graph Neural Network Model.' IEEE Transactions on Neural Networks.\nEntry [24]: Kipf, T. N., & Welling, M. (2017). 'Semi-Supervised Classification with Graph Convolutional Networks.' ICLR.\nEntry [25]: Velickovic, P., et al. (2018). 'Graph Attention Networks.' ICLR."
+                }
+            ]
+        },
+        {
+            "task_name": "digitize_bibliography_structured",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific citations from a bibliography image, locate them on ArXiv, and use PDF tools to download and organize them into a year-based directory structure.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Library Archivist",
+                "domain_rules": "1. Organization: All files must be saved under an `archives/` directory, grouped into subfolders by year (e.g., `archives/2020/`).\n2. Naming Convention: PDF files must be named using the format `FirstAuthorSurname_Year.pdf` (e.g., `Chen_2020.pdf`).\n3. Tool Utilization: As standard file writing tools cannot fetch URLs, use the `merge_pdfs` function (with a single source URL) to download and save the PDFs locally."
+            },
+            "user_request": {
+                "user_intro": "I am a PhD candidate conducting a literature review on Contrastive Learning. I have a scan of a bibliography page from a recent survey paper.",
+                "instruction": "I've uploaded a photo of a bibliography page, `bibliography_scan.jpg`. Please identify the citations specifically related to 'Contrastive Learning' or 'Representation Learning'. For each identified paper, find its PDF on ArXiv. Then, download these PDFs to my local disk. I need them organized in an `archives` folder, sorted into subfolders by their publication year. Please ensure the filenames strictly follow the `Author_Year.pdf` format. Since you don't have a direct 'download file' tool, you'll need to use your PDF processing tools to fetch the remote PDFs and save them to the specified local paths."
+            },
+            "input_files": [
+                {
+                    "file_name": "bibliography_scan.jpg",
+                    "description": "A high-resolution scan of a textbook bibliography page. It lists about 10-15 academic citations in APA format. The list is mixed, containing papers on various ML topics (e.g., Transformers, RL, Contrastive Learning). \n\nKey entries visible/legible in the image include:\n1. He, K., Fan, H., Wu, Y., Xie, S., & Girshick, R. (2020). \"Momentum Contrast for Unsupervised Visual Representation Learning\".\n2. Chen, T., Kornblith, S., Norouzi, M., & Hinton, G. (2020). \"A Simple Framework for Contrastive Learning of Visual Representations\".\n3. Hjelm, R. D., et al. (2019). \"Learning Deep Representations by Mutual Information Estimation and Maximization\".\n\n(The agent must visually read these titles and years to filter for the user's requested topic 'Contrastive/Representation Learning' before searching ArXiv.)"
+                }
+            ]
+        }
+    ]
+}

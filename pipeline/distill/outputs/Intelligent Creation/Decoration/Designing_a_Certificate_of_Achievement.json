@@ -1,0 +1,100 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Designing a Certificate of Achievement",
+        "description": "An event organizer has a graphical template for a certificate (with borders and a seal) as a JPEG file. They need to add the winner's name, event title, and date. The agent acts as a designer, overlaying the text neatly onto the certificate template image and saving it as a new file.",
+        "candidate_mcp": [
+            "pptx",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_certificate_of_achievement",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a design assistant to add a winner's name, event title, and date to a certificate image template, saving the final result as a single-slide PowerPoint file.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Graphic Design Assistant",
+                "domain_rules": "1. The winner's name must be in 48pt font and centered horizontally. 2. All other text (event, date) must be in 24pt font. 3. The final deliverable must be a .pptx file."
+            },
+            "user_request": {
+                "user_intro": "I am the organizer for our company's annual hackathon and I'm preparing the awards.",
+                "instruction": "Hi, I need your help to quickly prepare a certificate of achievement. I have the template image here, which is named `certificate_template.jpeg`. Could you please add the winner's details to this template? The winner's name is 'Alex Johnson'. The event title is 'Annual CodeFest 2024'. The date is 'December 11, 2025'. Please place the text neatly in the appropriate blank spaces on the certificate. I will need the final file to print from, so please prepare that for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "certificate_template.jpeg",
+                    "description": "A standard certificate of achievement template image. The image has a decorative blue border and a gold seal in the bottom right corner. There are clear, blank placeholder areas for the recipient's name (top-center), the event description (middle), and the date (bottom-left)."
+                }
+            ]
+        },
+        {
+            "task_name": "design_competition_certificate",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The user, an event organizer, provides a certificate template image and a text file with winner details. The agent must create a single-slide PowerPoint presentation, using the image as a background and overlaying the winner's name, event title, and date with specific formatting.",
+            "required_mcp": [
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Graphic Design Assistant",
+                "domain_rules": "1. Winner's Name: Must be 44pt font, bold, and center-aligned. 2. Event & Date: Must be 24pt font and italic. 3. Output Filename: Must be `Certificate-[WinnerName].pptx`, replacing any spaces in the winner's name with hyphens."
+            },
+            "user_request": {
+                "user_intro": "I am a high school teacher and the faculty advisor for our school's annual coding club. I've just finished running our 'Code Masters 2024' competition and need to prepare the certificate for the first-place winner.",
+                "instruction": "Hello, I need some help preparing a certificate of achievement. I have the graphical template saved as `certificate_template.jpg` and the winner's information in `winner_info.txt`. Could you please create the certificate for me? The winner's name should go in the main large blank space. The competition name should go below that, and the date should be placed on the line at the bottom. Please prepare the final file for me to review."
+            },
+            "input_files": [
+                {
+                    "file_name": "certificate_template.jpg",
+                    "description": "An image of a certificate of achievement. The image has a decorative blue border and a gold seal in the bottom left corner. There are three distinct placeholder areas for text: a large central area for the recipient's name, a smaller space below it for the event/achievement, and a dedicated line at the bottom right for the date. The background is a light parchment texture. The agent must visually interpret these areas to correctly position the text."
+                },
+                {
+                    "file_name": "winner_info.txt",
+                    "description": "A plain text file containing the winner's details, with each piece of information on a new line. Line 1: 'Winner: Jane Doe'. Line 2: 'Event: Code Masters 2024'. Line 3: 'Date: December 10, 2024'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_certificate_from_visual_specs",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a certificate of achievement by integrating a template image, a hand-drawn layout sketch, and a PowerPoint style guide. This complex task requires multi-modal understanding to interpret the sketch, extracting formatting rules from a separate presentation, and using presentation software to assemble the final certificate.",
+            "required_mcp": [
+                "pptx",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Graphic Designer",
+                "domain_rules": "1. The final certificate's slide dimensions must precisely match the template image's dimensions. 2. All text elements must be horizontally centered within their designated areas as indicated by the user's sketch. 3. The final deliverable must be a single-slide PowerPoint file named 'Final_Certificate.pptx'."
+            },
+            "user_request": {
+                "user_intro": "I am the event manager for our company's annual 'InnovateX' Hackathon. We have all the design assets but need a professional to put together the final award certificate for our first-place winner.",
+                "instruction": "Hello, I need your help preparing an award certificate. The first-place winner is 'Team Alpha'. I have uploaded the official certificate background we use, which is `certificate_template.jpg`. I also quickly drew a diagram, `layout_sketch.png`, to show you where the different pieces of text should be placed. For the exact fonts and colors, please look at our company's `style_guide.pptx`; the first slide has an example labeled 'Certificate Text Style' that you should follow. The event was held on 'December 10, 2024'. Please combine all these elements to create the final certificate. A ready-to-print file named `Final_Certificate.pptx` would be perfect. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "certificate_template.jpg",
+                    "description": "A high-quality image of a formal certificate background. It features an ornate border, a gold seal in the bottom-left corner, and large empty spaces in the center and bottom-right, which are intended for the winner's name, event title, and date."
+                },
+                {
+                    "file_name": "layout_sketch.png",
+                    "description": "A hand-drawn sketch over a faded version of the certificate template. It contains three rough boxes indicating text placement. Box 1 is in the center with the text 'Winner's Name Here'. Box 2 is directly below it with 'Event Title'. Box 3 is in the bottom-right corner with 'Date'. This requires the agent to visually interpret spatial instructions."
+                },
+                {
+                    "file_name": "style_guide.pptx",
+                    "description": "A single-slide PowerPoint presentation. The slide's title is 'Official Brand Styles'. On this slide, there is a prominent text box containing the words 'Certificate Text Style'. The text within this box is formatted with the specific font, size, and color (e.g., Times New Roman, 48pt, dark blue, bold) that the agent must extract and apply to the text on the certificate."
+                }
+            ]
+        }
+    ]
+}

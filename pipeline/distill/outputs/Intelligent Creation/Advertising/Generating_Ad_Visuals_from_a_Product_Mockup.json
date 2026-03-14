@@ -1,0 +1,101 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Generating Ad Visuals from a Product Mockup",
+        "description": "A product designer has a detailed design mockup for a new product (e.g., a new watch) as a high-resolution image. They need to generate several lifestyle advertisement images showing the product in different real-world scenes (e.g., on a person's wrist at a business meeting). The agent acts as a creative AI artist, using the mockup image as a reference to generate realistic and context-aware ad visuals.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_watch_ad_lifestyle",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a single lifestyle advertisement image for a new watch by placing a product mockup into a real-world scene described by the user.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "AI Creative Assistant",
+                "domain_rules": "1. All generated images must be saved in the 'advertisements' folder. 2. All advertisement visuals must be in a 1:1 square aspect ratio, suitable for social media."
+            },
+            "user_request": {
+                "user_intro": "I'm a product designer at a startup called 'Timeless Watches'. We're about to launch our new model, the 'Aura Chronograph'.",
+                "instruction": "Hello, I need your help creating a promotional image. I have the final design mockup for our new watch, which I've uploaded as `aura_chronograph_mockup.png`. Could you please create a lifestyle advertisement photo for me? I want the image to show a man's wrist wearing this watch, with his hand resting on the steering wheel of a luxury car. The scene should feel professional and elegant. Please save the final ad image in the `advertisements` directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "aura_chronograph_mockup.png",
+                    "description": "A high-resolution, studio-quality product mockup of a men's wristwatch. The watch features a silver case, a dark blue dial with three sub-dials, and a brown leather strap. The background is a clean, neutral gray. The agent must use this image as a reference to ensure the generated ad features the correct watch design."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_product_lifestyle_ads",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate two distinct lifestyle advertisement images for a new smartwatch based on a product mockup. The task involves creating specific scenes, and then post-processing the images to add a watermark and organize them into a new directory.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "AI Creative Director",
+                "domain_rules": [
+                    "1. Image Generation: Generated images must be photorealistic and high-resolution to match professional advertising standards.",
+                    "2. Watermarking: All final deliverables must have a watermark placed in the bottom-left corner with 40% opacity.",
+                    "3. File Organization: Create a dedicated sub-directory for each campaign's final assets. Do not leave final files in the root directory."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a marketing manager at 'Aura', a startup launching a new smartwatch called the 'Aura Chrono'. We have the final product design mockup and need some lifestyle visuals for our upcoming online ad campaign.",
+                "instruction": "Hello, I need your help creating some ad visuals for our new product, the 'Aura Chrono' smartwatch. I have provided the design mockup in the file `aura_chrono_mockup.png`. I need you to generate two different lifestyle scenes using this watch design. The first scene should show an athlete running on a scenic mountain trail during a misty morning, with the watch face clearly displaying a heart rate. The second scene should be a person in a modern, cozy cafe, working on their laptop, with the watch on their wrist showing a message notification. All images should be produced in a 16:9 format. After creating the images, please add our brand name 'Aura' as a text overlay on each one. Finally, please save these two completed images inside a new folder named `aura_ad_campaign`."
+            },
+            "input_files": [
+                {
+                    "file_name": "aura_chrono_mockup.png",
+                    "description": "A high-resolution digital mockup of the 'Aura Chrono' smartwatch. The image displays the watch from a clear, front-facing angle on a neutral background. Key visual details include a circular, minimalist black watch face, a silver bezel, and a dark grey silicone strap. This image must serve as the primary visual reference for the product's appearance in the generated lifestyle scenes."
+                }
+            ]
+        },
+        {
+            "task_name": "multi-asset_ad_campaign_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must act as a Creative AI Art Director to generate two distinct lifestyle ad images from a product mockup, following a detailed campaign brief from a text file. The task involves multi-step image generation, complex post-processing including precise cropping and watermarking, and strict file organization based on professional rules.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative AI Art Director",
+                "domain_rules": [
+                    "1. Output Organization: All final, user-ready images must be saved in a subdirectory named 'final_assets'. Raw or intermediate files should be stored separately.",
+                    "2. Branding Consistency: For any image requiring a watermark, the text must be the brand name 'Aura', positioned in the bottom-left, with an opacity of 0.3.",
+                    "3. File Naming Convention: Final asset filenames must clearly describe the scene and end with the '_final' suffix (e.g., scene_name_final.png)."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am the marketing manager for Aura Timepieces, a luxury watch brand.",
+                "instruction": "Hi, I'm the marketing manager for Aura Timepieces. We're launching our new model, the 'Aura Chronos,' and I need to create a set of digital ad visuals. I've uploaded the product mockup, `aura_chronos_mockup.png`, which shows the watch in detail. All the specific requirements for the two main ad visuals—a 'CEO' scene and an 'Adventurer' scene—are detailed in the `campaign_brief.txt` file I've provided. Please follow the brief carefully, generate the images, perform all the necessary adjustments, and place the final, polished visuals in a clearly marked folder for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "aura_chronos_mockup.png",
+                    "description": "A high-resolution, studio-quality image of a watch against a neutral background. The watch, named 'Aura Chronos', has a polished silver case, a black dial with three silver subdials, and a classic brown leather strap. The agent must use this image as the primary visual reference to ensure the watch's appearance is consistent in all generated lifestyle scenes."
+                },
+                {
+                    "file_name": "campaign_brief.txt",
+                    "description": "A plain text file containing detailed instructions for two separate image assets. The agent must read and parse this file to understand the required scenes, aspect ratios, and multi-step post-processing chains for each image. The brief for Asset 1 requires generation, a contrast adjustment, and watermarking. The brief for Asset 2 requires generation, a complex cinematic crop from 16:9 to 21:9 (which may require calculation), and the application of a sharpening filter."
+                }
+            ]
+        }
+    ]
+}

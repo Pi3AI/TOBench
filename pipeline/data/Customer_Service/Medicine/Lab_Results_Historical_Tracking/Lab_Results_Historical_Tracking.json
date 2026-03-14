@@ -1,0 +1,121 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Lab Results Historical Tracking",
+        "description": "A patient wants to monitor their cholesterol levels over the past five years using photos and scans of paper lab reports. The agent acts as a Health Data Clerk who extracts numerical data from the visual inputs and plots the trends in a spreadsheet.",
+        "candidate_mcp": [
+            "excel",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "track_cholesterol_trends",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract dates and cholesterol values from three annual lab report images and generate an Excel spreadsheet with a trend line chart.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Health Data Assistant",
+                "domain_rules": "1. Data Structure: The Excel sheet must have headers 'Date' and 'Cholesterol (mg/dL)'.\n2. Visualization: The chart must be a 'line' chart to show the trend over time.\n3. Formatting: Dates should be normalized to YYYY-MM-DD format."
+            },
+            "user_request": {
+                "user_intro": "I am a 55-year-old patient trying to keep track of my health improvements over the last three years.",
+                "instruction": "I have uploaded photos of my annual blood test results from 2021, 2022, and 2023. I need you to find the 'Total Cholesterol' value and the date of the test from each image. Please compile this information into an Excel file named `my_health_history.xlsx` and include a line chart so I can visualize how my numbers have changed over these years."
+            },
+            "input_files": [
+                {
+                    "file_name": "lab_2021.jpg",
+                    "description": "A clear photo of a medical lab report. The header shows the date 'May 12, 2021'. In the lipid panel section, 'Total Cholesterol' is listed as '210 mg/dL' (high)."
+                },
+                {
+                    "file_name": "lab_2022.jpg",
+                    "description": "A photo of a medical lab report. The date at the top is 'June 20, 2022'. The 'Total Cholesterol' row shows a value of '195 mg/dL'."
+                },
+                {
+                    "file_name": "lab_2023.jpg",
+                    "description": "A photo of a medical lab report. The date is 'May 15, 2023'. The 'Total Cholesterol' result is '180 mg/dL', showing an improvement."
+                }
+            ]
+        },
+        {
+            "task_name": "cholesterol_trend_analysis",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a set of medical lab report images (including correcting a rotated image), extract specific cholesterol metrics, save them to a structured Excel spreadsheet, and generate a trend line chart.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Personal Health Data Analyst",
+                "domain_rules": "1. File Organization: All generated files (corrected images, Excel sheets) must be saved within a directory named `health_data`. 2. Data Schema: The Excel table must include exactly these columns in order: 'Date', 'Total Cholesterol', 'HDL', 'LDL'. 3. Visualization: The generated chart must be a Line Chart deriving data from the extracted table."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a 45-year-old patient managing her cardiovascular health, wants to digitize her paper records to show her doctor the progress she's made over the last few years.",
+                "instruction": "I have photos of my lipid panel results from 2019, 2021, and 2023, but I need them organized. First, create a folder named `health_data`. The image `report_2021_raw.jpg` is currently rotated 90 degrees clockwise; please rotate it upright and save the fixed version as `report_2021_fixed.jpg` in that new folder. Then, read the collection date, Total Cholesterol, HDL, and LDL values from all three reports (using your fixed version for 2021) and compile them into an Excel file named `cholesterol_tracking.xlsx` inside the `health_data` folder. Finally, add a line chart to the spreadsheet that visualizes these three cholesterol trends over time."
+            },
+            "input_files": [
+                {
+                    "file_name": "report_2019.jpg",
+                    "description": "A clear photo of a lab report. The header displays 'Collection Date: 2019-05-12'. The Lipid Panel section lists: Total Cholesterol = 210 mg/dL, HDL = 45 mg/dL, LDL = 140 mg/dL."
+                },
+                {
+                    "file_name": "report_2021_raw.jpg",
+                    "description": "A photo of a lab report rotated 90 degrees clockwise. When viewed upright, the text reads: 'Collection Date: 2021-06-20'. Lipid Panel data: Total Cholesterol = 195 mg/dL, HDL = 50 mg/dL, LDL = 125 mg/dL."
+                },
+                {
+                    "file_name": "report_2023.jpg",
+                    "description": "A clear photo of a lab report. The header displays 'Collection Date: 2023-01-15'. The Lipid Panel section lists: Total Cholesterol = 180 mg/dL, HDL = 55 mg/dL, LDL = 110 mg/dL."
+                }
+            ]
+        },
+        {
+            "task_name": "lipid_profile_trend_analysis",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Enhance the contrast of a series of medical report photos, extract specific lipid panel data, and compile it into an Excel workbook with calculated ratios, conditional formatting, and a trend chart.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Clinical Data Specialist",
+                "domain_rules": "1. Data Accuracy: Ensure all extracted dates are normalized to 'YYYY-MM-DD' and numeric values are stored as numbers, not text. 2. Visual Alerting: For any Total Cholesterol value exceeding 200 mg/dL, the specific cell must be formatted with a red background (#FF0000). 3. Charting Standards: The output chart must be a Line Chart titled '5-Year Lipid Trend'."
+            },
+            "user_request": {
+                "user_intro": "I am a patient with a history of hyperlipidemia organizing my records for a new cardiologist. I have a folder `raw_lab_photos` containing five years of lipid panel results, but the photos are dim and hard to read.",
+                "instruction": "I need you to process and analyze my lab records. First, the photos in `raw_lab_photos` are too low-contrast. Please apply a contrast adjustment (use a factor of 1.5) to each image and save the clearer versions into a new directory named `enhanced_records`. \n\nThen, extract the Collection Date, Total Cholesterol, HDL, and LDL values from these enhanced images. Create a new Excel workbook named `Lipid_History.xlsx`. Enter the extracted data chronologically. \n\nIn the sheet, add a fifth column named 'TC/HDL Ratio' and populate it using an Excel formula (Total divided by HDL) for each row. Check the Total Cholesterol values; if any reading is above 200, format that specific cell with a red background to highlight the risk. Finally, insert a line chart that plots the trends of Total Cholesterol, HDL, and LDL over the years."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_lab_photos/report_2019.jpg",
+                    "description": "A low-contrast photo of a lab report. Text is legible but dim. Data: Date: 2019-04-10, Total Cholesterol: 185, HDL: 52, LDL: 110."
+                },
+                {
+                    "file_name": "raw_lab_photos/report_2020.jpg",
+                    "description": "A low-contrast photo of a lab report. Data: Date: 2020-05-15, Total Cholesterol: 215, HDL: 48, LDL: 145."
+                },
+                {
+                    "file_name": "raw_lab_photos/report_2021.jpg",
+                    "description": "A low-contrast photo of a lab report. Data: Date: 2021-06-20, Total Cholesterol: 198, HDL: 50, LDL: 128."
+                },
+                {
+                    "file_name": "raw_lab_photos/report_2022.jpg",
+                    "description": "A low-contrast photo of a lab report. Data: Date: 2022-07-12, Total Cholesterol: 222, HDL: 42, LDL: 158."
+                },
+                {
+                    "file_name": "raw_lab_photos/report_2023.jpg",
+                    "description": "A low-contrast photo of a lab report. Data: Date: 2023-08-18, Total Cholesterol: 195, HDL: 55, LDL: 118."
+                }
+            ]
+        }
+    ]
+}

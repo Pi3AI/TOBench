@@ -1,0 +1,97 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Travel Itinerary from a Vlog",
+        "description": "A user watched an inspiring travel vlog on YouTube and wants to plan a similar trip. They provide the video URL and ask for a detailed day-by-day itinerary based on the locations and activities shown. The agent acts as a travel planner, extracting key landmarks from the video, planning a logical route, and compiling it into a shareable document.",
+        "candidate_mcp": [
+            "youtube",
+            "youtube-transcript",
+            "google_map",
+            "word",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_kyoto_itinerary",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extracts key locations from a Kyoto travel vlog's transcript and compiles them into a simple, day-by-day itinerary in a Word document, following basic formatting rules.",
+            "required_mcp": [
+                "youtube-transcript",
+                "word",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "AI Travel Planner",
+                "domain_rules": [
+                    "1. The final document must be named `Kyoto_Itinerary.docx`.",
+                    "2. Each day's plan must begin with a 'Day X' heading (e.g., 'Day 1').",
+                    "3. Attractions under each day must be presented as a numbered list."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm a college student planning a short trip to Japan on a budget. I got inspired by a video and need some help organizing the plan.",
+                "instruction": "Hi! I'm trying to plan a short trip to Kyoto after watching this YouTube vlog: https://www.youtube.com/watch?v=A_2G_p9JpCg. Could you please get the main places the vlogger visited over their two days there? Then, can you create a simple itinerary for me in a Word document? I'd like it to be organized by day. Please create a heading for each day and then list the attractions they visited under it."
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "create_vlog_based_travel_itinerary",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will process a YouTube travel vlog URL to extract key locations, plan a logical two-day itinerary including travel time estimates, and format it into a structured Word document.",
+            "required_mcp": [
+                "youtube-transcript",
+                "google_map",
+                "word",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "AI Travel Consultant",
+                "domain_rules": "1. The itinerary must be structured by day (e.g., 'Day 1', 'Day 2') using 'Heading 1' style. 2. For each day, present the schedule in a 3-column table: 'Time Slot', 'Activity', and 'Travel & Notes'. 3. Locations for each day must be geographically clustered to minimize travel time."
+            },
+            "user_request": {
+                "user_intro": "I am Chloe, a software developer from San Francisco. I'm planning a short trip to Japan and was really inspired by a travel vlog about Kyoto, but I don't have much time to do the research myself.",
+                "instruction": "Hi, I'm Chloe, a developer from San Francisco. I found this amazing YouTube vlog about a weekend trip to Kyoto: https://www.youtube.com/watch?v=sPeople-h-k. Can you please process its content and create a detailed 2-day itinerary for me? I need you to identify all the main spots the vlogger visited. Please organize the plan logically so I'm not running all over the city each day. It would be very helpful if you could also include rough travel time estimates between places. Finally, please put everything into a nicely organized Word document named 'Kyoto_Itinerary.docx' for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "kyoto_vlog_url.txt",
+                    "description": "This is a conceptual file representing the YouTube URL `https://www.youtube.com/watch?v=sPeople-h-k` provided in the user's instruction. The video's transcript mentions visiting several key locations in Kyoto, Japan: Kinkaku-ji (Golden Pavilion), Arashiyama Bamboo Grove, Fushimi Inari Shrine, and Nishiki Market. The agent must extract these locations, recognize their geographical distribution (e.g., Arashiyama in the west, Fushimi Inari in the south), and plan a logical two-day itinerary that groups nearby attractions together to create an efficient travel plan."
+                }
+            ]
+        },
+        {
+            "task_name": "vlog_to_structured_itinerary",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a YouTube travel vlog of Kyoto, extract landmarks, research supplementary details (hours, fees, travel times), and compile a logically structured 3-day itinerary into a formatted Word document with a detailed table.",
+            "required_mcp": [
+                "youtube-transcript",
+                "google_map",
+                "google-search",
+                "word"
+            ],
+            "agent_config": {
+                "role": "AI Travel Consultant",
+                "domain_rules": [
+                    "1. Itinerary Logic: Each day's plan must be geographically clustered to minimize travel time. The first location of the day should be one of the furthest from a central point (like Kyoto Station), with subsequent locations creating an efficient route.",
+                    "2. Document Formatting: The final itinerary must be a Word document titled 'Kyoto 3-Day Adventure'. The main content must be a table with columns: 'Day', 'Time Slot', 'Activity/Location', 'Estimated Duration', and 'Notes'.",
+                    "3. Information Completeness: For each ticketed attraction, the 'Notes' column must include the standard adult admission fee and opening hours, found via web search. It should also include the estimated travel time to the next location."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex. I'm a software developer planning a solo trip to Japan next month. I've never been to Kyoto and I'm looking for a well-structured plan. I'm relying on your expertise to turn my inspiration into a practical guide.",
+                "instruction": "Hello, I'm Alex. I was really inspired by the travel vlog linked in the `vlog_source.txt` file. Could you please act as my travel planner and create a detailed 3-day itinerary for me based on all the places shown in that video? I need a practical plan, so please organize the sights logically for each day to minimize travel time between them. I'd like the final plan in a Word document. The document should have a main title 'Kyoto 3-Day Adventure'. Inside, please create a table with columns for 'Day', 'Time Slot' (e.g., Morning, Afternoon), 'Activity/Location', 'Estimated Duration', and 'Notes'. For any major attractions that require tickets, please use the 'Notes' column to add their opening hours and the standard adult ticket price. Please also add the travel time to the next location in the notes. Thank you so much!"
+            },
+            "input_files": [
+                {
+                    "file_name": "vlog_source.txt",
+                    "description": "A text file containing a single line with the URL to a YouTube travel vlog: https://www.youtube.com/watch?v=16z-AH2-z5E. The video showcases several key tourist destinations in Kyoto, Japan, including Kinkaku-ji (Golden Pavilion), Fushimi Inari Shrine, Arashiyama Bamboo Grove, and the Gion district. The vlogger mentions these locations, but not always in a geographically logical order, and does not provide practical details like opening hours or ticket prices."
+                }
+            ]
+        }
+    ]
+}

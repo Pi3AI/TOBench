@@ -1,0 +1,121 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Passport Photo Compliance Assistance",
+        "description": "A citizen is applying for a new passport and has a casual digital photo. They need to ensure it meets strict government regulations (e.g., specific dimensions, plain white background, neutral expression). The agent acts as a government service clerk, guiding the user to crop, resize, and adjust their photo to be compliant before attaching it to the official application form.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "passport_photo_compliance_and_draft_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a casual photo, a PDF with official photo requirements, and a text file with personal details. The agent must read the requirements, process the photo to be compliant (crop and resize), and then create a simple Word document containing the user's personal information and the compliant photo.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "pdf-tools",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Passport Application Assistant",
+                "domain_rules": "1. The final photo must be exactly 600x600 pixels. 2. The background of the photo must be plain white or off-white. 3. The final application document must be named using the applicant's full name, like 'FullName_Application.docx'."
+            },
+            "user_request": {
+                "user_intro": "I am a student named Alex Johnson, and I'm applying for a passport for the very first time. I'm not very familiar with photo editing or official document formats, so I need some help.",
+                "instruction": "Hello, I need to prepare for my passport application. I have my digital photo here, `my_photo.jpg`, but I am not sure if it meets the size and framing requirements. I've also attached the official guide in the `photo_requirements.pdf` file. Could you please check the rules in the PDF, adjust my photo to make it compliant, and then create a simple draft application for me? My personal information is in the `personal_info.txt` file. Please create a new Word document, add my details from the text file, and then insert the corrected photo into that document. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "my_photo.jpg",
+                    "description": "A high-resolution (e.g., 2000x2500 pixels) portrait photo of a person with a neutral expression against a plain, off-white wall. The person's head is slightly off-center, and there is significant space around the head and shoulders, requiring both cropping and resizing."
+                },
+                {
+                    "file_name": "photo_requirements.pdf",
+                    "description": "A one-page official PDF document. The document clearly states the following rules in text: '1. Photo dimensions must be 2x2 inches (600x600 pixels). 2. The photo must be in color. 3. The head must be centered and sized between 1 and 1 3/8 inches from the chin to the top of the head.'"
+                },
+                {
+                    "file_name": "personal_info.txt",
+                    "description": "A plain text file containing the applicant's details, formatted as follows:\nFull Name: Alex Johnson\nDate of Birth: May 10, 2003\nPlace of Birth: Anytown, USA"
+                }
+            ]
+        },
+        {
+            "task_name": "passport_photo_compliance_and_application",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process a user's casual photo to meet official passport regulations outlined in a text file, then insert the compliant photo into a Word document application template and update the applicant's name.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Passport Application Assistant",
+                "domain_rules": [
+                    "1. Photo Compliance: The final photo must be exactly 600x600 pixels.",
+                    "2. Photo Composition: The subject's head must be properly centered in the final cropped image.",
+                    "3. Document Naming: The final application document must be saved as '[ApplicantName]_Application.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Doe, a citizen preparing to apply for a new passport. I have my photo, a blank application template, and a file with the photo requirements I found online, but I'm not sure how to do the photo editing myself.",
+                "instruction": "Hello, I need your help getting my passport application ready. I've provided my photo, which is named `my_casual_photo.jpg`. I also have a document called `photo_requirements.txt` that details all the rules for the picture. Could you please edit my photo to make sure it meets all those specifications? Once the photo is ready, please take the `Passport_Application_Template.docx`, replace the placeholder '[Your Name Here]' with my name, 'Alex Doe', and then insert the final, compliant photo at the very top of the document. Please save the completed form as `Alex_Doe_Application.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_casual_photo.jpg",
+                    "description": "A vertically-oriented casual portrait photo (e.g., 1080x1440 pixels). The subject's head is positioned in the upper half of the frame and is slightly off-center. There is significant empty space below the subject's shoulders and the background is a neutral, but not perfectly uniform, indoor wall. The agent must infer the correct crop area to center the head and resize it according to the requirements."
+                },
+                {
+                    "file_name": "photo_requirements.txt",
+                    "description": "A plain text file containing the rules for the passport photo. The content includes: '1. The final image must be resized to 600x600 pixels. 2. The photo must be cropped to ensure the head is centered both horizontally and vertically. 3. The brightness must be normal, not over or underexposed.' This file serves as the ground truth for the image processing steps."
+                },
+                {
+                    "file_name": "Passport_Application_Template.docx",
+                    "description": "A simple one-page Word document. It has a title 'Official Passport Application' and a single line of text below it reading: 'Applicant Name: [Your Name Here]'. The agent needs to replace this placeholder text and add the processed image to this file."
+                }
+            ]
+        },
+        {
+            "task_name": "visa_photo_compliance_and_submission_sheet",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Read complex visa photo specifications from a PDF, process a non-compliant user photo to meet strict dimensional and positional rules, and then generate a formatted Word document containing the user's details and the compliant photo.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visa Application Document Specialist",
+                "domain_rules": [
+                    "1. The final photo must strictly adhere to all dimensional requirements (image size, head size, eye-line position) found in the official PDF guide.",
+                    "2. The submission sheet must be a Word document titled '[Applicant Name]_Visa_Photo.docx'.",
+                    "3. The sheet must contain a 4x2 table with the applicant's Full Name, Date of Birth, Passport Number, and Nationality, followed by the final compliant photo inserted below the table."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is John Appleseed, born on 1990-05-15. My passport number is G12345678 and I am a citizen of Freedonia. I am applying for a visa and need to prepare my photo according to their rules.",
+                "instruction": "Hello, I need your help with my visa application. I have my photo (`my_photo.jpg`) and the official guide from the embassy (`photo_requirements.pdf`). Could you please read the requirements in the PDF, make sure my photo is fully compliant, and then create a submission sheet for me? The sheet should have my personal details and the corrected photo ready for me to print. Please save the final document for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "photo_requirements.pdf",
+                    "description": "A one-page PDF document from an embassy outlining the technical specifications for a visa photograph. The document contains the following key rules in a section titled 'Digital Image Requirements': '1. Image dimensions must be exactly 600x600 pixels. 2. The head, measured from the top of the hair to the bottom of the chin, must be between 55% and 60% of the total image height. 3. The distance from the bottom edge of the photo to the subject's eye-line must be between 56% and 62% of the total image height. 4. The background must be a uniform, light color.'"
+                },
+                {
+                    "file_name": "my_photo.jpg",
+                    "description": "A high-resolution digital portrait photo with dimensions 1500x2000 pixels. The subject's head is centered horizontally. Vertically, the head (from top of hair to chin) occupies the region from y=400 to y=1150 (a height of 750 pixels). The subject's eyes are located on a horizontal line at y=700. The background is a uniform, off-white wall. The agent must perform precise calculations to crop and resize this image to meet the specifications in the PDF."
+                }
+            ]
+        }
+    ]
+}

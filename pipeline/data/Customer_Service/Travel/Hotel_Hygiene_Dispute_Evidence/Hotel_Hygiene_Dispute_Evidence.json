@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Hotel Hygiene Dispute Evidence",
+        "description": "A guest checks into a dirty room, records a video walkthrough of the issues, and needs to compile a complaint letter with specific evidence and timestamps extracted from the media. The agent acts as a consumer advocate who processes video evidence for dispute resolution.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "time",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_hotel_dispute_evidence",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a specific segment of a video to serve as evidence and create a formal Word document complaint letter that references the evidence file and includes the current date.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Consumer Rights Paralegal",
+                "domain_rules": "1. Date Verification: Must use the 'current_time' tool to obtain today's date and insert it into the letter in 'YYYY-MM-DD' format. 2. Evidence Citation: The complaint body must explicitly reference the evidence filename 'stained_carpet_evidence.mp4' to ensure the recipient reviews it."
+            },
+            "user_request": {
+                "user_intro": "I am Alex Mercer, a guest currently staying at the Grand Oak Hotel in Room 304. I checked in late last night and found the room hygiene unacceptable.",
+                "instruction": "I recorded a video (`room_walkthrough.mp4`) of the room conditions. The part clearly showing the stained carpet starts at 00:10 and ends at 00:25. Please cut this specific clip out and save it as `stained_carpet_evidence.mp4`. After that, generate a Word document named `Complaint_Letter_GrandOak.docx` containing a formal letter to the General Manager. The letter should demand a full refund, include today's date, and refer to the video clip I'm asking you to prepare."
+            },
+            "input_files": [
+                {
+                    "file_name": "room_walkthrough.mp4",
+                    "description": "A 2-minute raw video file recorded by the guest. The user has identified that the segment from 00:10 to 00:25 contains the critical visual evidence of hygiene issues."
+                }
+            ]
+        },
+        {
+            "task_name": "hotel_hygiene_evidence_prep",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw hotel room video to extract a specific evidence clip based on timestamps, and generate a formal Word complaint letter citing the evidence and today's date.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Travel Consumer Dispute Advocate",
+                "domain_rules": "1. Evidence Naming: Processed video clips must be named using the format `Evidence_Room[Number].mp4` (e.g., Evidence_Room101.mp4). 2. Letter Formatting: The complaint letter must start with a 'Heading 1' title 'Formal Complaint', followed immediately by the current date in 'DD January YYYY' format. 3. Content Precision: The body text must explicitly mention the specific timestamps of the incident from the original footage."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a guest currently staying at the Bayview Hotel in Room 214. He is frustrated with the poor hygiene standards and has recorded a walkthrough of the room.",
+                "instruction": "I need help preparing a formal complaint package for the hotel management. I recorded a video named `walkthrough.mp4`. The most unacceptable part is the moldy air conditioning vent, which is clearly visible from 1 minute 10 seconds to 1 minute 25 seconds. Please cut that specific section out into a separate video file using your standard evidence naming protocol for my room. After that, create a Word document named `Complaint_Letter.docx`. It should have a proper title, today's date, and a formal statement describing the mold issue, referencing the timestamps and the attached evidence video."
+            },
+            "input_files": [
+                {
+                    "file_name": "walkthrough.mp4",
+                    "description": "A 3-minute raw video file (1080p, 30fps). The video shows a general tour of a hotel room. At timestamp 01:10 (00:01:10), the camera focuses on a vent covered in black mold, panning away at 01:25 (00:01:25)."
+                }
+            ]
+        },
+        {
+            "task_name": "hotel_dispute_evidence_processing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a room walkthrough video to identify and extract clips of specific hygiene/noise violations, merge them into a single evidence file, and draft a complaint letter that includes a transcription of the guest's comments during those incidents and a post-dated timestamp.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Consumer Rights Evidence Specialist",
+                "domain_rules": "1. Evidence Compilation: Isolate relevant incidents from raw footage and merge them into a single file named `evidence_summary.mp4`. 2. Documentation: The complaint letter must include a 'Transcript of Evidence' section quoting the guest's verbal remarks from the isolated clips. 3. Dating: Correspondence must be dated for the upcoming Monday using the format 'Monday, January 2, 2006'."
+            },
+            "user_request": {
+                "user_intro": "I am Alex Chen, a frequent business traveler currently staying in Room 302 at the Grand Hotel. I have recorded a video of the poor room conditions to support my refund claim.",
+                "instruction": "I need to file a formal complaint with the hotel management. I've uploaded the raw video `room_302_walkthrough.mp4`. Please watch it and extract the specific segments where I show the **mold on the ceiling** and the **noisy fridge**. \n\n1. Trim these two segments out and combine them into a single video file called `evidence_summary.mp4`.\n2. Write a formal complaint letter `dispute_letter.docx`. Date the letter for **next Monday** (use the tools to calculate this exact date). In the body, describe the issues and include a transcript of exactly what I said during those two specific moments.\n3. Demand a full refund for my stay."
+            },
+            "input_files": [
+                {
+                    "file_name": "room_302_walkthrough.mp4",
+                    "description": "A 90-second handheld video walkthrough of a hotel room. \n- 00:00-00:15: User enters room and puts key card in slot.\n- 00:15-00:30: User points camera at ceiling corner showing black spots. Audio: \"I can't believe this, look at the mold growing right above the bed.\"\n- 00:30-00:55: User walks through the hallway showing the closet (irrelevant content).\n- 00:55-01:15: User puts camera near the mini-fridge which is making a loud mechanical buzzing sound. Audio: \"Listen to this noise, it's buzzing so loud I can't sleep.\"\n- 01:15-01:30: User puts bag down on the desk and ends video."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,114 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Medical Reimbursement Claim Filing",
+        "description": "A user has scattered photos of handwritten pharmacy receipts and a digital PDF prescription. They need to submit a consolidated reimbursement claim. The agent acts as a Claims Processor, enhancing the readability of the receipt images, merging documents, and filling out a claim form.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "compile_medical_claim_doc",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Prepare a medical claim Word document by correcting the orientation of a receipt photo, converting a prescription PDF to an image, and inserting both into a formatted report.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Claims Processing Assistant",
+                "domain_rules": "1. Document Structure: The Word document must begin with the title \"Medical Expense Claim\" formatted as a Heading 1.\n2. Layout Standards: To ensure the document prints correctly, all inserted images (receipts and prescriptions) must be set to a width of 400."
+            },
+            "user_request": {
+                "user_intro": "Sarah, an employee preparing a reimbursement request for her recent pharmacy visit.",
+                "instruction": "I need help creating a claim document for my insurance. I have two files: a photo of the pharmacy receipt (`receipt.jpg`) and my prescription (`prescription.pdf`). The receipt photo was taken sideways (it is currently rotated 90 degrees clockwise), so please rotate it back to upright first. Then, create a new Word document named `Sarah_Claim.docx`. Convert the prescription PDF into an image so it can be included, and insert both the corrected receipt image and the prescription image into the document."
+            },
+            "input_files": [
+                {
+                    "file_name": "receipt.jpg",
+                    "description": "A JPEG photo of a handwritten pharmacy receipt. The image is currently rotated 90 degrees clockwise (the top of the receipt is pointing to the right). It needs to be rotated 90 degrees counter-clockwise to be upright."
+                },
+                {
+                    "file_name": "prescription.pdf",
+                    "description": "A single-page digital PDF file containing the doctor's prescription. This needs to be converted to an image format (like PNG or JPEG) to be inserted into the Word document using the available tools."
+                }
+            ]
+        },
+        {
+            "task_name": "medical_reimbursement_preparation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw receipt photo (fixing orientation/contrast) and a PDF prescription into images, fill out a medical claim Word template with specific user details, and append the processed visual evidence to the document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Medical Claims Documentation Specialist",
+                "domain_rules": "1. Document Integrity: The final claim document must be a single .docx file containing the correctly filled form followed immediately by the visual evidence (receipts and prescriptions). 2. Visual Standards: All attached evidence images must be oriented correctly (upright) to ensure legibility."
+            },
+            "user_request": {
+                "user_intro": "I am Alex Mercer, a patient preparing to submit an insurance reimbursement claim for a recent post-surgery medication purchase.",
+                "instruction": "I need you to prepare my formal claim document. I have a template file `claim_template.docx` and two pieces of evidence: a photo of the receipt `receipt_sideways.jpg` and a digital prescription `Rx_101.pdf`. \n\nFirst, create a new document named `Claim_Alex_Mercer.docx` based on the template. Fill in the placeholder sections with my details: Name is 'Alex Mercer', Date is '2023-11-15', and Amount is '$85.00'. \n\nNext, prepare the evidence. The receipt photo is currently hard to read because it is dark and rotated 90 degrees to the left; please correct the orientation and improve the contrast. I also need the prescription PDF converted into an image format so it can be embedded.\n\nFinally, insert both the fixed receipt image and the prescription image at the end of the new Word document."
+            },
+            "input_files": [
+                {
+                    "file_name": "claim_template.docx",
+                    "description": "A Word document serving as the claim form. It contains distinct text placeholders '{{NAME}}', '{{DATE}}', and '{{AMOUNT}}' that must be found and replaced with user data."
+                },
+                {
+                    "file_name": "receipt_sideways.jpg",
+                    "description": "A photo of the pharmacy receipt. It is rotated 90 degrees counter-clockwise (top of receipt points left) and has poor lighting (low contrast), requiring image processing."
+                },
+                {
+                    "file_name": "Rx_101.pdf",
+                    "description": "A single-page digital PDF of the doctor's prescription. It needs to be rasterized into an image format (e.g., PNG or JPEG) to be inserted into the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "medical_claim_consolidation_and_formatting",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw receipt photos (rotate/enhance) and a PDF prescription, extract spending data to create a summary table in a new Word document, append the processed images as evidence, and apply password protection.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Certified Medical Claims Processor",
+                "domain_rules": "1. Evidence Formatting: All evidentiary images must be processed to be grayscale (saturation=0), high-contrast (enhanced), and strictly upright (0 degrees rotation) before insertion. 2. Document Structure: The document must start with a summary table (Date, Item, Amount) followed by a 'Total' row, with evidence images inserted on subsequent pages (one image per page). 3. Security: The final document must be password protected using the Patient ID."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a caregiver for an elderly patient (Patient ID: 998877). I have a digital prescription file and some messy smartphone photos of pharmacy receipts that I need to submit for insurance reimbursement.",
+                "instruction": "I need your help preparing a formal reimbursement claim document. Please create a new Word document named `Claim_998877.docx`. \n\nFirst, I need you to clean up my receipt photos. They were taken in bad lighting and aren't oriented correctly. Please make them look professional (grayscale, clear contrast, and upright) so the auditor can read them easily. Also, I have the prescription as a PDF, but I need it included in the Word doc as an image, so please handle that conversion as well.\n\nIn the Word document, start by creating a table that lists the items I bought, their dates, and costs based on the receipts, and include a row at the bottom summing up the total. After the table, insert the prescription image and the fixed-up receipt images, ensuring each one is on its own page.\n\nFinally, since this contains medical info, please lock the document with the Patient ID so it can't be edited."
+            },
+            "input_files": [
+                {
+                    "file_name": "prescription.pdf",
+                    "description": "A single-page digital PDF prescription for 'Lipitor' and 'Glucophage', issued on 2023-10-24."
+                },
+                {
+                    "file_name": "receipt_cvs.jpg",
+                    "description": "A smartphone photo of a CVS receipt, rotated 90 degrees clockwise (needs -90 rotation). The lighting is dim/dark. Text content: '2023-10-25', Item: 'Lipitor 20mg', Price: '$45.00'."
+                },
+                {
+                    "file_name": "receipt_walgreens.jpg",
+                    "description": "A smartphone photo of a Walgreens receipt, rotated 180 degrees (upside down). The text is faint/low contrast. Text content: '2023-10-26', Item: 'Glucophage 500mg', Price: '$12.50'."
+                }
+            ]
+        }
+    ]
+}

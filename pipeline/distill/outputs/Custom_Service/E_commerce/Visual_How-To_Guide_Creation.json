@@ -1,0 +1,138 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Visual 'How-To' Guide Creation",
+        "description": "A seller of a self-assembly product needs to create a simple instruction guide. They provide a series of photos demonstrating each assembly step. The agent acts as a technical writer, arranging the images in sequence within a Word document and adding numbered text instructions for each photo to create a user-friendly guide.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_birdhouse_assembly_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a craft kit seller, provides a series of sequentially named images showing how to assemble a birdhouse. The agent must create a Word document, insert each image in order, and add the corresponding user-provided text instruction for each step to produce a simple assembly guide.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Document Assistant",
+                "domain_rules": "1. The document must have a main title: 'Birdhouse Assembly Guide'. 2. Each step's image must be immediately followed by its numbered text instruction. 3. The final file must be named 'Birdhouse_Assembly_Guide.docx'."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the owner of a small online store called 'Crafty Kits' that sells DIY projects. I've just launched a new wooden birdhouse kit and need to create a simple assembly guide for my customers.",
+                "instruction": "Hello, I need your help to create a simple instruction manual for my new birdhouse kit. I've uploaded four photos showing the assembly process, named `step_1.png`, `step_2.png`, `step_3.png`, and `step_4.png`. Please create a Word document for me. The document needs a title. Then, for each step, please show the picture and write the matching instruction underneath it. For the first picture, the text should be 'Step 1: Attach the two side panels to the base using the provided screws.' For the second picture, the text is 'Step 2: Slide the front panel with the circular opening into place.' For the third one, 'Step 3: Attach the two roof panels on top.' And for the last one, 'Step 4: Your birdhouse is now complete!' Please save the final document as `Birdhouse_Assembly_Guide.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "step_1.png",
+                    "description": "An image showing two wooden side panels being attached to a flat wooden base with small screws. This is clearly the first step of construction."
+                },
+                {
+                    "file_name": "step_2.png",
+                    "description": "An image showing a front wooden panel, which has a circular hole in it, being slid into grooves on the already-assembled side panels."
+                },
+                {
+                    "file_name": "step_3.png",
+                    "description": "An image showing two slanted roof panels being placed on top of the assembled base, side, and front panels."
+                },
+                {
+                    "file_name": "step_4.png",
+                    "description": "An image of the fully assembled, simple wooden birdhouse, representing the final product."
+                }
+            ]
+        },
+        {
+            "task_name": "create_visual_assembly_guide",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must analyze a set of unordered assembly photos for a birdhouse, determine the correct sequence, fix a rotated image, and generate a step-by-step visual guide in a Word document with descriptive text for each step.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Documentation Specialist",
+                "domain_rules": [
+                    "1. The document's title must be 'DIY Birdhouse Assembly Instructions' and the author metadata must be set to 'Crafty Claire'.",
+                    "2. Each assembly step must consist of a numbered paragraph (e.g., '1. Gather all parts.') followed immediately by the corresponding image.",
+                    "3. All images inserted into the document must be resized to a consistent width of 400 pixels."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Claire, and I run a small Etsy shop called 'Crafty Claire's Creations'. I sell DIY kits for wooden crafts and I'm not very tech-savvy.",
+                "instruction": "Hi! I need some help creating a professional-looking instruction manual for my new DIY birdhouse kit. I've uploaded the photos I took of the assembly process: `parts_layout.jpg`, `walls_rotated.jpg`, `add_panels.jpg`, and `roof_complete.jpg`. I am not sure if the photos are in the correct order, so please figure out the right sequence. I also just noticed that the `walls_rotated.jpg` picture is upside down. Could you please fix that before using it? Please create a Word document that arranges the photos in the correct assembly sequence. For each photo, please add a simple, numbered instruction text above it explaining what to do in that step. Thank you so much for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "parts_layout.jpg",
+                    "description": "A top-down photo showing all the disassembled wooden pieces of a birdhouse kit laid out on a flat surface. Visible are a square base, two side walls with angled tops, a front panel with a circular hole, a solid back panel, and two rectangular roof panels. This image represents the first step: identifying all components."
+                },
+                {
+                    "file_name": "walls_rotated.jpg",
+                    "description": "A photo showing the two side walls being attached to the rectangular base piece, forming a 'U' shape. This image is intentionally rotated 180 degrees, appearing completely upside down."
+                },
+                {
+                    "file_name": "add_panels.jpg",
+                    "description": "A photo showing the front panel (with the circular hole) and the solid back panel being slotted into the structure formed by the base and side walls. The birdhouse now has four walls and a base."
+                },
+                {
+                    "file_name": "roof_complete.jpg",
+                    "description": "A photo showing the two rectangular roof panels being attached to the angled top edges of the side walls, completing the birdhouse structure. This is the final assembly step."
+                }
+            ]
+        },
+        {
+            "task_name": "create_complex_visual_guide_from_draft",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must create a polished assembly guide for a DIY kit. This involves sequencing unordered, flawed images based on their content, extracting step-by-step instructions from comments in a draft Word document, cleaning/processing the images (rotating, cropping), and assembling the final guide in a new Word document with strict formatting, including a parts table generated from a photo, and finally password-protecting the document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Documentation Specialist",
+                "domain_rules": "1. Document Title: Must be font Arial, size 16pt, bold. 2. Section Headings ('Parts List', 'Assembly Steps'): Must be font Arial, size 14pt, bold. 3. Inserted Images: Must be resized to a uniform width of 400 pixels while maintaining aspect ratio."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, an Etsy shop owner selling handcrafted DIY kits. I'm terrible at making instructions and need help creating a professional guide for my new 'DIY Wooden Birdhouse Kit'. I have all the raw materials ready.",
+                "instruction": "Hello! I need your help to create a professional instruction manual. I've put all my assembly photos in a folder called `assembly_photos`, and there's also a separate photo showing all the parts called `parts_overview.jpg`. I also have a messy Word document, `draft_notes.docx`, where I wrote the instructions as comments. Could you please put this all together into a final guide? The new file should be named `Birdhouse_Assembly_Guide.docx`. \n\nHere’s what I need: \nFirst, the document should start with the main title 'DIY Wooden Birdhouse Assembly Guide'.\nSecond, right after the title, please add a 'Parts List' section. You'll need to look at the `parts_overview.jpg` image, identify each part and its quantity, and put that information into a two-column table. \nThird, create an 'Assembly Steps' section. The photos in the `assembly_photos` folder are out of order, so you'll have to figure out the correct sequence by looking at them. Also, I think one photo is sideways and needs to be straightened up, and another one has a distracting coffee stain in the corner that should be cut out. For each step, please insert the corrected photo and then add the matching instruction from the comments in my `draft_notes.docx` file as a numbered step below it. \nFinally, to make sure my customers don't edit it, please add a password to the final document. The password should be 'birbhouse2024'."
+            },
+            "input_files": [
+                {
+                    "file_name": "draft_notes.docx",
+                    "description": "A draft Word document containing placeholder text like '[Image for Step 1]' and '[Image for Step 2]'. The actual instructions are embedded as comments attached to these placeholders. For example, a comment on '[Image for Step 1]' reads: 'Attach one Side Panel (A) to the Base Panel (B) using two screws.'"
+                },
+                {
+                    "file_name": "parts_overview.jpg",
+                    "description": "A top-down photo showing all the components of the birdhouse kit laid out on a clean surface. The agent must visually identify and count the following distinct parts to create the parts list table: 2x 'Side Panel', 2x 'Roof Panel', 1x 'Base Panel', 1x 'Front Panel' (with a circular hole), 1x 'Back Panel', 1x 'Perch Dowel', and a small bag labeled 'Screws'."
+                },
+                {
+                    "file_name": "assembly_photos/step_A_side.jpg",
+                    "description": "An image showing the first step of assembly: a single side panel being attached to the base panel. The image is incorrectly rotated 90 degrees clockwise and must be corrected."
+                },
+                {
+                    "file_name": "assembly_photos/step_C_roof.jpg",
+                    "description": "An image showing a later assembly step: the birdhouse has a base, four walls, and someone is attaching the first of two roof panels."
+                },
+                {
+                    "file_name": "assembly_photos/step_D_final_stain.jpg",
+                    "description": "An image showing the fully assembled birdhouse. There is a prominent dark coffee stain on the surface in the bottom-right corner of the image. This distracting stain must be cropped out."
+                },
+                {
+                    "file_name": "assembly_photos/step_B_walls.jpg",
+                    "description": "An image showing an intermediate assembly step: the base panel now has the front, back, and both side panels attached, forming the main box structure, but the roof is not yet on."
+                }
+            ]
+        }
+    ]
+}

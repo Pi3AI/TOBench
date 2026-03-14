@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Secure Digital Lease Archiving",
+        "description": "An administrative assistant needs to archive a new tenancy file. They have the signed lease agreement (PDF) and separate image files of the security deposit check and tenant ID. These documents need to be merged into a single PDF and encrypted with a password for security.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "secure_lease_archiving_workflow",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Merge three lease-related PDF documents (agreement, ID, check) into a single file and encrypt it using the tenant's phone number.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Documentation Specialist",
+                "domain_rules": "1. Merge Sequence: Documents must be combined in this strict order: Lease Agreement -> Tenant ID -> Financial Documents (Checks/Receipts).\n2. Security Policy: All archived files must be encrypted with a user password."
+            },
+            "user_request": {
+                "user_intro": "I am the property manager for Sunset Apartments. I have just finalized the paperwork for a new tenant, Alex Chen.",
+                "instruction": "I need to archive Alex Chen's tenancy file. I have scanned his signed lease, his ID card, and the security deposit check into the current folder (my scanner saved them all as PDFs). Please merge these three files into a single PDF named '2024_Chen_Lease_Archive.pdf'. For security, you must password-protect the final file using his phone number: 555-0199."
+            },
+            "input_files": [
+                {
+                    "file_name": "signed_lease.pdf",
+                    "description": "The multi-page signed lease agreement document."
+                },
+                {
+                    "file_name": "id_card_scan.pdf",
+                    "description": "A PDF scan containing the image of the tenant's driver's license."
+                },
+                {
+                    "file_name": "deposit_check.pdf",
+                    "description": "A PDF scan of the security deposit check."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_lease_watermarking_and_encryption",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a lease agreement by adding the tenant's ID as a visible image stamp, applying a status text watermark, and securing the final document with encryption permissions.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Archive Specialist",
+                "domain_rules": "1. ID Stamping: When applying identification images (IDs/passports) to documents, use 'bottom-right' position with opacity 1.0 to ensure full legibility. 2. Status Marking: Status text (e.g., ARCHIVED, DRAFT) must be applied to the 'center' with opacity 0.2 to avoid obscuring legal text. 3. Security Protocol: Encrypted archives must always allow printing (allow_printing: true) but strictly forbid modifications (allow_modifying: false)."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a property manager at Downtown Living, finalizing the paperwork for a new tenant in Unit 402.",
+                "instruction": "I need to archive the signed lease agreement (`signed_lease.pdf`) with the tenant's proof of identity. Please stamp the tenant's ID photo (`tenant_id.png`) onto the bottom-right corner of the lease document; make sure the ID is fully opaque and clearly visible. Additionally, add the text 'ARCHIVED' as a faint watermark in the center of the page. Finally, encrypt the resulting PDF with the password 'Tenant#2024' so that people can print it if needed, but cannot modify the content."
+            },
+            "input_files": [
+                {
+                    "file_name": "signed_lease.pdf",
+                    "description": "A 5-page PDF document containing the rental agreement text and signatures."
+                },
+                {
+                    "file_name": "tenant_id.png",
+                    "description": "A clear scan of a driver's license (image file) to be used as a visual verification stamp on the document."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_lease_archival_extraction",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract specific metadata (Property ID, Date, Tenant ID) from multiple PDF documents (including scanned images) to construct a compliant filename and encryption password, then merge, watermark, and secure the documents.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Data Compliance Officer",
+                "domain_rules": "1. Naming Convention: Archived leases must be named exactly `ARCHIVE_[YYYY-MM-DD]_[PropertyID]_[TenantLastName].pdf`. 2. Security: Final documents must be encrypted; the password must be the last 6 digits of the Tenant's Driver's License Number found in the ID file. 3. Watermarking: All pages must be stamped with a 'CONFIDENTIAL' text watermark in red (color_r=1.0) with a tiled layout."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a property manager dealing with a backlog of new tenancy filings.",
+                "instruction": "I have the signed lease, the tenant's driver's license, and the deposit check for the new rental at the 'Highland' property. Please process these into a single archived file. You'll need to read the documents to find the correct date, the specific Property ID (it's in the lease header), and the tenant's details to follow our strict naming and password protocols. Merge them, apply the confidential watermark, and encrypt the file accordingly. Don't ask me for the details—just extract what you need from the files and get it done."
+            },
+            "input_files": [
+                {
+                    "file_name": "signed_lease_2024.pdf",
+                    "description": "A 3-page text-based PDF lease agreement. The header on the first page clearly states 'Property ID: HT-9920'. The contract date 'October 12, 2024' is in the first paragraph. The tenant's name 'Emily Carter' appears in the signature block."
+                },
+                {
+                    "file_name": "tenant_driver_license.pdf",
+                    "description": "A PDF containing a single scanned image of a Driver's License. The text is not selectable. It shows the name 'Emily Carter' and the License Number 'D123456789'. The agent must convert this page to an image and process it visually to extract the number."
+                },
+                {
+                    "file_name": "deposit_check.pdf",
+                    "description": "A PDF containing a scanned image of a check for $2,500. It needs to be included in the merged file for record-keeping."
+                }
+            ]
+        }
+    ]
+}

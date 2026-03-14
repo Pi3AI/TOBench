@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Visual Trend Forecasting Presentation",
+        "description": "A fashion buyer wants to visualize upcoming 'summer streetwear' trends. They need to search for relevant images online and compile them into a PowerPoint presentation to share with the design team. The agent acts as a trend forecaster who gathers visual intelligence and creates slide decks.",
+        "candidate_mcp": [
+            "google-image-search",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "summer_streetwear_moodboard",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 2-slide fashion trend presentation by searching for trend images online, downloading them, and combining them with a provided local logo file into a PowerPoint deck.",
+            "required_mcp": [
+                "google-image-search",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Fashion Trend Analyst",
+                "domain_rules": "1. Structure: The presentation must consist of exactly two slides (a Title slide and a Content slide).\n2. Branding: The provided `brand_logo.png` must be visible on the Title slide.\n3. Output: The final file must be saved as `trend_forecast.pptx`."
+            },
+            "user_request": {
+                "user_intro": "I am a fashion buyer assistant preparing a quick visual reference for the upcoming 'Summer 2025 Streetwear' purchasing meeting.",
+                "instruction": "I need to create a mood board presentation for the 'Summer 2025 Streetwear' trend. I have saved our company logo as `brand_logo.png` in the current directory. Please perform the following steps:\n1. Search online for two distinct, high-quality images representing 'Summer 2025 Streetwear' and download them locally.\n2. Create a new PowerPoint presentation.\n3. On the first slide (Title Slide), add the title 'Summer 2025 Trends' and insert the `brand_logo.png` image.\n4. On the second slide (titled 'Inspiration'), insert the two trend images you downloaded side-by-side.\n5. Save the final presentation as `trend_forecast.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "brand_logo.png",
+                    "description": "A transparent PNG image of the company logo (approx 500x500px). It must be inserted into the presentation's title slide to establish branding."
+                }
+            ]
+        },
+        {
+            "task_name": "summer_streetwear_trend_forecast",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Parse a trend brief text file, gather visual references from the web, and compile a structured PowerPoint presentation with specific layout and asset organization requirements.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Fashion Visual Trend Forecaster",
+                "domain_rules": "1. Asset Management: All downloaded images must be saved locally into a specific folder named 'trend_visuals' before being added to slides. 2. Slide Layout: For trend slides, the text description must be on the left, and the supporting image must be positioned on the right half of the slide (Left position ≥ 5.0 inches). 3. Title Slide: The presentation must begin with a title slide containing the title 'Summer 2025 Forecast' and subtitle 'Urban Pulse'."
+            },
+            "user_request": {
+                "user_intro": "I am the Head Buyer for 'Urban Pulse', a contemporary streetwear brand. We are preparing for our Summer 2025 design kickoff meeting tomorrow.",
+                "instruction": "I've jotted down the key themes for next season in the attached file `trends_brief.txt`. Please review it to identify the three main trends. I need you to create a PowerPoint presentation named `Summer2025_Trends.pptx` to visualize these concepts. For each trend found in the text file, search for a high-quality, relevant streetwear image online, save it to our project folder, and add a slide with the trend name, its description, and the image. Make sure the deck looks structured and professional, with a proper cover slide."
+            },
+            "input_files": [
+                {
+                    "file_name": "trends_brief.txt",
+                    "description": "A text file containing three distinct trend sections. Example content: '1. Digital Lavender: Soft purple hues mixed with metallic accents...' '2. Neo-Utility: Cargo pockets and technical fabrics...' '3. Acid Grunge: Distressed denim and neon splashes...'. The agent must read this to extract the title and body text for each slide."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_summer_streetwear_forecast_deck",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a fashion trend brief, search for representative images for specific micro-trends, and generate a structured PowerPoint presentation featuring side-by-side moodboards and text details for each trend.",
+            "required_mcp": [
+                "filesystem",
+                "google-image-search",
+                "pptx"
+            ],
+            "agent_config": {
+                "role": "Senior Fashion Trend Forecaster",
+                "domain_rules": "1. Presentation Structure: The deck must strictly follow the sequence: Title Slide -> Trend 1 Moodboard -> Trend 1 Details -> Trend 2 Moodboard -> Trend 2 Details. 2. Visual Layout: Moodboard slides must contain exactly 2 images positioned side-by-side (horizontally aligned, e.g., Left=0.5 and Left=5.0) to facilitate visual comparison. 3. Design Consistency: All slides must be processed using the 'apply_professional_design' tool with the 'modern_blue' color scheme."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, Senior Buyer at 'Urban Pulse', a retail chain focusing on youth streetwear. I need to present the Summer 2025 direction to the design team tomorrow.",
+                "instruction": "I've attached a text file `trend_brief_summer_2025.txt` outlining the two key micro-trends for next season. Please read it to understand the visual direction. I need you to search online for 2 high-quality representative images for EACH of the two trends (4 images total). \n\nThen, build a PowerPoint presentation (`Summer2025_Forecast.pptx`) with the following flow:\n1. A Title Slide with the season name.\n2. For the first trend: A 'Moodboard' slide showing the 2 images you found side-by-side, followed by a 'Details' slide listing the keywords from the brief as bullet points.\n3. Repeat the same Moodboard/Details structure for the second trend.\n\nEnsure the images are saved locally before adding them to the slides. Use the 'modern_blue' style for a cohesive look."
+            },
+            "input_files": [
+                {
+                    "file_name": "trend_brief_summer_2025.txt",
+                    "description": "A text file containing the forecast details.\nContent:\n---\nSEASON: Summer 2025 Streetwear\n\nTREND 1: DIGITAL NOMAD\nVisuals: Tech-wear aesthetics, neon zipper accents, reflective fabrics, silver hardware.\nKeywords: Functional, Futuristic, High-vis.\n\nTREND 2: ECO GRUNGE\nVisuals: Distressed organic cotton, earth tones mixed with black, oversized knits, raw hems.\nKeywords: Sustainable, Edgy, Layered.\n---"
+                }
+            ]
+        }
+    ]
+}

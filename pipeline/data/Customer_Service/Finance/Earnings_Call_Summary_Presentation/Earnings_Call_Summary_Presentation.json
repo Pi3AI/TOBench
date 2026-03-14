@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Earnings Call Summary Presentation",
+        "description": "An investor needs a quick PowerPoint summary of a company's recent earnings call available on YouTube. The agent acts as a financial analyst to access the video, retrieve the transcript, and create a slide deck highlighting key financial metrics and statements.",
+        "candidate_mcp": [
+            "youtube",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_earnings_call_slides",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Search for a specific earnings call on YouTube, retrieve the transcript, and create a 3-slide PowerPoint summary including a provided company logo.",
+            "required_mcp": [
+                "youtube",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Communications Specialist",
+                "domain_rules": "1. Slide Structure: The presentation must consist of exactly 3 slides (Title, Highlights, Outlook). 2. Formatting: The presentation must use the 'modern_blue' color scheme to ensure corporate branding consistency."
+            },
+            "user_request": {
+                "user_intro": "I am a junior investment analyst preparing for a Monday morning team briefing. I have the raw materials but need the presentation deck created quickly.",
+                "instruction": "I need a summary presentation for the 'Alphabet Q4 2023 Earnings Call'. First, search for this video on YouTube and retrieve its transcript to understand the key points. Then, create a PowerPoint presentation named `alphabet_q4_summary.pptx` using the 'modern_blue' color scheme. The deck should have three slides: \n1. A Title Slide with the title 'Alphabet Q4 2023 Review'. Please insert the attached `google_logo.png` onto this slide.\n2. A Content Slide titled 'Financial Highlights' containing bullet points of the key revenue or growth figures mentioned.\n3. A Content Slide titled 'Future Outlook' summarizing their strategic focus (like AI or Cloud) in bullet points."
+            },
+            "input_files": [
+                {
+                    "file_name": "google_logo.png",
+                    "description": "A standard colored Google 'G' logo in PNG format with a transparent background, suitable for placement on a white or light-colored presentation slide."
+                }
+            ]
+        },
+        {
+            "task_name": "earnings_video_to_pptx_summary",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Search for a specific earnings call video on YouTube, retrieve its transcript to extract key financial metrics, and generate a formatted 3-slide PowerPoint summary including a title slide with a logo, a highlights slide, and a financial data table.",
+            "required_mcp": [
+                "youtube",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Equity Research Associate",
+                "domain_rules": "1. Visual Consistency: All slides must strictly use the 'modern_blue' color scheme. 2. Branding: The company logo must be placed on the Title Slide at position (left=8.0, top=0.5, width=1.5). 3. Data Representation: Key financial numbers (Revenue, Operating Income, Net Income) must be presented using the 'add_table' tool, not just as text lists."
+            },
+            "user_request": {
+                "user_intro": "An investment portfolio manager preparing for a Monday morning strategy meeting. He needs a quick, professional summary of the latest Microsoft earnings to present to the board.",
+                "instruction": "I need a briefing deck for the 'Microsoft Fiscal Year 2024 First Quarter Earnings Conference Call'. I have the company logo saved as `ms_logo.png`. Please search for the official video on YouTube to get the transcript, then extract the key updates and numbers. Create a PowerPoint presentation named `MSFT_FY24Q1_Summary.pptx` with three slides: 1. A Title Slide featuring the presentation title and the logo I provided. 2. A 'Key Highlights' slide with the main strategic updates as bullet points. 3. A 'Financial Results' slide containing a table with the Revenue, Operating Income, and Net Income figures."
+            },
+            "input_files": [
+                {
+                    "file_name": "ms_logo.png",
+                    "description": "A high-resolution PNG image of the Microsoft logo with a transparent background, to be inserted into the presentation."
+                }
+            ]
+        },
+        {
+            "task_name": "earnings_call_chart_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Retrieve an earnings call transcript from YouTube, extract key financial metrics, and generate a PowerPoint presentation containing a formatted table, a revenue chart, and an executive summary using specific styling.",
+            "required_mcp": [
+                "youtube",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Financial Data Analyst",
+                "domain_rules": "1. Data Integrity: All numbers in tables and charts must be strictly derived from the provided transcript; do not hallucinate estimates. 2. Visual Formatting: All charts must include a visible legend and title; tables must use a header row with the 'modern_blue' color scheme. 3. Presentation Flow: The deck must follow the sequence: Title -> Executive Summary -> Financial Table -> Revenue Chart -> Q&A."
+            },
+            "user_request": {
+                "user_intro": "I am an investment associate at a tech-focused asset management firm. I need to prepare a quick update deck for the morning meeting regarding NVIDIA's latest performance.",
+                "instruction": "I need a summary presentation of NVIDIA's most recent quarterly earnings call. Please search for the official earnings call video on YouTube (look for the most recent quarter available) and extract the full transcript.\n\nFrom the transcript, parse out the 'Total Revenue', 'Data Center Revenue', and 'Gaming Revenue' figures. Then, create a PowerPoint file named `NVDA_Earnings_Update.pptx` with the following slides:\n1. A Title Slide with the text 'NVIDIA Earnings Update' and the company logo (`nvidia_logo.png`) centered.\n2. An Executive Summary slide with 3-5 bullet points covering the key strategic takeaways from the CEO's opening remarks.\n3. A Financials slide containing a **table** listing the three extracted revenue figures (Total, Data Center, Gaming).\n4. A **column chart** slide visually comparing 'Data Center Revenue' vs 'Gaming Revenue' to highlight the segment shift.\n5. A final slide summarizing the most critical question asked by analysts during the Q&A.\n\nEnsure the presentation uses the 'modern_blue' color scheme and looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "nvidia_logo.png",
+                    "description": "A high-resolution PNG image of the NVIDIA logo with a transparent background. This image must be inserted into the title slide using the image management tools."
+                }
+            ]
+        }
+    ]
+}

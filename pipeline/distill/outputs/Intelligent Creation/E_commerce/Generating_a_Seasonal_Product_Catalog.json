@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Generating a Seasonal Product Catalog",
+        "description": "A clothing brand manager wants to create a digital PDF catalog for their new summer collection. They have an Excel sheet with product names, SKUs, prices, and descriptions, along with a folder of professional photos for each item. The agent acts as a catalog designer, laying out the product information and images from the Excel sheet and photo folder into a visually appealing multi-page Word document, then converting it to a PDF.",
+        "candidate_mcp": [
+            "word",
+            "excel",
+            "pdf-mcp-server",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_product_flyer",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a single-page Word document product flyer by combining product information from an Excel sheet and a product image, following a simple layout.",
+            "required_mcp": [
+                "word",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Marketing Assistant",
+                "domain_rules": "1. All documents must be created with the author set to 'Marketing Dept'. 2. The main title of the document should use the 'Heading 1' style. 3. Product prices must be listed on a separate line below the description."
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of a small online boutique called 'Summer Vibes'. We're launching a new T-shirt and I need to create a quick promotional flyer to post on our blog.",
+                "instruction": "Hello, I need some help creating a simple one-page flyer for our new 'Ocean Breeze Tee'. I have all the product details in an Excel file called `product_info.xlsx` and the product photo is `tee_photo.jpg`. Could you please create a Word document for me? The document should have the product name as the main title, followed by the picture, and then the product's description and price from the spreadsheet. Please name the final file `Ocean_Breeze_Flyer.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_info.xlsx",
+                    "description": "A single-sheet Excel file. The sheet is named 'Products' and contains a header row (SKU, ProductName, Description, Price) and one data row for the 'Ocean Breeze Tee'. The agent must extract the 'ProductName', 'Description', and 'Price' from this row to populate the flyer."
+                },
+                {
+                    "file_name": "tee_photo.jpg",
+                    "description": "A standard product photograph of a light blue t-shirt against a neutral background. The agent needs to insert this image into the Word document. No image manipulation is required, only insertion."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_styled_product_catalog",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a multi-page Word catalog by reading product data from Excel, resizing product images to a standard width, and applying custom text styles for formatting, with each product on a separate page.",
+            "required_mcp": [
+                "word",
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Catalog Designer",
+                "domain_rules": "1. Document Title: The catalog must begin with 'Summer Breeze Collection' using the built-in 'Title' style. 2. Image Dimensions: All product images inserted in the document must be exactly 500 pixels wide, with their height adjusted to maintain the original aspect ratio. 3. Price Style: All product prices must be displayed in bold and with a dark red color (#C00000)."
+            },
+            "user_request": {
+                "user_intro": "I am the marketing manager for 'Aura Boutique', a small fashion brand. We are launching our new summer line and need to prepare a digital lookbook for our VIP clients.",
+                "instruction": "Hello, I need your help creating a product catalog for our new 'Summer Breeze' collection. I have provided an Excel sheet named `products.xlsx` and a folder `product_images` with all the photos. First, please create a title page for the catalog with the text 'Summer Breeze Collection'. After the title, please list each product on its own page. For each product, display its photo at the top of the page. Before you insert the photos, please make sure they are all 500 pixels wide, and keep their original proportions. Below the photo, add the product's name. On the next line, add the price, and please make the price text bold and dark red. Finally, add the product description below the price. The final output should be a Word document named `Aura_Boutique_Summer_Catalog.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "products.xlsx",
+                    "description": "An Excel file containing product information for the catalog. It has a single sheet named 'Summer Collection'. The columns are 'ProductName', 'SKU', 'Price', and 'Description'. Each row corresponds to a product, and the 'SKU' column value (e.g., 'SB001') matches the base filename of the corresponding image in the `product_images` folder (e.g., 'SB001.jpg')."
+                },
+                {
+                    "file_name": "product_images/",
+                    "description": "A directory containing multiple JPEG product photos with varying original dimensions and aspect ratios (portrait, landscape, square). Each image is named according to its product SKU (e.g., `SB001.jpg`, `SB002.jpg`, etc.), corresponding to the 'SKU' column in `products.xlsx`. The agent must list files in this directory, get their dimensions, calculate the new height to maintain aspect ratio when width is 500px, resize them, and then insert the processed images into the catalog."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_watermarked_product_catalog",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a multi-page product catalog by processing product data from an Excel file, applying conditional watermarks to images based on a 'Featured' status, and laying out the content in a structured, table-based format within a Word document according to specific branding rules.",
+            "required_mcp": [
+                "word",
+                "excel",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Catalog Designer",
+                "domain_rules": [
+                    "1. Product names must use 'ProductTitle' style: Arial, 14pt, Bold.",
+                    "2. Product prices must use 'ProductPrice' style: Arial, 12pt, Bold, Color #D9534F.",
+                    "3. All product images must be resized to a standard width of 300 pixels before insertion."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am the marketing manager for 'Sunset Apparel,' a clothing brand. We are launching our new summer collection and need to create a digital catalog for our distributors.",
+                "instruction": "Hello, I need your help preparing our 'Summer 2024 Collection' catalog. I have provided an Excel file `product_list.xlsx` which contains all the product information, including names, descriptions, prices, categories, and image filenames. There's also a column indicating if an item is a 'Featured' product. All the corresponding images are in the `product_images` folder.\n\nHere is the process I need you to follow:\nFirst, for every product image, I need you to standardize its size by making sure the width is exactly 300 pixels while maintaining the aspect ratio. For any product that is marked as 'Featured' in the Excel sheet, please add a 'Bestseller!' watermark to the bottom-left corner of its image.\n\nNext, please create a new Word document. The main title of the document should be 'Sunset Apparel - Summer 2024 Collection'. The document should be organized by product category from the Excel sheet. Please create a main section heading for each category.\n\nWithin each category section, please present each product in a two-column layout. The left column should contain the processed product image, and the right column should contain the product's name, its description, and its price, each on a new line. Please make sure the product names and prices stand out visually.\n\nFinally, please save the completed catalog as `Summer_Catalog_2024.docx`. I will handle converting it to a PDF later. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_list.xlsx",
+                    "description": "An Excel spreadsheet with a single sheet named 'Products'. It contains the columns: 'ProductID', 'ProductName', 'Category', 'Description', 'Price', 'ImageFile', and 'Featured'. The 'Category' column includes values like 'T-Shirts', 'Shorts', and 'Hats'. The 'ImageFile' column contains filenames like `ss001.jpg`, `ss002.jpg`, etc. The 'Featured' column contains either 'Yes' or 'No', which is critical for the agent to identify which images require watermarking."
+                },
+                {
+                    "file_name": "product_images/",
+                    "description": "A directory named `product_images` containing multiple JPEG files, such as `ss001.jpg`, `ss002.jpg`, and `ss003.jpg`. Each file is named according to the 'ImageFile' column in `product_list.xlsx`. The images have varying original dimensions. The agent must check the 'Featured' column in the Excel file for each image to determine whether a 'Bestseller!' watermark should be applied."
+                }
+            ]
+        }
+    ]
+}

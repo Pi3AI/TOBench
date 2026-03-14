@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Video Ad Localization for Global Markets",
+        "description": "An advertising manager has a raw video ad produced in English and an SRT subtitle file. They need to create a localized version for mobile viewing. The agent acts as a video editor to burn the subtitles onto the video and change the aspect ratio to vertical (9:16) for TikTok/Reels.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "localize_ad_vertical_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a standard landscape video ad into a vertical format with burned-in subtitles for social media distribution.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": "1. Aspect Ratio: The final video must be in vertical 9:16 format (e.g., for TikTok/Reels). Use padding (black bars) if necessary to preserve the full original image. \n2. Subtitles: Subtitles must be hardcoded (burned) into the video with high contrast (e.g., white text with black outline) to ensure readability."
+            },
+            "user_request": {
+                "user_intro": "I am a digital marketing manager preparing a campaign for a new product launch on social media.",
+                "instruction": "I have the finished landscape commercial video (`landscape_ad.mp4`) and the corresponding subtitle file (`english.srt`). I need this ready for our TikTok channel. Please process the video to make it vertical (9:16 aspect ratio) so it fits the mobile screen properly—don't crop out any footage, just pad it. Also, burn the subtitles onto the video so users watching without sound can read them. Save the final result as `tiktok_ready_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "landscape_ad.mp4",
+                    "description": "A 15-second promotional video in standard 16:9 landscape orientation (1920x1080). It features product shots and voiceover narration."
+                },
+                {
+                    "file_name": "english.srt",
+                    "description": "A standard SubRip subtitle file containing the English transcription of the video's voiceover, time-synced to the audio track of 'landscape_ad.mp4'."
+                }
+            ]
+        },
+        {
+            "task_name": "localize_video_ad_tiktok",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a raw landscape video into a localized vertical TikTok ad by trimming, changing aspect ratio, burning styled subtitles, adding a translucent watermark, and ensuring specific codec standards.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Specialist",
+                "domain_rules": "1. Mobile Compatibility: Final video deliverables must use 'libx264' video codec and 'aac' audio codec to ensure smooth playback on all devices. 2. Subtitle Legibility: When burning subtitles, always use a font size of 24 and 'bottom-center' alignment (alignment code 2) to match platform standards. 3. Branding Consistency: Watermark logos must always be applied with 0.8 opacity to remain visible without obstructing content."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Digital Marketing Manager preparing assets for a new viral campaign launch tomorrow.",
+                "instruction": "I have the raw footage `summer_campaign.mp4` and the translated subtitles `captions.srt`. I need you to create a 15-second teaser specifically for TikTok. Please trim the video to keep just the first 15 seconds, and convert the layout to a vertical 9:16 aspect ratio (keep the original video content fully visible by adding black bars if needed). You also need to burn the subtitles into the video so they are hardcoded. Finally, place our company logo `logo.png` in the top-right corner; make sure it's slightly transparent so it doesn't block the view. Save the final result as `final_tiktok_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "summer_campaign.mp4",
+                    "description": "A 1920x1080 (16:9 Landscape) raw video file, duration 00:00:45. It contains the high-quality source footage."
+                },
+                {
+                    "file_name": "captions.srt",
+                    "description": "A standard SubRip subtitle file containing the dialogue text synchronized for the video."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A high-resolution transparent PNG image of the company logo, to be used as an overlay watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "localize_ad_for_tiktok_campaign",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a raw landscape video into a TikTok-ready vertical format by removing silence, adding padding, burning styled subtitles, and applying a brand watermark according to strict guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Social Media Video Editor",
+                "domain_rules": "1. Format Compliance: All TikTok outputs must be Vertical (9:16). Use 'pad' mode with 'black' background to preserve original footage. 2. Subtitle Styling: Subtitles must be burned in using Font: 'Arial', Size: 24, Color: 'yellow', and Alignment: Bottom-Center. 3. Branding: The brand logo must be overlaid in the 'top_right' corner for the entire duration."
+            },
+            "user_request": {
+                "user_intro": "Sarah, Marketing Lead at 'GlobeTrotters Travel'. She has raw assets for the 'Summer Escape' campaign but lacks video editing software.",
+                "instruction": "I need to get our 'Summer Escape' video ready for the TikTok channel today. I've uploaded the raw landscape footage (`raw_footage.mp4`), the subtitle file (`captions.srt`), and our logo (`logo.png`). \n\nPlease process the video to remove that awkward silence at the very beginning. Then, make sure it fits the vertical TikTok format properly—don't crop out any scenery, just fill the rest. Finally, apply the subtitles and the logo according to our standard brand guidelines. I need the final file named `final_tiktok_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_footage.mp4",
+                    "description": "A 1920x1080 (16:9) landscape video clip (30 seconds). It contains scenic travel shots. The first 3 seconds are completely silent audio-wise and need to be removed."
+                },
+                {
+                    "file_name": "captions.srt",
+                    "description": "A standard SubRip subtitle file containing English voiceover text synchronized to the speech in the video."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A transparent PNG image of the 'GlobeTrotters' company logo, to be used as a watermark."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,111 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Insurance",
+    "domain": {
+        "name": "Auto Insurance Claim Submission from Dashcam Footage",
+        "description": "A driver was involved in a minor traffic accident and captured the event on their dashcam. They need to submit a formal claim report. The agent acts as a claims assistant, analyzing the provided video footage to extract key moments (like the point of impact), capturing still frames as evidence, and compiling everything into a structured incident report.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_dashcam_accident_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a user-provided dashcam video of a minor car accident, extracts a short clip of the impact, and creates a simple Word document summarizing the incident details.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Assistant",
+                "domain_rules": "1. The final report must be named 'Incident_Report_[PolicyNumber].docx'. 2. The report must contain a level 1 heading titled 'Incident Summary'. 3. The summary must include the claimant's name, policy number, and the location of the incident."
+            },
+            "user_request": {
+                "user_intro": "My name is Sarah Jenkins, and my auto insurance policy number is AXA4588102. I was just in a minor accident at the corner of Maple Avenue and 4th Street.",
+                "instruction": "Hello, I need to file a claim and I'm hoping you can help me prepare the initial report. My dashcam captured the whole thing, and I've uploaded the video as `dashcam_video.mp4`. In the video, you can see the other car failed to stop at the stop sign and hit me. The collision happens right at the 8-second mark. Could you please create a simple Word document for me? The document should summarize the incident with my name, policy number, and the location. Also, please create a separate, short video clip that just shows the two seconds right around the impact—from second 7 to second 9—and save it as `impact_clip.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_video.mp4",
+                    "description": "A 20-second dashcam video recorded on a clear day. The video shows the driver approaching an intersection. At the 8-second mark, a white SUV is clearly visible running a stop sign from the right and colliding with the front passenger side of the driver's vehicle."
+                }
+            ]
+        },
+        {
+            "task_name": "auto_insurance_claim_report_from_dashcam",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze dashcam footage and still photos of a car accident, trim a clip of the impact, and compile a structured insurance claim report in a Word document with selected images as evidence.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Assistant",
+                "domain_rules": "1. The final report must be named `ClaimReport_[PolicyNumber].docx`. 2. The report must contain three sections with these exact titles: 'Claimant Information', 'Incident Details', and 'Visual Evidence'. 3. Each image inserted into the 'Visual Evidence' section must be followed by a short, descriptive paragraph caption."
+            },
+            "user_request": {
+                "user_intro": "My name is John Doe, and my car insurance policy number is ABC12345. My vehicle is a blue sedan with license plate DRV-SAFE. The other involved party was driving a red SUV with license plate RD-RUNR.",
+                "instruction": "Hello, I need to file a claim for a minor accident that just happened. I have the dashcam video (`dashcam_footage.mp4`) and some pictures I took at the scene (`scene_photo_1.jpg`, `scene_photo_2.jpg`, `damage_photo.jpg`). The accident occurred on December 10, 2024, around 2:30 PM at the intersection of Main Street and Oak Avenue. The red SUV failed to stop at a stop sign and collided with the front right side of my car. Could you please review all the files to understand the situation, then create a formal claim report for me in a Word document? The report should include my information, a summary of the incident based on the video, and the most important photos as visual proof. Also, please create a short video clip that only shows the 5 seconds around the moment of impact and name it `impact_clip.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_footage.mp4",
+                    "description": "A 15-second dashcam video. The user's car is driving towards an intersection. A red SUV approaches from the right. At the 8-second mark, the SUV runs a clearly visible stop sign and hits the front-right of the user's car. The sound of the impact is audible."
+                },
+                {
+                    "file_name": "scene_photo_1.jpg",
+                    "description": "A clear, wide-angle photo taken after the accident. It shows the final resting positions of the blue sedan and the red SUV in the intersection. The stop sign that the SUV should have obeyed is clearly visible in the frame. This is the most crucial photo for establishing fault."
+                },
+                {
+                    "file_name": "scene_photo_2.jpg",
+                    "description": "Another photo from the side, showing the two cars and other traffic. It provides context but is less critical for determining fault than `scene_photo_1.jpg`."
+                },
+                {
+                    "file_name": "damage_photo.jpg",
+                    "description": "A close-up photograph showing the dent and scrapes on the front-right fender and bumper of the user's blue sedan. This image is essential for documenting the damage."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_insurance_claim_from_dashcam",
+            "task_difficulty": "hard",
+            "turn_mode": "multi_turn",
+            "task_description": "Analyze dashcam footage and a damage photo from a car accident. Anonymize the license plate in the photo. Compile a detailed event timeline. Finally, populate an official insurance claim form (Word template) with the gathered information and the processed image.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Processing Specialist",
+                "domain_rules": "1. All submitted evidence photos must have license plates and faces pixelated for privacy using a 16x16 block size. 2. Incident reports must include a timeline table with three key events: 'Pre-Incident Action', 'Point of Impact', and 'Post-Incident State'. 3. The final claim document must be named 'Claim_Report_[ClaimantLastName]_[Date].docx', using YYYYMMDD format for the date."
+            },
+            "user_request": {
+                "user_intro": "My name is John Davis, my policy number is AXA-123456789, and my car is a blue 2022 Toyota Camry with license plate 'JD-55-CAR'. The accident happened today, December 11, 2025.",
+                "instruction": "Hi, I was just in a minor car accident and I need to file a claim. I'm a bit shaken up. My dashcam caught the whole thing. I've uploaded the video as `dashcam_footage.mp4`. I also took a picture of the damage to my front bumper, `damage_photo.jpg`. Could you please look at these and prepare the evidence for my claim? I need a summary of what happened and the important visual evidence prepared correctly. Please make sure everything is professional and respects privacy.\n<Second Turn>\nThanks, that looks like a good start. My insurance company just sent me their official form, `claim_form_template.docx`. It has a bunch of placeholders like `[CLAIMANT_NAME]`, `[POLICY_NUMBER]`, `[INCIDENT_DESCRIPTION]`, `[INCIDENT_TIMELINE_TABLE]`, and `[DAMAGE_PHOTO_HERE]`. Can you please fill this form out with all the information you gathered, including the anonymized photo of the damage, and save the final report?"
+            },
+            "input_files": [
+                {
+                    "file_name": "dashcam_footage.mp4",
+                    "description": "A 30-second dashcam video. It starts with the user's car waiting at a red light. At the 10-second mark, the light turns green and the user's car begins to proceed through the intersection. At the 15-second mark, a white sedan (license plate 'OTHER-123') runs its red light from the cross-street. The impact occurs at the 17-second mark, hitting the user's front bumper. The video continues for another 13 seconds showing the cars stopped."
+                },
+                {
+                    "file_name": "damage_photo.jpg",
+                    "description": "A clear, well-lit photo of the front of a blue Toyota Camry. There is visible damage (cracked bumper, dented hood) on the front-right side. The car's license plate 'JD-55-CAR' is clearly visible in the center. The license plate occupies the image region from pixel coordinates (x=400, y=600) to (x=650, y=680). No human faces are visible."
+                },
+                {
+                    "file_name": "claim_form_template.docx",
+                    "description": "A standard Word document for an insurance claim. It contains a title 'Official Incident Report' and several sections with placeholder text. Key placeholders include: 'Claimant Name: [CLAIMANT_NAME]', 'Policy Number: [POLICY_NUMBER]', 'Date of Incident: [DATE]', 'Incident Description: [INCIDENT_DESCRIPTION]'. It also has a specific paragraph 'Please insert the event timeline table below this line. [INCIDENT_TIMELINE_TABLE]' and another paragraph 'Insert anonymized photo of vehicle damage below. [DAMAGE_PHOTO_HERE]'."
+                }
+            ]
+        }
+    ]
+}

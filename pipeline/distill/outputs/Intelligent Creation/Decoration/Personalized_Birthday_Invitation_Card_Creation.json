@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Decoration",
+    "domain": {
+        "name": "Personalized Birthday Invitation Card Creation",
+        "description": "A parent is planning a child's birthday party and wants to create a unique invitation. They provide a favorite photo of their child and the party details (date, time, location). The agent acts as a graphic designer, cropping the photo, maybe generating a themed background, and laying out the text to create a beautiful invitation document.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_birthday_invitation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a space-themed background image, crop a child's photo, and combine them with party details into a Word document to create a birthday invitation card.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Design Assistant",
+                "domain_rules": [
+                    "1. The final invitation must be saved as 'Leo_Birthday_Invitation.docx'.",
+                    "2. The main title of the invitation must be 'You're Invited to a Space Adventure!'.",
+                    "3. The generated background image must be placed first in the document."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a parent planning my son Leo's 5th birthday party. I'm not very good with design software and need help creating a simple invitation.",
+                "instruction": "Hello! I need some help making a birthday invitation for my son, Leo. He's turning 5 and is obsessed with space. Could you please create a fun background with rockets and planets? I've attached a photo of him, `leo_photo.jpg`; please crop it so it just shows his face and shoulders. Then, can you put everything together into a document? The party details are: It's for Leo's 5th Birthday, on Saturday, November 15th, 2024, from 2:00 PM to 4:00 PM, at 123 Fun Street, Playtown. Please also add a line to 'RSVP to Sarah at (555) 123-4567'. Thank you!"
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_photo.jpg",
+                    "description": "A portrait photo of a young boy smiling against a park background. The agent needs to identify the boy's face and shoulders and crop the image to isolate him from the distracting background elements."
+                }
+            ]
+        },
+        {
+            "task_name": "dinosaur_birthday_invitation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a personalized dinosaur-themed birthday invitation card. This involves generating a themed background image, cropping a child's photo to focus on their face, and combining these elements with party details into a formatted Word document.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Design Assistant",
+                "domain_rules": "1. Main Title ('You're Invited!'): Use a playful, bold font (e.g., Comic Sans MS), size 24pt. 2. Image Placement: The themed background should be the first element, followed by the main title, and then the cropped child's photo. 3. Final Output: The final document must be named 'Leo_Birthday_Invitation.docx'."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a parent planning a birthday party for my son, Leo, who is turning 5.",
+                "instruction": "Hi there! I need help creating a birthday invitation for my son, Leo. He's turning 5 and is obsessed with dinosaurs. The party will be on Saturday, October 26th, 2024, from 2:00 PM to 4:00 PM at our home, 123 Dino Lane, Fossil Creek. For the design, could you please create a fun, cartoonish background with a friendly T-Rex and a volcano? Also, I've attached a photo of Leo, `leo_photo.jpg`. Please use it, but crop it to focus just on his smiling face. Please put 'You're Invited!' at the top, followed by the photo, and then all the party details. Please also add a request to RSVP to me, Sarah, at 555-0101 by October 20th. Can you put all of this together into a single-page Word document for me?"
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_photo.jpg",
+                    "description": "A full-body photograph of a young boy smiling happily. He is standing in a park with trees and a playground visible in the background. The task requires the agent to identify the boy's face and crop the image to isolate his head and shoulders, removing the distracting background, for use in the invitation."
+                }
+            ]
+        },
+        {
+            "task_name": "themed_birthday_invitation_with_generated_art",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a personalized birthday invitation by cropping a child from a group photo, generating a custom-themed background image based on a creative prompt, and combining these elements with formatted party details into a Word document.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Creative Design Assistant",
+                "domain_rules": "1. The generated background image must have a 4:3 aspect ratio to suit a standard invitation layout. 2. The main invitation title must use a decorative, fun font style, while all other party details must use a clear, sans-serif font (e.g., Arial) at 12pt size. 3. The final document must be named `[Child'sName]_Birthday_Invitation.docx`."
+            },
+            "user_request": {
+                "user_intro": "My name is Sarah, and I am planning my son Leo's 7th birthday party. The party will be held on November 16th, 2024, from 2:00 PM to 4:00 PM at 123 Funland Park. RSVPs should be directed to me, Sarah, at 555-9876.",
+                "instruction": "Hello! I need your help to create a special birthday invitation for my son, Leo. I have uploaded a group photo, `leo_and_friends.jpg`, from a recent trip. My son Leo is the one in the center wearing the red shirt; please use only his picture for the invitation. For the theme, Leo is obsessed with space, so I want a background that looks like 'a magical cartoon spaceship adventure among sparkling stars and friendly, colorful planets'. Please generate a new image for this background. After that, please create a Word document for the invitation. The document should feature the space background you created, with the cropped photo of Leo placed nicely on it. Then, please add all the party details. I want the main title to look fun and exciting, but the specific information about the party should be very clear and easy for other parents to read."
+            },
+            "input_files": [
+                {
+                    "file_name": "leo_and_friends.jpg",
+                    "description": "A horizontal group photo of three young children standing in a park. The target child, Leo, is positioned in the center of the frame, wearing a bright red t-shirt and smiling directly at the camera. The child to his left wears a blue shirt, and the child to his right wears a yellow shirt. The agent must crop the image to isolate only Leo."
+                }
+            ]
+        }
+    ]
+}

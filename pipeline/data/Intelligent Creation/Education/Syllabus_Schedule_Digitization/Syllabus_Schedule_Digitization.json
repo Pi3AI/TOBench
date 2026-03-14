@@ -1,0 +1,96 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Syllabus Schedule Digitization",
+        "description": "A student has a screenshot image of their semester course schedule table. They need these dates, times, and course names entered into an Excel sheet to track their deadlines effectively. The agent acts as a personal scheduler.",
+        "candidate_mcp": [
+            "excel",
+            "Image-Processing-Toolkits",
+            "time",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "digitize_exam_schedule_to_excel",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract exam schedule details from a screenshot image and save them into a specific Excel spreadsheet with basic header formatting.",
+            "required_mcp": [
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Academic Scheduler",
+                "domain_rules": "1. Output Specification: The file must be named 'Exams.xlsx' and the data must be on a worksheet named 'Finals'. 2. Formatting: The header row (A1:C1) must be formatted with Bold text. 3. Accuracy: Transcribe the Date, Exam Name, and Time columns exactly as they appear in the source image."
+            },
+            "user_request": {
+                "user_intro": "I am a college freshman who struggles to keep track of exam dates because I only have a photo of the schedule pinned to a notice board.",
+                "instruction": "I've uploaded a picture of my final exam schedule, `final_exams.png`. Please help me digitize this. Create an Excel file for me that lists the Date, Exam Name, and Time in separate columns. Make sure the worksheet is named 'Finals' and apply bold formatting to the header row so it looks tidy."
+            },
+            "input_files": [
+                {
+                    "file_name": "final_exams.png",
+                    "description": "A clear image of a printed table listing final exams. The table has three columns: 'Date', 'Exam Name', and 'Time'. Content includes:\n- 2024-12-15 | Introduction to Psychology | 09:00 AM\n- 2024-12-17 | Calculus I | 01:00 PM\n- 2024-12-19 | World History | 10:00 AM"
+                }
+            ]
+        },
+        {
+            "task_name": "syllabus_digitization_and_cleaning",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw screenshot of a course schedule by cropping out phone UI elements, then digitize the schedule into an Excel file, calculating end times using the provided duration.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Schedule Assistant",
+                "domain_rules": "1. Image Cropping: The final image `clean_schedule.png` must strictly exclude the phone's status bar and any bottom advertisements, retaining only the schedule list.\n2. Time Format: All times entered into the Excel sheet (Start and End) must be in 24-hour format (HH:MM).\n3. Excel Styling: The header row (A1:E1) must be formatted with Bold text."
+            },
+            "user_request": {
+                "user_intro": "Jamie, a busy university student who manages everything on their phone but needs a desktop-friendly schedule to track classes effectively.",
+                "instruction": "I've taken a screenshot of my course list for this semester, but it's cluttered with my phone's status bar and an annoying ad at the bottom. The file is named `raw_schedule.png`. First, please crop the image to keep only the actual schedule list (removing the top bar and bottom ad) and save the cleaned version as `clean_schedule.png`.\n\nNext, I need you to create an Excel file named `My_Schedule.xlsx` with the data from the image. The columns should be: 'Course', 'Day', 'Start Time', 'Duration', and 'End Time'.\n\nThe image only lists the Start Time and Duration (e.g., '90 mins'). Please use the time tool to accurately calculate the 'End Time' for each class by adding the duration to the start time. Ensure the table looks professional by making the header row bold."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_schedule.png",
+                    "description": "A vertical smartphone screenshot (1080x1920 pixels). The top 100 pixels contain the phone status bar (clock, battery, signal). The bottom 150 pixels contain a banner advertisement. The middle section displays a clear, text-based list of courses. Sample row content: 'BIO101: Biology | Tue | 02:00 PM | 90 mins | Room Science-A'. Other rows follow the same format with different courses, days, and times."
+                }
+            ]
+        },
+        {
+            "task_name": "semester_schedule_merge_and_digitize",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Correct a rotated syllabus photo, extract topic data, combine it with a weekly schedule grid, and generate a detailed Excel study plan with calculated dates and formatted headers.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Academic Planning Assistant",
+                "domain_rules": "1. Visual Data Integrity: Before extracting text from raw photos, standardizing them (e.g., correcting rotation) is mandatory to ensure reading accuracy. 2. Calendar Logic: Dates must be derived calculationally relative to the semester start date, strictly matching the days of the week found in the visual schedule grid. 3. Exception Handling: Specific calendar exceptions (holidays) provided by the user must explicitly overwrite standard schedule entries (e.g., marking 'HOLIDAY' instead of a topic)."
+            },
+            "user_request": {
+                "user_intro": "I am Jamie, a university student juggling a heavy course load. I have my schedule visuals scattered and need them in a structured Excel format to import into my personal planner.",
+                "instruction": "I need your help digitizing the schedule for my 'Machine Learning' course for the first month of the semester. I have two files:\n1. `class_schedule.png`: A screenshot of my weekly grid showing class times and rooms.\n2. `syllabus_photo.jpg`: A photo of the topic list by week. Note: I took this photo in a hurry, and it's rotated 90 degrees clockwise. Please rotate it upright first so you can read it clearly, and save the fixed version as `syllabus_upright.jpg` for my records.\n\nAfter fixing the image, please create an Excel file named `ML_Schedule.xlsx`. It should list every class session for Weeks 1 through 4.\n\nRequired Columns: **Date**, **Day**, **Time**, **Location**, **Topic**.\n\n**Details:**\n- Semester Start: Monday, October 2, 2023.\n- Holiday: Monday, October 9, 2023. For this date, list the Topic as 'HOLIDAY - NO CLASS' and leave Time/Location empty.\n- Topics: Map the weekly topic from the syllabus to each class session in that week.\n- Styling: Make the header row (Row 1) **Bold** with a **Yellow** background."
+            },
+            "input_files": [
+                {
+                    "file_name": "class_schedule.png",
+                    "description": "A clear digital screenshot of a weekly timetable grid. Columns represent days (Mon-Fri). The grid shows 'CS440 Machine Learning' is scheduled on **Mondays and Wednesdays** from **14:00 to 15:30** in **Room 405**."
+                },
+                {
+                    "file_name": "syllabus_photo.jpg",
+                    "description": "A photo of a printed syllabus list that is **rotated 90 degrees clockwise** (the text runs vertically downwards). Once rotated upright, the text clearly lists: 'Week 1: Supervised Learning', 'Week 2: Neural Networks', 'Week 3: Backpropagation', 'Week 4: Convolutional Networks'."
+                }
+            ]
+        }
+    ]
+}

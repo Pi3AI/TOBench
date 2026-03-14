@@ -1,0 +1,109 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Social Media to Itinerary Converter",
+        "description": "A user provides screenshots of travel landmarks from Instagram and wants a detailed day-by-day Word itinerary identifying these locations and adding map details. The agent acts as a personal travel planner who translates visual inspiration into actionable plans.",
+        "candidate_mcp": [
+            "google-image-search",
+            "google_map",
+            "word",
+            "weather"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_paris_itinerary_from_landmarks",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify landmarks from user-provided photos, check the weather forecast for specific dates, and compile the information into a structured Word document itinerary.",
+            "required_mcp": [
+                "word",
+                "weather",
+                "google_map"
+            ],
+            "agent_config": {
+                "role": "Personal Travel Planner",
+                "domain_rules": "1. Document Structure: The document must start with a 'Heading 1' title, followed by a weather summary paragraph, and then a table.\n2. Table Content: The table must contain exactly three columns: 'Attraction Name', 'Address', and 'Notes'.\n3. Weather Scope: The weather summary must explicitly cover the specific travel dates provided by the user."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, an enthusiastic traveler planning a surprise weekend trip to Paris for my partner from May 10, 2025, to May 11, 2025.",
+                "instruction": "I found photos of two must-visit spots on Instagram (`photo_landmark_1.jpg` and `photo_landmark_2.jpg`), but I didn't save their names. Please look at the images to identify these places. Then, check the weather in Paris for my travel dates and create a Word document named `Paris_Itinerary.docx`. This document should include a title 'Weekend in Paris', a brief weather forecast section, and a table listing the attractions with their full addresses."
+            },
+            "input_files": [
+                {
+                    "file_name": "photo_landmark_1.jpg",
+                    "description": "A clear, high-quality daytime photograph of the Eiffel Tower in Paris, taken from the Champ de Mars, showing its distinct iron lattice structure."
+                },
+                {
+                    "file_name": "photo_landmark_2.jpg",
+                    "description": "A photograph of the Louvre Museum's glass pyramid entrance in the Napoleon Courtyard during the day, with the historic palace visible in the background."
+                }
+            ]
+        },
+        {
+            "task_name": "kyoto_visual_itinerary_creation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Identify landmarks from user-provided photos, retrieve their addresses and the weather forecast for a specific date, search for a representative local food image, and compile all information into a structured Word itinerary.",
+            "required_mcp": [
+                "google_map",
+                "weather",
+                "word",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Personal Travel Planner",
+                "domain_rules": "1. Document Structure: Begin with a 'Trip Summary' section (Date & Weather), followed by a section for each location, and end with a 'Dining Recommendation'.\n2. Location Details: For each identified landmark, include the Name (Heading 2), the exact Address (text), and insert the original user-provided photo.\n3. Dining Section: Search for, download, and insert one high-quality image of a traditional 'Kaiseki' meal at the end of the document."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a photography enthusiast planning a solo day trip to Kyoto, Japan, on May 20, 2025.",
+                "instruction": "I found two beautiful spots in Kyoto on social media (see `shrine_gates.jpg` and `golden_temple.jpg`), but I don't know their actual names or addresses. Please recognize these locations for me and generate a Word itinerary named `Kyoto_Trip.docx`. The document should include the weather forecast for my travel date (2025-05-20), the correct name and address for each spot, and the photos I provided. Additionally, I'd like to try a traditional Kaiseki meal, so please find a nice picture of one online, save it locally, and add it to the itinerary as a food suggestion."
+            },
+            "input_files": [
+                {
+                    "file_name": "shrine_gates.jpg",
+                    "description": "A visually distinct photo of the Fushimi Inari Taisha, showing the iconic path lined with thousands of vermilion torii gates winding up the mountain."
+                },
+                {
+                    "file_name": "golden_temple.jpg",
+                    "description": "A clear photo of Kinkaku-ji (The Golden Pavilion), depicting the gold-leaf-covered Zen temple reflecting in the Kyoko-chi (Mirror Pond) surrounded by trees."
+                }
+            ]
+        },
+        {
+            "task_name": "itinerary_generation_from_visual_landmarks",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Identify landmarks from user-provided photos, determine the optimal visitation order based on geographic location (South to North), check weather conditions, and generate a formatted Word itinerary with a schedule table and embedded images.",
+            "required_mcp": [
+                "google-image-search",
+                "google_map",
+                "word",
+                "weather"
+            ],
+            "agent_config": {
+                "role": "Senior Travel Itinerary Specialist",
+                "domain_rules": "1. Document Structure: The final Word document must use 'Heading 1' for the main title and 'Heading 2' for major sections (e.g., 'Weather Forecast', 'Route Plan'). 2. Visual Formatting: All inserted images must be resized to a width of 300 points to ensure they fit neatly within the document pages. 3. Table Styling: The schedule must be presented in a table where the header row is highlighted (e.g., using 'highlight_table_header') and rows have alternating colors for professional readability."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a travel photographer planning a specific photography trip to San Francisco on October 15, 2025.",
+                "instruction": "I have three photos of locations in San Francisco that I want to visit, but I don't know their exact names. You can find them attached as `sf_spot_1.jpg`, `sf_spot_2.jpg`, and `sf_spot_3.jpg`.\n\nPlease perform the following steps:\n1. Identify the name of each landmark shown in the photos.\n2. Check the weather forecast for San Francisco on October 15, 2025.\n3. Determine the geographical location (latitude) of each spot and plan a route starting from the southernmost location and moving north, to minimize backtracking.\n4. Create a Word document named `SF_Photography_Itinerary.docx` containing:\n   - A brief summary of the weather for that day.\n   - A schedule table listing the locations in the calculated order (South to North).\n   - My original photos inserted into the document under their respective location sections or descriptions.\n\nEnsure the document is professionally formatted according to standard travel agency guidelines."
+            },
+            "input_files": [
+                {
+                    "file_name": "sf_spot_1.jpg",
+                    "description": "A clear photo of the 'Painted Ladies', the famous row of Victorian houses with the modern San Francisco skyline in the background."
+                },
+                {
+                    "file_name": "sf_spot_2.jpg",
+                    "description": "A photo of the 'Palace of Fine Arts' in San Francisco, featuring the large classical rotunda and colonnades next to a lagoon."
+                },
+                {
+                    "file_name": "sf_spot_3.jpg",
+                    "description": "A photo of the 'Golden Gate Bridge' taken from Battery Spencer, showing the red bridge spanning the strait."
+                }
+            ]
+        }
+    ]
+}

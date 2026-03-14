@@ -1,0 +1,91 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Visa Application Photo Compliance",
+        "description": "A traveler applying for a visa has a high-resolution casual portrait and needs it cropped, resized, and formatted to meet specific embassy dimension requirements found online. The agent acts as a visa document specialist who ensures photo compliance.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "google-search",
+            "filesystem",
+            "browser_evaluate"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "us_visa_photo_compliance",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Search for US Visa digital photo requirements and process a raw portrait into a compliant 600x600 pixel square image.",
+            "required_mcp": [
+                "google-search",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visa Document Specialist",
+                "domain_rules": "1. Verify Dimensions: Use Google Search to confirm the minimum pixel dimensions for US Visa digital photos (typically 600x600). 2. Center & Crop: Perform a center crop to create a square image before resizing to avoid distortion. 3. Output Specs: Final image must be exactly the minimum required dimensions and saved as a JPEG."
+            },
+            "user_request": {
+                "user_intro": "Alex, a university student preparing a J-1 visa application for an exchange semester in the United States.",
+                "instruction": "I need help preparing my photo for the online US Visa application. I have a raw photo named `portrait_raw.jpg`. First, please search online to confirm the official minimum pixel dimensions for a US Visa digital photo. Once you have the numbers, crop my photo to a square (please just crop the center so I remain in the middle) and resize it to those exact minimum dimensions. Save the final compliant image as `visa_submission.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "portrait_raw.jpg",
+                    "description": "A high-resolution (2400x3000 pixels) portrait photo of the user against a white background. The subject is perfectly centered in the frame. The agent must use this file's dimensions to calculate the correct coordinates for a square center crop."
+                }
+            ]
+        },
+        {
+            "task_name": "us_visa_photo_compliance_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Search for official US visa digital photo requirements and process a raw user photo by visually determining the face location to crop and resize it to meeting the specific pixel standards.",
+            "required_mcp": [
+                "google-search",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Visa Document Compliance Specialist",
+                "domain_rules": "1. Requirement Verification: Always use Google Search to verify current digital image requirements (dimensions in pixels, aspect ratio) before processing. 2. Visual Centering: The final crop must center the subject's head within the frame according to the visual standards found (e.g., eyes located between 56% and 69% of the image height). 3. Minimum Compliance: Target the minimum valid pixel dimensions (e.g., 600x600) to ensure the file is lightweight but compliant."
+            },
+            "user_request": {
+                "user_intro": "Mark, a software developer applying for a B2 tourist visa to the United States.",
+                "instruction": "I am completing my DS-160 visa application form for the US and need to upload a compliant digital photo. I have a raw high-resolution picture, `portrait_raw.jpg`, taken against a white wall. I am unsure of the exact digital specifications (pixel size, aspect ratio, head position). Please search for the official US Department of State digital photo requirements. Then, visually analyze my photo to determine the correct crop area, crop it to be square and centered on my face, and resize it to the minimum required pixel dimensions. Save the final file as `us_visa_compliant.jpg`."
+            },
+            "input_files": [
+                {
+                    "file_name": "portrait_raw.jpg",
+                    "description": "A high-resolution (3000x4000 px) color portrait of a man standing against a plain white wall. The subject is in the center, but the image is in portrait orientation (3:4) with significant empty space above and below. The agent must visually estimate the coordinates (x, y, width, height) to create a square crop that properly centers the head according to visa standards."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_canadian_digital_visa_photo",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Search for official Canadian Visitor Visa digital photo requirements, then crop and resize a high-resolution waist-up portrait to strictly meet the specified pixel dimensions and file size limits, iteratively adjusting quality if necessary.",
+            "required_mcp": [
+                "google-search",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Immigration Document Specialist",
+                "domain_rules": "1. Official Compliance: Strictly adhere to the latest found official digital photo specifications (min/max pixel dimensions, aspect ratio, file size range) for a Canadian Visitor Visa. 2. File Validation: The final image must be verified to be within the allowable file size limit (in KB/MB); if the processed file is too large, compression quality or dimensions must be adjusted. 3. Visual Composition: The crop must result in a professional head-and-shoulders framing where the face is centered and occupies the correct proportion of the image as per standard visa guidelines."
+            },
+            "user_request": {
+                "user_intro": "I am a freelance travel photographer helping a client submit an urgent online application for a Canadian Visitor Visa.",
+                "instruction": "I have a raw, high-resolution photo of my client, `raw_portrait.jpg`, taken against a white wall. I need you to first find the official *digital* photo specifications for the Canadian Visitor Visa online application (specifically the required pixel dimensions, aspect ratio, and minimum/maximum file size in KB/MB). Once you have the rules, process the raw photo to strictly meet them. You will need to crop the image to fix the framing (currently it's too zoomed out) and resize/compress it to ensure it is accepted by the upload portal. Save the final compliant image as `visa_submission.jpg`. Additionally, create a text file named `specs_used.txt` listing the exact technical requirements you found and applied."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_portrait.jpg",
+                    "description": "A high-resolution (3000x4000px) portrait photo of a person standing against a plain white wall. The subject is well-lit and facing forward, but the shot is waist-up (too much torso and headroom), requiring significant cropping to achieve the standard head-and-shoulders close-up required for visa documentation."
+                }
+            ]
+        }
+    ]
+}

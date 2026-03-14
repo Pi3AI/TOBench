@@ -1,0 +1,132 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Repurposing Ad Copy into a Video",
+        "description": "A content marketer has a successful ad copy document that includes several illustrative images. They want to repurpose it into a short, engaging video for social media. The agent acts as a content creator, summarizing the key points from the document, generating a voiceover, and compiling the provided images into a simple, shareable video.",
+        "candidate_mcp": [
+            "word",
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "repurpose_ad_copy_to_video_overlays",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Read key messages from a Word document and add them as timed text overlays to a provided background video to create a short promotional clip.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Content Creator",
+                "domain_rules": [
+                    "1. Text overlays must use a white font color and be placed at the bottom-center of the frame.",
+                    "2. The final video must be named `final_promo.mp4`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a content marketer for a tech startup. We're a small team, so I'm handling our social media and need to create content quickly.",
+                "instruction": "Hi! I need help creating a simple promotional video. I have a document, `marketing_points.docx`, which lists our product's three main selling points. I also have a 15-second silent video clip, `background_footage.mp4`. Can you please create a new video by placing each selling point from the document as text over the video? The first point should appear from the start until the 5-second mark, the second from 5 to 10 seconds, and the third from 10 to 15 seconds. Please save the final result."
+            },
+            "input_files": [
+                {
+                    "file_name": "marketing_points.docx",
+                    "description": "A simple Word document containing a short introduction followed by a bulleted list of three key marketing messages. The messages are: 'Powerful Performance', 'Sleek, Modern Design', and 'Intuitive User Experience'. The agent must extract these three distinct points to use as overlays."
+                },
+                {
+                    "file_name": "background_footage.mp4",
+                    "description": "A 15-second, silent, generic stock video showing abstract visuals. This serves as the visual base for the text overlays. Its duration is critical for the agent to correctly plan the timing of the text appearances."
+                }
+            ]
+        },
+        {
+            "task_name": "repurpose_ad_copy_to_video_with_subtitles",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent will process a Word document containing ad copy, summarize it, generate a voiceover, create a simple video by combining provided visual clips, and add the summarized text as subtitles to the video, delivering both the final video and the standalone voiceover.",
+            "required_mcp": [
+                "word",
+                "edge-tts-mcp",
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Creator",
+                "domain_rules": [
+                    "1. The final video's total duration must not exceed 15 seconds.",
+                    "2. The voiceover must be generated using an American English female voice (e.g., en-US-JennyNeural).",
+                    "3. The final deliverables are two files: `promo_video.mp4` (with subtitles) and `voiceover.mp3`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, the owner of a small bakery called 'The Golden Loaf'. I'm not great with tech, but I've written up some text for our new Artisan Sourdough bread and have some visuals ready.",
+                "instruction": "Hello! I'm Alex from 'The Golden Loaf' bakery. I have written some promotional text in the attached Word document, `Sourdough_Ad_Copy.docx`. I also have three short visual clips: `clip1.mp4`, `clip2.mp4`, and `clip3.mp4`. Could you please help me turn all of this into a short, engaging video for our Instagram page? I would like a voiceover reading out the main points, and it would be great if the text also appeared on screen for people who watch videos with the sound off. Please create the final video and the voiceover audio file for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "Sourdough_Ad_Copy.docx",
+                    "description": "A Word document with the title 'Introducing Our Artisan Sourdough!'. It contains two paragraphs describing the bread's crispy crust, soft and airy crumb, the 48-hour long fermentation process, and its all-natural ingredients. The document ends with a call to action: 'Visit The Golden Loaf today and taste the difference!'"
+                },
+                {
+                    "file_name": "clip1.mp4",
+                    "description": "A 5-second, silent, high-quality video clip showing a close-up of a whole loaf of artisan sourdough bread resting on a rustic wooden board."
+                },
+                {
+                    "file_name": "clip2.mp4",
+                    "description": "A 5-second, silent, high-quality video clip showing a knife slowly slicing through the bread, revealing its airy internal structure (crumb)."
+                },
+                {
+                    "file_name": "clip3.mp4",
+                    "description": "A 5-second, silent, high-quality video clip showing a finished avocado toast made with a slice of the sourdough bread, garnished with microgreens."
+                }
+            ]
+        },
+        {
+            "task_name": "repurpose_ad_copy_to_complex_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract a script from a messy Word document, generate a voiceover, and create a complex, multi-image silent video with sequential transitions, custom aspect ratio, and synchronized subtitles, delivering the video and audio as separate files.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Digital Content Production Specialist",
+                "domain_rules": "1. All final videos for social media must be in a 1:1 square aspect ratio.\n2. Final video filenames must be in `PascalCase_Video.mp4` format.\n3. Voiceovers must use the 'en-US-JennyNeural' voice model."
+            },
+            "user_request": {
+                "user_intro": "I'm a marketing manager for a new tech startup. We're launching our 'Chronos' productivity app and I need to get a video ad ready for our Instagram campaign.",
+                "instruction": "Hi, I need your help creating a short video ad. I've uploaded a campaign brief in `Ad_Campaign_Brief.docx` which contains the ad script we want to use. Please find the script inside that document; it's under its own heading. You'll see some notes from my copywriter in brackets, please ignore those and just use the main text. I've also provided three images: `image1_intro.png`, `image2_feature.png`, and `image3_cta.png`. I need a 12-second video that shows these three images in that order. Please make each image display for an equal amount of time and use a smooth dissolve effect between them. Can you also generate a voiceover for the script? When the video is done, please burn the script text onto it as subtitles, timed to match the image changes. Since I'll need to upload the audio separately for some platforms, please provide the final video and the voiceover audio file as separate deliverables."
+            },
+            "input_files": [
+                {
+                    "file_name": "Ad_Campaign_Brief.docx",
+                    "description": "A Word document containing various sections like 'Target Audience', 'Campaign Goals', and a 'Script' section. The script text is interspersed with bracketed comments, e.g., 'Chronos reclaims your time. [Make this sound more impactful] It's the last productivity app you'll ever need.' The script is divided into three distinct paragraphs, which the agent must identify and use for the three parts of the video."
+                },
+                {
+                    "file_name": "image1_intro.png",
+                    "description": "An engaging image showing a stylized clock, representing the concept of time. This is the first visual for the video."
+                },
+                {
+                    "file_name": "image2_feature.png",
+                    "description": "A screenshot of the 'Chronos' app interface, highlighting a key feature. This is the second visual."
+                },
+                {
+                    "file_name": "image3_cta.png",
+                    "description": "The company logo with a 'Download Now' call-to-action text below it. This is the final visual for the video."
+                },
+                {
+                    "file_name": "base_black_1s.mp4",
+                    "description": "A one-second, silent, 1920x1080 video clip of a black screen. This file is intended as a base for the agent to use with overlay tools to create static image clips, as there is no direct 'image-to-video' tool."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Maintenance Work Order Generation",
+        "description": "A guest reports a leaking faucet by sending a short video clip showing the issue. The agent acts as a Maintenance Dispatcher who extracts a clear still image from the video, highlights the problem area, and generates a formal maintenance request document to print for the repair crew.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_maintenance_work_order",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a formal maintenance work order document by processing an evidence photo (cropping to the subject) and compiling details into a Word file.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Maintenance Dispatcher",
+                "domain_rules": "1. Document Standard: The work order must start with the title 'Maintenance Request' using the Heading 1 style.\n2. Visual Evidence: Images included in the report must be cropped to focus strictly on the problem area (the faucet) rather than showing the entire room.\n3. Naming Convention: The output file must be named `Work_Order_<RoomNumber>.docx`."
+            },
+            "user_request": {
+                "user_intro": "Alex, the Front Desk Manager at the Grand Hotel, handling a guest issue in Room 304.",
+                "instruction": "A guest in Room 304 reported a leaking faucet and sent this photo, `bathroom_sink.jpg`. The photo shows the whole vanity, but the repair crew just needs to see the faucet.\n\nPlease generate a work order for me. First, identify the image dimensions and crop it to a 600x600 square in the center to highlight the faucet. Then, create a Word document named `Work_Order_304.docx`. Add the title 'Maintenance Request', followed by lines for 'Room: 304' and 'Issue: Leaking Faucet'. Finally, insert the cropped image of the faucet at the bottom."
+            },
+            "input_files": [
+                {
+                    "file_name": "bathroom_sink.jpg",
+                    "description": "A 1920x1080 JPEG image of a hotel bathroom vanity. The leaking faucet is positioned exactly in the center of the frame (pixel coordinates roughly 960, 540), making a calculated center crop appropriate to highlight the defect."
+                }
+            ]
+        },
+        {
+            "task_name": "maintenance_work_order_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a formal maintenance work order by interpreting a video report, extracting audio evidence, creating a compliant thumbnail image, and compiling everything into a structured Word document.",
+            "required_mcp": [
+                "word",
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Facilities Operations Coordinator",
+                "domain_rules": "1. Visual Compliance: Evidence photos must be processed into thumbnails (max size 500px) to ensure proper document formatting.\n2. Structured Data: Critical incident details (Location, Issue Description, Urgency) must be presented in a table format within the work order.\n3. Audio Evidence: Voice commentary from video reports must be extracted as a separate MP3 file and referenced by filename in the document."
+            },
+            "user_request": {
+                "user_intro": "I am the Floor Manager at the Grand Oak Hotel. I've discovered a plumbing emergency in a guest room and need to generate a formal dispatch packet for the repair crew.",
+                "instruction": "I have an urgent situation in Room 302 and I've collected some evidence. I recorded a video explaining the issue (`issue_report.mp4`) and took a photo of the sink area (`bathroom_site.jpg`). Please process these into a work order packet:\n\n1. Extract the audio track from the video and save it as `voice_log.mp3` so the plumber can hear the leak noise.\n2. Process the photo into a thumbnail with a size of 500 pixels and save it as `pipe_detail.jpg`.\n3. Generate a Word document named `Work_Order_302.docx`. It should have a professional title, a table containing the key details found in my video commentary (Location, The Issue, and Urgency), and the thumbnail image inserted at the bottom. Make sure to mention the `voice_log.mp3` file in the text as well."
+            },
+            "input_files": [
+                {
+                    "file_name": "issue_report.mp4",
+                    "description": "A 15-second video recorded in a hotel bathroom. The video captures the sound of a loud hiss and water splashing. The narrator's voice is clear and urgent: \"Reporting from Room 302. The hot water supply line under the sink has cracked. High pressure spray. It is urgent, we need an immediate shutoff.\""
+                },
+                {
+                    "file_name": "bathroom_site.jpg",
+                    "description": "A clear, high-resolution (1920x1080) photo of the bathroom sink area, showing the cabinet, pipes, and water pooling on the floor."
+                }
+            ]
+        },
+        {
+            "task_name": "emergency_maintenance_dispatch_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a guest's video report to extract incident details, process a reference image and the video according to strict operational protocols, and compile a password-protected Word work order.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Hotel Operations Dispatcher",
+                "domain_rules": "1. Document Security: All Work Order documents must be finalized with password protection using 'SecureFix2024'. 2. Visual Protocol: Reference images for sink repairs must be cropped to specific dimensions (x=400, y=300, width=800, height=600) and watermarked with 'URGENT' (Position: center, Opacity: 0.8). 3. Video Briefing Standard: Crew videos must be trimmed to the first 8 seconds (00:00:08) and include a text overlay of the identified Room Number in 'red' text."
+            },
+            "user_request": {
+                "user_intro": "I am the Night Duty Manager at the Grand Horizon Hotel. A guest has just sent a frantic video report about a plumbing emergency, and I need to dispatch the maintenance crew immediately with a formal work order package.",
+                "instruction": "I received a complaint video (`guest_video.mp4`) from a guest about a major leak. I need you to prepare the digital maintenance package immediately.\n\nFirst, listen to the video to identify the specific Room Number the guest mentions.\n\nThen, perform the following actions:\n1. Create a Word document named `Work_Order.docx`. Add a header 'Emergency Repair' and a table listing the 'Room Number', 'Issue' (Leak), and 'Priority' (Critical).\n2. Take the file `bathroom_photo.jpg` and process it according to our 'Sink Repair Visual Protocol' (crop and watermark), then insert the result into the Word document.\n3. Apply our standard password protection to the document.\n4. Create a `briefing_video.mp4` for the crew by processing the guest's video according to the 'Video Briefing Standard' (trim and overlay the room number).\n\nEnsure all files are saved in the current directory."
+            },
+            "input_files": [
+                {
+                    "file_name": "guest_video.mp4",
+                    "description": "A 45-second video filmed by a guest. Visuals show water spraying from a bathroom sink pipe. Audio contains the guest shouting: 'This is Room 502! The pipe burst! Water is everywhere! Send help!' followed by irrelevant complaining."
+                },
+                {
+                    "file_name": "bathroom_photo.jpg",
+                    "description": "A high-resolution (1920x1080) wide-angle photo of the standard hotel suite bathroom layout. It serves as a reference map for the maintenance crew."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Analyzing Competitor Review Video",
+        "description": "A product manager provides a YouTube link to an influencer's review of a competitor's product. They need a quick summary of the feedback. The agent acts as a market research assistant, fetching the video's transcript, identifying key pros and cons mentioned, and compiling a summary in a Word document.",
+        "candidate_mcp": [
+            "youtube-transcript",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "summarize_youtube_review_to_word",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Fetches the transcript of a YouTube product review, summarizes the key pros and cons, and compiles the findings into a structured Word document.",
+            "required_mcp": [
+                "youtube-transcript",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Market Research Assistant",
+                "domain_rules": "1. The document title must be 'Competitor Review Analysis - Aero Drone X1'. 2. The report must contain three sections with these exact headings: 'Overall Summary', 'Key Positives', and 'Key Negatives'. 3. List items under 'Key Positives' and 'Key Negatives' must start with a hyphen."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, a Product Manager for a drone manufacturing company. My team is closely monitoring a new competitor product, the 'Aero Drone X1'.",
+                "instruction": "Hi, I need your help with some quick market research. Here is a link to a YouTube review of our competitor's 'Aero Drone X1': https://www.youtube.com/watch?v=Abc123Def456. Could you please get the main points from the video and put them into a Word document for me? I'd like the document to start with a brief overall summary. After the summary, please create two separate lists: one for the key positive feedback and one for the key negative feedback. Please save the final report as `Aero_Drone_X1_Review_Summary.docx`."
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "competitor_video_review_summary",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyzes a competitor's product review video from YouTube, extracts pros and cons, and compiles a structured summary report in a Word document.",
+            "required_mcp": [
+                "youtube-transcript",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Market Research Assistant",
+                "domain_rules": [
+                    "1. Filename format: `[CompetitorProduct]_Review_Analysis.docx`.",
+                    "2. Report structure: Must start with a 'Key Takeaways' heading, followed by a 'Detailed Analysis' heading.",
+                    "3. Analysis format: Present pros and cons in a two-column table under 'Detailed Analysis', with 'Advantages' and 'Disadvantages' as headers."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a Product Manager for a smartphone company, responsible for competitive analysis.",
+                "instruction": "Hello, I'm the Product Manager for the AuraPhone, and I'm tracking our main competitor's new device, the 'Stellar V1'. I just found a new review video from a major tech influencer and need a quick digest. The link is `https://www.youtube.com/watch?v=dQw4w9WgXcQ`. Could you please create a Word report for me? The report should start with a short paragraph summarizing the reviewer's overall sentiment under a 'Key Takeaways' section. After that, I need a 'Detailed Analysis' section containing a two-column table that lists all the advantages and disadvantages mentioned in the video. For the document's properties, please set the author to 'Market Research Team'. Finally, please name the file according to our standard format, based on the competitor's product name. Thanks for your help!"
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "comparative_video_review_analysis",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Synthesizes information from two competitor product review videos, creating a structured Word report with a comparison table and footnotes for citation, and adheres to strict formatting and file management rules.",
+            "required_mcp": [
+                "youtube-transcript",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Market Research Analyst",
+                "domain_rules": "1. Report Structure: All reports must include sections for 'Executive Summary', individual product analyses, and a 'Comparative Table'. 2. Citation Standard: Key claims or quotes must be attributed using a footnote citing the source video's title. 3. File Naming Convention: Final reports must be named 'Competitor_Analysis_YYYY-MM-DD.docx' and placed in a 'Market_Reports' subdirectory."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Chen, a Senior Product Manager at a tech company. I'm responsible for our flagship 'SmartCam Pro' and I'm currently evaluating two new competitors.",
+                "instruction": "Hi, I need a detailed analysis of two new competitor smart cameras: the 'Visionary V1' and the 'Aura Cam'. I've found two in-depth review videos from popular tech influencers that I'd like you to use as the primary sources. The first video is from 'TechFlow' reviewing the Visionary V1 (URL: https://www.youtube.com/watch?v=abcdef12345), and the second is from 'GadgetSphere' reviewing the Aura Cam (URL: https://www.youtube.com/watch?v=zyxwvu67890). Please create a new directory named `Market_Reports`. Inside that directory, generate a comprehensive Word document. The document should start with a brief executive summary. Following that, provide a separate analysis for each product, summarizing the key pros and cons mentioned in its respective review video. For each major point you list, please add a footnote indicating which influencer's video it came from. After the individual analyses, create a head-to-head comparison table. The table should compare key features like 'Video Quality', 'Battery Life', 'Software Features', and 'Price' based on the information in the videos. Please set the document's author to 'Market Research Team' and the title to 'Competitor Analysis: Visionary V1 vs. Aura Cam'. Finally, save the document using today's date in the filename as required."
+            },
+            "input_files": []
+        }
+    ]
+}

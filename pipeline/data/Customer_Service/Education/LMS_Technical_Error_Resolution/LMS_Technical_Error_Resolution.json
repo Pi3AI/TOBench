@@ -1,0 +1,88 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "LMS Technical Error Resolution",
+        "description": "A teacher sends a screenshot of a cryptic error code on the university's Learning Management System. The agent acts as an IT Support Specialist who uses the image to visually identify the error context, searches for the code online, and provides a troubleshooting guide.",
+        "candidate_mcp": [
+            "google-image-search",
+            "google-search",
+            "playwright_with_chunk"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "lms_error_troubleshooting",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a screenshot of a Learning Management System (LMS) error, search for the error code to understand its cause, and provide a clear troubleshooting guide for a non-technical user.",
+            "required_mcp": [
+                "google-search",
+                "playwright_with_chunk"
+            ],
+            "agent_config": {
+                "role": "IT Support Specialist",
+                "domain_rules": "1. Explanation: You must explain the technical cause of the error in simple, non-jargon language suitable for a teacher. 2. Solution Format: Provide the solution as a numbered list of actionable steps. 3. Tone: Maintain a patient, reassuring, and professional tone throughout the response."
+            },
+            "user_request": {
+                "user_intro": "I am Mrs. Higgins, a high school Biology teacher. I am not very good with computers. I spent all morning recording a video lecture for my students, but when I tried to upload it to our class portal, it failed.",
+                "instruction": "I took a screenshot of the message that popped up: `error_screen.png`. I have no idea what these numbers mean. Please look at the image to identify the error code, search online to find out why this is happening on a standard LMS like Moodle or Canvas, and tell me exactly how to fix it so I can get this video to my students."
+            },
+            "input_files": [
+                {
+                    "file_name": "error_screen.png",
+                    "description": "A screenshot of a web-based Learning Management System interface. In the center, there is a prominent red alert modal displaying the text: 'HTTP Error 413: Request Entity Too Large'. The background shows a file upload progress bar stuck at 1%."
+                }
+            ]
+        },
+        {
+            "task_name": "resolve_lms_lti_error",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze an LMS error screenshot to identify the issue, locate the official vendor documentation, capture a screenshot of the solution, and retrieve an explanatory diagram from the web.",
+            "required_mcp": [
+                "google-search",
+                "playwright_with_chunk",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Tier 2 LMS Support Specialist",
+                "domain_rules": "1. Official Sources Only: Solutions must be derived from and verified against the official vendor documentation (e.g., Anthology/Blackboard Help), avoiding unofficial forums. 2. Evidence Capture: You must use the browser to take a screenshot of the official documentation page that validates the solution."
+            },
+            "user_request": {
+                "user_intro": "Professor Miller, a History faculty member who is not technically savvy, is trying to integrate an external reading list tool into his course shell but is blocked by a technical error.",
+                "instruction": "I am trying to launch the new reading list tool for my students, but I keep seeing the error shown in the attached image `blackboard_error.png`. I have no idea what 'LTI' means. My IT department says they need 'official documentation' to verify the issue before they can help. Please read the specific error details from the screenshot, find the official vendor support page that explains the fix, and take a screenshot of that page (save it as `solution_proof.png`). Additionally, please find a simple diagram online that explains how this LTI connection works and save it as `lti_diagram.png` so I can understand the concept better."
+            },
+            "input_files": [
+                {
+                    "file_name": "blackboard_error.png",
+                    "description": "A screenshot of the Blackboard Learn LMS interface. A red notification banner is visible with the text: 'LTI 1.3 Error: Deployment ID not found in the current Context. Please ensure the tool is properly deployed in the administrator panel.' The interface clearly shows the Blackboard logo in the header."
+                }
+            ]
+        },
+        {
+            "task_name": "resolve_lms_csv_header_mismatch",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a screenshot containing an LMS bulk-upload error and a visible spreadsheet to identify a column header format violation, verify the correct schema via documentation search, and provide the specific correction.",
+            "required_mcp": [
+                "google-search",
+                "playwright_with_chunk"
+            ],
+            "agent_config": {
+                "role": "LMS Integration Specialist",
+                "domain_rules": "1. Visual Evidence Linking: You must explicitly identify the specific visible text (e.g., column headers, cell values) in the user's screenshot that violates the system requirements. 2. Official Spec Verification: Solutions must be derived from official vendor documentation found via search, and you must quote the correct formatting rule (e.g., 'Field X requires snake_case format')."
+            },
+            "user_request": {
+                "user_intro": "Dr. Elena Vance, a University Registrar who is comfortable with Excel but unfamiliar with the strict data schemas of the new 'Canvas' Learning Management System.",
+                "instruction": "I am trying to upload the course schedule for the Fall semester using the SIS Import tool in Canvas. It keeps rejecting my file with a generic 'Header Error' notification, but it doesn't tell me which header is wrong. I've attached a screenshot showing the error message and the spreadsheet file I'm trying to upload. Please search for the official Canvas SIS CSV documentation to see what the column names are supposed to be, look at my file in the image to see what I wrote, and tell me exactly which column headers I need to rename and what they should be."
+            },
+            "input_files": [
+                {
+                    "file_name": "canvas_upload_error.png",
+                    "description": "A high-resolution desktop screenshot. In the foreground, a browser window displays the Canvas LMS 'SIS Import' interface with a red error toast: 'Import Failed: Missing or Invalid Required CSV Headers'. In the background (but clearly legible), an Excel window displays the CSV file being uploaded. The visible column headers in Row 1 are written in CamelCase: 'CourseId', 'ShortName', 'LongName', 'AccountID', 'Status'. The visual puzzle is that Canvas documentation (which the agent must search for) mandates lowercase snake_case headers (e.g., 'course_id', 'short_name') and case-sensitivity is the cause of the failure."
+                }
+            ]
+        }
+    ]
+}

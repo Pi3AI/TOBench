@@ -1,0 +1,108 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Creating a Troubleshooting Guide from Video",
+        "description": "A senior technician has recorded a screen capture video showing how to resolve a recurring server error. They need this turned into a formal troubleshooting guide for the knowledge base. The agent acts as a technical writer, processing the video to extract key steps, capturing frames as screenshots, and compiling them into a structured Word document with clear instructions.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_server_fix_guide_from_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Watch a short, silent screen-recording of a server fix, identify the key steps demonstrated, and create a simple, structured troubleshooting guide in a Word document.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Writer",
+                "domain_rules": [
+                    "1. The document title must be 'Troubleshooting Guide: Gateway Timeout Error'.",
+                    "2. The title should be formatted as a 'Heading 1'.",
+                    "3. The procedural steps must be presented as a numbered list."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a senior systems administrator. I am very busy and often record quick videos of my fixes for the team, but I do not have time to write up the documentation myself.",
+                "instruction": "Hello, I have recorded a video named `server_fix_tutorial.mp4` showing how to resolve a recurring gateway timeout error. Could you please watch this video and create a straightforward step-by-step guide in a Word document? The new junior technicians will use this guide, so it just needs to be clear and simple. Please name the final document `Gateway_Timeout_Fix.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "server_fix_tutorial.mp4",
+                    "description": "A short (25-second), silent screen-recording video showing a user interacting with a command-line terminal to fix a server error. The video clearly shows the following visual sequence: 1. A terminal window displays a '504 Gateway Timeout' error log. 2. The user types the command `ssh admin@webserver-01` and presses Enter. 3. After logging in, the user types `sudo systemctl restart web-proxy` and presses Enter. 4. The user types `exit` to log out. 5. The video ends by showing a browser window being refreshed, now successfully loading a generic 'Service is Running' page."
+                }
+            ]
+        },
+        {
+            "task_name": "create_video_troubleshooting_summary",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a summary video and a Word document guide from a long screen recording of a server fix, based on user-provided timestamps for key steps. The task involves trimming clips, concatenating them with text overlays, and writing a corresponding step-by-step guide.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Content Creator",
+                "domain_rules": "1. The final Word document must be named 'Troubleshooting_Guide.docx'.\n2. The document must contain a level-1 heading titled 'Key Troubleshooting Steps'.\n3. Each step described in the document must reference the start time from the original video (e.g., 'Step 1 (starts at 00:15): ...')."
+            },
+            "user_request": {
+                "user_intro": "I'm Dave, a senior sysadmin. I recorded a long session of me fixing a tricky 'Gateway Timeout' error on one of our web servers. I don't have time to edit it down, but I need a quick guide and a summary video for the junior team.",
+                "instruction": "Hi, I've uploaded a screen recording named `full_session.mp4` that shows how to fix a recurring server error. Can you help me create a short summary video and a written guide from this recording? I have noted the important parts. First, the section from 15 to 25 seconds shows how to SSH into the server and check the Nginx logs. Second, the part from 55 to 70 seconds shows me identifying the upstream server failure in the logs and restarting the PHP-FPM service. Finally, the segment from 1 minute 50 seconds to 2 minutes shows me running a curl command to verify the fix is working. Please create a new video that only contains these three clips joined together, and name it `summary_video.mp4`. Please also add a simple text title on each clip saying what is happening, like 'Step 1: Check Logs', 'Step 2: Restart Service', and 'Step 3: Verify Fix'. Then, create a Word document that lists these three steps with a brief explanation for each, and make sure to mention the start time of each step from the original video."
+            },
+            "input_files": [
+                {
+                    "file_name": "full_session.mp4",
+                    "description": "A 3-minute screen recording video showing a command-line interface on a dark background. The video has no audio narration. Key visual events are: at 00:15, the text `ssh admin@server1` is typed, followed by `tail -f /var/log/nginx/error.log`. At 00:55, the log shows 'upstream timed out' errors, and the command `sudo systemctl restart php7.4-fpm` is executed. At 01:50, the command `curl -I https://example.com` is run, and the output includes 'HTTP/1.1 200 OK'."
+                }
+            ]
+        },
+        {
+            "task_name": "video_to_troubleshooting_guide_advanced",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a screen recording of a complex server fix, create a structured troubleshooting guide in Word incorporating pre-captured screenshots, and adhere to strict corporate formatting rules, including conditional logic and styled code blocks.",
+            "required_mcp": [
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Technical Writer",
+                "domain_rules": "1. Document Structure: Start with a 'Summary' (Level 1 Heading), followed by a 'Prerequisites' table, and then 'Troubleshooting Steps' (Level 1 Heading). 2. Step Formatting: Each step must begin with a Level 2 Heading (e.g., 'Step 1: Check NGINX Service'). The description must follow, with the corresponding screenshot inserted immediately after. Screenshot filenames map to step numbers (e.g., step1.png for Step 1). 3. Code & Commands: All command-line inputs or code snippets must be formatted in a separate paragraph using the 'Courier New' font at 10pt size."
+            },
+            "user_request": {
+                "user_intro": "I'm Dave, a senior systems administrator. I'm great at fixing things but terrible at writing documentation. I've recorded my screen while fixing a persistent 'Gateway Timeout' error on one of our web servers. I also grabbed the key screenshots along the way.",
+                "instruction": "Hi, I need your help turning this video I recorded, `server_fix.mp4`, into a proper troubleshooting guide for our internal knowledge base. I've already pulled out the necessary screenshots and named them `step1.png`, `step2.png`, etc., and put them in the `screenshots` directory. The video shows the whole process, including my diagnostic checks. Please watch the video, figure out the steps, and write up a clear, formal guide. The final document should be named `KB-504-Gateway-Timeout-Fix.docx`. Make sure it looks professional and is easy for our junior techs to follow."
+            },
+            "input_files": [
+                {
+                    "file_name": "server_fix.mp4",
+                    "description": "A 90-second screen recording video without narration, showing a complete troubleshooting process. At 0-10s, it shows a '504 Gateway Timeout' browser error. From 11-30s, the user SSHs into 'web-srv01' and runs 'systemctl status nginx', which shows the service is 'active (running)'. From 31-50s, the user runs 'systemctl status php-fpm', and the output shows the service is 'inactive (dead)', identifying the root cause. From 51-70s, the user executes 'sudo systemctl start php-fpm' and verifies the service is now 'active (running)'. Finally, from 71-85s, the user refreshes the browser, and the webpage loads successfully. The agent must accurately transcribe all commands and interpret the sequence of events."
+                },
+                {
+                    "file_name": "screenshots/step1.png",
+                    "description": "A screenshot of the terminal after running 'systemctl status nginx'. The output text 'active (running)' is clearly visible in green."
+                },
+                {
+                    "file_name": "screenshots/step2.png",
+                    "description": "A screenshot showing the terminal after running 'systemctl status php-fpm'. The output text 'inactive (dead)' is clearly visible in red."
+                },
+                {
+                    "file_name": "screenshots/step3.png",
+                    "description": "A screenshot showing the terminal after the command 'sudo systemctl start php-fpm' has been successfully executed, followed by a status check that now shows 'active (running)'."
+                },
+                {
+                    "file_name": "screenshots/step4.png",
+                    "description": "A screenshot of the web browser, now successfully displaying the website's homepage, confirming the fix."
+                }
+            ]
+        }
+    ]
+}

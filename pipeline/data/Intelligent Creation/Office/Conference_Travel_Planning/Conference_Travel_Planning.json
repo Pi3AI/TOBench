@@ -1,0 +1,97 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Conference Travel Planning",
+        "description": "An employee uploads a photo of a conference flyer containing dates and location details. The agent acts as a Travel Coordinator who extracts the logistics, checks the local weather forecast for that period, and creates a preliminary itinerary and packing list in Excel.",
+        "candidate_mcp": [
+            "filesystem",
+            "weather",
+            "excel",
+            "google_map"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_conference_packing_guide",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the conference location from a flyer image, check the upcoming weather forecast for that city, and generate a basic Excel packing guide.",
+            "required_mcp": [
+                "filesystem",
+                "weather",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Executive Travel Planner",
+                "domain_rules": "1. Data Structure: The Excel file must contain headers: 'Date', 'Weather Condition', 'Temperature', and 'Packing Recommendation'.\n2. Packing Logic: Recommendations must be context-aware (e.g., recommend an umbrella if rain is forecast, light clothing for high heat).\n3. File Naming: The output file must be named `Travel_Guide_<CityName>.xlsx`."
+            },
+            "user_request": {
+                "user_intro": "I am a busy sales executive attending a conference next week and need a quick overview of what to pack.",
+                "instruction": "I've uploaded the flyer for my upcoming conference (`conference_flyer.jpg`). Please find the city where it's being held. Then, check the weather forecast for that city for the next 3 days (starting from today). Based on the forecast, create an Excel file for me that lists the weather conditions and specific packing advice for each day."
+            },
+            "input_files": [
+                {
+                    "file_name": "conference_flyer.jpg",
+                    "description": "A digital poster for the 'Global Tech Innovators Summit'. The text 'Seattle, WA' is clearly visible near the bottom, along with event branding. Specific dates are not critical as the user requests a forecast starting 'today'."
+                }
+            ]
+        },
+        {
+            "task_name": "conference_travel_logistics_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract conference details from a flyer and hotel info from a text file, query weather and traffic tools, and compile a comprehensive travel itinerary and packing list into an Excel workbook.",
+            "required_mcp": [
+                "filesystem",
+                "weather",
+                "google_map",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Executive Travel Coordinator",
+                "domain_rules": "1. Workbook Structure: The final Excel file must contain exactly two sheets named 'Itinerary' and 'Packing List'.\n2. Contextual Data: The 'Itinerary' sheet must include columns for Date, Weather Forecast (Condition & Temp), and Estimated Driving Time from hotel to venue.\n3. Smart Recommendations: The 'Packing List' must be derived directly from the retrieved weather conditions (e.g., 'Umbrella' for rain, 'Coat' for low temps)."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Emily Chen, a busy academic researcher attending an upcoming industry summit. I need my logistics to be organized and predictable so I can focus on my presentation.",
+                "instruction": "I'm heading to the 'Innovate AI 2025' summit soon. I've saved the conference flyer as `flyer.jpg` and my accommodation details in `hotel_info.txt`. Please create a detailed Excel plan named `Trip_Plan.xlsx` for me.\n\nFirst, extract the dates and venue from the flyer and my hotel address from the text file. Then, check the weather forecast for those specific dates in that city and calculate the driving time between my hotel and the venue.\n\nFinally, organize this into the Excel file: give me a daily breakdown with the weather and commute time on the 'Itinerary' sheet, and a list of recommended clothes on the 'Packing List' sheet based on what the weather looks like."
+            },
+            "input_files": [
+                {
+                    "file_name": "flyer.jpg",
+                    "description": "A promotional flyer for the 'Innovate AI 2025' conference. Text clearly displays: 'Dates: October 15-17, 2025', 'Location: Moscone Center, 747 Howard St, San Francisco, CA'. The background contains abstract tech graphics."
+                },
+                {
+                    "file_name": "hotel_info.txt",
+                    "description": "A plain text file containing booking details. Content: 'Booking Confirmed. Hotel: Grand Hyatt San Francisco. Address: 345 Stockton St, San Francisco, CA 94108.'"
+                }
+            ]
+        },
+        {
+            "task_name": "conference_logistics_excel_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract conference details from a flyer, retrieve weather and commute data, and generate a formatted Excel itinerary with conditional highlighting and cost calculation formulas.",
+            "required_mcp": [
+                "filesystem",
+                "weather",
+                "google_map",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Executive Travel Coordinator",
+                "domain_rules": "1. Formatting Standards: The Excel itinerary headers must be Bold with a grey background, and monetary values must be formatted as currency. 2. Weather Safety: If the weather forecast indicates 'rain' or 'showers' for a given day, the font color of the corresponding weather cell must be Red. 3. Dynamic Calculation: Total transport costs must be calculated using an active Excel formula (referencing the commute duration cells), not calculated manually and typed as static text."
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Elena Vance, a research scientist attending a conference next month. I'm staying at the 'Sheraton Grand Seattle' and need to plan my schedule and budget strictly.",
+                "instruction": "I have attached the flyer (`conference_flyer.png`) for the upcoming summit. Please manage my logistics by creating a detailed Excel workbook named `Trip_Plan.xlsx`.\n\nFirst, read the flyer to find the conference dates and the venue location.\nSecond, check the weather forecast for those specific dates in Seattle.\nThird, find out the driving time (in minutes) from my hotel (Sheraton Grand Seattle) to the conference venue.\n\nFinally, generate the Excel file with two sheets:\n- Sheet 1 'Schedule': Create a table with columns for Date, Weather Forecast, and One-way Commute Time (in mins). If the weather predicts rain, format that text in red so I don't forget my umbrella.\n- Sheet 2 'Cost_Estimation': Calculate the total ground transport budget for the entire conference. Assume I make 2 trips per day (round trip) at a luxury car rate of $4.50 per minute. Use an Excel formula to calculate this total based on the commute time values recorded in the Schedule sheet."
+            },
+            "input_files": [
+                {
+                    "file_name": "conference_flyer.png",
+                    "description": "A digital flyer for 'TechFlow 2025'. Visual text clearly displays:\n- Dates: October 15-17, 2025\n- Venue: The Westin Seattle, 1900 5th Ave.\n- Graphics include a stylized circuit board and the Space Needle."
+                }
+            ]
+        }
+    ]
+}

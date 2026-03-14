@@ -1,0 +1,130 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Catalog Update from Supplier Assets",
+        "description": "A boutique owner has received a zip file containing a PDF brochure and raw high-res product photos from a new supplier. The agent acts as a Catalog Manager who extracts product specifications from the PDF, resizes and crops the images for web display, and compiles the data into an inventory upload sheet.",
+        "candidate_mcp": [
+            "pdf-tools",
+            "Image-Processing-Toolkits",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "basic_catalog_entry_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract product details from a supplier PDF, resize corresponding product images for web use, and compile everything into an Excel inventory sheet.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Catalog Manager",
+                "domain_rules": "1. Web Image Standard: All product images must be resized to a width of 800 pixels (maintaining aspect ratio) and saved into a new directory named `web_ready`. 2. Inventory Format: The Excel sheet must include columns for 'Product Name', 'SKU', 'Price', and 'Image Filename' (referencing the new resized files)."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, the owner of a small online boutique. I just received the assets for our new Fall accessories collection from a supplier.",
+                "instruction": "I have a PDF brochure listing our new products and a folder containing the raw high-resolution photos. Please read the brochure to extract the product name, SKU, and price for each item. Then, resize the photos found in the `raw_photos` folder to a web-friendly 800px width and save them in a separate folder. Finally, create an Excel file named `new_inventory.xlsx` that lists the product details along with the filenames of the resized images."
+            },
+            "input_files": [
+                {
+                    "file_name": "Fall_Collection_Brochure.pdf",
+                    "description": "A single-page PDF document listing 3 products. Each entry follows a clear format: 'Product: [Name]', 'SKU: [Code]', 'Wholesale Price: $[Amount]', and 'File: [filename.jpg]'. The text is selectable and clear."
+                },
+                {
+                    "file_name": "raw_photos/scarf_01.jpg",
+                    "description": "High-resolution (4000x3000px) product photo corresponding to the first item in the brochure."
+                },
+                {
+                    "file_name": "raw_photos/gloves_02.jpg",
+                    "description": "High-resolution (4000x3000px) product photo corresponding to the second item in the brochure."
+                },
+                {
+                    "file_name": "raw_photos/hat_03.jpg",
+                    "description": "High-resolution (4000x3000px) product photo corresponding to the third item in the brochure."
+                }
+            ]
+        },
+        {
+            "task_name": "process_catalog_assets_to_excel",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract product details from a supplier PDF, process associated raw images to specific web standards (resize & format conversion), and compile all data into an Excel inventory upload sheet.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Catalog Specialist",
+                "domain_rules": "1. Image Standards: All web-ready images must be resized to exactly 800x800 pixels and converted to JPEG format. 2. Data Structure: The inventory Excel sheet must contain exactly these headers: \"SKU\", \"Product Name\", \"Price\", and \"Image Filename\"."
+            },
+            "user_request": {
+                "user_intro": "Owner of 'Lumina Home Decor', a boutique shop preparing to launch a new 'Urban Ceramics' collection on their online store.",
+                "instruction": "I've received the assets for our new 'Urban Ceramics' line from the supplier. The product details (Name, Price, SKU) are listed in `collection.pdf`, and the corresponding high-res photos are in the `raw_assets` folder (files are named using the product SKU). I need you to get this ready for the website upload. Please extract the product info and process the images to meet our web standards (800x800 pixels, .jpg format). Save the processed images in a new folder called `web_ready`. Finally, compile everything into an Excel file named `upload_manifest.xlsx` that lists the product details alongside their new image filenames."
+            },
+            "input_files": [
+                {
+                    "file_name": "collection.pdf",
+                    "description": "A supplier PDF brochure containing text descriptions for 3 products. Example content: 'Item: Minimalist Vase, SKU: UC-101, Price: $45.00', 'Item: Clay Planter, SKU: UC-102, Price: $60.00', etc."
+                },
+                {
+                    "file_name": "raw_assets/UC-101.png",
+                    "description": "High-resolution raw product image (PNG format, irregular aspect ratio) corresponding to the first item in the PDF."
+                },
+                {
+                    "file_name": "raw_assets/UC-102.png",
+                    "description": "High-resolution raw product image (PNG format) corresponding to the second item in the PDF."
+                },
+                {
+                    "file_name": "raw_assets/UC-103.png",
+                    "description": "High-resolution raw product image (PNG format) corresponding to the third item in the PDF."
+                }
+            ]
+        },
+        {
+            "task_name": "ecommerce_catalog_asset_prep",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract product data from a PDF brochure into Excel and process corresponding raw raw images by applying a mathematically calculated center-crop and resize to create standardized web assets.",
+            "required_mcp": [
+                "pdf-tools",
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "E-commerce Content Specialist",
+                "domain_rules": "1. Image Standards: Final web images must be exactly 1000x1000 pixels. If source images are rectangular, you must calculate and apply a center-crop of the largest possible square before resizing. 2. Data Formatting: The inventory sheet must strictly follow the column structure: [SKU, Product Name, Material, Price]. 3. Output Organization: All final assets (images and the Excel file) must be saved in a new directory named 'ready_for_upload'."
+            },
+            "user_request": {
+                "user_intro": "I am the store manager for 'Urban Chic', a boutique clothing retailer. We just received the digital assets for our Fall 2025 collection from the supplier, but they are in raw formats.",
+                "instruction": "I need to prepare the Fall collection for our website import. Inside the `incoming` folder, there is a `catalog.pdf` listing the new items (specifically the SKU, Name, Material, and Price) and a `photos` subfolder containing high-res raw images named by their SKU.\n\nPlease process these files for me:\n1. Read the catalog to extract the product details for all items and compile them into an Excel file named `inventory.xlsx`.\n2. For each product, find its matching photo and process it for the web. Since the raw photos vary in shape, please center-crop them into a square (keeping the maximum amount of the original image possible) and then resize them to our standard resolution.\n\nSave the Excel file and the processed images (keeping their original filenames) into a new folder named `ready_for_upload`."
+            },
+            "input_files": [
+                {
+                    "file_name": "incoming/catalog.pdf",
+                    "description": "A 2-page PDF document listing 3 fashion items. Each entry includes a text block with the SKU (e.g., 'UC-001'), Product Name, Material composition, and Retail Price. The layout is simple text, not a complex table."
+                },
+                {
+                    "file_name": "incoming/photos/UC-001.jpg",
+                    "description": "High-resolution product photo for the first item (Portrait orientation, e.g., 2000x3000). The agent must calculate the crop coordinates to extract the middle 2000x2000 square."
+                },
+                {
+                    "file_name": "incoming/photos/UC-002.jpg",
+                    "description": "High-resolution product photo for the second item (Landscape orientation, e.g., 4000x2500). The agent must calculate the crop coordinates to extract the middle 2500x2500 square."
+                },
+                {
+                    "file_name": "incoming/photos/UC-003.jpg",
+                    "description": "High-resolution product photo for the third item (Square orientation, e.g., 2800x2800). The agent should detect no cropping is needed, only resizing."
+                }
+            ]
+        }
+    ]
+}

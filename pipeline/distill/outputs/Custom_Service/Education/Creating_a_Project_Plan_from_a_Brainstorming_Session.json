@@ -1,0 +1,102 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Creating a Project Plan from a Brainstorming Session",
+        "description": "A student project group recorded their brainstorming session (audio file) and took a photo of their whiteboard mind map. They need to create a formal project plan in a Notion database. The agent acts as a project manager, transcribing the audio discussion, interpreting the mind map photo to extract tasks and deadlines, and organizing everything into a structured Notion board.",
+        "candidate_mcp": [
+            "notion",
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "organize_brainstorming_into_notion_plan",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract tasks, assignees, and deadlines from a brainstorming audio file and a whiteboard photo, then populate a project plan in a Notion database.",
+            "required_mcp": [
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Project Management Assistant",
+                "domain_rules": "1. All new tasks must be added to the 'CS101 Project Plan' Notion database. 2. Set the 'Status' property for all newly created tasks to 'To Do'. 3. If a task has no assignee mentioned, leave the 'Assignee' field blank."
+            },
+            "user_request": {
+                "user_intro": "I'm a university student in the CS101 'Intro to AI' course. My group just had a brainstorming session for our final project and we need to get organized.",
+                "instruction": "Hello! Could you help us set up our project plan? I've attached the audio from our meeting as `brainstorm_session.m4a` and a photo of our whiteboard notes as `whiteboard_plan.jpg`. Please listen to the audio and look at the picture to figure out our main tasks, who is responsible for each one, and what the deadlines are. Then, could you add all of this information into our Notion database named 'CS101 Project Plan'? Thanks for your help!"
+            },
+            "input_files": [
+                {
+                    "file_name": "brainstorm_session.m4a",
+                    "description": "A 1-minute audio recording of a student project meeting. A female speaker (Alice) says, 'Okay, so I'll take the literature review, and I should be done by November 22nd.' A male speaker (Bob) replies, 'Sounds good. I'll handle the data collection and will also finish by the 22nd.' They also briefly mention a third task, 'Model Implementation', but don't assign it to anyone or set a deadline."
+                },
+                {
+                    "file_name": "whiteboard_plan.jpg",
+                    "description": "A clear, well-lit photo of a whiteboard. In the center, a circle contains the text 'AI Project'. Three arrows point from the center to three boxes. Box 1 contains 'Task: Literature Review' and below it 'Owner: Alice'. Box 2 contains 'Task: Data Collection' and below it 'Owner: Bob'. Box 3 contains 'Task: Model Implementation' and the 'Owner' field is blank. At the bottom of the whiteboard, it says 'Phase 1 Deadline: Nov 22, 2024'."
+                }
+            ]
+        },
+        {
+            "task_name": "create_project_plan_from_meeting",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a project manager to synthesize information from a meeting audio recording and a whiteboard mind map photo, then creates a structured project plan in a Notion database.",
+            "required_mcp": [
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Project Management Assistant",
+                "domain_rules": "1. All newly created tasks must have their 'Status' property set to 'Not Started'. 2. Task names in Notion should follow the format: 'Component: Specific Action'. 3. Deadlines must be entered in 'YYYY-MM-DD' format."
+            },
+            "user_request": {
+                "user_intro": "I am the team lead for the 'CS101: Intro to AI' final project. My team members are Alex, Sarah, Ben, and Maria. We have a Notion database named 'CS101 Project Tracker' set up for our tasks.",
+                "instruction": "Hi, I'm the team lead for our CS101 project. We just finished a brainstorming session to plan our work. I have a brief audio recording of our main decisions saved as `meeting_recap.mp3` and a photo of our whiteboard plan in `whiteboard_plan.png`. Can you please go through both files, figure out who is doing what and by when, and then add all the tasks to our 'CS101 Project Tracker' in Notion? Thanks for helping me get this organized."
+            },
+            "input_files": [
+                {
+                    "file_name": "meeting_recap.mp3",
+                    "description": "A short audio recording of a student meeting. Key spoken points include: Alex confirms he will handle the 'literature review'. Sarah agrees to take on 'data collection and cleaning'. Ben states he will work on the 'model development'. Maria says she will write the 'final report'. The current date is October 11, 2024. Sarah mentions her deadline is 'this coming Wednesday', and Alex says his is 'next Friday'."
+                },
+                {
+                    "file_name": "whiteboard_plan.png",
+                    "description": "A clear photo of a whiteboard with a handwritten mind map. A central bubble says 'AI Project'. Four main branches are visible, each with a component, an assignee, and a specific date. The text reads: 'Literature Review: Summarize key papers - Alex - Oct 18, 2024', 'Data Collection: Scrape & clean dataset - Sarah - Oct 16, 2024', 'Model Development: Build and train CNN - Ben - Oct 25, 2024', and 'Final Report: Draft and format - Maria - Nov 1, 2024'. The image provides the specific actions for each task and confirms the exact dates discussed in the audio."
+                }
+            ]
+        },
+        {
+            "task_name": "create_project_plan_from_meeting_artifacts",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must process a video of a student meeting and a poorly-lit photo of a whiteboard. This requires trimming the video to remove an irrelevant section, enhancing the image for clarity, synthesizing tasks, assignees, and deadlines from both sources, and populating a Notion database according to strict formatting rules. A final summary file must also be created.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Project Management Assistant",
+                "domain_rules": "1. All new tasks created in Notion must be assigned the 'To Do' status. 2. Task titles must be prefixed with their corresponding project module (e.g., '[Research] Conduct Literature Review'). 3. If a deadline is discussed as a relative date (e.g., 'by next Friday'), calculate the absolute date based on the project start date of Monday, October 27th, 2025."
+            },
+            "user_request": {
+                "user_intro": "My name is Alex, and I'm the team lead for a university course project called 'AI-Powered Chatbot'. Our team just had a long brainstorming session. We recorded the whole thing on a phone and took a picture of our whiteboard notes. We're a bit disorganized and need help turning this into a real plan.",
+                "instruction": "Hello, I'm Alex, the project lead. I've uploaded two files: `meeting_recording.mp4` and `whiteboard_notes.jpg`. The video has our whole discussion, but please ignore the part from 5 minutes to 7 minutes and 30 seconds, as we went off on a tangent about a different class. The whiteboard photo is also a bit dark and tilted; please fix the image so it's easier to read. Your job is to go through our discussion and the whiteboard notes to figure out all the project tasks. For each task, you need to identify who is responsible and what the deadline is. Then, please add all these tasks to our Notion project board, which is named 'AI Chatbot Project Plan'. After you're done, please create a simple text file named `summary.txt` listing the titles of all the tasks you created."
+            },
+            "input_files": [
+                {
+                    "file_name": "meeting_recording.mp4",
+                    "description": "A 15-minute video of a student meeting. Critically, the segment from 5:00 to 7:30 contains an irrelevant discussion that must be trimmed or ignored. The relevant audio contains specific task assignments and deadlines that supplement or override the whiteboard notes. For example, the audio clarifies that Alice is assigned the 'Literature Review' task (due in one week) and also the 'Data Collection' task. Bob is assigned 'Setup Development Environment' (due 'by Wednesday'). Carol is assigned 'Write Unit Tests' (due 'in two weeks'). Alex will handle 'Deploy to Cloud Server' (due 'by next Friday')."
+                },
+                {
+                    "file_name": "whiteboard_notes.jpg",
+                    "description": "A photograph of a whiteboard mind map. The image is underexposed (dark) and taken at a slight angle. It must be processed (e.g., brightness/contrast adjusted, possibly rotated) to be legible. The mind map shows project modules ('Research', 'Development', 'Testing', 'Deployment') and associated tasks ('Literature Review', 'Data Collection', 'Setup Dev Env', 'Build Core Logic', 'Design UI', 'Write Unit Tests', 'Deploy to Cloud'). Some tasks have partial information, like assignees ('Build Core Logic - Bob') or deadlines ('Design UI - Due 11/15/2025'), which must be combined with information from the meeting recording."
+                }
+            ]
+        }
+    ]
+}

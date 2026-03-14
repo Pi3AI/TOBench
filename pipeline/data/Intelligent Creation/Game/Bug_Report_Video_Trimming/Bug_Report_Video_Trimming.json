@@ -1,0 +1,98 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Bug Report Video Trimming",
+        "description": "A QA tester has a 30-minute gameplay recording where a glitch occurred at a specific moment and needs to trim it down to a short clip for the bug report. The agent acts as a QA Specialist who processes the video file to isolate the relevant footage.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "trim_bug_clip_from_snapshot",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Identify the timestamp of a bug from a video player screenshot, then trim the gameplay video around that time and adjust its resolution.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "QA Automation Specialist",
+                "domain_rules": "1. Clip Scope: The final clip must start exactly 10 seconds before the timestamp visible in the provided snapshot and end 5 seconds after it.\n2. Standardization: All bug report clips must be resized to 1280x720 resolution to conserve storage."
+            },
+            "user_request": {
+                "user_intro": "Alex, a QA tester who has just finished a playtest session and captured evidence of a bug.",
+                "instruction": "I have a recording `gameplay.mp4` and a screenshot `player_snapshot.jpg` showing exactly when the glitch occurred. Please generate a bug report clip named `glitch_evidence.mp4`. Make sure to trim the video according to the standard scope rules based on the snapshot time and adjust the resolution for the bug tracker."
+            },
+            "input_files": [
+                {
+                    "file_name": "gameplay.mp4",
+                    "description": "A 1-minute raw gameplay video file (1920x1080 resolution). It contains the full context of the bug event."
+                },
+                {
+                    "file_name": "player_snapshot.jpg",
+                    "description": "A screenshot of a video player interface displaying the gameplay. The bottom playback bar is clearly visible, showing the current playback timestamp as '00:42'."
+                }
+            ]
+        },
+        {
+            "task_name": "bug_report_clip_from_logs",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Locate a specific error timestamp in a log file, extract a corresponding video clip with a time buffer, and apply specific formatting and overlays for a bug report.",
+            "required_mcp": [
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "QA Engineering Specialist",
+                "domain_rules": "1. Evidence Standards: All bug clips must be converted to 720p resolution and MP4 format to ensure compatibility. 2. Identification: The JIRA Ticket ID must be overlaid on the video in red text for the entire duration of the clip. 3. Naming Convention: The final file must be named `{TicketID}_evidence.mp4`."
+            },
+            "user_request": {
+                "user_intro": "A Junior QA Tester who has finished a test session and uploaded the raw data but needs help processing the evidence for the bug tracking system.",
+                "instruction": "I caught the 'Physics Glitch' again during my testing session. I've uploaded the recording `gameplay_raw.mkv` and the corresponding log file `session_logs.txt`. Could you find the exact timestamp where the 'Physics Glitch' error was logged? I need you to create a video clip starting 10 seconds before that error and ending 5 seconds after it. Please process the clip for ticket JIRA-998 following our standard evidence submission rules."
+            },
+            "input_files": [
+                {
+                    "file_name": "gameplay_raw.mkv",
+                    "description": "A 30-minute raw gameplay recording (1080p, MKV format). The video content corresponds perfectly with the timeline in the session logs."
+                },
+                {
+                    "file_name": "session_logs.txt",
+                    "description": "A text log file containing system events with timestamps (format HH:MM:SS). It contains various [INFO] entries and exactly one [ERROR] entry explicitly labeled 'Physics Glitch detected' at a specific time (e.g., 00:14:20)."
+                }
+            ]
+        },
+        {
+            "task_name": "automated_bug_evidence_packaging",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a crash log to identify a failure timestamp and ticket ID, then process a raw gameplay recording to generate a compliant evidence clip (trimmed, resized, and watermarked) according to strict QA standards.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior QA Operations Specialist",
+                "domain_rules": "1. Temporal Context: Evidence clips must capture the interval from precisely 10 seconds before the crash timestamp to 5 seconds after it. 2. Standardization: Final videos must be downscaled to 1280x720 (720p) resolution and use the MP4 container. 3. Identification: The Ticket ID must be burned into the video as a text overlay in the top-left corner (x=10, y=10) for the entire clip duration."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Release Manager under pressure to finalize a build candidate report.",
+                "instruction": "I've uploaded the raw gameplay capture `gameplay_raw.mp4` and the corresponding `session_log.txt`. Please locate the 'CRITICAL_FAILURE' event in the log, extract the Ticket ID, and create an evidence video clip. You know the QA protocols: trim the video to cover the required pre-crash and post-crash window, downscale it to our standard HD reporting resolution to save space, and burn the Ticket ID onto the video so it's clearly identified. Save the final file as `<TicketID>_evidence.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "gameplay_raw.mp4",
+                    "description": "A 30-minute (00:30:00) 1080p gameplay recording. Content is continuous gameplay footage."
+                },
+                {
+                    "file_name": "session_log.txt",
+                    "description": "A text file containing game logs. Line 42 contains: '[00:18:45] CRITICAL_FAILURE: NullPointer in RenderThread [Ticket: JIRA-404]'. The timestamp matches the video playback time."
+                }
+            ]
+        }
+    ]
+}

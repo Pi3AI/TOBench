@@ -1,0 +1,107 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Wrong Order Complaint Verification",
+        "description": "A customer ordered a vegetarian pizza but received one with pepperoni. They've uploaded a photo of the incorrect pizza and their digital receipt. The agent acts as a Customer Support Specialist, needing to visually verify the toppings in the photo against the order details on the receipt to process a refund.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "filesystem",
+            "google-image-search",
+            "notion"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "verify_wrong_pizza_order",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a customer support specialist to verify a customer's complaint about a wrong pizza order by comparing a photo of the pizza with the order receipt, and then logs the valid complaint into a Notion database.",
+            "required_mcp": [
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Customer Support Specialist for PizzaPlanet",
+                "domain_rules": "1. All complaints must be verified by comparing the photo evidence against the order receipt. 2. For valid complaints, log the Order Number, Customer Name, and a brief Description of the issue into the 'Customer Complaints' Notion database. 3. Always confirm with the customer after the complaint has been successfully logged."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Miller, a customer who recently placed an order with your restaurant.",
+                "instruction": "Hello, my name is Alex Miller. I'm writing because I received the wrong pizza today. I ordered a vegetarian pizza, but the one that arrived has pepperoni on it. I have attached a photo of the pizza I received, named `wrong_pizza.jpg`, and also a screenshot of my order confirmation, `order_receipt.png`, which shows my order number and what I purchased. Could you please check these files, confirm the mistake, and log my complaint in your system so I can get a refund?"
+            },
+            "input_files": [
+                {
+                    "file_name": "wrong_pizza.jpg",
+                    "description": "A clear, top-down photo of a pizza in a pizza box. The pizza is visibly topped with cheese, tomato sauce, some vegetables, and several slices of pepperoni. The pepperoni is the key incorrect ingredient that must be identified."
+                },
+                {
+                    "file_name": "order_receipt.png",
+                    "description": "A screenshot of a digital order confirmation. The image contains clear text that includes: 'Customer Name: Alex Miller', 'Order Number: ORD-12345', and an itemized list showing '1x Large Veggie Supreme'. The ingredients for the Veggie Supreme are listed as 'Mushrooms, Bell Peppers, Onions, Olives', with no mention of any meat."
+                }
+            ]
+        },
+        {
+            "task_name": "verify_pizza_complaint_and_log",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Verify a customer's complaint about a wrong pizza order by comparing a photo of the pizza with an image of the receipt. The agent must adjust the brightness of the pizza photo for clarity, extract the order ID from the receipt, find the order in a Notion database, and log the complaint with its verified status.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Customer Support Specialist",
+                "domain_rules": [
+                    "1. Locate the correct order in the 'Customer Orders' database using the Order ID from the receipt.",
+                    "2. Create a new page in the 'Complaint Logs' database to record the issue.",
+                    "3. The complaint log entry must include the Order ID, a summary of the issue ('Incorrect Toppings'), and the verification result ('Verified - Refund Approved')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a customer who ordered dinner tonight. My order number should be on the receipt I've attached.",
+                "instruction": "Hello, I'm really disappointed with my order. I'm a vegetarian and I specifically ordered a veggie pizza, but the one I received has pepperoni all over it. This is unacceptable. I have attached a photo of the pizza I got, named `pizza_photo.jpg`, and a screenshot of my digital receipt, `receipt.png`. The lighting in my kitchen isn't great, so the pizza photo is a bit dark, but you should be able to see the meat. Please check these and process a refund for me. Also, please make a record of this issue."
+            },
+            "input_files": [
+                {
+                    "file_name": "pizza_photo.jpg",
+                    "description": "A slightly underexposed photo of a pizza in a box. The pizza is visibly topped with round slices of pepperoni. The low brightness makes the details slightly obscure, encouraging the use of an image enhancement tool to confirm the toppings with high confidence."
+                },
+                {
+                    "file_name": "receipt.png",
+                    "description": "A digital receipt screenshot. It clearly lists the items ordered. Key information includes 'Order ID: 8675309' and '1x Large Veggie Supreme Pizza'. The agent must extract this text to verify the customer's claim that they ordered a vegetarian pizza and to find the order in the database."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_evidence_complaint_adjudication",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a complex customer complaint by finding the ticket in a Notion database, correcting and analyzing poor-quality image evidence, using web search to verify visual details, and updating the database with a structured resolution and report.",
+            "required_mcp": [
+                "notion",
+                "Image-Processing-Toolkits",
+                "filesystem",
+                "google-image-search"
+            ],
+            "agent_config": {
+                "role": "Senior Claims Adjudicator",
+                "domain_rules": "1. All processed evidence images must be saved to the `processed_evidence/` directory. 2. The original complaint ticket in the 'Complaint Tickets' database must have its status updated to 'Approved' or 'Rejected'. 3. A new, detailed case report must be created as a separate page in the 'Case Reports' database, summarizing the investigation and decision."
+            },
+            "user_request": {
+                "user_intro": "I'm the manager of the customer support team. We have a high-priority complaint ticket that needs a senior adjudicator's review due to the customer's history and the nature of the claim.",
+                "instruction": "Hello, I need you to handle the complaint ticket for order #ORD-789123 from customer Alex Chen. Alex claims he ordered our 'Artisan Veggie Supreme' but received a 'Prosciutto and Arugula' pizza instead. I have placed the customer's photos, `customer_pizza.jpg` and `customer_receipt.png`, in the working directory. Please locate the full complaint details in our 'Complaint Tickets' Notion database. The evidence photos are not great quality, so you'll need to clean them up to see everything clearly. Verify if the customer's claim is valid by comparing the corrected photos. You may need to look up what a 'Prosciutto and Arugula' pizza typically looks like to be sure. Once you have a conclusion, please update the ticket status in Notion accordingly and create a detailed report in our 'Case Reports' database summarizing your investigation and final decision. Make sure to reference the paths to any enhanced images you create in your report."
+            },
+            "input_files": [
+                {
+                    "file_name": "customer_pizza.jpg",
+                    "description": "A dimly lit photo of a pizza where toppings are difficult to distinguish. When brightness and contrast are adjusted, the pizza should be identifiable as having a white sauce base, topped with thin slices of cured meat (prosciutto) and scattered dark green leafy vegetables (arugula). No traditional veggie pizza toppings like bell peppers, onions, or black olives are present."
+                },
+                {
+                    "file_name": "customer_receipt.png",
+                    "description": "A photograph of a digital receipt displayed on a phone screen, captured at a significant angle, causing the text to be skewed and hard to read. After correcting the perspective or rotating the image, the text becomes legible. The receipt must clearly show: Order ID: ORD-789123, Customer: Alex Chen, and an itemized list including '1x Artisan Veggie Supreme (Bell peppers, red onion, mushrooms, olives, spinach, mozzarella, tomato sauce)'."
+                }
+            ]
+        }
+    ]
+}

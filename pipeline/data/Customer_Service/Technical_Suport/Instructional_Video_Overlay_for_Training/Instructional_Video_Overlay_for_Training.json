@@ -1,0 +1,98 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Instructional Video Overlay for Training",
+        "description": "A user uploads a screen recording showing them struggling to navigate a software interface. The agent acts as a Software Trainer who processes the video by adding text overlays that label the correct buttons and menus to click, creating a personalized tutorial video.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_onboarding_tutorial_overlay",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Add explanatory text overlays to specific segments of a screen recording video based on user-provided timestamps to create a training guide.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Training Video Specialist",
+                "domain_rules": "1. Text Visibility: All text overlays must use white font color and include a background box with 50% opacity (black@0.5) to ensure readability against the screen recording.\n2. Standard Positioning: Text must be positioned at the top-left corner (x=10, y=10) to avoid obscuring the central software interface."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah, an HR coordinator. I'm creating a quick video guide for new employees on how to use our timesheet portal.",
+                "instruction": "I have a raw screen recording named `timesheet_raw.mp4`. I need you to turn this into a tutorial by adding text labels that explain the steps. Please add the text 'Step 1: Click Employee Login' from the beginning of the video until the 4-second mark. Then, add the text 'Step 2: Select Current Week' starting from the 4-second mark until the video ends at the 9-second mark. Make sure the text is easy to read and doesn't block the buttons in the middle of the screen. Save the finished video as `onboarding_guide.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "timesheet_raw.mp4",
+                    "description": "A 9-second screen recording video (1920x1080) showing a mouse cursor navigating a corporate web portal. It shows a login screen initially, then transitions to a dashboard view at roughly the 4-second mark."
+                }
+            ]
+        },
+        {
+            "task_name": "create_instructional_video_cut",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw screen recording by trimming a specific segment and adding synchronized text overlays based on a provided event log, requiring the agent to recalculate timestamps.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Instructional Media Editor",
+                "domain_rules": "1. Overlay Styling: All text overlays must have a font size of 32, font color 'yellow', and be positioned at the bottom center (x_pos='center', y_pos='h-50'). 2. Display Duration: Each text label must remain visible for exactly 3 seconds starting from its calculated timestamp."
+            },
+            "user_request": {
+                "user_intro": "I'm a Product Manager creating a quick feature tour for our new software release. I recorded the workflow but need it polished for the help center.",
+                "instruction": "I have uploaded the raw screen recording `raw_demo.mp4` and a list of key steps in `steps_log.txt`. Please help me edit this into a final tutorial. \n\nFirst, trim the video to keep only the section from 00:00:05 to 00:00:35 (removing the setup and shutdown). \n\nSecond, add text overlays for each step listed in the log file. **Important:** The timestamps in the log correspond to the time in the *original* raw video, so you must adjust them to match the new trimmed timeline. \n\nSave the final video as `feature_tour_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_demo.mp4",
+                    "description": "A 45-second screen recording (1920x1080) showing a mouse cursor navigating a software dashboard. The relevant content occurs between 05s and 35s."
+                },
+                {
+                    "file_name": "steps_log.txt",
+                    "description": "A text file containing the script events with original timestamps, e.g.,:\n00:00:08 - Open Settings Menu\n00:00:18 - Select Privacy Tab\n00:00:29 - Click Save Changes"
+                }
+            ]
+        },
+        {
+            "task_name": "software_training_video_production",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw screen recording into a polished tutorial by accelerating playback, standardizing resolution, adding a watermark, and inserting synchronized text overlays based on a provided script that requires timestamp recalculation.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Video Instructional Designer",
+                "domain_rules": "1. Time Dilation Logic: When video speed is changed, all overlay timestamps from the original source must be recalculated (New_Time = Original_Time / Speed_Factor) to maintain synchronization. 2. Visual Standards: Text overlays must be 'yellow', font size 30, and positioned at 'bottom_center'. 3. Final Specification: The output video must be 1280x720 resolution and named 'onboarding_final.mp4'."
+            },
+            "user_request": {
+                "user_intro": "Alex, an HR Onboarding Specialist creating a library of software tutorials for new remote employees. He has the raw materials but lacks video editing skills.",
+                "instruction": "I have a raw screen recording `raw_demo.mp4` that I need to turn into a quick tutorial. It's currently dragging on too long, so please speed the whole video up by 1.5x. Our learning portal requires a standard 1280x720 resolution, so ensure the video matches that. I also need you to add the `company_logo.png` as a watermark in the top-right corner. Lastly, and most critically, I've listed the instructional steps in `script_timestamps.txt`. Note that the timestamps in that file correspond to the *original* slow video, so you'll need to do the math to make sure the text appears at the correct moments in the faster version. Apply these text overlays using the standard style (yellow text at the bottom) required by our design team."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_demo.mp4",
+                    "description": "A 3-minute raw screen recording (1920x1080) of a software interface walkthrough. The cursor moves slowly between buttons."
+                },
+                {
+                    "file_name": "company_logo.png",
+                    "description": "A semi-transparent PNG company logo to be used as a watermark."
+                },
+                {
+                    "file_name": "script_timestamps.txt",
+                    "description": "A text file containing instruction steps. Content format example: '00:30-00:45: Click Dashboard'. These times represent the events in the original raw_demo.mp4 and must be parsed and adjusted by the agent."
+                }
+            ]
+        }
+    ]
+}

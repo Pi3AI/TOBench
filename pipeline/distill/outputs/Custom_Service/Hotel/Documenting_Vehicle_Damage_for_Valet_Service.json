@@ -1,0 +1,97 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Hotel",
+    "domain": {
+        "name": "Documenting Vehicle Damage for Valet Service",
+        "description": "A guest reports a scratch on their car from the valet service and provides a video where they point out the damage. The agent, acting as a risk manager, must create an official damage claim report, extract a clear still image of the scratch from the video, and attach it to the report.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "filesystem",
+            "notion"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "document_vehicle_damage_from_video_and_photo",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a risk manager for a valet service. It must process a video and an image provided by a customer to create a formal vehicle damage report in a Word document. The agent needs to extract customer details from the video's audio and embed the provided photo into the report.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "video_audio_editor_toolkits"
+            ],
+            "agent_config": {
+                "role": "Valet Service Risk Manager",
+                "domain_rules": "1. The report filename must follow the format `DamageReport_LicensePlate_Date.docx`. 2. The report must begin with the title 'Official Vehicle Damage Report'. 3. The report must include sections for 'Client Information', 'Incident Details', and 'Visual Evidence'."
+            },
+            "user_request": {
+                "user_intro": "My name is John Appleseed. I'm a guest at the Grand Hyatt hotel. I just picked up my car from the valet and noticed a new scratch that wasn't there before.",
+                "instruction": "Hello, I am John Appleseed. I used your valet service today, May 20th, 2024, and I found a long scratch on the rear passenger-side door of my car. My car is a silver Honda Accord with license plate 'XYZ-123'. This damage was definitely not there this morning. I've recorded a video where I explain the situation and show where the scratch is. I also have a separate close-up photo of the scratch itself. Please use these files to create an official damage claim report for me. The report should include my details, the incident date, and the photo as evidence."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "A 15-second video of a silver Honda Accord. The user, John Appleseed, is speaking. The audio in the video contains the following narration: 'Hi, my name is John Appleseed. My license plate is XYZ-123. Today is May 20th, 2024, and I'm documenting this scratch on my rear passenger door.' The video visually pans from the car's license plate to a long, thin scratch on the passenger-side rear door."
+                },
+                {
+                    "file_name": "scratch_photo.jpg",
+                    "description": "A clear, close-up, high-resolution photograph of a deep, 12-inch long scratch on the paint of a silver car door. This is the image to be used as evidence in the report."
+                }
+            ]
+        },
+        {
+            "task_name": "document_vehicle_damage_claim",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "As a risk manager for a valet service, the agent must process a customer's video claim of a car scratch. This involves creating a formal Word incident report, trimming the video to the relevant segment showing the damage, and logging the incident in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Valet Service Risk Manager",
+                "domain_rules": "1. Report Naming: The Word document must be named 'IncidentReport_GuestName_YYYY-MM-DD.docx'. 2. Report Structure: The report must contain three distinct sections with the headings: 'Guest Information', 'Vehicle Details', and 'Incident Description'. 3. Notion Log: The entry in the Notion database must have the title '[Damage Claim] - GuestName'."
+            },
+            "user_request": {
+                "user_intro": "I am the general manager of the Grand Hotel's valet service. A guest, Mr. John Miller, has filed a complaint about damage to his vehicle. His car is a silver Tesla Model S, license plate 'ELEC123'.",
+                "instruction": "I need your assistance with documenting a guest's vehicle damage claim. Mr. John Miller sent over this video, `damage_video.mp4`, showing the issue. Please review the video to understand the situation. Your first task is to create a formal incident report as a Word document, using the information from the video and the details I've provided. Next, please create a short clip from the original video that only shows the part where he is pointing out the scratch, and save this new clip as `damage_clip.mp4`. Finally, please log this entire incident in our 'Incident Tracker' Notion database to ensure we have a record of it."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "A 25-second video filmed by a customer. The first 10 seconds show a general view of a silver sedan in a parking garage. From 11s to 18s, the camera focuses on a distinct, 10-inch scratch on the rear passenger-side door, with a finger tracing its length. The audio contains the customer's voice stating: 'My name is John Miller. It is December 11th, 2025, and I'm documenting the scratch I found on my Tesla after using the valet service at the Grand Hotel. You can see it clearly right here on the door.'"
+                }
+            ]
+        },
+        {
+            "task_name": "vehicle_damage_report_and_logging",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "As a risk manager, process a customer's video claim of vehicle damage. This involves isolating the key evidence by trimming the video, creating a detailed formal damage report in Word that references the video clip, and logging the incident with file references in a Notion database.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem",
+                "notion"
+            ],
+            "agent_config": {
+                "role": "Hotel Risk Manager",
+                "domain_rules": "1. File Naming Convention: The final report must be named `IncidentReport_[LicensePlate]_[Date].docx`. The trimmed video evidence must be named `DamageClip_[LicensePlate]_[Date].mp4`, using YYYYMMDD format for the date. 2. Report Content: The Word report must contain a title 'Official Valet Damage Report', a 2x5 table summarizing 'Claimant Name', 'Contact Number', 'Vehicle Model', 'License Plate', and 'Date of Incident', and a paragraph explicitly referencing the trimmed video clip by its full filename. 3. Notion Log: Log the incident in the 'Vehicle Incident Log' Notion database. The page must have properties for 'Claimant', 'License Plate', and 'Status' (which must be set to 'Pending Review'). The page content should summarize the incident and list the full filenames of the generated report and video clip."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a guest at the hotel. My contact is 555-0123. My car is a black Tesla Model S, license plate 'AI-DRV-1'.",
+                "instruction": "I found a new scratch on my car after using the valet service this morning, December 11th, 2025. I've recorded a video of the damage, which is attached as `damage_video.mp4`. The clearest part is about halfway through when I point directly at the scratch on the rear passenger door. Could you please create an official incident report document for me and also isolate the relevant part of the video as evidence? Please also make sure this is logged in your system so the claims department can follow up on it."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "A 15-second, handheld video showing a black car. At the 8-second mark, the camera focuses on the rear passenger-side door where a finger points to a clear, thin, white scratch. The user's voice says, '...you can see the scratch right here.' This segment from roughly 7 to 11 seconds is the key evidence. The car's license plate, 'AI-DRV-1', is clearly visible at the end of the video from 13-15 seconds. The agent needs to identify the key time range to trim the video and extract the license plate for file naming."
+                }
+            ]
+        }
+    ]
+}

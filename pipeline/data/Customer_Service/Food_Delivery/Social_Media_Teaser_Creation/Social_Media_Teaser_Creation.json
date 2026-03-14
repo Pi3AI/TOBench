@@ -1,0 +1,98 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Social Media Teaser Creation",
+        "description": "A merchant sends a 2-minute raw video of their kitchen operations. The agent acts as a Social Media Manager who trims the video to a 15-second highlight clip and speeds it up for an engaging Instagram story to promote hygiene standards.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_bakery_story_teaser",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a specific 30-second segment from a raw kitchen video and double its playback speed to create a 15-second social media teaser.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Editor",
+                "domain_rules": "1. Clip Selection: Verify strict adherence to the requested start and end timestamps (00:30 to 01:00). 2. Time Constraint: Ensure the final video duration is exactly 15 seconds by applying the correct speed factor (2.0x) to the 30-second clip."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, the owner of 'Morning Crumb Bakery'. I want to post a 'Behind the Scenes' clip of our dough kneading process on Instagram Stories to show our fresh ingredients, but the raw footage is too long and slow for social media.",
+                "instruction": "I have a raw video file named `dough_kneading_raw.mp4`. Please create a fast-paced teaser for me. First, cut out the section from the 30-second mark to the 1-minute mark (00:30-01:00). Then, speed up that trimmed clip by 2x so the action moves quickly and fits into a 15-second slot. Save the final result as `bakery_teaser.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "dough_kneading_raw.mp4",
+                    "description": "A 2-minute long video file (1920x1080, 30fps) showing a baker kneading dough in a commercial kitchen. The audio contains ambient kitchen noise."
+                }
+            ]
+        },
+        {
+            "task_name": "create_bakery_story_teaser",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a raw landscape video of a bakery kitchen into a short, vertical, fast-motion Instagram Story teaser with a branded logo overlay.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Specialist",
+                "domain_rules": "1. Format Compliance: Instagram Stories must be in vertical 9:16 aspect ratio to maximize screen real estate. 2. Duration Limit: The final exported video must be 15 seconds or less to fit a single Story slide. 3. Branding Placement: Logos must be clearly visible and placed in a corner (e.g., top-right) to avoid obscuring the central content."
+            },
+            "user_request": {
+                "user_intro": "I am the owner of 'Crust & Crumb', a local artisan bakery. I film my kitchen operations to share with customers, but I lack video editing skills to make them social-media ready.",
+                "instruction": "I recorded a landscape video (`kitchen_prep_raw.mp4`) of our dough preparation this morning. I want to post a quick teaser to our Instagram Story to show how fresh our bread is. Please edit this for me.\n\nFirst, trim the video to just the kneading sequence, which is from 00:45 to 01:15. Since that's 30 seconds long and I need it to be snappy for a Story, please speed it up by 2x. Also, because I filmed it in landscape, please convert it to a vertical 9:16 aspect ratio by padding it with black bars (do not crop the footage). Finally, add our shop logo (`logo.png`) to the top right corner so viewers identify our brand. Save the result as `story_teaser.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "kitchen_prep_raw.mp4",
+                    "description": "A 1920x1080 (16:9) landscape video file, 2 minutes in duration. The segment between 00:45 and 01:15 features the baker rhythmically kneading dough on a wooden table."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A 500x500 pixel transparent PNG file containing the bakery's circular logo in white text, suitable for overlays."
+                }
+            ]
+        },
+        {
+            "task_name": "produce_vertical_hygiene_promo_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a vertical Instagram Story video by identifying timestamps from a log file, extracting three specific clips from a raw video, applying speed effects to one segment, concatenating them, and adding both a logo watermark and text overlay.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Content Specialist",
+                "domain_rules": "1. Platform Standards: The final video must be in 9:16 vertical aspect ratio to fill a smartphone screen (using crop mode, not padding). 2. Visual Hierarchy: Branding elements (logo/watermark) must be applied to the final composite, not individual clips, to ensure consistent positioning. 3. Workspace Hygiene: Use a temporary directory for processing intermediate clips before generating the final output."
+            },
+            "user_request": {
+                "user_intro": "I am Marco, the owner of 'The Green Fork', a fast-casual restaurant. I recorded a long raw video of our morning kitchen prep to verify our hygiene protocols, and now I want to turn the best parts into an engaging Instagram Story for our customers.",
+                "instruction": "I have uploaded the raw footage `kitchen_ops.mp4` and a log file `shot_log.txt` that notes when specific actions happened. Please help me build the video.\n\nFirst, check the log to find the start and end times for 'Hand Washing', 'Veggie Prep', and 'Final Plating'. Extract these three clips. To keep the energy up, I want the middle clip ('Veggie Prep') sped up by 2x.\n\nOnce the clips are ready, stitch them together in that order (Washing -> Prep -> Plating). Since this is for Instagram Stories, the final video needs to be cropped to a vertical 9:16 format. Finally, overlay our logo `logo.png` in the top-right corner and add the text 'Safety First' in white at the bottom center of the video. Save the result as `hygiene_story_final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "kitchen_ops.mp4",
+                    "description": "A 2-minute raw landscape (16:9) video file (1920x1080) showing various kitchen operations including cleaning, chopping, cooking, and plating."
+                },
+                {
+                    "file_name": "shot_log.txt",
+                    "description": "A plain text file containing timecodes for specific events. Content:\n00:05-00:12 Checking Inventory\n00:15-00:20 Hand Washing\n00:40-00:50 Veggie Prep\n01:10-01:15 Final Plating\n01:30-01:45 Cleaning Up"
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A transparent PNG image of the restaurant's logo, suitable for use as a watermark overlay."
+                }
+            ]
+        }
+    ]
+}

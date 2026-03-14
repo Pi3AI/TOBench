@@ -1,0 +1,127 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Short-Form Product Video Ad Generation",
+        "description": "A digital marketer needs to create a short, engaging video ad for a social media campaign. They have a few raw video clips of the product in use, the company logo as a PNG file, and some ad copy. The agent acts as a video editor, combining the clips, overlaying the logo as a watermark, adding text overlays, and generating a suitable background audio track to produce a finalized ad.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_video_ad",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim and combine two video clips, then add a persistent logo watermark and timed text overlays to create a short product advertisement.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Content Creator",
+                "domain_rules": "1. The company logo must be placed in the top-right corner and be visible throughout the entire video. 2. All text overlays should use a clean, white font for maximum readability. 3. The final video's filename must be `AuraGlow_Ad_Final.mp4`."
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for AuraGlow, a new skincare brand. We're launching our 'Radiant Serum' and need a short video ad for our social media channels.",
+                "instruction": "Hello! I need help creating a short video ad. I have provided two video clips, `clip1.mp4` and `clip2.mp4`, and our company logo, `auraglow_logo.png`. First, please take only the last 3 seconds of `clip1.mp4`. Next, please take the first 4 seconds of `clip2.mp4`. Please combine these two trimmed clips in that order. I want our logo added as a watermark that is visible from the start to the end of the video. Finally, please add the text 'Discover Your Natural Radiance' so it appears only during the first part of the video, and then add the text 'AuraGlow - Shop Now!' so it appears only during the second part. Both text overlays should be at the bottom of the screen. Thank you."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1.mp4",
+                    "description": "A 5-second, silent video clip showing a model applying a serum to her face, resulting in a gentle glow. The agent needs to trim this to get the last 3 seconds (from timestamp 00:02 to 00:05)."
+                },
+                {
+                    "file_name": "clip2.mp4",
+                    "description": "A 5-second, silent video clip featuring a slow pan across the 'AuraGlow Radiant Serum' product bottle, highlighting its design. The agent needs to trim this to get the first 4 seconds (from timestamp 00:00 to 00:04)."
+                },
+                {
+                    "file_name": "auraglow_logo.png",
+                    "description": "The company logo for 'AuraGlow'. It is a stylized 'AG' monogram with a transparent background, suitable for overlaying as a watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "create_product_ad_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a short product video ad by trimming and combining two raw clips, changing the aspect ratio for social media, adding a logo watermark, and overlaying marketing text at specific times.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Junior Video Editor",
+                "domain_rules": [
+                    "1. The final video must be in a 9:16 portrait aspect ratio for social media stories.",
+                    "2. All text overlays must be placed inside a semi-transparent black box to ensure readability.",
+                    "3. Transitions between clips should not exceed 1 second in duration."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am a marketing manager for a startup called 'Innovate Mugs'. We are launching a new self-heating smart mug and need a short video ad for our social media channels.",
+                "instruction": "Hello, I need your help creating a short video ad. I have provided two video files, `clip1_pour.mp4` and `clip2_display.mp4`, along with our company's `logo.png`. First, please take the section from `clip1_pour.mp4` where the coffee is being poured into the mug. Next, take the segment from `clip2_display.mp4` that clearly shows the temperature display lighting up. Please join these two segments together in that sequence using a simple dissolve effect. Then, place our company logo in the top-right corner for the entire duration of the ad. For the text, please show 'Innovate Mugs: Your Perfect Sip, Every Time.' for the first part of the video, and then 'Available Now!' for the final part. Please make sure the final video is suitable for a vertical social media post and name the final file `innovate_mug_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1_pour.mp4",
+                    "description": "A 10-second horizontal video clip of a person holding a smart mug. From 0-2 seconds, the mug is sitting on a table. From 2-6 seconds, a hand pours coffee into the mug. From 6-10 seconds, the hand moves away, showing the filled mug. The key action the user wants is the pour, which occurs between the 2 and 6-second marks."
+                },
+                {
+                    "file_name": "clip2_display.mp4",
+                    "description": "An 8-second horizontal close-up video of the smart mug's base. From 0-3 seconds, the display is off. At the 3-second mark, the LED temperature display lights up, showing '145°F', and it stays lit until the 7-second mark. The key action is the display lighting up, occurring between 3 and 7 seconds."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A transparent PNG file of the 'Innovate Mugs' company logo. The logo is circular with stylized text. This image should be used as a watermark overlay on the video."
+                }
+            ]
+        },
+        {
+            "task_name": "complex_product_ad_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a sophisticated, multi-segment product advertisement video for social media. This involves trimming, speed-adjusting, and changing the aspect ratio of multiple source clips, concatenating them with varied transitions, and overlaying precisely timed text based on visual cues from the video content. The task also requires adding a persistent logo watermark and introductory/concluding fade effects, all while adhering to strict brand guidelines.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Social Media Video Editor",
+                "domain_rules": [
+                    "1. Final video must be in 9:16 aspect ratio, suitable for Instagram Reels.",
+                    "2. The company logo must be placed in the top-right corner with 80% opacity and be visible throughout the entire video.",
+                    "3. All on-screen text must use a font size of 30 with a subtle, semi-transparent black box behind it for readability (e.g., color 'black@0.5')."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for a new skincare brand, AuraGlow Cosmetics. We're launching our flagship 'AuraGlow Serum' and need a high-impact video ad for our social media campaign.",
+                "instruction": "Hello, I need your help creating a short video ad. I've uploaded three video clips, our company logo, and a text file with the slogans we need. Here is the creative direction I envision:\nFirst, please take `clip1.mp4`. The slow-motion part at the beginning feels a bit too long, so please use only the first two seconds of it, and then speed up the rest of that clip by 50% to make it more dynamic.\nSecond, for the next segment, please use `clip2.mp4`. I only want the part where the model smiles happily after applying the product. Please find that key moment and use only that short segment in the final ad.\nThird, for the ending, please use the last three seconds of `clip3.mp4` as our final product shot.\nNext, please combine these three processed clips in order. Use a smooth dissolving effect between the first and second clips, and a quick wipe-left transition between the second and third clips.\nNow for the text, please use the slogans from the `ad_copy.txt` file. The first slogan should be displayed during the first video segment. The second slogan should appear on screen right at the peak of the model's smile in the second segment. The last slogan, which is our website, should be on screen during the final product shot.\nFinally, please make the entire video start with a one-second fade-in from black and end by fading out to black over one second. Please name the completed video file `AuraGlow_Ad_Final.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "clip1.mp4",
+                    "description": "A 10-second, high-quality video. The first 4 seconds show a serum dropping from a pipette in slow motion. The remaining 6 seconds show the drop landing on a surface at normal speed. The agent needs to trim this clip at the 2-second mark and apply a speed change to the latter part."
+                },
+                {
+                    "file_name": "clip2.mp4",
+                    "description": "An 8-second video of a person applying serum to their face. The person has a neutral expression until the 5-second mark, at which point they break into a wide, happy smile that lasts for 2 seconds (from timestamp 00:05 to 00:07). This visual cue is critical for correctly timing the second text overlay."
+                },
+                {
+                    "file_name": "clip3.mp4",
+                    "description": "A 7-second static shot of the AuraGlow Serum bottle on a marble countertop. The product is perfectly in focus. The agent must trim this clip to use only its final 3 seconds."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The company logo for 'AuraGlow' on a transparent background, to be used as a watermark."
+                },
+                {
+                    "file_name": "ad_copy.txt",
+                    "description": "A plain text file containing three lines of text, each on a new line: 'Pure Radiance', 'Feel the Glow', 'AuraGlowSerum.com'. These are the slogans to be used as text overlays in the video."
+                }
+            ]
+        }
+    ]
+}

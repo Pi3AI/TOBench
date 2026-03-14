@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Contract Template Branding",
+        "description": "A legal assistant in a finance firm needs to apply the company's new branding to a set of standard loan agreement templates. The agent acts as a document formatter who takes the new high-res logo, resizes it appropriate for a header, and inserts it into the Word templates.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "apply_branding_logo_to_contract",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize a high-resolution company logo to a specific standard width and insert it into a loan agreement template, ensuring the final file follows branding naming conventions.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Document Formatting Specialist",
+                "domain_rules": "1. Logo Standards: All header logos must be physically resized to a width of 300 pixels to minimize document file size.\n2. Output Naming: Modified contracts must be saved with the suffix \"_branded\" (e.g., \"filename_branded.docx\")."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Junior Loan Officer at a finance firm who needs to update a contract template but lacks image editing skills.",
+                "instruction": "I have a standard loan agreement template `loan_agreement_v1.docx` and our new company logo `logo_highres.png`. The logo image is huge and makes the document file size too large if inserted directly. Please resize the logo image to the standard width required by our branding guidelines, and then insert that resized logo into the loan agreement. Save the final branded document for me to use."
+            },
+            "input_files": [
+                {
+                    "file_name": "loan_agreement_v1.docx",
+                    "description": "A text-based Word document containing the standard terms for a loan agreement. It currently lacks any branding or images."
+                },
+                {
+                    "file_name": "logo_highres.png",
+                    "description": "A high-resolution (2000x800px) transparent PNG of the company logo. The file size is large, requiring resizing before insertion into the document."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_logo_insertion_contracts",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Resize a high-resolution company logo to a specific width and insert it into multiple loan agreement Word templates, ensuring version control by saving copies.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Legal Operations Specialist",
+                "domain_rules": "1. Branding Consistency: The embedded logo image must be physically resized to exactly 300 pixels in width before insertion to maintain document file size standards. \n2. Version Control: Never modify source templates directly; always create a new file with a suffix (e.g., '_updated') before editing."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, Operations Manager at a boutique lending firm. She is updating the firm's documentation following a rebranding.",
+                "instruction": "We are rolling out our new brand identity today. I have a folder named `templates` containing our standard loan agreements (Word docs) and a new logo file `logo_source.png`. The logo is currently too large for documents. Please resize the logo image to a width of 300 pixels. Then, for every Word document in the `templates` folder, create a copy with the suffix `_updated` (e.g., `loan_A.docx` becomes `loan_A_updated.docx`) and insert the resized logo into that new copy."
+            },
+            "input_files": [
+                {
+                    "file_name": "logo_source.png",
+                    "description": "A high-resolution (2000x2000px) transparent PNG of the company logo. It is too large to be inserted directly into a text document without resizing first."
+                },
+                {
+                    "file_name": "templates/personal_loan_v1.docx",
+                    "description": "A standard text-based Word document containing the terms for a personal loan."
+                },
+                {
+                    "file_name": "templates/mortgage_agreement.docx",
+                    "description": "A multi-page Word document for mortgage lending terms."
+                }
+            ]
+        },
+        {
+            "task_name": "rebrand_legacy_contract_tables_and_logo",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Extract a Contract ID from a Word document to determine the output filename, physically resize a high-resolution logo to a specific width to optimize file size, insert the logo, perform text replacement, and apply strict color branding to a specific table.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Legal Operations Specialist",
+                "domain_rules": "1. File Optimization: To maintain low document file sizes, any logo inserted must be physically resized to exactly 300px width using image tools before insertion. 2. Table Branding: The 'Slate Professional' table style requires the header row background to be '#2C3E50' (with '#FFFFFF' text) and alternating body rows to be '#ECF0F1' / '#FFFFFF'. 3. Naming Convention: Final documents must be saved as 'Contract_<ID>_Final.docx' where <ID> is extracted from the document content."
+            },
+            "user_request": {
+                "user_intro": "I am the Operations Lead at Apex Capital, currently managing the transition of our legacy loan documents to the new brand identity. I have a batch of draft contracts that need to be standardized immediately.",
+                "instruction": "I have a draft contract `draft_contract.docx` that needs to be finalized for our records. Please process it as follows:\n\nFirst, scan the document to find the Contract ID (it appears in the first paragraph, formatted like 'CTR-XXXX') and create a working copy of the document named according to our naming convention.\n\nNext, update the content:\n1. Replace all instances of the old entity name 'OldCorp' with 'Apex Capital'.\n2. The provided logo file `high_res_logo.png` is too large for email attachments. Please resize the actual image file to 300px wide to reduce its size, then add the resized image to the document.\n3. Finally, format the payment schedule table to match our 'Slate Professional' branding style (Dark Slate headers with white text, and light gray alternating rows for readability)."
+            },
+            "input_files": [
+                {
+                    "file_name": "draft_contract.docx",
+                    "description": "A standard text-based Word document containing a loan agreement. The first paragraph explicitly states: 'Reference Number: CTR-2024-88B'. The document contains one main table listing payment dates and amounts, currently unformatted. The text 'OldCorp' appears multiple times."
+                },
+                {
+                    "file_name": "high_res_logo.png",
+                    "description": "A 2400x1200 pixel high-resolution PNG logo with a large file size. It must be processed (resized) before being added to the Word document to meet the user's optimization requirement."
+                }
+            ]
+        }
+    ]
+}

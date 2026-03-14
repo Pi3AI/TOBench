@@ -1,0 +1,88 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Create a Blog Post from a YouTube Tutorial",
+        "description": "A content marketer wants to repurpose a successful YouTube video tutorial into a text-based blog post for the company's website. They provide the YouTube video URL. The agent acts as a content repurposing specialist, who will get the video's transcript, summarize it into a blog post, and download the video's thumbnail to use as the post's header image.",
+        "candidate_mcp": [
+            "youtube",
+            "word",
+            "google-image-search",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "repurpose_youtube_tutorial_to_blog",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Repurpose a YouTube video tutorial into a Word document blog post, including downloading the thumbnail, using the video title, and summarizing the transcript.",
+            "required_mcp": [
+                "youtube",
+                "word",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Repurposing Assistant",
+                "domain_rules": "1. The blog post's title must be identical to the YouTube video's title. 2. The video's thumbnail image must be the first item in the document. 3. The main content must be a concise summary of the video's transcript."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a content marketer for a DIY home decor blog. I'm trying to expand our content by converting our popular videos into articles.",
+                "instruction": "Hi there, I need your help with a quick task. We have a popular YouTube video showing how to build DIY floating bookshelves, and I want to turn it into a blog post. Could you please create a Word document for me? The document should start with the video's thumbnail image. Then, add the video's title as a main heading. After the heading, please write a summary of the video's instructions to serve as the main article content. The video is at `https://www.youtube.com/watch?v=yJc3s7LI_d8`. Please name the final document `floating_bookshelves_post.docx`."
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "repurpose_youtube_tutorial_to_blog",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Find a specified YouTube tutorial, get its transcript and thumbnail, summarize the content into a structured blog post, find an additional illustrative image, and assemble everything into a formatted Word document.",
+            "required_mcp": [
+                "youtube",
+                "word",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Content Repurposing Specialist",
+                "domain_rules": [
+                    "1. Blog Post Structure: The document must contain 'Introduction', 'Step-by-Step Guide', and 'Conclusion' sections, each marked with a Level 2 heading.",
+                    "2. Image Placement: The video thumbnail must be the very first element in the document. The supplementary image must be placed within the 'Step-by-Step Guide' section.",
+                    "3. File Naming Convention: The final Word document must be named using the video's title, formatted as '[Video_Title]_blog_post.docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a content marketer for a popular DIY blog called 'Creative Spark'. I need help repurposing video content for our website.",
+                "instruction": "Hello! I need your help creating a blog post from a YouTube video. The video is a tutorial on how to make a paper crane from the 'Origami Fun' channel; it should be one of their most popular videos. First, please find that video for me. Then, create a Word document that transforms the video's content into a blog post. The document's author should be 'Alex Chen'. The blog post needs a brief introduction, a clear step-by-step guide based on the video, and a short conclusion. Please use the video's thumbnail as the header image at the very top of the post. To make it look even better, could you also search for a high-quality photo of a finished paper crane and insert it somewhere in the middle of the step-by-step guide? Thank you!"
+            },
+            "input_files": []
+        },
+        {
+            "task_name": "repurpose_youtube_tutorial_with_advanced_formatting_and_image_sourcing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transcribe a YouTube tutorial, restructure its content into a detailed blog post with specific sections (intro, materials, steps, tips), source a new high-quality header image based on a provided visual reference, and format the final Word document according to strict style guidelines.",
+            "required_mcp": [
+                "youtube",
+                "word",
+                "google-image-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Content Repurposing Specialist",
+                "domain_rules": "1. The final blog post must be named 'Sourdough_Starter_Guide.docx'. The header image must be saved as 'header_image.jpg'.\n2. Structure the document with 'Heading 1' for the main title and 'Heading 2' for all section titles (e.g., Introduction, What You'll Need). The header image must be placed at the very top of the document, before any text.\n3. Conclude the blog post with the exact phrase 'Happy baking and enjoy your homemade bread!' formatted in both bold and italic."
+            },
+            "user_request": {
+                "user_intro": "I'm a food blogger running a website called 'Artisan Bakes'. I'm trying to expand my content by repurposing popular video tutorials into detailed, high-quality blog posts for my audience.",
+                "instruction": "Hi, I'd like your help turning a YouTube video into a new post for my blog. The video is at this URL: https://www.youtube.com/watch?v=sTAiDki7AQA. I need you to create a comprehensive blog post from it. Please don't just summarize the video. I want you to structure the article into several specific sections: an engaging introduction, a 'What You'll Need' section with a bulleted list of all ingredients and equipment mentioned, a 'Step-by-Step Guide' with numbered instructions, and finally a 'Pro Tips' section highlighting any special advice from the video creator. Instead of using the video's default thumbnail, which is a bit cluttered, please find a more professional and appetizing photo of a bubbly, active sourdough starter. I've included an image `style_reference.jpg` that shows the clean, bright aesthetic I'm looking for in the header photo. Please save this new photo and place it at the top of the blog post. Finally, please assemble all of this into a Word document for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "style_reference.jpg",
+                    "description": "A high-quality, brightly lit stock photo of a piece of artisan bread on a wooden board. The style is clean, professional, and visually appealing. This image serves as a visual guide for the aesthetic quality the agent should aim for when searching for a new header image for the blog post. It does NOT show a sourdough starter; it only shows the desired photographic style."
+                }
+            ]
+        }
+    ]
+}

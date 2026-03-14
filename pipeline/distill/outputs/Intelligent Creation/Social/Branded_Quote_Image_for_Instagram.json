@@ -1,0 +1,97 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Branded Quote Image for Instagram",
+        "description": "A motivational speaker wants to post daily quote images on Instagram. They provide a quote and a brand logo image. They want the agent to find a suitable, non-distracting background image and create a professional-looking graphic with the quote and logo. The agent acts as a Social Content Designer, sourcing a background and composing the final image in a PowerPoint slide.",
+        "candidate_mcp": [
+            "google-image-search",
+            "pptx",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_instagram_quote_image",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a branded motivational quote image for Instagram. This involves searching for a suitable background, combining it with a provided quote and logo in a PowerPoint slide, and adhering to specific layout rules.",
+            "required_mcp": [
+                "google-image-search",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Content Designer",
+                "domain_rules": "1. All final graphics must be created in a 1:1 square aspect ratio (10x10 inches) suitable for Instagram. 2. The brand logo must be placed in the bottom-right corner. 3. Use a clean, sans-serif font like Arial or Calibri for the quote text."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a motivational speaker. I'm trying to build my Instagram presence by posting inspiring quotes every day, but I'm not great with design tools.",
+                "instruction": "Hi, I need your help creating a graphic for my Instagram post today. I have my brand logo in the file `logo.png`. The quote for today is: 'The journey of a thousand miles begins with a single step.' Please find a simple, calming background, like a peaceful road or a nature path, that fits the quote. Then, put the quote text in the center and my logo somewhere on the image. Please create the final graphic for me in a PowerPoint file and save it as `daily_quote.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "logo.png",
+                    "description": "A simple, circular brand logo with the initials 'AS' in the center. The logo has a transparent background, making it suitable for overlaying on a background image."
+                }
+            ]
+        },
+        {
+            "task_name": "create_branded_quote_image",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Acts as a social media content designer to create a branded quote image. The agent must find a suitable background image based on a theme, crop it to a square aspect ratio, and then compose a PowerPoint slide with the background, a user-provided quote, and a logo placed according to specific layout instructions.",
+            "required_mcp": [
+                "google-image-search",
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Content Designer",
+                "domain_rules": "1. The final image composition must be a square aspect ratio (e.g., 1080x1080 pixels). 2. Text must be highly legible against the background; use a large, clear font (e.g., Arial, 48pt) and a contrasting color. 3. The logo must be placed unobtrusively in a corner, scaled to no more than 15% of the total image width."
+            },
+            "user_request": {
+                "user_intro": "I am a motivational speaker named Alex Chen. I post daily inspirational content on my Instagram account to engage with my followers.",
+                "instruction": "Hello, I need your help creating a graphic for my Instagram. I have a quote I want to share, which is in the `quote.txt` file, and my brand logo is in `logo.png`. Could you please find a nice background image for me? I am looking for something with calm ocean waves. Please make the final graphic square. After that, put the quote text right in the middle of the image. For my logo, please place the logo in the bottom-right corner. The final deliverable should be a PowerPoint file named `instagram_post.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "quote.txt",
+                    "description": "A plain text file containing a single motivational quote. The content is: 'The only way to do great work is to love what you do.' The agent needs to read this text and use it as the main text in the final image."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A PNG image of the brand logo for 'Alex Chen Inspires'. The logo has a transparent background and features stylized text. The agent needs to place this image onto the final composition according to the user's instructions and agent's domain rules."
+                }
+            ]
+        },
+        {
+            "task_name": "create_split_background_quote_image",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The user, a motivational speaker, wants an Instagram quote image with a complex split-background design. The agent must analyze the user's logo to extract a brand color, find and process a suitable background image, and then compose a PowerPoint slide with a split layout using the image and the extracted brand color, placing the quote and logo appropriately.",
+            "required_mcp": [
+                "google-image-search",
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Content Designer",
+                "domain_rules": "1. Layout: The final image must be a square (e.g., 1080x1080 pixels). All elements must be composed within a square slide layout. 2. Text Readability: Quote text must have high contrast against its background. Use white text (#FFFFFF) for dark backgrounds and black text (#000000) for light backgrounds. 3. Logo Placement: The logo must be centered within its designated background area and maintain its original aspect ratio."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a motivational speaker. My brand, 'Peak Performance', uses a specific mountain logo and color scheme to convey strength and clarity. I post daily quotes to my Instagram audience.",
+                "instruction": "Hi, I need your help creating a new graphic for my Instagram. I've provided my brand logo in the file `peak_performance_logo.png`. The quote for today is: 'The best view comes after the hardest climb.' I have a specific design in mind. I want a square image with a split background, divided vertically down the middle. For the left side, please find a high-quality, inspiring image of a mountain peak at sunrise. Please make sure this image is adjusted to be slightly less bright so text can stand out on it. For the right side, I want a solid color background; please use the dark blue color from my logo for this part. Please place the quote on the left side over the mountain image, using a clear, bold, white font. Please place my logo on the right side over the blue background. Could you assemble all of this in a PowerPoint slide and save the final file as `instagram_post.pptx`?"
+            },
+            "input_files": [
+                {
+                    "file_name": "peak_performance_logo.png",
+                    "description": "A brand logo for 'Peak Performance'. The logo is a stylized mountain peak graphic with a distinct dark blue (#1A237E) and a lighter grey color, on a transparent background. The agent needs to visually identify the dominant dark blue color and use its hex or RGB value to create a solid-color background for one half of the final image."
+                }
+            ]
+        }
+    ]
+}

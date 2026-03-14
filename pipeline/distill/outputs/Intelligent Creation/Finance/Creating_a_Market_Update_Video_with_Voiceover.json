@@ -1,0 +1,147 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Creating a Market Update Video with Voiceover",
+        "description": "A financial advisor wants to create a short weekly market update video for their clients. They have a written script, a few key charts as images, and their firm's logo. The agent acts as a video production assistant, generating a voiceover from the script, creating a simple video that displays the charts and logo at appropriate times, and compiling the final MP4 file.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "enhance_market_update_video",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "A financial advisor provides a pre-recorded video of their market update talk and asks an assistant to overlay key charts and a company logo at specific times to create a professional-looking video.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Production Assistant",
+                "domain_rules": "1. The company logo must be placed in the top-right corner of the video. 2. Chart overlays should be semi-transparent (90% opacity) to not fully obscure the speaker. 3. The final video output must be named 'final_market_update.mp4'."
+            },
+            "user_request": {
+                "user_intro": "I am a financial advisor at 'BrightFuture Capital'. I record a short video market update for my clients every week and need some help with basic editing.",
+                "instruction": "Hello, I have recorded this week's market update. The video file is named 'market_update_talk.mp4'. I also have our company logo in 'bf_capital_logo.png' and two data charts, 'sp500_chart.png' and 'inflation_chart.png'. Could you please edit the video for me? First, please add our company logo to the video so the logo stays on screen for the entire duration. Then, I start talking about the S&P 500, so please show 'sp500_chart.png' from the 5-second mark to the 15-second mark. Right after that, I discuss inflation, so please display 'inflation_chart.png' from 16 seconds until 26 seconds. Thank you for your help."
+            },
+            "input_files": [
+                {
+                    "file_name": "market_update_talk.mp4",
+                    "description": "A 30-second video of a person talking, simulating a financial advisor giving a market update. The video resolution is 1920x1080."
+                },
+                {
+                    "file_name": "bf_capital_logo.png",
+                    "description": "A company logo with a transparent background. The image size is 250x100 pixels, suitable for a corner watermark."
+                },
+                {
+                    "file_name": "sp500_chart.png",
+                    "description": "An image of a line chart showing the S&P 500 index performance. The image resolution is 1024x576, suitable for a large overlay."
+                },
+                {
+                    "file_name": "inflation_chart.png",
+                    "description": "An image of a bar chart showing recent inflation data. The image resolution is 1024x576, suitable for a large overlay."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_market_video_assets",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a production assistant to prepare assets for a weekly market update video. It must generate a voiceover from a script, and create a silent video montage by overlaying a title card and charts onto a base video according to specified timings, while also adding a persistent company logo. The final deliverables are the separate audio file and the silent video file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Video Production Assistant",
+                "domain_rules": "1. All output videos must be in 1920x1080 resolution. 2. The company logo (`logo.png`) must be placed in the top-right corner, scaled to 10% of the video width, and be visible throughout the entire video. 3. The voiceover must use a professional female American English voice (e.g., en-US-JennyNeural)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a financial advisor at 'Insight Investments'. I need help preparing the components for my weekly market update video. My editing software is a bit clunky, so I'm hoping you can create the main audio and video tracks for me to assemble later.",
+                "instruction": "Hi, I need you to create the assets for this week's market video. I have uploaded the files we will need. First, please use the text in `market_script.txt` to generate a professional-sounding audio narration and save it as `final_voiceover.mp3`. Next, please create the video track. The full video should be 35 seconds long. Please use the `background.mp4` file as the base for the whole video. The video should start by showing the `title_card.png` image for the first 5 seconds. After that, it should display `chart1.png` for the next 15 seconds, and then `chart2.png` for the final 15 seconds. Also, please make sure our company's `logo.png` is visible for the entire duration of the video. Please save this final silent video as `final_visuals.mp4`. I will handle combining the audio and video myself. Thanks!"
+            },
+            "input_files": [
+                {
+                    "file_name": "market_script.txt",
+                    "description": "A text file containing the narration script: 'Welcome to the Insight Investments weekly market update. This week, we saw significant movement in the tech sector, as shown in our first chart. The S&P 500 showed a steady climb. Our second chart details the performance of renewable energy stocks, which have seen a surprising Q3 rally. Stay tuned for more insights next week.'"
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "The 'Insight Investments' company logo. It is a PNG file with a transparent background, suitable for use as a watermark."
+                },
+                {
+                    "file_name": "title_card.png",
+                    "description": "A 1920x1080 PNG image with the text 'Insight Investments - Weekly Market Update'. This serves as the opening visual for the video."
+                },
+                {
+                    "file_name": "chart1.png",
+                    "description": "A 1920x1080 PNG image of a line graph titled 'Tech Sector Performance Q3', showing market trends."
+                },
+                {
+                    "file_name": "chart2.png",
+                    "description": "A 1920x1080 PNG image of a bar chart titled 'Renewable Energy Stocks Q3 Rally', showing stock performance."
+                },
+                {
+                    "file_name": "background.mp4",
+                    "description": "A 35-second, 1920x1080 silent video file. It features a subtle, professionally animated blue gradient background. This file should be used as the base layer for all image overlays."
+                }
+            ]
+        },
+        {
+            "task_name": "create_financial_market_update_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Edit a pre-recorded presentation by creating title/end cards, trimming a mistake, overlaying charts synchronized to a timestamped script, adding a persistent logo watermark, and assembling the final video.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Video Production Editor",
+                "domain_rules": [
+                    "1. The company logo must be placed in the bottom-right corner, sized to 10% of the video width with maintained aspect ratio, and be semi-transparent (opacity 0.7).",
+                    "2. Title and End Card text must be white, centered, with a font size of 48.",
+                    "3. All temporary/intermediate video files must be created in a `temp_workdir/` directory and deleted after the final video is created."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a financial advisor at 'Horizon Capital'. I've recorded my weekly market update but need your help to make it look professional for my clients.",
+                "instruction": "Hello, I have all the files ready for you. I recorded myself talking in `presentation.mp4`. I also have two charts, `sp500_chart.png` and `bond_market_chart.png`, and our company logo `horizon_logo.png`. I've also provided a simple `background_clip.mp4` for any titles you need to make.\n\nHere is what I need you to do:\n1. First, create a title card that says 'Weekly Market Update' and 'Presented by Alex Chen'. This should be at the very beginning of the video and last for 5 seconds.\n2. Next, please use my `presentation.mp4`. I made a mistake and coughed between 00:00:58 and 00:01:03. Please cut out this segment smoothly.\n3. Based on the timing in the `script_with_timestamps.txt` file, please display the charts over my video. The charts should cover most of the screen when they are shown.\n4. Please add our company logo, `horizon_logo.png`, as a watermark throughout the main presentation part of the video. The logo should not appear on the title or end cards.\n5. Finally, add a 5-second end card that says 'Horizon Capital' and our website 'www.horizon-capital.com'.\n6. Please combine everything into a single file named `final_market_update.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "presentation.mp4",
+                    "description": "A 2-minute video (1920x1080) of a person speaking directly to the camera in an office setting. The audio is clear. There is an audible cough and pause between 00:00:58 and 00:01:03."
+                },
+                {
+                    "file_name": "sp500_chart.png",
+                    "description": "A line graph titled 'S&P 500 Performance (Q3)'. The image is a standard 4:3 aspect ratio chart."
+                },
+                {
+                    "file_name": "bond_market_chart.png",
+                    "description": "A bar chart titled 'Recent 10-Year Treasury Yields'. The image has a standard 4:3 aspect ratio."
+                },
+                {
+                    "file_name": "horizon_logo.png",
+                    "description": "A square (1:1 ratio) company logo with a transparent background. Its original dimensions are 500x500 pixels."
+                },
+                {
+                    "file_name": "background_clip.mp4",
+                    "description": "A 5-second video clip (1920x1080) with a simple, professional-looking blue gradient animation. It has no audio."
+                },
+                {
+                    "file_name": "script_with_timestamps.txt",
+                    "description": "A text file containing the narration script with timing cues. It includes the following critical lines: 'Show S&P chart [00:00:15-00:00:48]' and 'Show Bond chart [00:01:10-00:01:45]'. The agent must parse these to determine the start and end times for the chart overlays."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,90 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Game",
+    "domain": {
+        "name": "Character Concept Art Variation",
+        "description": "A concept artist has a rough sketch of a game protagonist and wants to generate several high-fidelity variations to explore different armor styles. The agent acts as a Concept Art Assistant who uses image-to-image generation to create visual alternatives.",
+        "candidate_mcp": [
+            "Image_Generation_Server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "generate_scifi_armor_concept",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a high-fidelity Cyberpunk-style variation of a character concept based on a rough user-provided sketch using image-to-image generation.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Concept Art Assistant",
+                "domain_rules": "1. Organization: All output files must be stored in a directory named 'concepts'.\n2. Quality Control: Every image generation prompt must include the keywords 'highly detailed, 8k resolution, digital art' to ensure professional quality."
+            },
+            "user_request": {
+                "user_intro": "I am a Lead Character Designer at an indie game studio working on a new sci-fi RPG. I have a rough pencil sketch of our protagonist, but I need to visualize them in different armor styles.",
+                "instruction": "I've uploaded a rough sketch of the hero as `hero_sketch.png`. Please use this image as a reference to generate a high-fidelity variation where the character is wearing 'Cyberpunk Neon' armor. Make sure to create a `concepts` folder first, and save the generated image inside it as `cyberpunk_v1.png`. The image should utilize a 3:4 aspect ratio."
+            },
+            "input_files": [
+                {
+                    "file_name": "hero_sketch.png",
+                    "description": "A rough black-and-white pencil sketch of a standing humanoid character in a neutral pose. The lines are loose, and the character is currently wearing generic medieval plate armor. The image has a 3:4 aspect ratio."
+                }
+            ]
+        },
+        {
+            "task_name": "concept_art_armor_variations",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Use an image-to-image generation tool to create a batch of realistic armor variations based on a rough character sketch, ensuring correct directory structure and aspect ratio.",
+            "required_mcp": [
+                "Image_Generation_Server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Lead Concept Artist Assistant",
+                "domain_rules": "1. Organization: Always create the destination folder before generating files. 2. Visual Fidelity: Generated images must strictly maintain the 3:4 aspect ratio of the source sketch to preserve composition. 3. Naming Convention: Use lowercase with underscores for all file prefixes."
+            },
+            "user_request": {
+                "user_intro": "I am the Art Director for 'Chronicles of Aethelgard', a dark fantasy RPG currently in pre-production.",
+                "instruction": "We need to explore armor designs for our protagonist, Kaelen. I've attached his rough gesture sketch as `kaelen_sketch.jpg`. Please create a new folder named `concept_variations` and generate a batch of high-fidelity, realistic 'Obsidian Plate Armor' variations based on this sketch. Use the file prefix `kaelen_obsidian` for the outputs. It is critical that the generated images match the 3:4 aspect ratio of the original sketch so the pose remains accurate."
+            },
+            "input_files": [
+                {
+                    "file_name": "kaelen_sketch.jpg",
+                    "description": "A rough, black-and-white gesture sketch of a male warrior standing in a neutral combat pose. The image has a portrait orientation with a 3:4 aspect ratio. The sketch defines the pose and body proportions but leaves the armor details vague, serving as a structural guide for ControlNet or Image-to-Image processing."
+                }
+            ]
+        },
+        {
+            "task_name": "batch_concept_art_variation_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Read a text file containing multiple art style descriptions, create a structured directory tree for each style, and generate a batch of image variations for each style based on a single reference sketch.",
+            "required_mcp": [
+                "filesystem",
+                "Image_Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Concept Art Pipeline Coordinator",
+                "domain_rules": "1. Directory Hygiene: All generated assets must be stored in a root `outputs/` folder, with subdirectories named exactly after the style keys found in the text file (e.g., `outputs/Cyberpunk/`). 2. Asset Generation: Use `image2sequential_image_generate` to create multiple variations per style, ensuring `protagonist_sketch.png` is always used as the input reference to maintain the character's pose. 3. Prompt Construction: The generation prompt must combine the specific style description with context keywords like 'high fidelity character concept art' to ensure quality."
+            },
+            "user_request": {
+                "user_intro": "I am the Art Director for 'Project Aether', a sci-fi RPG. We have finalized the protagonist's silhouette but are currently undecided on the armor material and texture.",
+                "instruction": "I need to explore different armor aesthetics for our main character. I've uploaded the approved base pose as `protagonist_sketch.png` and a design brief named `styles.txt` that lists the three specific visual styles we need to test. \n\nPlease read the brief to identify the styles. For each style listed, create a specific folder inside a new `outputs` directory. Then, generate a batch of concept variations for that style using the sketch as your visual base. Make sure the files are saved into their respective style folders with the filename prefix 'concept'."
+            },
+            "input_files": [
+                {
+                    "file_name": "protagonist_sketch.png",
+                    "description": "A grayscale line-art sketch of a humanoid character standing in a neutral 'A-pose'. The sketch defines the anatomy and silhouette but lacks texture, color, or specific armor details."
+                },
+                {
+                    "file_name": "styles.txt",
+                    "description": "A text file containing three distinct style descriptions, formatted as:\n1. Neon_Cybernetics: sleek black carbon fiber, glowing blue neon lines, holographic visor.\n2. Wasteland_Scrap: rusty metal plates, taped joints, dusty rags, improvised gear.\n3. Bio_Symbiote: organic purple armor, chitinous texture, growing vines, alien aesthetic."
+                }
+            ]
+        }
+    ]
+}

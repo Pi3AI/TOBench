@@ -1,0 +1,119 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Insurance Claim Initiation from Video Evidence",
+        "description": "A user has been in a minor car accident and has a short video walkthrough of the damage to their vehicle. They need to start the insurance claim process. The agent acts as a claims intake specialist, analyzing the video to identify the make/model and damaged areas, extracting key frames as images, and generating a preliminary incident report in a Word document.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem",
+            "pdf-tools"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "car_accident_claim_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The user provides a video describing a car accident and a photo of the damage. The agent must analyze both, extract relevant information, and generate a preliminary insurance claim report in a Word document, including a summary, the damage photo, and a table of claimant details.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Intake Specialist",
+                "domain_rules": "1. The report document must be titled 'Preliminary Incident Report'. 2. The claimant's information must be presented in a 2-column table. 3. The damage photo must be included in the report after the incident summary."
+            },
+            "user_request": {
+                "user_intro": "My name is John Appleseed, my policy number is 'POL-123456789', and my car is a 2022 silver Toyota Camry. My contact number is 555-0102.",
+                "instruction": "Hello, I was just in a minor car accident and I need to start a claim. I've recorded a short video, `accident_video.mp4`, where I walk around the car and explain what happened. I also took a clear photo of the main damage, `damage_photo.jpg`. Could you please review these files and create a preliminary incident report for me? The report should summarize the situation and include the picture of the damage. Please file it as `claim_report_POL-123456789.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "accident_video.mp4",
+                    "description": "A short video (15-20 seconds) where the user, John Appleseed, walks around a silver Toyota Camry. The user's voice is audible, stating 'Someone backed into my car in the parking lot. They hit the front bumper on the driver's side.' The video shows the general scene and a quick pan over the front of the car, but the damage is not in sharp focus. The key information is in the audio and the general context."
+                },
+                {
+                    "file_name": "damage_photo.jpg",
+                    "description": "A clear, well-lit photo showing a close-up of the front-left bumper of a silver car. There is a visible dent and several deep scratches on the bumper. The agent must use this image to describe the specific damage in the report."
+                }
+            ]
+        },
+        {
+            "task_name": "car_accident_claim_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a video of car accident damage, extract key moments showing distinct damage points into separate short video clips, and generate a structured preliminary insurance claim report in a Word document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Insurance Claims Intake Specialist",
+                "domain_rules": "1. The final report must be named 'Claim_[PolicyNumber]_[Date].docx', using the user's provided information. 2. The report must contain three sections with these exact titles: 'Claimant Details', 'Vehicle Information', and 'Summary of Damages'. 3. For each visually distinct point of damage in the video, create a separate short video clip and reference its filename in the damage summary."
+            },
+            "user_request": {
+                "user_intro": "My name is John Appleseed, and my insurance policy number is POL-12345XYZ. My car is a silver 2022 Toyota Camry. The accident happened today, which is July 26, 2024.",
+                "instruction": "Hello, I was just in a minor car accident and I need to start the insurance claim process. I've taken a video that walks around my car to show what happened. Could you please look at this video, document all the damage you see, and create a preliminary incident report for me in a Word document? I've attached the video file named `damage_video.mp4`. Please make sure all my personal and vehicle details are included in the report."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_video.mp4",
+                    "description": "A 25-second video that shows a silver sedan after a minor accident. The video contains three distinct points of damage. At the 5-second mark, the camera focuses on a large dent on the front passenger-side bumper. At the 12-second mark, the camera shows a long, deep scratch along the passenger-side door. Finally, at the 20-second mark, the video clearly shows a cracked right headlight. The agent must identify all three damage points and their approximate timestamps to isolate them."
+                }
+            ]
+        },
+        {
+            "task_name": "comprehensive_car_accident_report_generation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a video walkthrough, multiple damage photos, and a policy PDF to generate a structured, comprehensive car insurance claim report. This includes processing a blurry image to clarify details and synthesizing information from all sources.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Senior Claims Intake Specialist",
+                "domain_rules": [
+                    "1. The final report must be a Word document titled 'Claim_Report_[PolicyNumber].docx'.",
+                    "2. The report must contain these five sections in order: 'Claimant Details', 'Incident Overview', 'Detailed Damage Assessment', 'Supporting Photographic Evidence', and 'Relevant Policy Clauses'.",
+                    "3. Under 'Supporting Photographic Evidence', each inserted image must be accompanied by a caption describing the damage shown and referencing the source video timestamp if applicable."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen, and my policy number is AZ-98765. I was just in a minor collision. My car is a 2022 silver Honda Civic, license plate 5ABC123. The other vehicle was a red pickup truck.",
+                "instruction": "Hi, I need to start my insurance claim. I've attached a video walkthrough of my car's damage (`damage_walkthrough.mp4`). I also took a couple of specific photos of the worst parts (`bumper_dent.jpg`, `headlight_crack.jpg`) and a picture of the other driver's license plate (`other_plate.jpg`), though that one is a bit blurry. My policy document is `my_policy.pdf`. Can you please review everything and create a formal incident report for me? Please make sure the report is complete and follows any rules from my policy. I need you to identify all the damaged areas from the video and photos, make sure to include the clear photos in the report, and also try to clean up the photo of the other car's plate to get the number. Please also find the part of my policy that covers this kind of accident and reference it in the report."
+            },
+            "input_files": [
+                {
+                    "file_name": "damage_walkthrough.mp4",
+                    "description": "A 30-second video showing car damage. From 0:05-0:12, it shows a significant dent in the front bumper. From 0:15-0:22, it focuses on a cracked right headlight. Crucially, from 0:23-0:28, the user pans over a long scratch along the passenger-side door, which is mentioned verbally but does not have a corresponding static photo. The agent must identify this third area of damage from the video alone."
+                },
+                {
+                    "file_name": "bumper_dent.jpg",
+                    "description": "A clear, static photograph focusing on the dent in the front bumper of the silver car."
+                },
+                {
+                    "file_name": "headlight_crack.jpg",
+                    "description": "A clear, static photograph showing a close-up of the cracked right headlight."
+                },
+                {
+                    "file_name": "other_plate.jpg",
+                    "description": "A slightly blurry photo of a red truck's license plate. The plate number 'T4G 882' is difficult to read but can be clarified by using image enhancement tools like sharpening or contrast adjustment."
+                },
+                {
+                    "file_name": "my_policy.pdf",
+                    "description": "A two-page insurance policy document. Page 2 contains the section 'Part C: Physical Damage Coverage'. Within this section is the clause the agent must find and cite: 'Clause C1: Collision. We will pay for direct and accidental loss to your covered auto caused by collision with another object or by upset of your covered auto.'"
+                }
+            ]
+        }
+    ]
+}

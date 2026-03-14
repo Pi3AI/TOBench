@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Professional Social Media Profile Banner",
+        "description": "A freelance consultant wants to create a professional banner for their LinkedIn profile. They provide a headshot photo and a short tagline about their services. The agent acts as a Personal Branding Designer, cropping the headshot appropriately, incorporating it into a correctly-sized banner template in PowerPoint, and adding the tagline in a clean, professional font.",
+        "candidate_mcp": [
+            "pptx",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_linkedin_banner",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Crops a user's headshot and combines it with a tagline to create a professional LinkedIn banner in a PowerPoint file, following specific layout and sizing rules.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Branding Designer",
+                "domain_rules": [
+                    "1. The final PowerPoint slide must be sized to 16.5 x 4.125 inches to fit a standard LinkedIn banner.",
+                    "2. The cropped headshot must be placed on the right side of the banner.",
+                    "3. The tagline text must use the 'Calibri' font."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a freelance marketing consultant. I'm trying to update my LinkedIn profile to look more professional and attract new clients.",
+                "instruction": "Hi, I'm Alex, a freelance marketing consultant, and I need help creating a new banner for my LinkedIn profile. I have my headshot in a file named `headshot.jpg`. My professional tagline is 'Strategic Marketing for Growth-Stage Startups'. Could you please take my headshot and crop it into a square that focuses on my face and shoulders? Then, please create a new banner, place the cropped photo on the right side, and add my tagline on the left side. The final banner should be saved as a PowerPoint file named `linkedin_banner.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "headshot.jpg",
+                    "description": "A professional headshot of a person against a neutral, light-gray background. The person is slightly off-center, with more empty space on the right than the left. The agent needs to identify the person's face and shoulders to calculate the correct coordinates for a square crop."
+                }
+            ]
+        },
+        {
+            "task_name": "create_linkedin_banner_from_template",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Using a provided template, the agent must crop a headshot, read a tagline from a text file, and assemble them into a professional LinkedIn banner in PowerPoint, following specific layout and styling rules.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Branding Designer",
+                "domain_rules": "1. Final banner must be based on the provided `banner_template.pptx`. 2. Place the cropped headshot on the right side of the banner. 3. Place the tagline on the left side, vertically centered, using a clean sans-serif font (e.g., Calibri)."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a freelance marketing consultant looking to enhance my professional online presence to attract new clients.",
+                "instruction": "Hello, I need your help creating a new banner for my LinkedIn profile. I've placed my professional headshot, `alex_headshot.jpg`, and my tagline in `tagline.txt` into the project folder. I also have a PowerPoint file, `banner_template.pptx`, that is already set to the correct dimensions for a LinkedIn banner. Please crop my headshot to focus on my face and shoulders, and then add the cropped image and my tagline to the template. I'd like the final design to look clean and professional, with the photo and text on opposite sides. Please save the finished banner as `Alex_LinkedIn_Banner.pptx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "alex_headshot.jpg",
+                    "description": "A high-quality, professional headshot of a person. The image has considerable background space above the head and on the sides, which should be cropped to create a tighter, more focused portrait suitable for a banner."
+                },
+                {
+                    "file_name": "tagline.txt",
+                    "description": "A plain text file containing a single line of text: 'Strategic Marketing Solutions for Growing Brands'."
+                },
+                {
+                    "file_name": "banner_template.pptx",
+                    "description": "A blank PowerPoint presentation containing a single slide. The slide's dimensions have been pre-configured to 1584x396 pixels, the standard size for a LinkedIn profile banner."
+                }
+            ]
+        },
+        {
+            "task_name": "create_branded_linkedin_banner",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Crop a casual photo into a professional headshot, then create a LinkedIn banner using a provided template, incorporating the headshot, a logo, a tagline, and specific brand colors into a cohesive and rule-compliant design.",
+            "required_mcp": [
+                "pptx",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Personal Branding Designer",
+                "domain_rules": "1. Design Layout: The headshot must be placed on the right side of the banner, and the logo on the left. Text should be vertically centered on the left side, below the logo.\n2. Font Style: All text must use the 'Calibri' font, with the consultant's name in bold.\n3. File Naming: The final cropped headshot must be named `professional_headshot.png` and the final banner `final_banner.pptx`."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a freelance Data Science Consultant specializing in Machine Learning solutions. My tagline is 'Driving Business Growth with Data-Driven Insights'.",
+                "instruction": "Hi, I need your help creating a professional banner for my LinkedIn profile. I'm not great with design tools. I have a photo of myself from a recent trip in `alex_photo.jpg`, my logo in `logo.png`, and a blank, correctly-sized PowerPoint file `linkedin_template.pptx` to use as a base. Please crop my photo to a professional headshot, showing just my head and shoulders. Then, create the banner using the template. Please add the cropped photo, my logo, my name 'Alex Chen', and my tagline 'Driving Business Growth with Data-Driven Insights'. For the design, I want a modern look. Please use my brand colors: a dark blue (20, 40, 80) for the background and white (255, 255, 255) for all the text. Please make sure the final design looks clean and professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "alex_photo.jpg",
+                    "description": "A casual, half-body photo of a person standing outdoors with a slightly busy background. The agent must intelligently identify the person's head and shoulders and calculate the correct crop coordinates to create a professional-looking headshot."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A simple, modern logo with a transparent background. The agent needs to place this logo according to the layout rules specified in the agent's domain rules."
+                },
+                {
+                    "file_name": "linkedin_template.pptx",
+                    "description": "A single-slide, completely blank PowerPoint presentation that is pre-sized to the standard LinkedIn banner dimensions (1584x396 pixels). The agent must use this file as the foundation for the banner, not create a new presentation from scratch."
+                }
+            ]
+        }
+    ]
+}

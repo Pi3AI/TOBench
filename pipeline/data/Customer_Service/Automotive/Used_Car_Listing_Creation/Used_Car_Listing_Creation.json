@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Automotive",
+    "domain": {
+        "name": "Used Car Listing Creation",
+        "description": "A user selling their car uploads raw photos of the vehicle. The agent acts as a sales assistant, applying mosaic filters to blur the license plates for privacy, resizing the images for web upload, and drafting an attractive sales description.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem",
+            "google-search"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "prepare_used_car_listing",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a vehicle photo to anonymize the license plate and resize for web upload, research current market pricing, and draft a sales document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Used Car Sales Assistant",
+                "domain_rules": "1. Privacy Standard: License plates must be obscured using the mosaic filter with a block_size of at least 15 to ensure illegibility. 2. Image Spec: Listing photos must be resized to a standard width of 800 pixels (maintaining aspect ratio). 3. Pricing Policy: The drafted listing must suggest a price based on the average of current market search results."
+            },
+            "user_request": {
+                "user_intro": "John, a busy commuter looking to sell his daily driver on a classifieds website. He has raw photos and basic car info but lacks image editing skills and market knowledge.",
+                "instruction": "I need to put my car up for sale today. I have attached a photo of my 2019 Toyota Corolla, `toyota_front.jpg`. Please make this photo safe for the internet by blurring out my license plate number so no one can read it, and resize the image to 800 pixels wide so it uploads quickly. After processing the image, please search for the current used market price for a 2019 Toyota Corolla and write a sales listing for me in a Word document named `listing.docx`, including the suggested price."
+            },
+            "input_files": [
+                {
+                    "file_name": "toyota_front.jpg",
+                    "description": "A high-resolution (4032x3024) front-facing photograph of a silver 2019 Toyota Corolla. The license plate is clearly visible in the center of the front bumper, occupying a rectangular region that the agent must visually locate to apply the mosaic filter."
+                }
+            ]
+        },
+        {
+            "task_name": "create_anonymized_car_sales_listing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw vehicle photo to obscure the license plate and resize it, then draft a professional sales listing in Word by combining user notes with web-searched model highlights.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem",
+                "google-search"
+            ],
+            "agent_config": {
+                "role": "Digital Sales Assistant",
+                "domain_rules": "1. Privacy Protection: Any visible license plate in photos must be obscured using a mosaic filter before publication. 2. Image Optimization: Images embedded in documents must be resized to a width of 800 pixels to ensure appropriate file size. 3. Content Enrichment: The listing must supplement the user's basic notes with verified 'key features' or 'selling points' found via web search for the specific car model."
+            },
+            "user_request": {
+                "user_intro": "Mark, a busy commuter looking to sell his car privately online. He has the raw materials but lacks the time and skills to edit photos or write marketing copy.",
+                "instruction": "I need to post my car for sale, but I want the listing to look professional. I've uploaded a photo of the car (`my_mazda.jpg`) and a text file with the basic stats (`stats.txt`). \n\nPlease create a Word document named `Vehicle_Listing.docx` for me. \nFirst, the photo clearly shows my license plate—please blur that out so nobody can read it, and resize the image to 800 pixels wide so it uploads faster.\nThen, write a catchy description. Use the facts in my text file, but also search online for the top selling points of this specific year and model to make it sound appealing. \nCombine the polished text and the edited photo into the final document."
+            },
+            "input_files": [
+                {
+                    "file_name": "my_mazda.jpg",
+                    "description": "A high-resolution front-view photo of a 2020 Mazda CX-5. The license plate is clearly visible on the front bumper in the lower-center area. The agent must visually identify the coordinates of the plate to apply the mosaic filter."
+                },
+                {
+                    "file_name": "stats.txt",
+                    "description": "A simple text file containing: '2020 Mazda CX-5 Touring. Deep Crystal Blue Mica. 32,000 miles. Single owner, garage kept. Includes CarPlay and heated seats. Asking $24,500.'"
+                }
+            ]
+        },
+        {
+            "task_name": "create_anonymized_car_sales_listing",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze vehicle photos to extract mileage and anonymize license plates, research technical specifications, and compile a professional sales Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "google-search",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Certified Pre-Owned Vehicle Specialist & Documentation Lead",
+                "domain_rules": "1. Privacy Compliance: Any visible license plate text in the primary photo must be rendered unreadable using a mosaic filter before insertion. 2. Data Accuracy: Mileage must be transcribed exactly from the dashboard photo; technical specs (Horsepower, MPG) must be sourced from reliable search results. 3. Visual Hierarchy: The document must start with a 'Heading 1' title, followed immediately by the processed primary image."
+            },
+            "user_request": {
+                "user_intro": "A private car owner who needs to sell their vehicle quickly but lacks technical skills to prepare a professional listing.",
+                "instruction": "I need help creating a sales document (`Sales_Listing.docx`) for my 2019 Mazda CX-5 Touring. I've uploaded a text file with basic notes and two photos. Please complete the following:\n1. **Security**: The front view photo (`front_view.jpg`) clearly shows my license plate. Please apply a mosaic effect to the plate area to hide it, and then resize the image to 600px width (keeping the aspect ratio) so it fits the page.\n2. **Data Gathering**: Look at the `dashboard.jpg` photo to read the exact mileage. Also, search online for the standard 'Horsepower' and 'Combined MPG' for this specific model.\n3. **Document Creation**: Create a Word file with the title '2019 Mazda CX-5 Touring'. Insert the processed front photo immediately after the title. Then, create a table with two columns ('Feature', 'Value') containing rows for: Mileage (from photo), Horsepower (from search), Combined MPG (from search), and Exterior Color (from my notes). Finally, add a persuasive sales paragraph below the table."
+            },
+            "input_files": [
+                {
+                    "file_name": "car_notes.txt",
+                    "description": "A text file containing: 'Selling my 2019 Mazda CX-5 Touring. Color: Soul Red Crystal. One owner, kept in garage, non-smoker.'"
+                },
+                {
+                    "file_name": "front_view.jpg",
+                    "description": "A high-resolution (1920x1080) photo of the car's front exterior. The license plate is clearly visible in the lower center bumper area, occupying roughly a 200x100 pixel region. The agent must visually estimate these coordinates to apply the mosaic filter."
+                },
+                {
+                    "file_name": "dashboard.jpg",
+                    "description": "A close-up photo of the car's instrument cluster. The digital odometer clearly reads '42,050 miles'. The agent must visually interpret this text to populate the document."
+                }
+            ]
+        }
+    ]
+}

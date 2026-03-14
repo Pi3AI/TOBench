@@ -1,0 +1,112 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Medicine",
+    "domain": {
+        "name": "Telehealth Video Call Patient Summary",
+        "description": "Following a telehealth video consultation where a doctor shared their screen to show a diagram, the doctor wants to send a follow-up summary to the patient. The agent acts as a virtual medical assistant, processing the video recording to extract a transcript of the doctor's key recommendations, capturing a screenshot of the diagram that was shared, and compiling both into a clear summary Word document for the patient.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "word",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_telehealth_summary_document",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "As a virtual medical assistant, create a simple patient summary in a Word document. The task involves combining a provided diagram image with key recommendations (given as text) from a telehealth call, and correctly formatting the document according to specific rules.",
+            "required_mcp": [
+                "word"
+            ],
+            "agent_config": {
+                "role": "Virtual Medical Assistant",
+                "domain_rules": [
+                    "1. The document title must be 'Consultation Summary for [Patient Name]'.",
+                    "2. A heading titled 'Key Recommendations' must be used above the list of recommendations.",
+                    "3. The document author metadata must be set to the requesting doctor's name."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evelyn Reed, a general practitioner. I just finished a telehealth call with my patient, Mr. Alex Chen, and I need to send him a follow-up summary.",
+                "instruction": "Hello, I'm Dr. Reed. I've attached the video recording of my consultation with Mr. Alex Chen (`consultation_video.mp4`) and the anatomical diagram (`stomach_diagram.png`) I showed him. Could you please prepare a simple Word document for him? The document should start with a title for Mr. Chen. Then, please insert the diagram. Below the diagram, add a section with his key recommendations. The recommendations are: 1. Take one tablet of Omeprazole 20mg daily before breakfast. 2. Avoid spicy and acidic foods for the next two weeks. 3. Schedule a follow-up appointment in one month. Please name the final file `Alex_Chen_Summary.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "consultation_video.mp4",
+                    "description": "A short, 25-second video recording of a telehealth consultation. The video shows a doctor talking. The audio contains the doctor explaining the patient's condition and giving recommendations. The agent does not need to process this video's content, but must recognize its presence as part of the task's context."
+                },
+                {
+                    "file_name": "stomach_diagram.png",
+                    "description": "A clear medical diagram of the human stomach, labeling the esophagus, fundus, body, and pylorus. This is the image that needs to be inserted into the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "telehealth_summary_from_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a virtual medical assistant, processing a video recording of a telehealth call to summarize the doctor's key recommendations. It must also crop a provided diagram image and compile both the text summary and the cropped image into a formatted Word document for the patient.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Virtual Medical Assistant",
+                "domain_rules": [
+                    "1. The document title must be 'Consultation Summary for [Patient Name]'.",
+                    "2. Use 'Heading 2' style for section titles ('Key Recommendations', 'Explained Diagram').",
+                    "3. The final document filename must follow the format '[PatientName]_Summary_[YYYY-MM-DD].docx'."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Dr. Evelyn Reed, a general practitioner. I just finished a telehealth call with my patient, Mr. John Carlyle, on December 11, 2025, and I need to prepare a follow-up summary.",
+                "instruction": "Hello, I need your help preparing a summary for my patient, Mr. Carlyle. I am providing you with the video recording of our call, `telehealth_call.mp4`, and a separate, clean image of the anatomical diagram I showed him, which is `heart_diagram.png`. Please listen to the video recording, specifically from the 15-second mark onward, and clearly list the three main recommendations I gave regarding his diet, exercise, and medication. After that, please take the diagram image I provided. The image file has a lot of extra white space around the diagram itself; please trim that off. Finally, compile my recommendations and the cleaned-up diagram into a professional Word document for the patient."
+            },
+            "input_files": [
+                {
+                    "file_name": "telehealth_call.mp4",
+                    "description": "A 45-second video of a telehealth consultation. The first 15 seconds contain greetings. From 0:15 to 0:45, the doctor's audio clearly states three recommendations: 1. Adopt a low-sodium diet, 2. Engage in 30 minutes of light cardio three times a week, 3. Take the new prescription every morning. Visually, between 0:10 and 0:20, the doctor shares her screen to show a diagram of the human heart, which is identical to the one in `heart_diagram.png`."
+                },
+                {
+                    "file_name": "heart_diagram.png",
+                    "description": "A clear, static image of an anatomical diagram of the human heart. The image dimensions are 1000x800 pixels, but the actual diagram is centered within a 600x500 pixel area, surrounded by significant white space. The agent must identify and crop this excess white space before using the image."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_telehealth_summary_with_edits",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a virtual medical assistant, processing a telehealth video to extract key recommendations, performing edits on an associated medical diagram (cropping and brightness adjustment), and compiling a structured, formatted patient summary in a Word document, including a footnote.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Virtual Medical Assistant",
+                "domain_rules": [
+                    "1. Document Title: Must be 'Consultation Summary for [Patient Name]'.",
+                    "2. Document Structure: Must include three level-1 headings: 'Key Recommendations', 'Medication Plan', and 'Visual Aid'.",
+                    "3. Confidentiality: Do not include the patient's name in the main body text of the summary; it should only appear in the document title."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am Dr. Evans, an endocrinologist. I just finished a telehealth consultation with my patient, John Smith, regarding his Type 2 Diabetes management.",
+                "instruction": "Hello, I need your help preparing a follow-up summary for my patient, John Smith. I have attached the full video recording of our call, `consultation_T2D.mp4`. Please process the audio to get my key recommendations for him. I also shared a diagram of the endocrine system, `endocrine_system.jpg`, which I've also attached. The diagram image is a bit dark, so please make it brighter. It also shows too much information, so please crop the image to focus just on the pancreas and its immediate surrounding glands. Once the inputs are ready, please create a Word document for the patient. The document should start with a title. Then, create a section for my key recommendations, which should be presented as a numbered list. After that, create a section detailing the new medication plan. While you're at it, please add a footnote explaining what 'Metformin' is, as it's a new medication for him. The definition for the footnote should be 'A common oral medication that helps control blood sugar levels in people with type 2 diabetes.' Finally, add a section for the visual aid and insert the edited diagram there. Please name the final document based on the patient's name."
+            },
+            "input_files": [
+                {
+                    "file_name": "consultation_T2D.mp4",
+                    "description": "A 3-minute video recording of a doctor-patient telehealth call. The doctor's voice is clear. The audio contains the following key information spoken by the doctor: 'First, I want you to start monitoring your blood sugar twice a day. Second, aim for at least 30 minutes of moderate exercise, like brisk walking, five days a week. Third, we need to adjust your diet to reduce sugar and refined carbs. Now, for the medication. We'll start you on Metformin. Please take one 500mg tablet with your dinner every evening for the first week.' The patient's name, 'John', is mentioned once. A diagram is shown on the doctor's shared screen during the conversation."
+                },
+                {
+                    "file_name": "endocrine_system.jpg",
+                    "description": "An 800x600 pixel medical illustration of the human endocrine system. The image has a generally low brightness. It displays multiple glands including the pituitary, thyroid, adrenal glands, and the pancreas. The pancreas is a large, yellowish gland located centrally in the lower half of the image. The approximate bounding box to tightly crop the pancreas and its immediate vicinity is (x=200, y=350, width=400, height=150)."
+                }
+            ]
+        }
+    ]
+}

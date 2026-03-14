@@ -1,0 +1,90 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Delivery Drop-off Verification",
+        "description": "A customer claims their food wasn't delivered, but the driver uploaded a photo of the package at a doorstep. The agent acts as a Dispute Resolution Specialist who compares the photo with the customer's address on Google Maps to verify the location.",
+        "candidate_mcp": [
+            "google_map",
+            "Image-Processing-Toolkits",
+            "word"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "delivery_dispute_report_generation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate a formal dispute report in Word format by verifying the address coordinates using Google Maps and processing the evidence photo to a standard size.",
+            "required_mcp": [
+                "google_map",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Dispute Resolution Specialist",
+                "domain_rules": "1. Document Standards: The Word file must start with a 'Heading 1' titled 'Delivery Dispute Report'.\n2. Location Verification: The report must explicitly state the geocoded Latitude and Longitude of the customer's address.\n3. Evidence Formatting: All evidence photos must be resized to a width of 400 pixels before being inserted into the document."
+            },
+            "user_request": {
+                "user_intro": "I am Sarah Connor. I ordered a package to my office at '20 W 34th St., New York, NY 10001'. The tracking says 'Delivered' and the driver uploaded a proof photo, but the package is missing, and the background in the photo doesn't match my building's lobby.",
+                "instruction": "I need your help to create a formal dispute file to send to customer support. I've provided the driver's proof photo (`driver_proof.jpg`). Please find the exact geographic coordinates (latitude and longitude) for my address to confirm the location data. Then, generate a Word document named `Dispute_Report_Sarah.docx`. In the document, list my address, the verified coordinates, and insert the evidence photo. Make sure to resize the photo according to your internal filing standards so it's not too large on the page."
+            },
+            "input_files": [
+                {
+                    "file_name": "driver_proof.jpg",
+                    "description": "A high-resolution (4000x3000) photo showing a cardboard package leaning against a generic beige residential door. The high resolution requires resizing to fit document standards."
+                }
+            ]
+        },
+        {
+            "task_name": "delivery_dispute_report_generation",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Verify a customer's address using geocoding, process a rotated delivery proof photo, and compile a standardized Word report containing the location data and the corrected evidence image.",
+            "required_mcp": [
+                "google_map",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Dispute Resolution Specialist",
+                "domain_rules": "1. Image Standards: Evidence photos must be rotated to be upright and cropped to remove irrelevant surroundings, focusing on the package.\n2. Location Verification: The report must explicitly list the Geographic Coordinates (Latitude/Longitude) of the customer's address to confirm validity.\n3. Report Layout: Use a table to present the textual case details (Customer Name, Address, Coordinates), and insert the processed evidence image immediately below the table."
+            },
+            "user_request": {
+                "user_intro": "I am the Operations Supervisor at SwiftDelivery, managing a queue of 'item not received' claims.",
+                "instruction": "We have a dispute for Order #4451. The customer, Alice Smith, claims she didn't receive her food at '221B Baker Street, London'. The driver uploaded a proof photo, `driver_proof.jpg`, but it's messy—it's rotated sideways and has too much empty street view. Please generate a formal Dispute Evidence Report in a Word document named `Dispute_4451.docx`. First, use Google Maps to find the precise coordinates of the customer's address to prove it exists. Second, fix the driver's photo: rotate it upright and crop it to focus on the doorstep/package. Finally, compile this into the document: put the Customer Name, Address, and Coordinates in a table, and place the corrected photo below it."
+            },
+            "input_files": [
+                {
+                    "file_name": "driver_proof.jpg",
+                    "description": "A high-resolution photo of a paper bag on a doorstep. The image is currently rotated 90 degrees clockwise (needs counter-clockwise rotation). The subject (the bag) is in the center, but the image is wide-angle and includes unnecessary street context on the sides that needs cropping."
+                }
+            ]
+        },
+        {
+            "task_name": "delivery_dispute_verification_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a geotagged delivery photo's metadata to verify location accuracy against a customer address, digitally enhance the evidence image, and generate a structured Word investigation report with a verdict.",
+            "required_mcp": [
+                "google_map",
+                "Image-Processing-Toolkits",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Logistics Investigation Specialist",
+                "domain_rules": "1. Evidence Standards: Any photo included in the report must be corrected for readability (proper orientation and sufficient brightness) and resized to a thumbnail width of 300px to fit the layout. 2. Location Audit: The verification logic must explicitly calculate and state the distance (walking or driving) between the photo's EXIF GPS coordinates and the customer's stated address; distances >100m result in a 'Failed' verdict. 3. Report Formatting: The Word document must summarize findings in a table where the header row has a blue background (Hex: 4472C4) and white text for professional contrast."
+            },
+            "user_request": {
+                "user_intro": "Marcus, a Shift Supervisor at QuickShip Logistics, handling a high-value catering dispute for Order #QS-992.",
+                "instruction": "I have a dispute for Order #QS-992. The customer at '1 Dr Carlton B Goodlett Pl, San Francisco, CA 94102' claims non-delivery. The driver swears he dropped it off and uploaded `proof_of_delivery.jpg`, but the photo is a mess—it's too dark to see anything and it's rotated sideways. I need you to perform a forensic check. First, extract the GPS data from the photo to find out where he actually was. Then, fix the image (rotate it and brighten it) so we can actually use it as evidence. Finally, compile a formal investigation report named `Investigation_QS992.docx`. The report must include the corrected photo, the calculated distance between the drop-off point and the customer's actual address, and a formatted summary table containing the Claim ID, Distance Discrepancy, and your Final Verdict."
+            },
+            "input_files": [
+                {
+                    "file_name": "proof_of_delivery.jpg",
+                    "description": "A dark, underexposed photo of a package on a concrete step, rotated 90 degrees clockwise (needs counter-clockwise rotation). Crucially, the file contains EXIF metadata with GPS coordinates: Latitude 37.808600, Longitude -122.409800 (which corresponds to Fisherman's Wharf, significantly far from the customer's City Hall address). The agent must read this metadata to solve the task."
+                }
+            ]
+        }
+    ]
+}

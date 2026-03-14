@@ -1,0 +1,110 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Annual Report Image Preparation",
+        "description": "A communications team has a folder of high-resolution event photos for an annual report. The agent acts as a Document Layout Specialist who resizes all images to a consistent width, adjusts brightness/contrast for print legibility, and inserts them into a Word document.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "process_event_photo_for_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw event photo by adjusting its brightness and resizing it according to specific formatting rules, then insert it into a new Word document with a header.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Document Layout Specialist",
+                "domain_rules": "1. Image Standards: All report images must be resized to a width of 800 pixels (maintaining aspect ratio) and brightness increased by 20% (factor 1.2) to ensure print clarity.\n2. File Naming: The final report document must be saved as `Event_Report_Draft.docx`."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, a marketing intern assisting with the company's annual report.",
+                "instruction": "I have a raw photo named `gala_dinner.jpg` from our recent charity event. It's currently too dark and high-res for the document. Please process this image according to our standard layout rules for size and brightness. Once the image is ready, create a new Word document, add a 'Charity Gala 2024' heading, and insert the processed photo below it."
+            },
+            "input_files": [
+                {
+                    "file_name": "gala_dinner.jpg",
+                    "description": "A high-resolution (e.g., 4000x3000) photo of a dinner event. The image is visually underexposed (dark), requiring brightness correction. The agent must access this file to determine its original aspect ratio for resizing."
+                }
+            ]
+        },
+        {
+            "task_name": "annual_report_image_layout",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a set of raw event photos by resizing them to a uniform width and enhancing brightness, then compile them into a Word document with corresponding captions.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Annual Report Layout Specialist",
+                "domain_rules": "1. Visual Consistency: All images must be resized to a uniform width of 600 pixels (maintaining aspect ratio) before insertion.\n2. Print Enhancement: All images must have their brightness increased by a factor of 1.2 to ensure legibility in print.\n3. Layout Structure: The document must start with the Heading 1 title 'Annual Highlights'. Each entry must consist of the processed image followed immediately by its caption paragraph."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Corporate Communications Manager working on the company's 2024 Annual Report.",
+                "instruction": "I have a folder named `raw_photos` containing pictures from our key events this year, and a `captions.txt` file that lists the description for each photo filename. I need you to create a Word document named `Annual_Highlights.docx` for the report. The current photos are raw—they vary wildly in size and are a bit too dark for printing. Please process the images so they are all the same width and brighter, then insert them into the document. For each event, place the photo first, then its caption below it."
+            },
+            "input_files": [
+                {
+                    "file_name": "captions.txt",
+                    "description": "A text file containing lines in the format 'filename: caption'.\nContent:\nceo_speech.jpg: Our CEO outlining the vision for 2025.\nteam_retreat.jpg: The engineering team at the summer retreat.\nproduct_launch.jpg: Launching the new X-series model."
+                },
+                {
+                    "file_name": "raw_photos/ceo_speech.jpg",
+                    "description": "A high-resolution (4000x3000) photo that is slightly underexposed (dark). Shows a person on stage."
+                },
+                {
+                    "file_name": "raw_photos/team_retreat.jpg",
+                    "description": "A medium-resolution (1920x1080) landscape photo, also slightly dark. Shows a group of people outdoors."
+                },
+                {
+                    "file_name": "raw_photos/product_launch.jpg",
+                    "description": "A vertical portrait photo (1080x1920), needing resizing to match the width of others. Shows a product on a stand."
+                }
+            ]
+        },
+        {
+            "task_name": "process_and_report_event_photos",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a set of event photos, conditionally resize and correct them based on visual properties (orientation and brightness), apply watermarks, and compile them into a formatted Word document.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Visual Documentation Specialist",
+                "domain_rules": "1. Standardization: Resize Landscape images to exactly 800px width (maintain aspect); Resize Portrait images to exactly 600px height (maintain aspect). 2. Visual Correction: Identify underexposed (dark) images and apply a brightness adjustment (factor 1.4) to fix them. 3. Documentation: In the final Word doc, every image must be followed by a paragraph containing its filename, using the 'Quote' style."
+            },
+            "user_request": {
+                "user_intro": "I am the Field Operations Manager preparing the weekly update. I have a batch of raw photos from the site visit, but they are inconsistent in size and lighting.",
+                "instruction": "I've placed three raw photos in the `raw_photos` folder. Please process them for the official report following our standard visual guidelines. Specifically, make sure the dimensions are standardized based on their orientation, fix that one dark photo from the interview, and add a semi-transparent 'CONFIDENTIAL' watermark (bottom-right) to all of them. Once they are ready, generate a Word document named `Weekly_Site_Report.docx` containing the processed images with their filenames listed underneath each one."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_photos/site_overview.jpg",
+                    "description": "A high-resolution landscape photo (4032x3024) of a construction site. The lighting is bright and balanced. Visual content shows cranes and scaffolding."
+                },
+                {
+                    "file_name": "raw_photos/manager_interview.jpg",
+                    "description": "A high-resolution portrait photo (3024x4032) of a manager speaking. The image is significantly underexposed (too dark) because it was taken indoors without flash. This image requires brightness correction."
+                },
+                {
+                    "file_name": "raw_photos/safety_gear.jpg",
+                    "description": "A landscape photo (4032x3024) closing up on safety equipment. Lighting is adequate. Visual content is sharp."
+                }
+            ]
+        }
+    ]
+}

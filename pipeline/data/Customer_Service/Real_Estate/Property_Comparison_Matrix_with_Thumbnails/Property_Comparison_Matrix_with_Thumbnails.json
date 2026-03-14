@@ -1,0 +1,122 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Real_Estate",
+    "domain": {
+        "name": "Property Comparison Matrix with Thumbnails",
+        "description": "A buyer's agent wants to present a side-by-side comparison of three potential properties to a client. They have main facade photos for each and need to generate small thumbnails to insert into an Excel spreadsheet alongside price and square footage data.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "excel",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "real_estate_thumbnail_matrix",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Generate image thumbnails for three real estate properties and compile their details (price, address, size) along with the thumbnail filenames into an Excel spreadsheet.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Administrative Assistant",
+                "domain_rules": "1. Thumbnail Specification: All images must be resized so the longest side is exactly 150 pixels, saved with the prefix 'thumb_'.\n2. Spreadsheet Format: The Excel file 'comparison.xlsx' must have headers 'Address', 'Price', 'Sq Ft', and 'Thumbnail File'."
+            },
+            "user_request": {
+                "user_intro": "I am a real estate agent preparing a quick property comparison for a VIP client who is looking for a family home.",
+                "instruction": "I have photos and data for three properties in the current directory (`house_A.jpg`, `house_B.jpg`, `house_C.jpg`). I need you to prepare a summary file for me.\n\nFirst, please create small thumbnail versions of these images (max 150px) so they are easy to email. Then, create an Excel file named `comparison.xlsx` that lists the following details for each property:\n\n1. 123 Maple St | $450,000 | 2,500 sqft | (matches house_A)\n2. 456 Oak Ave | $525,000 | 2,800 sqft | (matches house_B)\n3. 789 Pine Ln | $380,000 | 1,900 sqft | (matches house_C)\n\nInclude a column for the thumbnail filename so I know which image goes with which row."
+            },
+            "input_files": [
+                {
+                    "file_name": "house_A.jpg",
+                    "description": "A high-resolution photo of a suburban house with a red door and large lawn."
+                },
+                {
+                    "file_name": "house_B.jpg",
+                    "description": "A high-resolution photo of a modern two-story brick house."
+                },
+                {
+                    "file_name": "house_C.jpg",
+                    "description": "A high-resolution photo of a cozy cottage-style home with a porch."
+                }
+            ]
+        },
+        {
+            "task_name": "property_comparison_matrix_prep",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process property photos into standardized thumbnails and generate a formatted Excel comparison matrix with property details and image references.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Real Estate Transaction Coordinator",
+                "domain_rules": "1. Thumbnail Standards: Generate thumbnails using 'create_thumbnail' with a size limit of 200 pixels to ensure fit within spreadsheet rows.\n2. Excel Formatting: Headers must be bold; Price columns must use standard accounting/currency formatting (e.g., \"$#,##0\").\n3. File Naming: Generated thumbnails must be saved with a 'thumb_' prefix to distinguish them from original high-res photos."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a busy real estate agent preparing a presentation for a potential buyer, Mr. Johnson.",
+                "instruction": "I need to send a property comparison sheet to the Johnson client by the end of the day. I've uploaded a text file with the listing details and the corresponding facade photos. Please process the images into small thumbnails (max 200px) so they don't make the file too heavy. Then, create an Excel workbook named `Johnson_Comparison.xlsx`. In the first sheet, create a table with columns for Address, Price, Sq Ft, and 'Image File'. Fill in the data, putting the filename of the *thumbnail* you generated in the image column. Make sure the headers are bold and the prices are formatted as currency so it looks professional."
+            },
+            "input_files": [
+                {
+                    "file_name": "listing_details.txt",
+                    "description": "A text file containing data for 3 properties. Content:\n1. 123 Maple Ave | Price: 850000 | SqFt: 2500 | Photo: maple_facade.jpg\n2. 456 Oak Street | Price: 925000 | SqFt: 2800 | Photo: oak_modern.jpg\n3. 789 Pine Lane | Price: 795000 | SqFt: 2100 | Photo: pine_cottage.jpg"
+                },
+                {
+                    "file_name": "maple_facade.jpg",
+                    "description": "High-resolution photo of a brick house (123 Maple Ave)."
+                },
+                {
+                    "file_name": "oak_modern.jpg",
+                    "description": "High-resolution photo of a modern white house (456 Oak St)."
+                },
+                {
+                    "file_name": "pine_cottage.jpg",
+                    "description": "High-resolution photo of a cozy cottage (789 Pine Ln)."
+                }
+            ]
+        },
+        {
+            "task_name": "prepare_real_estate_comparison_package",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze property photos and text notes to correctly match images with property data based on visual descriptions. Create a folder containing processed thumbnails (watermarked and resized) and an Excel summary sheet with formatted financial data and references to the corresponding image files.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Real Estate Operations Manager",
+                "domain_rules": "1. Asset Protection: Any image processed for client distribution must have the text watermark \"CONFIDENTIAL\" applied to it. 2. Data Presentation: In Excel summaries, the header row must be Bold with a standard yellow background (FFFF00), and all Price columns must be strictly formatted as Currency ($#,##0). 3. File Organization: Processed thumbnails must be named with the prefix 'thumb_' and stored in the same directory as the summary report."
+            },
+            "user_request": {
+                "user_intro": "Sarah Jenkins, a senior buyer's agent preparing for a high-stakes client presentation.",
+                "instruction": "I have a messy folder with raw photos from my site visits today and a text file `property_notes.txt` where I scribbled down the details for the three properties we visited. I need you to clean this up for the client presentation package.\n\nFirst, read the notes to figure out which photo belongs to which property—I didn't name the files properly, but the notes describe what each house looks like (e.g., style, material). \n\nCreate a new folder named `Client_Package`. Inside it, I need two things:\n1. A set of thumbnails for these properties. Please resize them so the longest side is 300 pixels, and make sure they comply with our confidentiality policy regarding watermarks.\n2. An Excel file named `Property_Summary.xlsx`. It should list the Address, Price, Square Footage, and the filename of the corresponding thumbnail you created. Make the sheet look professional according to our data presentation standards.\n\nGet this organized so I can just zip the folder and send it."
+            },
+            "input_files": [
+                {
+                    "file_name": "property_notes.txt",
+                    "description": "A text file containing unstructured notes. Example content:\n'1. 1500 Maple Drive - $450,000 - 2,100 sqft. This is the classic two-story red brick colonial house.\n2. 2300 Oak Lane - $525,000 - 1,800 sqft. The modern one with the flat roof and large glass windows.\n3. 45 Pine Court - $380,000 - 1,500 sqft. The cozy white cottage with the large front porch.'"
+                },
+                {
+                    "file_name": "IMG_8823.jpg",
+                    "description": "A high-resolution photo of a two-story residential house made of red brick (matches Maple Drive)."
+                },
+                {
+                    "file_name": "IMG_8824.jpg",
+                    "description": "A high-resolution photo of a small white house with a prominent wooden front porch (matches Pine Court)."
+                },
+                {
+                    "file_name": "IMG_8825.jpg",
+                    "description": "A high-resolution photo of a contemporary house with a flat roof structure and floor-to-ceiling windows (matches Oak Lane)."
+                }
+            ]
+        }
+    ]
+}

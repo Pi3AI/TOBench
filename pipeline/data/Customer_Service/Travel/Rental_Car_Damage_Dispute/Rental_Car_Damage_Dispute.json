@@ -1,0 +1,110 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Rental Car Damage Dispute",
+        "description": "A user is wrongly charged for a scratch and needs to compare pre-rental and post-rental photos to draft a dispute letter proving the scratch was pre-existing. The agent acts as a rental dispute specialist who analyzes visual evidence for timeline verification.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "time",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "verify_and_draft_damage_dispute",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Verify that a rental car damage photo was taken before the rental start time using image metadata, resize the evidence photo, and draft a Word document dispute letter containing the verification details and the image.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Rental Dispute Specialist",
+                "domain_rules": "1. Time Verification: The dispute letter can only be drafted if the photo's creation time (from metadata) is strictly earlier than the rental start time. 2. Image Formatting: The evidence photo must be resized to a width of 400 pixels before insertion into the document. 3. Documentation: The final Word document must explicitly mention the photo's verified timestamp in the text body."
+            },
+            "user_request": {
+                "user_intro": "Alex Chen, a frequent traveler who rented a car on May 20, 2023, starting at 09:00 AM.",
+                "instruction": "I received a bill for a scratch on the rear bumper, but I'm sure it was there before I drove off. I have a photo `scratch_evidence.jpg` that I took right before leaving the lot. Please check the file's internal timestamp to verify it was taken before my rental start time (2023-05-20 09:00:00). If the time proves my innocence, please create a formal Word document named `Dispute_Letter.docx`. In the letter, explain that the metadata proves the photo was taken before the rental started, state the exact timestamp found in the photo, and insert the photo as evidence. Make sure to resize the photo to 400px width first so it fits neatly on the page."
+            },
+            "input_files": [
+                {
+                    "file_name": "scratch_evidence.jpg",
+                    "description": "A JPEG photo of a car bumper with a visible scratch. Crucially, the file's EXIF metadata/creation time is set to '2023-05-20 08:45:00', which is 15 minutes prior to the user's rental start time."
+                }
+            ]
+        },
+        {
+            "task_name": "rental_dispute_evidence_letter",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Verify the timestamp of a pre-rental photo against the rental agreement time, crop the image to highlight the damage, and draft a formal dispute letter in Word containing the visual evidence.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "time",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Legal Correspondence Assistant",
+                "domain_rules": "1. Timestamp Validation: Before drafting, the agent must verify and confirm that the evidence photo's creation time (EXIF) is strictly earlier than the rental start time. 2. Visual Evidence: The photo inserted into the document must be a cropped close-up focusing specifically on the damage, not the entire vehicle context. 3. Document Styling: The dispute letter must follow a formal business letter format, and the Subject Line must be bolded."
+            },
+            "user_request": {
+                "user_intro": "Alex Mercer, a traveling sales representative who rents cars frequently for business trips. He is currently dealing with an unjust damage claim from 'SwiftCar Rentals' regarding a scratch on the rear bumper.",
+                "instruction": "I need help fighting a bogus damage claim from SwiftCar Rentals. They are charging me for a scratch on the rear bumper from my rental on June 15, 2024, which started at 2:00 PM. I took a photo, `pickup_inspection.jpg`, right before I drove off the lot which shows the scratch was already there.\n\nPlease verify the metadata on this photo to prove it was taken before my 2:00 PM rental start time. Once verified, create a Word document named `dispute_letter.docx`. Write a formal letter to the SwiftCar Claims Department (100 Rental Blvd) arguing that the damage was pre-existing based on the timestamp. Finally, crop the photo to zoom in tight on the scratch (it's clearly visible on the right side of the bumper) and insert this close-up into the letter as Figure 1."
+            },
+            "input_files": [
+                {
+                    "file_name": "pickup_inspection.jpg",
+                    "description": "A high-resolution photo of a silver sedan's rear bumper. The EXIF metadata indicates the photo was taken on '2024:06:15 13:48:12'. Visually, there is a distinct, deep scratch located on the center-right side of the bumper. The agent needs to read the metadata to confirm the time and analyze the image content to determine the crop coordinates for the scratch."
+                }
+            ]
+        },
+        {
+            "task_name": "rental_damage_dispute_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze a set of pickup photos to find one that proves pre-existing damage based on rental start time, crop the specific damage area, and generate a formal Word dispute letter containing a timestamp comparison table and the visual evidence.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "word",
+                "time"
+            ],
+            "agent_config": {
+                "role": "Rental Claims Dispute Specialist",
+                "domain_rules": "1. Evidence Table: The document must contain a 2-column table comparing the 'Claim Date/Time' vs. 'Proof Date/Time' to mathematically demonstrate the evidence predates the rental agreement. 2. Visual Focus: The proof image must be cropped to strictly frame the damage (removing surrounding car parts/background) before insertion. 3. Heading Structure: The document title must be 'Formal Dispute: [Agreement Number]' formatted as Heading 1."
+            },
+            "user_request": {
+                "user_intro": "I am Mark, a traveling sales rep. I rented a sedan (Agreement #RA-445902) in Chicago. The rental period officially began on July 10, 2024, at 09:00 AM. I just received a $600 damage bill for a deep scratch on the rear bumper, along with a photo `claim_photo.jpg` they took when I returned the car on July 12.",
+                "instruction": "I am certain that scratch was already there when I picked up the car! I took a few quick photos of the car in the garage right before I drove off, which I've saved in the `pickup_photos` folder. Please go through my photos to find the one that clearly shows this specific rear bumper scratch AND has a timestamp before my rental started (09:00 AM on July 10). Once you identify the correct photo, edit it to isolate just the scratched area so the damage is undeniable. Then, write a formal dispute letter (save as `Dispute_RA445902.docx`) that includes the agreement number, a table comparing their claim time vs. my photo's timestamp, and the cropped evidence image. The letter should firmly request the cancellation of the charges."
+            },
+            "input_files": [
+                {
+                    "file_name": "claim_photo.jpg",
+                    "description": "A photo provided by the rental company showing a deep horizontal scratch on the rear bumper. EXIF DateTime: '2024:07:12 14:30:00'."
+                },
+                {
+                    "file_name": "pickup_photos/IMG_001.jpg",
+                    "description": "Photo of the car's front hood and grille, no visible damage. EXIF DateTime: '2024:07:10 08:45:00'."
+                },
+                {
+                    "file_name": "pickup_photos/IMG_002.jpg",
+                    "description": "Photo of the rear bumper clearly showing the SAME deep horizontal scratch as the claim photo. EXIF DateTime: '2024:07:10 08:52:00' (This is 8 minutes before the rental start time, making it the valid proof)."
+                },
+                {
+                    "file_name": "pickup_photos/IMG_003.jpg",
+                    "description": "Photo of the driver's side door, clean condition. EXIF DateTime: '2024:07:10 08:55:00'."
+                },
+                {
+                    "file_name": "pickup_photos/IMG_004.jpg",
+                    "description": "Photo of the car dashboard showing mileage. EXIF DateTime: '2024:07:10 09:05:00' (This is AFTER the rental start time, so it cannot be used as pre-existing condition proof even if it showed damage)."
+                }
+            ]
+        }
+    ]
+}

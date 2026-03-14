@@ -1,0 +1,94 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Advertising",
+    "domain": {
+        "name": "Podcast Ad Audio Extraction",
+        "description": "An audio engineer needs to repurpose a video interview with a brand ambassador into a radio or podcast spot. They need to extract the audio track from the video file and convert it to a specific format and bitrate. The agent acts as a media technician.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "extract_podcast_audio_from_interview",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the audio track from a video interview and configure the bitrate for podcast distribution.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Podcast Audio Engineer",
+                "domain_rules": "1. Naming Convention: The final output file must be named 'final_podcast_mix.mp3'.\n2. Quality Standard: Ensure the final audio file has a bitrate of '192k' to meet distribution standards."
+            },
+            "user_request": {
+                "user_intro": "A content creator who just finished filming a video interview with a brand ambassador and needs to prepare the audio version for Spotify.",
+                "instruction": "I've uploaded the raw video file `interview_raw.mp4`. Please extract the audio track from this video so I can publish it as a podcast episode. I need the final file to be an MP3 with a bitrate of 192k to ensure high quality."
+            },
+            "input_files": [
+                {
+                    "file_name": "interview_raw.mp4",
+                    "description": "A high-definition video file (MP4) featuring a face-to-face interview. The audio track contains the dialogue needed for the podcast."
+                }
+            ]
+        },
+        {
+            "task_name": "create_radio_spot_from_interview",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract a specific time segment from a video interview, convert it to audio, and reformat it to match technical specifications provided in an image.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Podcast Production Specialist",
+                "domain_rules": "1. Specification Compliance: Strictly adhere to the audio properties (Format, Bitrate, Sample Rate, Channels) found in the provided spec sheet image. 2. Verification: After creating the final file, use a filesystem tool to verify the file exists."
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a marketing coordinator for 'EcoLife Bottles'. We are repurposing a CEO interview for a radio campaign.",
+                "instruction": "I have uploaded the raw interview video `ceo_interview.mp4` and a screenshot of the radio station's technical requirements `radio_specs.png`. Please process the video to create a radio spot. Specifically: 1. Isolate the segment from 00:05:00 to 00:05:30 (the pledge section). 2. Extract the audio from that segment. 3. Format the audio file exactly according to the requirements listed in the screenshot (bitrate, sample rate, etc.). Save the final output as `EcoLife_RadioSpot.mp3`."
+            },
+            "input_files": [
+                {
+                    "file_name": "ceo_interview.mp4",
+                    "description": "A raw video interview file (MP4). Duration: 10:00. The target segment is located between timestamp 05:00 and 05:30."
+                },
+                {
+                    "file_name": "radio_specs.png",
+                    "description": "An image showing technical requirements text: 'Radio Spot Technical Requirements: Format: MP3; Bitrate: 192k; Sample Rate: 44100Hz; Channels: 2 (Stereo)'."
+                }
+            ]
+        },
+        {
+            "task_name": "multimedia_ad_campaign_prep",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw interview video into two distinct assets with strict technical specifications: a broadcast-ready audio spot (silence-removed, specific WAV format) and a social media video teaser (vertical aspect ratio with logo watermark), organized into a specific directory structure.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Multimedia Post-Production Specialist",
+                "domain_rules": "1. Directory Structure: You must create a root folder named `campaign_assets` with subfolders `audio` and `video` for the final outputs. 2. File Naming: Final audio files must end with `_broadcast` (e.g., `filename_broadcast.wav`) and video files with `_social`."
+            },
+            "user_request": {
+                "user_intro": "Sarah, Marketing Director at a tech startup, launching a new campaign titled 'Future Voices'. She has raw footage but lacks the technical skills to edit it.",
+                "instruction": "I have the raw footage from our CEO's interview (`interview_raw.mp4`) and our company logo (`brand_logo.png`). I need you to generate two specific assets for the 'Future Voices' campaign launch.\n\nFirst, for our radio spot: Extract the audio track. It needs to be pristine and broadcast-compliant. Specifically, remove any silence gaps longer than 1 second (1000ms) to keep the pacing tight. The final file must be an uncompressed WAV, sampled at 48kHz, in Stereo (2 channels).\n\nSecond, for Instagram Reels: Create a video teaser from the same raw footage. Change the aspect ratio to vertical (9:16) by padding the sides with black bars so we don't crop out the CEO. Overlay our logo in the top-right corner as a watermark.\n\nPlease process these and organize the files according to professional standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "interview_raw.mp4",
+                    "description": "A 1920x1080 (Landscape) video file featuring an interview. The audio contains natural pauses between sentences."
+                },
+                {
+                    "file_name": "brand_logo.png",
+                    "description": "A high-resolution transparent PNG image of a corporate logo, intended for use as a watermark overlay."
+                }
+            ]
+        }
+    ]
+}

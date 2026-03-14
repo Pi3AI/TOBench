@@ -1,0 +1,99 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Custom Merchandise Logo Mockup",
+        "description": "A corporate client wants to visualize their company logo on a promotional tote bag before placing a bulk order. The agent acts as a Design Consultant who applies the client's logo image onto a product template image using overlay techniques and generates a PDF proof for approval.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "word",
+            "pdf-tools",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_merchandise_proof_doc",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Resize a client's logo to a specified width and compile it along with a product template image into a formatted Word document to serve as a design proof.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Merchandise Design Consultant",
+                "domain_rules": "1. Document Standards: The final proof must be a Word document named 'Mockup_Proof.docx' with the title 'Design Proof' formatted as Heading 1.\n2. Asset Preparation: The logo image must be physically resized to 300 pixels width using image tools before insertion to ensure the file size remains optimized."
+            },
+            "user_request": {
+                "user_intro": "I am a Marketing Coordinator for a tech startup preparing custom merchandise for an upcoming expo.",
+                "instruction": "I have a picture of a blank tote bag and our company logo, and I need to prepare a layout proof for the printers. Please resize the logo image (`logo.png`) to exactly 300 pixels wide to keep the file size manageable. Then, create a new Word document named `Mockup_Proof.docx`. In that document, add a title 'Design Proof', and then insert the tote bag picture followed by the resized logo image so we can view them together."
+            },
+            "input_files": [
+                {
+                    "file_name": "logo.png",
+                    "description": "A high-resolution, transparent PNG image of a corporate logo (2000x2000px). It is currently too large for direct document insertion and requires resizing."
+                },
+                {
+                    "file_name": "tote_bag.jpg",
+                    "description": "A JPEG photo of a plain beige canvas tote bag, serving as the product template."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_watermarked_proof_document",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Process a product image by resizing and adding a text watermark, then generate a Word-based proof sheet containing the image and a formatted specification table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Merchandise Production Assistant",
+                "domain_rules": "1. Image Standardization: All proof images must be resized to exactly 500px width and stamped with a \"DRAFT\" text watermark (opacity 0.5) to prevent unauthorized use.\n2. Document Structure: The proof document must be a .docx file containing a clear Heading, the processed product image, and a specification table.\n3. Table Styling: Specification tables must have the header row highlighted to ensure professional presentation."
+            },
+            "user_request": {
+                "user_intro": "I am Alex, an Account Manager at CustomMerch Inc., handling a rush order for a client named 'GreenStart' who needs to see a proof of their tote bag order before paying.",
+                "instruction": "I need to generate a proof sheet for the GreenStart order #4452. I have the raw product photo `plain_tote.jpg`. First, please prepare the image according to our proofing standards: resize it to 500px wide and add the text watermark 'DRAFT' in the center so they know it's not final. \n\nOnce the image is ready, create a Word document named `GreenStart_Proof_4452.docx`. Include a title 'Production Proof', insert the prepared image, and add a table below it with these specs:\n- Item: Eco Canvas Tote\n- Quantity: 200\n- Color: Natural\n\nPlease ensure the table looks professional by highlighting the header row."
+            },
+            "input_files": [
+                {
+                    "file_name": "plain_tote.jpg",
+                    "description": "A high-resolution (approx 2000x2000) photo of a blank canvas tote bag against a white background. This image is too large for the document and requires resizing and watermarking before insertion."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_merchandise_spec_sheet",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process raw merchandise images according to strict compliance rules (conditional rotation, resizing, watermarking) and compile them into a formatted Word specification document with a technical summary table.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "word",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Merchandise Compliance Specialist",
+                "domain_rules": "1. **Image Compliance**: All product reference photos must be watermarked with \"SAMPLE\" and resized to a width of 400px. 2. **Logo Orientation**: Logos must fit a vertical print area; if a logo file is landscape (width > height), it must be rotated 90 degrees clockwise and converted to grayscale (saturation 0). 3. **Documentation**: The final spec sheet must include a summary table listing the 'File Name' and 'Final Dimensions' for each processed asset."
+            },
+            "user_request": {
+                "user_intro": "Marcus, a Production Manager at a boutique merchandise firm. He is rushing to send a 'Print-Ready' visual proof to a factory that has strict file handling requirements.",
+                "instruction": "I need you to prepare the visual specification package for our new 'Summer Tote'. I have the raw product photo (`tote_raw.jpg`) and the client's logo (`client_logo.png`). \n\nPlease process these images for the factory proof:\n1. The bag photo needs to be marked as a sample and sized down so it doesn't bloat the document.\n2. The logo needs to be black & white for the silkscreen print. Also, the print area on the bag is vertical, so if the client sent a horizontal logo, you need to fix the orientation so it stands upright.\n\nOnce processed, compile everything into a Word document named `Spec_Sheet.docx`. Start with a table summarizing the files you prepared, then insert the images below."
+            },
+            "input_files": [
+                {
+                    "file_name": "tote_raw.jpg",
+                    "description": "A high-resolution (2400x2400) photo of a blank canvas tote bag. It is clean and unmarked, requiring a watermark to prevent unauthorized use."
+                },
+                {
+                    "file_name": "client_logo.png",
+                    "description": "A wide, landscape-oriented logo image (1200x600 px) in full color (blue and orange). Since the width exceeds the height, this triggers the agent's domain rule to rotate it 90 degrees, in addition to the user's request for grayscale conversion."
+                }
+            ]
+        }
+    ]
+}

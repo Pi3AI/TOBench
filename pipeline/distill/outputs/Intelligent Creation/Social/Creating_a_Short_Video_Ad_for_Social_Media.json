@@ -1,0 +1,114 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Social",
+    "domain": {
+        "name": "Creating a Short Video Ad for Social Media",
+        "description": "A small e-commerce store owner has a simple, 30-second video showcasing their new product. They need to turn it into a captivating 15-second Instagram Reel ad with trending background music and overlay text highlighting a '20% OFF' promotion. The agent acts as a Social Media Video Editor, trimming the video, adding the text overlay, and preparing it for social sharing.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_short_video_ad",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Trim a 30-second product video to 15 seconds, add a promotional text overlay, and change the aspect ratio to be suitable for an Instagram Reel.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": [
+                    "1. The final video must be in MP4 format.",
+                    "2. Promotional text should be clearly visible with a large font size (e.g., 48) and a simple, contrasting color like white.",
+                    "3. The final output file must be named `final_ad.mp4`."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I am the owner of a small e-commerce store that sells handmade ceramic mugs. I'm trying to create a simple ad for my new product to post on Instagram.",
+                "instruction": "Hi, I need some help creating a short video ad. I have a 30-second video of my new ceramic mug, which is named `product_video.mp4`. I want to turn it into a 15-second ad for Instagram. Please select the best part, which I think is from the 5-second mark to the 20-second mark. Also, could you add a '20% OFF' promotion text? The text should appear for the entire duration of the shortened video. Since this is for Instagram, please make sure the video is in a vertical format. Please save the final video for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_video.mp4",
+                    "description": "A 30-second, 16:9 aspect ratio video showcasing a handmade ceramic mug. The most visually appealing shots of the mug rotating are between the 5-second and 20-second marks. The video has no important original audio, only low-volume ambient noise."
+                }
+            ]
+        },
+        {
+            "task_name": "create_social_media_video_ad",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "The agent needs to edit a raw product video into a short, promotional ad for Instagram. This involves trimming the video to a specific length, adding a promotional text overlay, adding a company logo, and adjusting the aspect ratio for a vertical format.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": [
+                    "1. Final video ads must be in a 9:16 aspect ratio suitable for Instagram Reels.",
+                    "2. Promotional text overlays must use a bold, white font with a semi-transparent black background box for readability.",
+                    "3. All final videos must be saved in MP4 format."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the owner of a small online boutique called 'Chic Threads'. I've just launched a new line of handmade leather bags and I've shot a quick video to show one of them off. I'm not great with video editing and need some help.",
+                "instruction": "Hi, I need your help turning a video I took into a short ad for my Instagram page. I've uploaded the raw video file, `product_video.mov`, and my store's logo, `logo.png`. The full video is about 30 seconds, but I need a 15-second ad. Please select the most visually appealing part of the video, from the 5-second mark to the 20-second mark, as that's where the bag's details are shown best. I'm running a promotion, so could you please add the text '20% OFF This Week!' across the bottom of the screen? This text should be visible for the entire duration of the ad. Also, please add my store's logo to the top-right corner as a small watermark. The final ad should be ready for me to post on Instagram Reels and named `final_ad.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "product_video.mov",
+                    "description": "A 30-second, 16:9 aspect ratio video file (.mov format) showcasing a handmade leather bag. The video starts with a wide shot, then from 5s to 20s it features close-up shots of the bag's stitching, zipper, and leather texture. The last 10 seconds show a person modeling the bag. The audio is light, ambient music. The agent must identify the specified 5s-20s segment for trimming."
+                },
+                {
+                    "file_name": "logo.png",
+                    "description": "A PNG file with a transparent background containing the text 'Chic Threads' in a stylish font. This image needs to be overlaid on the video as a watermark."
+                }
+            ]
+        },
+        {
+            "task_name": "multi_clip_promo_video_creation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a 15-second, vertical Instagram Reels ad by trimming, resizing, speeding up, and concatenating three separate video clips. The task also involves adding a persistent watermark and a timed text overlay with specific styling.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Social Media Video Editor",
+                "domain_rules": [
+                    "1. Final Output: The video must be exactly 15 seconds long, in MP4 format, with a 9:16 aspect ratio.",
+                    "2. Aspect Ratio Conversion: When converting from landscape to vertical, use padding ('pad' mode) with black bars to avoid cropping the main content.",
+                    "3. Naming Convention: All intermediate files must be saved in a temporary 'work_files' directory. The final output file must be named 'final_ad.mp4' in the root directory."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm the marketing manager for 'Morning Buzz Coffee', a new e-commerce store. We are launching a new promotion and I need a short, punchy video for our Instagram Reels.",
+                "instruction": "Hello, I have three video clips: `intro_logo.mp4`, our main product footage in `product_showcase.mp4`, and a final `call_to_action.mp4`. I also have our `brand_logo.png`. I need your help to create a professional-looking ad from these assets. Here is the plan: the final video needs to be vertical for Reels and exactly 15 seconds long. The ad should start with the first 2 seconds of our intro clip. For the middle section, please use the segment from the product showcase video that starts at the 5-second mark and ends at the 17-second mark. You will need to speed this middle part up so the whole advertisement fits into the 15-second time limit. For the ending, please use the last 3 seconds of the call-to-action clip. I would like a smooth dissolve transition between each of the three parts. I also want our brand logo on the video as a watermark. Please place the logo in the top-right corner and make it a bit transparent so it is not too distracting; this watermark should be visible for the entire ad. Finally, please add a promotional message. The text 'Wake Up! 20% OFF' should appear over the main product section. Please make the text white, large, and easy to read against the video by putting a subtle dark box behind it. Thank you for your assistance."
+            },
+            "input_files": [
+                {
+                    "file_name": "intro_logo.mp4",
+                    "description": "A 5-second, 16:9 video showing a coffee bean animation that resolves into the 'Morning Buzz Coffee' brand logo. The agent needs to use the first 2 seconds of this clip."
+                },
+                {
+                    "file_name": "product_showcase.mp4",
+                    "description": "A 25-second, 16:9 video. The segment from 00:05 to 00:17 is the critical part, showing a visually appealing pour-over coffee process. This 12-second segment needs to be trimmed and then time-adjusted to fit the final video's duration constraint."
+                },
+                {
+                    "file_name": "call_to_action.mp4",
+                    "description": "A 5-second, 16:9 video that displays the text 'www.morningbuzz.com' and a 'Shop Now' button. The agent must use the final 3 seconds of this clip."
+                },
+                {
+                    "file_name": "brand_logo.png",
+                    "description": "A transparent PNG file of the 'Morning Buzz Coffee' logo. This image must be used as a semi-transparent watermark across the entire duration of the final video."
+                }
+            ]
+        }
+    ]
+}

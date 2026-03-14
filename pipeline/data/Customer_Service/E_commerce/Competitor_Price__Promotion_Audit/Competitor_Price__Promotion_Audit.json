@@ -1,0 +1,96 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Competitor Price & Promotion Audit",
+        "description": "A marketing manager has collected screenshots of competitor product pages and holiday banner ads. The agent acts as a Market Analyst who crops these images to focus on pricing details, searches for current live data to confirm, and compiles a comparative analysis report.",
+        "candidate_mcp": [
+            "Image-Processing-Toolkits",
+            "google-search",
+            "word",
+            "excel"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "competitor_price_audit_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Crop a specific product section from a promotional screenshot, verify the product's current price online, and compile the findings into a simple Word report.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Junior Market Analyst",
+                "domain_rules": "1. Report Structure: The document must begin with the Title (Heading 1), followed immediately by the cropped image. \n2. Formatting: The analysis text must be in a standard paragraph format following the image."
+            },
+            "user_request": {
+                "user_intro": "A marketing assistant at a retail electronics firm responsible for tracking competitor holiday discounts.",
+                "instruction": "I need to file a quick report on our competitor's 'EcoSmart Thermostat' promotion. I've captured a screenshot, `promo_screenshot.png`. Please perform the following steps:\n1. Crop the image to focus specifically on the product display area (use x=0, y=150, width=800, height=600).\n2. Search Google for the current market price of 'EcoSmart Thermostat' to see if their $150 deal is still valid.\n3. Create a Word document named `pricing_audit.docx`. Add the title 'Competitor Analysis: EcoSmart Thermostat' (use Heading 1 style), insert the cropped image you just created, and finally add a paragraph summarizing the current online price you found."
+            },
+            "input_files": [
+                {
+                    "file_name": "promo_screenshot.png",
+                    "description": "A 1920x1080 screenshot of a competitor's webpage. The top banner is generic navigation. The main visual (pixels 0,150 to 800,750) features the 'EcoSmart Thermostat' product image and a large '$150' price tag. The agent needs to crop to the user-specified coordinates to isolate this section."
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_banner_price_audit",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Crop a specific promotional banner from a website screenshot, identify the product deal text, verify its market price via Google Search, and compile a comparative Excel report.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Market Intelligence Analyst",
+                "domain_rules": "1. Image Deliverables: The cropped banner image must be saved as 'banner_crop.png'.\n2. Report Structure: The output Excel file 'market_audit.xlsx' must be formatted as a Table containing columns: 'Retailer', 'Product', 'Price', and 'Notes'.\n3. Source Diversity: The report must include price comparisons from at least two distinct retailers found during the search."
+            },
+            "user_request": {
+                "user_intro": "Alex, a Marketing Manager at 'TechGiant', is analyzing a competitor's sudden holiday campaign.",
+                "instruction": "I've captured a screenshot of our main competitor's homepage (`homepage_capture.png`). They are running a header banner promotion that I need to analyze. First, please crop out that top banner section—it spans the full width of the image and covers the top 250 pixels—and save it as `banner_crop.png` for my presentation. Next, read the specific laptop model and price advertised in that banner. Use this information to search online and check if other major retailers (like Amazon or BestBuy) are matching this deal. Finally, compile your findings into an Excel report named `market_audit.xlsx` comparing the competitor's advertised price against the current market rates you found."
+            },
+            "input_files": [
+                {
+                    "file_name": "homepage_capture.png",
+                    "description": "A 1200x1000 pixel screenshot of an electronics retailer's homepage. The top 250 pixels feature a prominent red and black banner with bold white text reading: 'FLASH SALE: ASUS ROG Zephyrus G14 - Now Only $1,299!'. The rest of the page displays a grid of unrelated accessories."
+                }
+            ]
+        },
+        {
+            "task_name": "competitor_promo_verification_audit",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze competitor promotional images to extract pricing offers via cropping, verify data against live web searches and news rumors, and synthesize findings into an Excel log and a strategic Word report.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "google-search",
+                "excel",
+                "word"
+            ],
+            "agent_config": {
+                "role": "Senior Market Intelligence Analyst",
+                "domain_rules": "1. Evidence Integrity: Cropped product images must be saved with the prefix 'evidence_' (e.g., 'evidence_laptop.png') and strictly isolate the product/price visual.\n2. Data Traceability: All pricing data extracted from images and search results must be logged in 'audit_data.xlsx' before being summarized in the report.\n3. Contextual Reporting: The final Word report must include a 'Market Context' section that explicitly links the price drops to search findings regarding new model releases (e.g., 'Clearing stock for Model X release')."
+            },
+            "user_request": {
+                "user_intro": "Sarah, the Marketing Director at a consumer electronics retail chain, is preparing for a high-stakes Black Friday strategy meeting. She has obtained leaked promotional assets from a key competitor and needs a rapid, professional audit to adjust her own pricing strategy.",
+                "instruction": "I have two leaked promotional images from our main competitor. `newsletter_leak.png` shows a deal for the 'Zenith Book 5 Laptop', and `banner_ad.jpg` features the 'PixelPro 7 Camera'. I need a comprehensive audit package for my meeting.\n\nFirst, isolate the visual proof for me: crop each image to create a focused evidence file (containing just the product and its price tag) for both the laptop and the camera.\n\nNext, use online search to verify if these prices are currently live or if they are strictly upcoming promotions. Crucially, I also need you to search for news or rumors about successors (like a 'Zenith Book 6' or 'PixelPro 8') to see if these are clearance dumps.\n\nLog your data into an Excel sheet named `audit_data.xlsx` with columns for the Product Name, Ad Price, Live Web Price, and a Status note.\n\nFinally, compile a professional Word report named `Competitor_Audit.docx`. It should contain your cropped evidence images, a summary table of the pricing data, and a strategic assessment explaining the 'Why' behind these discounts based on the news you found."
+            },
+            "input_files": [
+                {
+                    "file_name": "newsletter_leak.png",
+                    "description": "A 800x600 promotional email screenshot. The top section is a generic 'Black Friday' header. The bottom section (approx y=300 to 600) prominently displays the 'Zenith Book 5' laptop on the left and the text '$899' in bold red typography on the right."
+                },
+                {
+                    "file_name": "banner_ad.jpg",
+                    "description": "A 1200x300 web banner advertisement. The background is dark. The right-most section (approx x=800 to 1200) contains a product shot of the 'PixelPro 7 Camera' and text reading 'Flash Sale: $499'."
+                }
+            ]
+        }
+    ]
+}

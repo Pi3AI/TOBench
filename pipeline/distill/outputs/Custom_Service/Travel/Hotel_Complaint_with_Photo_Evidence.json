@@ -1,0 +1,102 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Travel",
+    "domain": {
+        "name": "Hotel Complaint with Photo Evidence",
+        "description": "A traveler had a disappointing hotel stay and took a photo of the unclean room as evidence. They need to write a formal complaint letter to the hotel's customer service to request a refund. The agent acts as a customer service advocate, drafting a professional letter that incorporates the photographic evidence to support the claim.",
+        "candidate_mcp": [
+            "word",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "draft_hotel_complaint_with_photo_evidence",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Draft a formal complaint letter in a Word document for a hotel guest, including their stay details, a description of an unclean room condition, and a photo of a carpet stain as evidence to request a refund.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Customer Complaint Specialist",
+                "domain_rules": [
+                    "1. The letter must be formally addressed to 'Grand Celestial Hotel Customer Service'.",
+                    "2. The photographic evidence must be inserted immediately after the paragraph describing the issue.",
+                    "3. The final document must be named 'Complaint_Letter_BookingID.docx', replacing 'BookingID' with the user's actual booking ID."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is Alex Chen. I recently stayed at the Grand Celestial Hotel from December 5th to December 7th, 2024, in room 1502. My booking confirmation number is GC-84321.",
+                "instruction": "Hello, I need your help drafting a formal complaint letter. My recent hotel stay was very disappointing because the room was not properly cleaned. I discovered a large, unsightly stain on the carpet. I have attached a photo of the stain, named `carpet_stain.jpg`, which I want to include as evidence. Please write a professional letter for me that describes this situation and formally requests a refund for one night of my stay. Before inserting the picture, could you make it a bit brighter to ensure the stain is clearly visible? Please create a Word document with the final letter."
+            },
+            "input_files": [
+                {
+                    "file_name": "carpet_stain.jpg",
+                    "description": "A slightly dim photo of a hotel room's light-beige carpet. In the center of the image, there is a prominent, dark, circular stain, approximately 6 inches in diameter, that appears to be from a spilled beverage like coffee or wine."
+                }
+            ]
+        },
+        {
+            "task_name": "draft_hotel_complaint_letter_with_photo",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Draft a formal hotel complaint letter based on the user's experience and a provided photo of an unclean room. The task requires enhancing the photo to highlight the issues before embedding it as evidence in the document.",
+            "required_mcp": [
+                "word",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Customer Advocacy Assistant",
+                "domain_rules": [
+                    "1. The final document must be named 'Complaint_Letter_Lodge_Inn.docx'.",
+                    "2. The letter must be written in a formal tone, including the hotel's address, the date, a clear subject line, and the guest's full name and booking number.",
+                    "3. Photographic evidence must be inserted after the paragraph describing the issues and must include a descriptive caption."
+                ]
+            },
+            "user_request": {
+                "user_intro": "My name is John Smith, and I recently stayed at the Grand Lodge Inn located at 123 Maple Street, Anytown, USA 12345. My booking number was HLI-58291, for a stay from December 5th to December 7th, 2024. The stay was very disappointing due to the poor cleanliness of my room.",
+                "instruction": "Hello, I need your help writing a formal complaint letter to the Grand Lodge Inn to request a full refund for my recent stay. I've provided all my booking details. I also took a picture of the room, which I've attached as `hotel_room_unclean.jpg`. The main issues were stains on the carpet and trash left on the nightstand. Before you put the picture in the letter, please make the stains on the carpet more visible, as the lighting in the room was poor. Please draft a professional letter that explains the situation, attaches the photo as evidence, and formally requests a refund."
+            },
+            "input_files": [
+                {
+                    "file_name": "hotel_room_unclean.jpg",
+                    "description": "A photo of a hotel room with somewhat dim lighting. There are several noticeable dark stains on the light-colored carpet next to the bed. On the nightstand, a crumpled tissue and a plastic bottle cap are visible, indicating the room was not properly cleaned. The agent must recognize these specific issues from the image and enhance the photo's contrast or brightness to make the carpet stains more prominent before inserting it into the complaint letter."
+                }
+            ]
+        },
+        {
+            "task_name": "hotel_complaint_with_enhanced_photo_evidence",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Draft a formal hotel complaint letter. The agent must interpret information from two images (a dirty room and a booking confirmation), enhance the brightness of the evidence photo, crop it to highlight a specific detail, and then assemble a professionally formatted Word document incorporating all information and the processed images according to specific rules.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Client Advocacy Specialist",
+                "domain_rules": "1. The final document must have a 'Subject' line formatted as 'Formal Complaint Regarding Stay - Booking #[Booking Number]'. 2. Photographic evidence must be presented in an 'Appendix' section, with each image preceded by a descriptive caption (e.g., 'Appendix A: Unclean Conditions'). 3. All key booking details (guest name, booking number, stay dates) mentioned in the letter body must be bolded."
+            },
+            "user_request": {
+                "user_intro": "My name is Jane Doe. My contact information is jane.doe@email.com and my phone number is 555-0102. I recently stayed at the 'Grand Celestial Hotel' and had a terrible experience.",
+                "instruction": "Hello, I need your help drafting a formal complaint letter to the Grand Celestial Hotel to request a full refund for my stay. I've attached two files. The first, `booking_info.png`, is a screenshot of my booking confirmation. Please pull all the relevant details from it for the letter. The second, `dirty_room.jpg`, is a photo I took of the room's condition. The room was quite dark, which made the state of the carpet hard to capture, but there are multiple stains and some trash left under the desk. There's one particularly bad coffee stain near the leg of the chair. Please create a professional Word document for me. The letter should clearly state my disappointment, reference the booking details, and describe the unhygienic state of the room. Please make the photo evidence as clear as possible. I want you to specifically draw attention to that coffee stain. Then, attach the photographic proof to the letter to support my claim for a refund. Please name the final document `Complaint_Letter_JDoe.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "booking_info.png",
+                    "description": "A screenshot of a hotel booking confirmation. It clearly shows the following information in text: Guest Name: Jane Doe, Hotel: Grand Celestial Hotel, Booking Number: GC-85243, Check-in Date: 2024-10-26, Check-out Date: 2024-10-28, Room Type: Deluxe King."
+                },
+                {
+                    "file_name": "dirty_room.jpg",
+                    "description": "A slightly underexposed (dark) photograph of a hotel room corner. Visible elements include: a desk, a chair, and a carpeted floor. Under the desk, there is some visible trash (a crumpled napkin). On the carpet, there are several faint, generic stains. Near one of the legs of the chair, there is a distinct, darker, circular stain identifiable as a coffee stain. The agent needs to perceive the overall darkness and identify the multiple issues, especially the specific coffee stain mentioned by the user."
+                }
+            ]
+        }
+    ]
+}

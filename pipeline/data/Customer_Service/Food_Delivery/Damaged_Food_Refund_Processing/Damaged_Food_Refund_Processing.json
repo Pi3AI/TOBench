@@ -1,0 +1,102 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Food_Delivery",
+    "domain": {
+        "name": "Damaged Food Refund Processing",
+        "description": "A customer submits a photo of a spilled curry order requesting a refund. The agent acts as a Customer Support Specialist who needs to archive the evidence and log the incident details into a spreadsheet for the refund team.",
+        "candidate_mcp": [
+            "filesystem",
+            "excel",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "damaged_food_refund_logging",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a dedicated directory for refund processing, resize a customer's evidence photo for archival, and log the refund details into a new Excel spreadsheet.",
+            "required_mcp": [
+                "filesystem",
+                "Image-Processing-Toolkits",
+                "excel"
+            ],
+            "agent_config": {
+                "role": "Refund Operations Specialist",
+                "domain_rules": "1. Storage Policy: All refund-related files must be stored within a directory named 'refund_processing'. 2. Image Optimization: Evidence photos must be resized to fit within 1024x1024 pixels (maintaining aspect ratio) to save storage space."
+            },
+            "user_request": {
+                "user_intro": "I am a customer service supervisor handling a straightforward refund claim for Order #9921 from customer 'Jane Doe'.",
+                "instruction": "I have received a photo of the damaged food, `spilled_curry.jpg`. Please help me archive this case. First, create a `refund_processing` folder. Inside that folder, save a resized version of the evidence photo (max 1024x1024 pixels) named `9921_evidence.jpg`. Finally, create a new Excel file named `refund_log.xlsx` in the same folder, and log this case by writing a header row ['Order ID', 'Customer', 'Reason'] followed by the data row ['9921', 'Jane Doe', 'Spilled Food']."
+            },
+            "input_files": [
+                {
+                    "file_name": "spilled_curry.jpg",
+                    "description": "A high-resolution (4032x3024) smartphone photo showing a cracked plastic container with curry sauce spilled inside a paper delivery bag."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_and_log_refund_evidence",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Resize and watermark a customer's evidence photo according to security protocols, archive it with a specific naming convention, and log the refund claim details into an Excel spreadsheet.",
+            "required_mcp": [
+                "Image-Processing-Toolkits",
+                "excel",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Refund Security & Compliance Officer",
+                "domain_rules": "1. Evidence Formatting: All evidence photos must be resized to a width of 1024px (maintaining aspect ratio) and stamped with a 'REFUND_FILED' watermark (opacity 0.5) to prevent reuse.\n2. Archiving Standard: Processed files must be saved in the 'processed_claims' directory using the format `Claim_<TicketID>_Evidence.jpg`.\n3. Logging: Log the Ticket ID, Item Name, and Refund Amount into the 'daily_log.xlsx' file with the Status set to 'Processing'."
+            },
+            "user_request": {
+                "user_intro": "I am a customer support agent processing a new refund request for a damaged delivery.",
+                "instruction": "I have a new case for Ticket #8805 regarding a 'Family Sized Curry Set' that cost $45.00. The customer sent a photo `spill.jpg` as proof. Please process this evidence image according to our security formatting rules (resize and watermark) and archive it in the correct folder. After the image is ready, append the claim details to our `daily_log.xlsx` tracker."
+            },
+            "input_files": [
+                {
+                    "file_name": "spill.jpg",
+                    "description": "A high-resolution (4032x3024) photo of a spilled curry container on a kitchen counter. The file size is large and needs resizing for archival."
+                },
+                {
+                    "file_name": "daily_log.xlsx",
+                    "description": "An Excel file containing a sheet named 'Sheet1' with headers in row 1: 'Ticket ID', 'Item Name', 'Refund Amount', 'Status'. The file currently contains 4 rows of data (occupied up to row 5)."
+                }
+            ]
+        },
+        {
+            "task_name": "process_damaged_food_refund_evidence",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a raw refund claim by sanitizing and enhancing photographic evidence (rotation, brightness, redaction), identifying the next available row in a log spreadsheet, and appending claim details with dynamic Excel formulas and formatting.",
+            "required_mcp": [
+                "filesystem",
+                "excel",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Claims Processor",
+                "domain_rules": "1. Privacy & Quality: Evidence images must be upright, well-lit (brightness > 1.0), and have PII redacted (mosaic) before archiving. 2. Data Integrity: Financial totals in logs must be calculated via dynamic Excel formulas referencing the row's data, never hardcoded values. 3. Formatting: New Order IDs must be bolded to indicate 'Unprocessed' status."
+            },
+            "user_request": {
+                "user_intro": "A junior support agent forwarding a messy customer claim that needs to be finalized for the finance team.",
+                "instruction": "I have a refund claim that needs your magic. The customer uploaded `curry_spill.jpg`, but it's a mess: it's rotated 90 degrees clockwise (needs to be turned back), it's underexposed (too dark), and the shipping label is clearly visible at the top-left (x=50, y=50, w=300, h=150), which violates our privacy policy.\n\nPlease process this evidence: rotate it to be upright, increase the brightness by 30%, and apply a mosaic to the shipping label area. Save the fixed image as `curry_spill_clean.jpg`.\n\nThen, log the claim into `refunds_log.xlsx` in the 'Q4_Claims' sheet. You'll need to read the existing sheet to find the first empty row. The claim details (Order ID, Customer, Cost, Tax Rate) are in `claim_details.txt`. When logging, write the raw data, but for the 'Total Refund' column, you must insert an Excel formula calculating 'Cost * (1 + Tax Rate)'. Finally, ensure the Order ID cell for this new row is bolded."
+            },
+            "input_files": [
+                {
+                    "file_name": "curry_spill.jpg",
+                    "description": "A raw, low-quality smartphone photo of spilled food. It is rotated 90 degrees clockwise (needs -90/270 correction), dark (needs brightness 1.3), and contains a sensitive shipping label at coordinates [50, 50, 300, 150] that requires redaction."
+                },
+                {
+                    "file_name": "claim_details.txt",
+                    "description": "A text file containing the claim data: Order ID: #ORD-9921, Customer: Jane Doe, Item Cost: 45.00, Tax Rate: 0.08."
+                },
+                {
+                    "file_name": "refunds_log.xlsx",
+                    "description": "An Excel workbook with a sheet named 'Q4_Claims'. It contains headers: [Order ID, Customer, Cost, Tax Rate, Total Refund, Evidence File]. Rows 1 through 10 are populated with previous claims."
+                }
+            ]
+        }
+    ]
+}

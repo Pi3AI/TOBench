@@ -1,0 +1,106 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Office",
+    "domain": {
+        "name": "Create Presentation from a Word Document Outline",
+        "description": "A business analyst has drafted a comprehensive report in a Word document, which includes text, data tables, and embedded images. They need to convert this long-form document into a compelling PowerPoint presentation for an executive meeting. The agent acts as a presentation designer, tasked with structuring the slides, extracting key content, and appropriately placing text, tables, and images from the source document.",
+        "candidate_mcp": [
+            "word",
+            "pptx",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_simple_presentation_from_word",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a simple Word document outline into a basic PowerPoint presentation. The agent needs to create a slide for each main heading and populate it with the corresponding text.",
+            "required_mcp": [
+                "word",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Presentation Design Assistant",
+                "domain_rules": "1. Each 'Heading 1' in the Word document must become the title of a new slide. 2. The first slide must be a title slide using Layout 0. 3. The final presentation file must be named `Q1_Summary.pptx`."
+            },
+            "user_request": {
+                "user_intro": "I am a junior business analyst at a tech company. I have just finished compiling my first quarterly report and need to present the key findings to my team manager.",
+                "instruction": "Hi, I'm a junior analyst and I've put together a report in a Word document called `Business_Report.docx`. I need to turn this report into a simple PowerPoint presentation for an internal team meeting. Could you please create a presentation where the main sections from my document become the titles for each slide? The text under each section should go into the body of the corresponding slide. The very first page should be a title slide with the report's main title. Please save the finished presentation for me when you're done."
+            },
+            "input_files": [
+                {
+                    "file_name": "Business_Report.docx",
+                    "description": "A simple Word document titled 'Q1 2024 Business Performance Review'. It contains three sections marked with 'Heading 1' styles: 'Executive Summary', 'Financial Highlights', and 'Next Steps'. Each section has several paragraphs of text underneath it. There are no images, tables, or complex formatting in this document."
+                }
+            ]
+        },
+        {
+            "task_name": "report_to_presentation_conversion",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a structured Word document report, including text, a text-based table, and a referenced image, into a PowerPoint presentation, following specific instructions from the document's content and comments.",
+            "required_mcp": [
+                "word",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Corporate Presentation Designer",
+                "domain_rules": [
+                    "1. Each 'Heading 1' from the Word document's outline must become the title of a new slide.",
+                    "2. All content slides must use the 'Title and Content' layout (layout_index=1).",
+                    "3. Any comments found in the source Word document must be treated as direct instructions and followed precisely."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Sarah, a marketing analyst at a tech firm. I've just finished a detailed report on our new product's market landscape.",
+                "instruction": "Hello, I need your help. I've prepared a detailed market analysis in this Word document (`market_analysis_report.docx`). My team meeting is tomorrow, and I need to turn this report into a clear and concise PowerPoint presentation. The document is structured with headings that should guide the presentation's flow. Please make sure to include the competitor analysis table and the chart image (`competitor_matrix.png`) that's mentioned in the report. I also left a note for myself in the document; please make sure you see it. Could you create the presentation and save it as `Market_Analysis_Presentation.pptx`?"
+            },
+            "input_files": [
+                {
+                    "file_name": "market_analysis_report.docx",
+                    "description": "A Word document containing a market analysis report. It is structured with 'Heading 1' and 'Heading 2' styles. It includes sections for 'Title Page', 'Executive Summary', 'Market Overview', 'Competitor Analysis', and 'Conclusion'. The 'Competitor Analysis' section contains a simple table formatted as plain text. A comment is attached to the 'Executive Summary' heading, stating: 'Make this the first slide right after the title slide'. The document text also explicitly references an image file named `competitor_matrix.png` that should be included on the competitor analysis slide."
+                },
+                {
+                    "file_name": "competitor_matrix.png",
+                    "description": "An image file showing a 2x2 matrix diagram, commonly known as a BCG Matrix. The axes are 'Market Growth' (Y-axis) and 'Relative Market Share' (X-axis). The four quadrants are labeled 'Stars', 'Question Marks', 'Cash Cows', and 'Dogs', with various competitor logos placed within them. This image should be placed on the 'Competitor Analysis' slide."
+                }
+            ]
+        },
+        {
+            "task_name": "strategic_report_to_presentation",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Transform a detailed Word document report into a professional PowerPoint presentation. This involves structuring slides based on the document's outline, summarizing content, converting a data table into a bar chart, and correctly placing separately provided images onto their relevant slides.",
+            "required_mcp": [
+                "word",
+                "pptx",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Presentation Designer",
+                "domain_rules": "1. Each main section, identified by 'Heading 1' in the report, must start on a new slide using the 'Title and Content' layout (layout index 1).\n2. The 'Q2 Key Metrics' table from the report must be visualized as a 'Bar Chart' on its own dedicated slide.\n3. The final presentation filename must be `Q2_Strategic_Review.pptx`."
+            },
+            "user_request": {
+                "user_intro": "I am a Marketing Director and I've just finished drafting our Q2 strategic report. I need to present these findings to the executive team tomorrow, but I have no time to create the slide deck myself.",
+                "instruction": "I need your help. I've uploaded the report as `Q2_Report.docx`. All the figures mentioned in the report, like the user demographics chart and the campaign performance graph, are provided as separate image files: `demographics_chart.png` and `campaign_graph.png`. Please create a professional presentation based on the structure of my report. The main sections should become separate slides. Please summarize the key points and bullet points under each section. When you get to the section with the data table on key metrics, I don't want the whole table on the slide. Instead, please create a bar chart to show just the 'Metric' and 'Value' for each item. Most importantly, you must place the `demographics_chart.png` and `campaign_graph.png` on the correct slides that discuss them. You will have to read the report to figure out where they belong. Please save the final presentation when you are done."
+            },
+            "input_files": [
+                {
+                    "file_name": "Q2_Report.docx",
+                    "description": "A multi-page Word document with a clear structure. It contains sections with 'Heading 1' styles for 'Introduction', 'Q2 Key Metrics', 'User Demographics Analysis', 'Marketing Campaign Performance', and 'Conclusion'. The 'Q2 Key Metrics' section contains a text-based table with columns: 'Metric', 'Value', 'Change vs Q1', and 'Notes'. The 'User Demographics Analysis' section contains the text '...as illustrated by the user demographics chart...'. The 'Marketing Campaign Performance' section includes the sentence '...the overall trend is positive, as seen in the campaign performance graph.'"
+                },
+                {
+                    "file_name": "demographics_chart.png",
+                    "description": "An image of a pie chart illustrating user demographics, broken down by age groups. This image is visually referenced within the 'User Demographics Analysis' section of the Word report."
+                },
+                {
+                    "file_name": "campaign_graph.png",
+                    "description": "An image of a line graph showing Marketing ROI over the three months of Q2. This image is visually referenced within the 'Marketing Campaign Performance' section of the Word report."
+                }
+            ]
+        }
+    ]
+}

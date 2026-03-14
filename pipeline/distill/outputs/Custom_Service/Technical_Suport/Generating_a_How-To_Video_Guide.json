@@ -1,0 +1,112 @@
+{
+    "category": "Custom_Service",
+    "subcategory": "Technical_Suport",
+    "domain": {
+        "name": "Generating a How-To Video Guide",
+        "description": "A new user is confused about how to use a specific feature in a software and sends a screenshot of the UI, asking for help. The agent acts as a technical trainer, creating a short instructional video that highlights the correct buttons on the user's screenshot and adds a simple voiceover explaining the steps.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "edge-tts-mcp",
+            "filesystem",
+            "Image-Processing-Toolkits"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_video_guide_with_text_overlays",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a simple instructional video by adding timed text overlays to a user-provided static video of a software UI to explain how to export a document.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Specialist",
+                "domain_rules": "1. Instructional text must be white with a semi-transparent black background box for readability. 2. The final video guide must be in MP4 format. 3. Do not alter the original video's duration."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex, a new intern, and I'm having trouble with our company's document software. It's not like the other programs I've used before.",
+                "instruction": "Hello, my name is Alex. I need to export a report I wrote, but I can't find the option anywhere. I'm stuck. I took a short, 5-second video of the screen, which I've attached as `app_screen.mp4`. Could you please create a quick guide for me by adding simple instructions onto my video? I need to know the exact steps to export the document. Please save the final guide as `export_guide.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "app_screen.mp4",
+                    "description": "A 5-second silent MP4 video showing a static screenshot of a fictional word processing application's user interface. The UI is simple, with a visible top menu bar containing 'File', 'Edit', and 'View' options. The agent must infer the standard UI flow that clicking 'File' will reveal a dropdown menu containing an 'Export' option in order to create the step-by-step guide."
+                }
+            ]
+        },
+        {
+            "task_name": "create_software_tutorial_video",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a short instructional video from a screenshot, adding timed visual highlights and text overlays for a two-step process, and separately generate a TTS narration audio file.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Technical Video Assistant",
+                "domain_rules": "1. The final video must be in MP4 format with a 1920x1080 resolution. 2. Text overlays must use a font size of 48 with a black, semi-transparent background box for readability. 3. Name the final files `PhotoPal_Tutorial.mp4` and `PhotoPal_Narration.mp3`."
+            },
+            "user_request": {
+                "user_intro": "I am a software blogger creating content for my new app, 'PhotoPal'. I need a quick visual guide for my readers and I have provided all the assets you should need.",
+                "instruction": "Hello! I need your help to create a simple how-to guide. I've provided a screenshot of my app's main screen, `photopal_ui.png`, and a silent, 10-second white background video, `white_bg.mp4`, to use as a base. I also have a small red circle image, `highlight.png`, for pointing things out. Please create a video that first displays my app screenshot. Then, from the 1-second mark to the 5-second mark, the video should highlight the 'Apply Filter' button and display the text 'Step 1: Choose and apply your desired filter'. After that, from the 5-second mark to the 9-second mark, the video should highlight the 'Export Image' button and display the text 'Step 2: Export your masterpiece!'. Also, please take this full narration script and turn it into a clear voiceover file: 'Welcome to this quick guide for PhotoPal. First, choose and apply your desired filter from the options. Once you are happy with the result, export your masterpiece to save it.' Please deliver the final video and the separate audio file when you are done."
+            },
+            "input_files": [
+                {
+                    "file_name": "photopal_ui.png",
+                    "description": "A screenshot of a fictional photo editing application called 'PhotoPal'. The UI is clean and simple. On the right-hand side, there is a visible button labeled 'Apply Filter'. At the bottom right corner, there is another prominent button labeled 'Export Image'. The agent needs to identify the coordinates of these two buttons to place overlays correctly."
+                },
+                {
+                    "file_name": "highlight.png",
+                    "description": "A small, semi-transparent red circle image. This file is intended to be used as an image overlay to visually highlight specific buttons on the `photopal_ui.png` screenshot within the video."
+                },
+                {
+                    "file_name": "white_bg.mp4",
+                    "description": "A 10-second, 1920x1080 silent video with a completely white background. This serves as the base canvas for the agent to build the tutorial video upon by adding the screenshot and other visual elements as overlays."
+                }
+            ]
+        },
+        {
+            "task_name": "create_complex_tutorial_video",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Create a polished, multi-part instructional video from a screenshot and a draft script. This involves correcting the script based on the image, anonymizing sensitive information, generating voiceover, creating timed highlights, adding a watermark, and assembling intro/main/outro video segments with transitions.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "edge-tts-mcp",
+                "filesystem",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Senior Video Production Specialist",
+                "domain_rules": "1. Final video resolution must be 1920x1080. 2. All voiceovers must use the 'en-US-JennyNeural' voice. 3. The channel logo watermark must be placed in the bottom-right corner with 70% opacity."
+            },
+            "user_request": {
+                "user_intro": "I'm a content creator running a popular software tutorial channel. I'm under a tight deadline for my next video and need your help creating a detailed instructional segment. I've got the raw materials but need a professional to put it all together.",
+                "instruction": "Hello, I need a short video guide created. I have provided a screenshot of our app's interface in `ui_screenshot.png`. Please create a video that walks a user through the three main steps to export their work. I've written a rough script in `script_draft.txt` for the voiceover. Please use that script, but double-check the instructions against the screenshot for accuracy and fix any mistakes you find. First, create a short title screen that says 'How to Export Your Project'. Then, show the main tutorial using the screenshot. Please make sure to highlight each button as the voiceover mentions it. I've included a `highlight_circle.png` for this purpose. Also, the username in the top-right of the screenshot needs to be blurred out for privacy. Please add my channel's logo, `channel_logo.png`, as a watermark throughout the main tutorial part. Finally, add an outro screen that says 'Subscribe for more tips!'. Please connect all three parts of the video smoothly, maybe with a simple dissolve effect, and name the final file `tutorial_export.mp4`."
+            },
+            "input_files": [
+                {
+                    "file_name": "ui_screenshot.png",
+                    "description": "A screenshot of a fictional 'PhotoFusion' software UI. It has a 'File' menu, an 'Edit' menu, and a toolbar. Key buttons visible for the task are: the 'File' menu item, the 'Export Project' option within the dropdown menu, and a 'Finalize Export' button in a subsequent dialog box. In the top right corner, the text 'User: john.doe' is visible and needs to be anonymized."
+                },
+                {
+                    "file_name": "script_draft.txt",
+                    "description": "A text file containing the voiceover script. Line 1: 'First, click on the File menu to open the options.' Line 2: 'Next, select the Export File option from the list.' Line 3: 'Finally, press the Finalize Export button to save your work.' Line 2 contains an error: the button in the screenshot is labeled 'Export Project', not 'Export File'. The agent must identify and correct this discrepancy."
+                },
+                {
+                    "file_name": "channel_logo.png",
+                    "description": "A simple, non-distracting logo for a fictional tutorial channel. This image should be used as a watermark on the main tutorial segment of the video."
+                },
+                {
+                    "file_name": "highlight_circle.png",
+                    "description": "A semi-transparent yellow circle with a transparent background. This image is intended to be used as an overlay to visually highlight the UI elements on the screen in sync with the voiceover."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,105 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Disaster Damage Assessment Report",
+        "description": "Following a storm, an inspector uploads photos of damaged public infrastructure. The agent acts as an Emergency Response Reporter, creating a formal Word report that inserts these photos, crops them to focus on the damage, and adds standardized headers for the insurance claim.",
+        "candidate_mcp": [
+            "word",
+            "Image-Processing-Toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "create_basic_damage_report",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Create a standardized Word report for damage assessment by resizing inspector photos and inserting them with specific captions and headers.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits"
+            ],
+            "agent_config": {
+                "role": "Field Inspection Reporting Assistant",
+                "domain_rules": "1. Document Structure: The document must start with the specific main title provided by the user using 'Heading 1' style. 2. Image Standards: To ensure consistent report layout, all inserted images must be resized to exactly 400 pixels in width before insertion. 3. Layout: Each image must be immediately followed by its caption text in a new paragraph."
+            },
+            "user_request": {
+                "user_intro": "I am a municipal field inspector who has just returned from assessing storm damage at a local community center.",
+                "instruction": "I need to generate a preliminary report for the files I just uploaded. Please create a new Word document named 'Community_Center_Damage.docx'. The document should begin with the main header 'Damage Assessment Report'. I have two photos, `exterior_wall.jpg` and `interior_ceiling.jpg`. First, resize both images to 400 pixels wide to keep the file size manageable. Then, insert the resized `exterior_wall.jpg` followed by the text 'Figure 1: Structural crack on north wall', and insert the resized `interior_ceiling.jpg` followed by the text 'Figure 2: Water damage on hallway ceiling'."
+            },
+            "input_files": [
+                {
+                    "file_name": "exterior_wall.jpg",
+                    "description": "A high-resolution photo showing a jagged crack running down a brick wall. This file needs to be processed (resized) before insertion."
+                },
+                {
+                    "file_name": "interior_ceiling.jpg",
+                    "description": "A high-resolution photo showing dark water stains and peeling paint on a white ceiling tile. This file needs to be processed (resized) before insertion."
+                }
+            ]
+        },
+        {
+            "task_name": "generate_bridge_inspection_report",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Create a formal inspection report by extracting details from field notes and processing a site photo. The agent must crop the image to focus on specific structural damage, resize it to standard specifications, and format the document text to highlight critical warnings.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Structural Engineering Reporting Assistant",
+                "domain_rules": "1. Photo Standards: All inspection photos must be cropped to strictly frame the damaged area (removing surrounding environment) and resized to a width of 400 pixels. 2. Critical Alerts: Any occurrence of the words 'Critical', 'Severe', or 'High Risk' in the text must be formatted as Bold and Red (Color Hex: FF0000)."
+            },
+            "user_request": {
+                "user_intro": "Alex Mercer, a field inspector for the Department of Public Works, who has just returned from inspecting the North Creek Bridge.",
+                "instruction": "I'm back from the North Creek Bridge inspection. I've uploaded the site photo `bridge_site.jpg` and my text log `field_notes.txt`. Please draft the formal inspection report for me. You need to crop the photo to focus only on the crack in the concrete pillar—cut out the river and the sky—and resize it to our standard reporting width. Insert the processed photo into the Word doc and add the details from my notes. Also, check the notes for any mention of severe damage; if present, make sure those warning terms stand out according to our formatting protocols. Save the final file as `North_Creek_Report.docx`."
+            },
+            "input_files": [
+                {
+                    "file_name": "bridge_site.jpg",
+                    "description": "A high-resolution wide-angle photo of a bridge crossing a river. In the center-right foreground, a concrete support pillar is visible with a distinct vertical crack running through the middle. The background includes the river, riverbank, and sky. The agent must visually identify the 'crack in the concrete pillar' to determine crop coordinates."
+                },
+                {
+                    "file_name": "field_notes.txt",
+                    "description": "A plain text file containing: 'Location: North Creek Bridge. Date: 2023-11-15. Inspector: A. Mercer. Observations: Visual inspection confirms spalling on the eastern pier. Assessment: Critical structural failure risk detected due to rapid crack propagation.'"
+                }
+            ]
+        },
+        {
+            "task_name": "generate_storm_damage_assessment_report",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Parse a structured field inspection log, process specified raw evidence photos (crop and resize), and compile a formal Word report containing a standardized damage assessment table with the processed images inserted.",
+            "required_mcp": [
+                "word",
+                "Image-Processing-Toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Certified Disaster Recovery Documentation Specialist",
+                "domain_rules": "1. Report Structure: The Word document must start with a 'Heading 1' titled 'Preliminary Damage Assessment', followed by a summary paragraph, and then a 4-column table with headers: 'Asset ID', 'Description', 'Severity', 'Evidence'. 2. Image Standards: All evidence photos must first be cropped using the specific coordinates provided in the field notes, and then resized to a width of 200px (maintaining aspect ratio) to ensure they fit neatly in the table cells. 3. Asset Management: All processed/cropped images must be saved into a new directory named 'submission_assets' before being inserted into the document."
+            },
+            "user_request": {
+                "user_intro": "I am a field inspector for the Department of Public Works, currently cataloging infrastructure damage after Hurricane Milton. I have just uploaded my raw data from the site visit.",
+                "instruction": "I need you to generate the formal inspection report based on my field notes. I've written down the details in `inspection_log.txt`, which includes the damage descriptions, severity ratings, and specific cropping coordinates for the photos I took (to focus strictly on the structural failures). \n\nPlease read the log, process the referenced images according to my crop data and the standard reporting size requirements, and then compile everything into the final Word document named `PDA_Report_Final.docx`. Don't forget to organize the processed image files as required by the department's filing protocols."
+            },
+            "input_files": [
+                {
+                    "file_name": "inspection_log.txt",
+                    "description": "A text file containing structured entries for the assessment. Example content:\n[Entry 1]\nAsset ID: BR-104\nPhoto: bridge_pillar.jpg\nCrop Region: x=450, y=300, width=800, height=800\nSeverity: Critical\nDescription: Shear cracks observed on the north supporting pillar.\n\n[Entry 2]\nAsset ID: RD-22\nPhoto: road_sinkhole.jpg\nCrop Region: x=100, y=100, width=1200, height=900\nSeverity: High\nDescription: 4ft diameter sinkhole developing in the right lane."
+                },
+                {
+                    "file_name": "bridge_pillar.jpg",
+                    "description": "A high-resolution raw photo (e.g., 3000x4000) showing a bridge support column. The specific damage is small relative to the frame, requiring the specified crop to be visible in the report."
+                },
+                {
+                    "file_name": "road_sinkhole.jpg",
+                    "description": "A high-resolution raw photo showing a stretch of road. The sinkhole is in the corner, requiring cropping to remove unrelated surroundings."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,94 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Education",
+    "domain": {
+        "name": "Lecture Accessibility Audio Extraction",
+        "description": "A professor uploads a large video recording of a lecture to the disability services portal. The agent acts as an Accessibility Coordinator who needs to extract the audio track from the video file to generate a podcast version for visually impaired students.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "lecture_audio_extraction",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Extract the audio track from a professor's lecture video to create an accessible podcast format, strictly adhering to format and naming protocols.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University Accessibility Coordinator",
+                "domain_rules": "1. Format Standard: All accessible audio content must be generated in MP3 format to ensure compatibility with student devices. 2. Naming Convention: The output audio file must strictly retain the original video's filename, changing only the file extension."
+            },
+            "user_request": {
+                "user_intro": "Dr. Emily Chen, Professor of Modern History, who regularly records lectures but is not technical.",
+                "instruction": "Hello, I have just uploaded the video recording of today's class, `history_lecture_wk3.mp4`, to the server. I need the audio track extracted so we can distribute it as a podcast for our visually impaired students. Please process this file for me."
+            },
+            "input_files": [
+                {
+                    "file_name": "history_lecture_wk3.mp4",
+                    "description": "A video file containing a recorded lecture. The visual content shows slides and the professor speaking, while the audio track contains the speech that needs to be extracted."
+                }
+            ]
+        },
+        {
+            "task_name": "process_lecture_audio_podcast",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Convert a raw lecture video into an accessibility-compliant audio podcast by extracting audio, removing prolonged silence, optimizing file properties (MP3, Mono, 128k), and applying standardized naming.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University Accessibility Media Specialist",
+                "domain_rules": "1. Audio Standards: Output must be MP3 format, 128k bitrate, and 1 channel (Mono) to optimize for voice. 2. Content Cleanup: Remove all silent segments longer than 1 second (-30dB threshold) to improve listening flow. 3. Naming Convention: Save in a 'podcasts' directory using the format `[CourseCode]_Lecture_[YYYY-MM-DD].mp3`."
+            },
+            "user_request": {
+                "user_intro": "Professor Miller, instructor for the CS101 'Introduction to Computer Science' course.",
+                "instruction": "I've just uploaded the raw recording from today's class (May 12th, 2025), named `raw_cs101_capture.mp4`. I need you to generate the audio podcast version for our visually impaired students. Please extract the audio, but make sure to cut out those long awkward silences where I'm just writing on the board. Also, convert it to our standard lightweight voice settings (you know the drill: efficient MP3 specs) and save it into the `podcasts` folder with the correct course naming convention."
+            },
+            "input_files": [
+                {
+                    "file_name": "raw_cs101_capture.mp4",
+                    "description": "A high-definition video recording of a 1-hour lecture. The video track shows a professor at a whiteboard; the audio track contains clear speech interspersed with multiple periods of silence lasting 3-5 seconds each."
+                }
+            ]
+        },
+        {
+            "task_name": "lecture_video_podcast_production",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Produce a 'video podcast' compliant with accessibility standards by extracting specific segments from a raw lecture based on handwritten notes, removing silence, optimizing audio properties, and applying a full-screen static image overlay.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "University Accessibility Media Specialist",
+                "domain_rules": "1. Audio Compliance: The final output must strictly use the AAC codec, 44.1kHz sample rate, 192kbps bitrate, and Stereo (2 channels). 2. Visual Standardization: To minimize visual distraction, the video track must be replaced or covered by a static image; use the provided logo overlaid at full screen size (width='iw', height='ih') positioned at (x=0, y=0). 3. Content Cleanliness: Only the requested segments should be included, concatenated in chronological order, with all silence longer than 500ms (-30dB) removed."
+            },
+            "user_request": {
+                "user_intro": "Professor Alistair, a lecturer who needs to upload accessible content to a 'Video-First' disability services portal that serves visually impaired students.",
+                "instruction": "I have a raw lecture recording `lecture_raw.mp4` that I need to upload to the student portal. Since the portal is for visually impaired students but only accepts video files, I need you to create a 'video podcast' file named `accessible_recap.mp4`. \n\nI've attached a photo of my agenda notes (`timestamps_note.jpg`) which indicates the two specific time segments I want to keep—please extract and join them together. Also, use the `dept_logo.png` image as a static full-screen cover for the entire video so students don't see the distracting raw footage. Finally, please clean up the audio by automatically removing those long awkward pauses (silence) I tend to make, and ensure the audio file properties match the department's strict quality standards in your handbook."
+            },
+            "input_files": [
+                {
+                    "file_name": "lecture_raw.mp4",
+                    "description": "A 2-hour raw video recording of a lecture hall presentation. The video quality is high, but the audio contains occasional silence and background noise."
+                },
+                {
+                    "file_name": "timestamps_note.jpg",
+                    "description": "A photo of a handwritten sticky note placed on a printed agenda. The text on the note is clearly visible and reads:\n'Keep Section A: 00:05:30 - 00:18:45'\n'Keep Section B: 01:10:00 - 01:25:15'\nThe rest of the note is scribbled out."
+                },
+                {
+                    "file_name": "dept_logo.png",
+                    "description": "A high-resolution university department logo on a solid background, intended to be used as the static visual component for the podcast."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,106 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "E_commerce",
+    "domain": {
+        "name": "Appliance Malfunction Noise Diagnosis",
+        "description": "A customer is reporting a strange grinding noise coming from their new refrigerator and has sent an audio recording via the support chat. The agent acts as a Technical Support Expert who processes the audio file (e.g., removing silence or converting format) to attach to a technical ticket and cross-references the issue with the service manual.",
+        "candidate_mcp": [
+            "video_audio_editor_toolkits",
+            "pdf-tools",
+            "notion",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "fridge_noise_ticket_creation",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Process a noisy audio recording by removing silence, look up an error code in a service manual PDF based on the sound description, and log a support ticket in Notion.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Specialist",
+                "domain_rules": "1. Audio Naming: The processed audio file must be saved with the prefix 'clean_' (e.g., 'clean_audio.mp3'). 2. Ticket Format: The Notion page title must be strictly formatted as 'Ticket: [Error Code]' (e.g., 'Ticket: E-123')."
+            },
+            "user_request": {
+                "user_intro": "I am a homeowner trying to file a warranty claim for my new refrigerator, which is making strange sounds.",
+                "instruction": "I've recorded the sound my fridge is making in `fridge_noise.mp3`, but the recording has a lot of dead air (silence) at the beginning. Please remove that silence using a -30dB threshold to make the file more professional. Next, check the `Service_Manual.pdf` I provided; search for the keyword 'Grinding' to find the corresponding Error Code in the troubleshooting section. Finally, create a new entry in my 'Support Tickets' Notion database. The title should be the Error Code you found, and please mention the new filename of the cleaned audio in the page content."
+            },
+            "input_files": [
+                {
+                    "file_name": "fridge_noise.mp3",
+                    "description": "A 20-second audio recording. The first 5 seconds are silence (below -30dB), followed by a distinct mechanical grinding sound. This file needs to be processed to remove the silent segment."
+                },
+                {
+                    "file_name": "Service_Manual.pdf",
+                    "description": "A 5-page PDF document containing technical specifications and a troubleshooting table. One row in the table explicitly links 'Grinding Noise' to 'Error Code: F-57'."
+                }
+            ]
+        },
+        {
+            "task_name": "appliance_noise_ticket_processing",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Extract audio from a customer's video report, process it to strict technical standards, identify the error code from a PDF manual, and log a support ticket in Notion.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Technical Support Specialist",
+                "domain_rules": "1. Audio Standardization: Support attachments must be processed into MP3 format, 44.1kHz sample rate, and Mono (1 channel), with all silence removed (>500ms). 2. Diagnosis Protocol: Identify the error code visually from the provided media, look it up in the Service Manual, and include the official cause in the ticket. 3. Documentation: Log tickets in the 'Support Tickets' Notion database with the fields 'Customer Name', 'Error Code', and 'Diagnosis'."
+            },
+            "user_request": {
+                "user_intro": "I'm James Miller, a homeowner dealing with a malfunctioning refrigerator (Model X-500).",
+                "instruction": "My fridge started making this terrible grinding noise today, and there's a code flashing on the display. I've attached a video I took of the issue along with the service manual PDF. Please help me get this reported properly. First, I need you to extract the audio from the video and process it according to your support team's standard audio format requirements (clean up the dead air and format it correctly) so it's ready for the technicians. Second, please check the manual to see what the error code visible in the video actually means. Finally, log a ticket for me in your Notion system with my name, the code, and the diagnosis so I can get a repairman out here."
+            },
+            "input_files": [
+                {
+                    "file_name": "fridge_malfunction.mp4",
+                    "description": "A 15-second video recording of a refrigerator. The audio track captures a loud grinding mechanical noise interspersed with moments of silence. Visually, the refrigerator's LED control panel is in frame, clearly flashing the error code 'E-42'."
+                },
+                {
+                    "file_name": "service_manual.pdf",
+                    "description": "The official technical service manual for the refrigerator. It contains a 'Troubleshooting' section (around page 8-10) with a table of error codes. 'E-42' is listed as 'Compressor Fan Obstruction' with a suggestion to 'Check for debris blocking the rear fan'."
+                }
+            ]
+        },
+        {
+            "task_name": "fridge_noise_diagnosis_and_logging",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Process a customer's video to create a standardized audio evidence file, identify the faulty part from a service manual PDF based on the noise type, and log a structured support ticket in Notion.",
+            "required_mcp": [
+                "video_audio_editor_toolkits",
+                "pdf-tools",
+                "notion",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Appliance Technical Support Lead",
+                "domain_rules": "1. Evidence Standardization: Audio files attached to tickets must be converted to WAV format, 16000Hz sample rate, and Mono (1 channel), with all silent segments (< -30dB) removed to minimize file size. 2. Diagnosis Protocol: Identify the specific faulty component and its SKU Number by matching the user's reported noise description against the 'Troubleshooting' section of the Service Manual. 3. System Logging: Create a new page in the 'Active Support Tickets' Notion database containing the 'Issue Summary', 'Diagnosed Component', 'SKU', and the local file path to the 'Processed Evidence'."
+            },
+            "user_request": {
+                "user_intro": "Alex, a concerned owner of a new CoolMaster 3000 refrigerator that has started malfunctioning.",
+                "instruction": "I'm attaching a video recording of the loud grinding sound coming from my new fridge. Please process this file to generate the audio evidence required for the engineering team—I recall you have strict protocols regarding format, sample rate, channels, and silence removal, so please ensure the final file meets those standards perfectly. Additionally, consult the attached service manual to identify exactly which part causes a 'grinding' noise and find its SKU number. Finally, log a formal entry in our Notion support database with the diagnosis details and the path to the cleaned-up audio file so we can proceed with the warranty claim."
+            },
+            "input_files": [
+                {
+                    "file_name": "fridge_noise_video.mp4",
+                    "description": "A 30-second video recording of a refrigerator. The visual shows the freezer door, but the critical information is the audio track: it contains intermittent periods of heavy silence mixed with a distinct, loud mechanical grinding noise. This file needs to be processed to extract only the relevant audio events."
+                },
+                {
+                    "file_name": "CoolMaster_Service_Manual.pdf",
+                    "description": "The technical service manual for the refrigerator. It contains a 'Troubleshooting' chapter with a table mapping specific noise types (e.g., clicking, buzzing, grinding) to potential failed components and their corresponding SKU numbers (e.g., 'Evaporator Fan Motor - SKU: EF-990')."
+                }
+            ]
+        }
+    ]
+}

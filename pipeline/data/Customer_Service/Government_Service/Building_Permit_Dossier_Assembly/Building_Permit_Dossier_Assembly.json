@@ -1,0 +1,118 @@
+{
+    "category": "Customer_Service",
+    "subcategory": "Government_Service",
+    "domain": {
+        "name": "Building Permit Dossier Assembly",
+        "description": "An architect submitting a building permit application has separate PDF files for blueprints, application forms, and land surveys. The agent acts as a Document Controller, merging these distinct files into a single dossier and watermarking them as \"SUBMISSION DRAFT\" for the planning department.",
+        "candidate_mcp": [
+            "pdf-mcp-server",
+            "filesystem"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "assemble_permit_dossier",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "Merge three construction documents (Application, Survey, Blueprints) into a single PDF dossier and apply a specific textual watermark to indicate its draft status.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Document Controller",
+                "domain_rules": "1. Merging Sequence: Files must be combined in this strict order: Application Form, then Land Survey, then Blueprints.\n2. Watermark Protocol: All draft dossiers must have the text 'SUBMISSION DRAFT' watermarked in the center of the page with a 45-degree rotation."
+            },
+            "user_request": {
+                "user_intro": "I am a junior architect at a busy urban design firm, preparing a packet for the city planning department.",
+                "instruction": "I have prepared the necessary files for the Westview Project: `application_form.pdf`, `site_survey.pdf`, and `architectural_plans.pdf`. Please combine these into a single file named `Westview_Dossier.pdf`. Also, verify you apply the standard draft watermark to the final document so the city knows it's a preliminary review copy."
+            },
+            "input_files": [
+                {
+                    "file_name": "application_form.pdf",
+                    "description": "A 3-page PDF document containing the text-heavy city building permit application form."
+                },
+                {
+                    "file_name": "site_survey.pdf",
+                    "description": "A single-page PDF document displaying the topographic map and legal boundaries of the property."
+                },
+                {
+                    "file_name": "architectural_plans.pdf",
+                    "description": "A 5-page PDF document containing visual blueprints, floor plans, and elevation drawings."
+                }
+            ]
+        },
+        {
+            "task_name": "assemble_building_permit_dossier",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Read a handwritten checklist image to determine document order and watermark text, merge multiple construction PDF files accordingly, apply a watermark adhering to strict style guidelines, and save the result in a designated submission folder.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Document Control Specialist",
+                "domain_rules": "1. Filename Convention: The final file must be named `{YYYY-MM-DD}_[Project_Name]_Dossier.pdf` (use the current date). 2. Watermark Standards: Text must be applied with a 45-degree rotation, opacity of 0.3, and font size 60 to ensure blueprints remain readable. 3. Directory Structure: The final dossier must be saved into a new subdirectory named `Submission`."
+            },
+            "user_request": {
+                "user_intro": "I am a Junior Architect working on the 'Smith_Residence' project. Today is 2024-05-20. I need to prepare the permit package for the city council review.",
+                "instruction": "I've uploaded the project files and a photo of the sticky note (`checklist_note.jpg`) my manager left me. The note specifies the exact order the documents must be merged in and the specific text required for the watermark. Please read the note, assemble the PDFs into a single dossier following that order and watermark text, and save the final file according to our office's document control standards."
+            },
+            "input_files": [
+                {
+                    "file_name": "checklist_note.jpg",
+                    "description": "A close-up photo of a handwritten yellow sticky note. The text reads: 'Sequence: 1. Application Form, 2. Land Survey, 3. Architectural Plans. Watermark Text: DRAFT FOR REVIEW'."
+                },
+                {
+                    "file_name": "application_form.pdf",
+                    "description": "A 5-page PDF document containing text forms and tables."
+                },
+                {
+                    "file_name": "land_survey.pdf",
+                    "description": "A 1-page PDF document showing a topographical map of the property."
+                },
+                {
+                    "file_name": "architectural_plans.pdf",
+                    "description": "A large-format 10-page PDF containing detailed floor plans and elevations."
+                }
+            ]
+        },
+        {
+            "task_name": "secure_blueprint_dossier_assembly",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "Analyze handwritten notes to identify required page ranges from a master PDF, merge them with other documents in a specific order, and apply strict security and watermarking protocols to the final dossier.",
+            "required_mcp": [
+                "pdf-mcp-server",
+                "filesystem"
+            ],
+            "agent_config": {
+                "role": "Senior Architectural Document Controller",
+                "domain_rules": "1. **Security Protocol**: All preliminary dossiers must be encrypted. Set 'User Password' to 'CityCouncil', 'Owner Password' to 'FirmMasterKey', and disable printing (allow_printing=false). \n2. **Draft Watermarking**: Must apply a diagonal text watermark 'DRAFT - DO NOT BUILD' to the content. Use Red color (R=1.0, G=0, B=0), Opacity 0.15, and 'tile' layout.\n3. **Naming Convention**: The final output file must be named `[Project_Code]_Permit_Dossier.pdf`."
+            },
+            "user_request": {
+                "user_intro": "Sarah, a Project Architect at a busy firm, is rushing to meet a submission deadline. She has uploaded the raw project files but hasn't had time to process them.",
+                "instruction": "I need you to assemble the permit package for the 'Lakeside_Villa' project (Code: LKSD-04). I've uploaded a photo of my notebook (`assembly_notes.jpg`) where I listed the exact page ranges we need from the master blueprint file and the required document order. Please read the note, extract the correct pages, and merge everything into a single PDF. Also, apply our standard office security and watermarking protocols for preliminary drafts—I know you know the drill."
+            },
+            "input_files": [
+                {
+                    "file_name": "assembly_notes.jpg",
+                    "description": "A close-up photo of a handwritten sticky note. The text is legible and reads:\n'LKSD-04 Assembly Order:\n1. Application_Form.pdf\n2. Master_Plans.pdf (Extract Pages 2 and Pages 4-6)\n3. Site_Survey.pdf'"
+                },
+                {
+                    "file_name": "Application_Form.pdf",
+                    "description": "A 2-page PDF containing the standard building permit application form."
+                },
+                {
+                    "file_name": "Master_Plans.pdf",
+                    "description": "A large 20-page PDF containing various architectural drawings. Pages 2, 4, 5, and 6 contain the specific floor plans and elevations required for this submission."
+                },
+                {
+                    "file_name": "Site_Survey.pdf",
+                    "description": "A 1-page PDF showing the land survey boundaries."
+                }
+            ]
+        }
+    ]
+}

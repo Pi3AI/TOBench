@@ -1,0 +1,97 @@
+{
+    "category": "Intelligent Creation",
+    "subcategory": "Finance",
+    "domain": {
+        "name": "Financial Whitepaper on a Quant Model",
+        "description": "A quantitative analyst is writing a whitepaper on a new trading model, based on research from an academic paper on arXiv. The academic paper (a PDF) contains complex mathematical formulas and a key diagram illustrating the model's architecture. The agent acts as a research assistant, helping to format the whitepaper in a Word document, accurately transcribing the formulas, and recreating the architectural diagram for inclusion.",
+        "candidate_mcp": [
+            "arxiv-mcp-server",
+            "word",
+            "pdf-tools",
+            "Image-Generation_Server"
+        ]
+    },
+    "tasks": [
+        {
+            "task_name": "draft_quant_whitepaper_from_arxiv",
+            "task_difficulty": "easy",
+            "turn_mode": "single_turn",
+            "task_description": "The agent acts as a research assistant to create a draft Word document for a financial whitepaper. It must download a specified arXiv paper, extract its abstract, and insert it into the document. It also needs to transcribe a mathematical formula provided as an image and add it to the draft.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "word",
+                "pdf-tools"
+            ],
+            "agent_config": {
+                "role": "Quantitative Research Assistant",
+                "domain_rules": "1. Whitepaper Title: Use 'Heading 1' style. 2. Section Headers: Use 'Heading 2' style. 3. Body Text: Use 'Normal' paragraph style."
+            },
+            "user_request": {
+                "user_intro": "I'm a quantitative analyst at a hedge fund. I'm starting to write a whitepaper on a new trading model I've developed, which is based on some academic research.",
+                "instruction": "Hello, I need your help to start a new whitepaper. Please create a Word document named `Quant_Whitepaper_Draft.docx`. The title of the document should be 'Whitepaper: A New Momentum-Based Trading Model'. The core idea is based on the paper with arXiv ID `1706.03762`. Please download that paper, find its abstract, and add the abstract to the Word document under a section titled 'Abstract'. Also, I've taken a screenshot of a key equation from the paper, which is in the file `key_formula.png`. Please look at the image, write out the formula as text, and add the formula to the document under a new section called 'Core Formula'."
+            },
+            "input_files": [
+                {
+                    "file_name": "key_formula.png",
+                    "description": "A clear, cropped screenshot of a single mathematical formula. The formula is the Scaled Dot-Product Attention equation: Attention(Q, K, V) = softmax((QK^T)/sqrt(d_k))V. The agent must accurately transcribe this formula from the image into plain text for the Word document."
+                }
+            ]
+        },
+        {
+            "task_name": "quant_whitepaper_drafting",
+            "task_difficulty": "medium",
+            "turn_mode": "single_turn",
+            "task_description": "Find a specified academic paper on arXiv, create a Word document, summarize the paper's core methodology, recreate a key diagram in a professional style, and assemble these elements into a draft whitepaper.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "word",
+                "pdf-tools",
+                "Image-Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Quantitative Research Assistant",
+                "domain_rules": "1. Whitepaper Structure: Document must begin with a Title and Author, followed by a '1. Abstract' section and a '2. Model Architecture' section, using 'Heading 1' style for the sections. 2. Diagram Captioning: All inserted diagrams must be immediately followed by a caption paragraph, formatted as 'Figure 1: [A brief, descriptive caption]'. 3. Final Filename: The final Word document must be named 'Quant_Model_Whitepaper.docx'."
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Chen, a quantitative analyst at a hedge fund. My team is exploring new trading strategies based on recent academic research, and I need help preparing internal documentation.",
+                "instruction": "Hello, I need assistance drafting a short internal whitepaper. Our work is based on the paper 'Attention Is All You Need' by Vaswani et al. First, please find that paper on arXiv and retrieve it. Next, create a new Word document for our whitepaper; the document's title should be 'Transformer Model for Market Prediction' and the author should be my name, 'Alex Chen'. In this document, please write a section for the 'Abstract' by summarizing the main idea of the paper in one or two paragraphs. After that, create a section for 'Model Architecture'. For this part, I've attached an image of the key diagram from the paper, `transformer_architecture.png`. I need you to generate a new, cleaner, more professional-looking version of this diagram, using a simple blue and grey color scheme. Finally, please insert this new diagram into the 'Model Architecture' section and add a descriptive caption below it. Make sure the final document is saved correctly."
+            },
+            "input_files": [
+                {
+                    "file_name": "transformer_architecture.png",
+                    "description": "A well-known diagram illustrating the architecture of the Transformer model, originally from the 'Attention is All You Need' paper. It visually depicts an encoder stack on the left and a decoder stack on the right. Key components like 'Multi-Head Attention', 'Feed Forward' networks, and positional encodings are labeled. The agent must interpret this structure to generate a new, stylized version of the diagram."
+                }
+            ]
+        },
+        {
+            "task_name": "draft_quant_whitepaper_from_arxiv",
+            "task_difficulty": "hard",
+            "turn_mode": "single_turn",
+            "task_description": "The agent must find a specific academic paper on arXiv, create a structured Word document, summarize its content, recreate a key architectural diagram based on a style example, transcribe complex mathematical formulas, and assemble everything into a coherent whitepaper.",
+            "required_mcp": [
+                "arxiv-mcp-server",
+                "word",
+                "pdf-tools",
+                "Image-Generation_Server"
+            ],
+            "agent_config": {
+                "role": "Quantitative Research Assistant",
+                "domain_rules": [
+                    "1. Whitepaper structure must strictly follow: Abstract, Introduction, The GRU Model, Core Equations, Conclusion.",
+                    "2. All mathematical formulas must be transcribed exactly and placed in their own paragraphs.",
+                    "3. Generated diagrams must be in a professional, minimalist black-and-white line-art style, consistent with the provided style example."
+                ]
+            },
+            "user_request": {
+                "user_intro": "I'm Alex Rivera, a quantitative analyst at a hedge fund. I am currently developing a new trading model and need to draft an internal whitepaper to present the underlying theory to my team.",
+                "instruction": "Hello, I need your help drafting a whitepaper on a trading model that uses Gated Recurrent Units (GRUs). First, please find the original 2014 paper on arXiv by Cho et al. titled 'Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation'. Once you have found the paper, please create a new Word document named `GRU_Whitepaper.docx` with the author listed as 'Alex Rivera, Quant Analyst'. Inside this document, create sections with the following headings: Abstract, Introduction, The GRU Model, Core Equations, and Conclusion. Please read the paper and write a concise, one-paragraph summary for the Abstract section. For the Introduction, please write two paragraphs explaining the context and purpose of the GRU model. The next part is critical: find the main diagram in the paper that illustrates the GRU architecture. I need you to create a new version of this diagram. I have provided an image, `diagram_style_example.png`, that shows the clean, minimalist style I prefer. Your new diagram must follow this style and clearly label the 'update gate' and 'reset gate'. Insert this newly generated image into 'The GRU Model' section. After that, locate the key mathematical equations that define the update gate (z_t) and the reset gate (r_t). Please accurately transcribe these two equations and place them under the 'Core Equations' section. Finally, write a brief concluding paragraph to wrap up the whitepaper."
+            },
+            "input_files": [
+                {
+                    "file_name": "diagram_style_example.png",
+                    "description": "A sample image showing a clean, minimalist, black-and-white architectural diagram. It uses simple lines, clear sans-serif labels, and avoids shading or complex colors. This image serves as a style reference for the diagram the agent needs to generate based on the content from the arXiv paper."
+                }
+            ]
+        }
+    ]
+}
