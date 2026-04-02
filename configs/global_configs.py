@@ -15,4 +15,6 @@ global_configs = Dict(
     judge_llm_key="",
     judge_llm_url="https://generativelanguage.googleapis.com/v1beta/openai/",
     judge_llm="gemini-3-pro-preview"
+    custom_llm_key="",
+    custom_url=""
 )
