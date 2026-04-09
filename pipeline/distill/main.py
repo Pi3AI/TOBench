@@ -32,7 +32,7 @@ class DistillPipeline:
     # recommend mcp servers
     @staticmethod
     def extract_required_params(input_schema: dict) -> list:
-        """从 input_schema 提取必需参数名"""
+        """Extract required parameter names from input_schema."""
         return input_schema.get("required", [])
     
     def extract_mcp_brief(self, mcp_detail_path, output_path) -> list:
@@ -64,12 +64,12 @@ class DistillPipeline:
             for item in results:
                 f.write(json.dumps(item, ensure_ascii=False) + "\n")
         
-        print(f"[MCP Brief] 提取 {len(results)} 个服务 -> {output_path}")
+        print(f"[MCP Brief] Extracted {len(results)} services -> {output_path}")
         return results
     
     def extract_mcp_full(self, mcp_detail_path, required_servers: list = []) -> list:
         """
-        从 mcp_details_summary.jsonl 提取完整 MCP 信息
+        Extract full MCP information from mcp_details_summary.jsonl.
         """
         results = []
         with open(mcp_detail_path, "r", encoding="utf-8") as f:
@@ -81,7 +81,7 @@ class DistillPipeline:
                 if not required_servers or data.get("server_name", "") in required_servers:
                     results.append(data)
         
-        print(f"[MCP Full] 提取 {len(results)} 个服务")
+        print(f"[MCP Full] Extracted {len(results)} services")
         return results
     
     # domain specific actions
@@ -97,12 +97,12 @@ class DistillPipeline:
             try:
                 return json.loads(match.group(1))
             except json.JSONDecodeError as e:
-                print(f"[Parse] JSON 解析失败: {e}")       
+                print(f"[Parse] Failed to parse JSON: {e}")
         try:
             return json.loads(text)
         except json.JSONDecodeError:
-            print("[Parse] 无法解析响应为 JSON")
-            print(f"[Parse] 原始响应:\n{text[:500]}...")
+            print("[Parse] Unable to parse response as JSON")
+            print(f"[Parse] Raw response:\n{text[:500]}...")
         return None
     
     def generate_domains(self, category, subcategory, mcp_detail_path, max_retries=3):
@@ -225,9 +225,9 @@ class DistillPipeline:
         return None
 
 if __name__ == "__main__":
-    mcp_detail = "collect_info/distill/config/mcp_details_summary.json"
-    mcp_brief = "collect_info/distill/config/mcp_brief.json"
-    category_config_path = "collect_info/distill/config/category.json"
+    mcp_detail = "./pipeline/distill/config/mcp_details_summary.json"
+    mcp_brief = "./pipeline/distill/config/mcp_brief.json"
+    category_config_path = "./pipeline/distill/config/category.json"
     
     # Pipeline
     pipeline = DistillPipeline(
@@ -243,10 +243,8 @@ if __name__ == "__main__":
     pipeline.extract_mcp_brief(mcp_detail_path=mcp_detail, output_path=mcp_brief)
     
 
-
-    
     # # --- Start Domain Generation ---
-    domain_output_path = "collect_info/distill/config/domain.json"
+    domain_output_path = "./pipeline/distill/config/domain.json"
     
     # Load existing domain results if available
     domain_results = []
@@ -325,7 +323,7 @@ if __name__ == "__main__":
     # --- Start Task Generation ---
     print("\n=== Starting Task Generation ===")
     
-    domain_output_path = "collect_info/distill/config/domain.json"
+    domain_output_path = "./pipeline/distill/config/domain.json"
     DIFFICULTY_LEVELS = ["easy", "medium", "hard"]
     
     # Reload domain results to be sure we have the latest
@@ -342,7 +340,7 @@ if __name__ == "__main__":
         print(f"\n[{i+1}/{len(domain_results)}] Processing {category} / {subcategory} ({len(domains)} domains)...")
         
         # Prepare output directory
-        output_dir = Path(f"collect_info/distill/outputs/{category}/{subcategory}")
+        output_dir = Path(f"./pipeline/distill/outputs/{category}/{subcategory}")
         output_dir.mkdir(parents=True, exist_ok=True)
         
         for j, domain in enumerate(domains):
@@ -391,7 +389,7 @@ if __name__ == "__main__":
     # --- Start Trajectory Generation ---
     # print("\n=== Starting Trajectory Generation ===")
 
-    # domain_output_path = "collect_info/distill/config/domain.json"
+    # domain_output_path = "./pipeline/distill/config/domain.json"
 
     # # Load domain.json to find all domains
     # with open(domain_output_path, "r", encoding="utf-8") as f:

@@ -1,6 +1,6 @@
 [
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Technical_Suport",
         "domains": [
             {
@@ -71,7 +71,7 @@
             },
             {
                 "name": "Fixing Website Display on Mobile",
-                "description": "A customer reports that the company's homepage looks broken on their phone and sends a screenshot showing overlapping text and images. The agent acts as a frontend web troubleshooter, analyzing the screenshot to identify the visual bug, then using a browser tool to inspect the live site's CSS on a mobile viewport to diagnose and suggest a fix.",
+                "description": "A Customerer reports that the company's homepage looks broken on their phone and sends a screenshot showing overlapping text and images. The agent acts as a frontend web troubleshooter, analyzing the screenshot to identify the visual bug, then using a browser tool to inspect the live site's CSS on a mobile viewport to diagnose and suggest a fix.",
                 "candidate_mcp": [
                     "playwright_with_chunk",
                     "Image-Processing-Toolkits",
@@ -89,7 +89,7 @@
             },
             {
                 "name": "Verifying a Software License Key from a Photo",
-                "description": "A customer is unable to activate their new software and suspects they are misreading the license key from the product sticker. They send a clear photo of the sticker for verification. The agent acts as an activation support specialist, using visual recognition on the image to accurately read the key and identify any potential typos (e.g., mistaking 'O' for '0').",
+                "description": "A Customerer is unable to activate their new software and suspects they are misreading the license key from the product sticker. They send a clear photo of the sticker for verification. The agent acts as an activation support specialist, using visual recognition on the image to accurately read the key and identify any potential typos (e.g., mistaking 'O' for '0').",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "google-search",
@@ -99,7 +99,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "E_commerce",
         "domains": [
             {
@@ -113,7 +113,7 @@
             },
             {
                 "name": "Damaged Product Return Processing",
-                "description": "A customer sends a short video to customer service showing a product that arrived broken. The user, a support agent, needs to process the return. The agent acts as a support specialist, extracting a clear still frame from the video as proof, generating a formal return authorization PDF with instructions, and logging the incident with the image in a Notion database.",
+                "description": "A Customerer sends a short video to Customerer service showing a product that arrived broken. The user, a support agent, needs to process the return. The agent acts as a support specialist, extracting a clear still frame from the video as proof, generating a formal return authorization PDF with instructions, and logging the incident with the image in a Notion database.",
                 "candidate_mcp": [
                     "video_audio_editor_toolkits",
                     "pdf-tools",
@@ -131,8 +131,8 @@
                 ]
             },
             {
-                "name": "Generating a Custom Product Mockup",
-                "description": "A customer for a print-on-demand service uploads their company logo image and wants to see how it would look on a mug before placing a bulk order. The agent acts as a design assistant, using image-to-image generation to create a realistic mockup of the logo on a mug and inserting it into a Word-based price quote.",
+                "name": "Generating a Customer Product Mockup",
+                "description": "A Customerer for a print-on-demand service uploads their company logo image and wants to see how it would look on a mug before placing a bulk order. The agent acts as a design assistant, using image-to-image generation to create a realistic mockup of the logo on a mug and inserting it into a Word-based price quote.",
                 "candidate_mcp": [
                     "Image_Generation_Server",
                     "Image-Processing-Toolkits",
@@ -151,8 +151,8 @@
                 ]
             },
             {
-                "name": "Compiling Customer Testimonials Slide",
-                "description": "An e-commerce manager has screenshots of positive customer reviews from social media. They want to create a visually appealing slide for a marketing presentation. The agent acts as a marketing content creator, cropping the screenshots to highlight the praise and arranging them neatly on a PowerPoint slide with a title.",
+                "name": "Compiling Customerer Testimonials Slide",
+                "description": "An e-commerce manager has screenshots of positive Customerer reviews from social media. They want to create a visually appealing slide for a marketing presentation. The agent acts as a marketing content creator, cropping the screenshots to highlight the praise and arranging them neatly on a PowerPoint slide with a title.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "pptx",
@@ -198,7 +198,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Insurance",
         "domains": [
             {
@@ -296,7 +296,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Medicine",
         "domains": [
             {
@@ -397,7 +397,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Real_Estate",
         "domains": [
             {
@@ -493,12 +493,12 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Food_Delivery",
         "domains": [
             {
                 "name": "Wrong Order Complaint Verification",
-                "description": "A customer ordered a vegetarian pizza but received one with pepperoni. They've uploaded a photo of the incorrect pizza and their digital receipt. The agent acts as a Customer Support Specialist, needing to visually verify the toppings in the photo against the order details on the receipt to process a refund.",
+                "description": "A Customerer ordered a vegetarian pizza but received one with pepperoni. They've uploaded a photo of the incorrect pizza and their digital receipt. The agent acts as a Customerer Support Specialist, needing to visually verify the toppings in the photo against the order details on the receipt to process a refund.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "filesystem",
@@ -518,7 +518,7 @@
             },
             {
                 "name": "Delivery Location Dispute with Photo Evidence",
-                "description": "A customer reports their food as 'not delivered' despite the app showing a confirmation photo of the meal at a doorstep. The customer provides a photo of their own front door, which looks different. The agent, acting as a Logistics Investigator, must compare the two images and use the customer's address to resolve the location discrepancy.",
+                "description": "A Customerer reports their food as 'not delivered' despite the app showing a confirmation photo of the meal at a doorstep. The Customerer provides a photo of their own front door, which looks different. The agent, acting as a Logistics Investigator, must compare the two images and use the Customerer's address to resolve the location discrepancy.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "google_map",
@@ -528,7 +528,7 @@
             },
             {
                 "name": "Missing Item Claim Documentation",
-                "description": "A customer claims a drink is missing from their combo meal. They provide a photo showing all the food items they received laid out on their table. The agent's role is an Order Verification Specialist, tasked with identifying the items in the photo and comparing them against the order list to confirm the missing drink.",
+                "description": "A Customerer claims a drink is missing from their combo meal. They provide a photo showing all the food items they received laid out on their table. The agent's role is an Order Verification Specialist, tasked with identifying the items in the photo and comparing them against the order list to confirm the missing drink.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "filesystem",
@@ -548,7 +548,7 @@
             },
             {
                 "name": "Reporting Misleading Menu Item Photo",
-                "description": "A customer is upset because the gourmet burger they received looks nothing like the promotional photo in the app. They've sent a single image showing the app's photo and their actual burger side-by-side. The agent acts as a Restaurant Partner Liaison, analyzing the visual discrepancy to report misleading advertising to the restaurant.",
+                "description": "A Customerer is upset because the gourmet burger they received looks nothing like the promotional photo in the app. They've sent a single image showing the app's photo and their actual burger side-by-side. The agent acts as a Restaurant Partner Liaison, analyzing the visual discrepancy to report misleading advertising to the restaurant.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "filesystem",
@@ -558,7 +558,7 @@
             },
             {
                 "name": "Urgent Allergy Incident Report via Audio",
-                "description": "A distressed customer with a severe peanut allergy sends a frantic voice message after having an allergic reaction, explaining they found peanuts in their 'nut-free' labeled dish. The agent, as an Urgent Response Specialist, must process the audio to capture critical details and immediately escalate a high-priority safety report.",
+                "description": "A distressed Customerer with a severe peanut allergy sends a frantic voice message after having an allergic reaction, explaining they found peanuts in their 'nut-free' labeled dish. The agent, as an Urgent Response Specialist, must process the audio to capture critical details and immediately escalate a high-priority safety report.",
                 "candidate_mcp": [
                     "video_audio_editor_toolkits",
                     "word",
@@ -578,7 +578,7 @@
             },
             {
                 "name": "Verifying a Coupon from a Physical Flyer Photo",
-                "description": "A customer is trying to use a discount code from a paper flyer, but it's not working in the app. They send a clear photo of the coupon. The agent, in a Promotions Support role, must use OCR to extract the code from the image, check its validity in the system, and guide the user on how to apply it.",
+                "description": "A Customerer is trying to use a discount code from a paper flyer, but it's not working in the app. They send a clear photo of the coupon. The agent, in a Promotions Support role, must use OCR to extract the code from the image, check its validity in the system, and guide the user on how to apply it.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "filesystem",
@@ -600,7 +600,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Finance",
         "domains": [
             {
@@ -627,7 +627,7 @@
             },
             {
                 "name": "Disputed Transaction Investigation",
-                "description": "A bank customer has found a suspicious charge on their account. They upload a screenshot of the transaction from their mobile banking app and a brief audio recording explaining why they believe it's fraudulent. The agent acts as a fraud analyst, transcribing the audio, using OCR on the screenshot to get transaction details, and drafting a formal dispute claim form for the customer to review.",
+                "description": "A bank Customerer has found a suspicious charge on their account. They upload a screenshot of the transaction from their mobile banking app and a brief audio recording explaining why they believe it's fraudulent. The agent acts as a fraud analyst, transcribing the audio, using OCR on the screenshot to get transaction details, and drafting a formal dispute claim form for the Customerer to review.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
                     "video_audio_editor_toolkits",
@@ -713,7 +713,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Education",
         "domains": [
             {
@@ -818,7 +818,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Automotive",
         "domains": [
             {
@@ -874,7 +874,7 @@
             },
             {
                 "name": "Pre-rental Car Condition Report",
-                "description": "A customer is about to drive a rental car and wants to document its existing condition to avoid disputes later. They take a walk-around video of the car. The agent acts as a documentation assistant, processing the video to create a timestamped report with still images highlighting any pre-existing scratches, dents, or other damage.",
+                "description": "A Customerer is about to drive a rental car and wants to document its existing condition to avoid disputes later. They take a walk-around video of the car. The agent acts as a documentation assistant, processing the video to create a timestamped report with still images highlighting any pre-existing scratches, dents, or other damage.",
                 "candidate_mcp": [
                     "filesystem",
                     "video_audio_editor_toolkits",
@@ -914,8 +914,8 @@
                 ]
             },
             {
-                "name": "Car Customization Mockup",
-                "description": "A car enthusiast wants to visualize how their vehicle would look with a new set of wheels and a vinyl wrap. They upload a photo of their car and an image of the desired wheel style. The agent acts as a customization consultant, generating a mockup image of the car with the new wheels and wrap applied.",
+                "name": "Car Customerization Mockup",
+                "description": "A car enthusiast wants to visualize how their vehicle would look with a new set of wheels and a vinyl wrap. They upload a photo of their car and an image of the desired wheel style. The agent acts as a Customerization consultant, generating a mockup image of the car with the new wheels and wrap applied.",
                 "candidate_mcp": [
                     "filesystem",
                     "Image_Generation_Server",
@@ -926,7 +926,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Hotel",
         "domains": [
             {
@@ -950,8 +950,8 @@
                 ]
             },
             {
-                "name": "Custom Birthday Amenity Request",
-                "description": "A guest wants to surprise their partner with a custom birthday cake and sends a photo of the desired design. The agent, acting as a room service coordinator, must create a detailed order form for the hotel's pastry chef, including the reference image, guest details, and delivery time.",
+                "name": "Customer Birthday Amenity Request",
+                "description": "A guest wants to surprise their partner with a Customer birthday cake and sends a photo of the desired design. The agent, acting as a room service coordinator, must create a detailed order form for the hotel's pastry chef, including the reference image, guest details, and delivery time.",
                 "candidate_mcp": [
                     "word",
                     "pdf-tools",
@@ -999,7 +999,7 @@
                 ]
             },
             {
-                "name": "Creating a Custom Walking Tour Guide",
+                "name": "Creating a Customer Walking Tour Guide",
                 "description": "A tourist staying at the hotel sends a picture of a historic building they are interested in and asks for a simple walking tour guide starting from there. The agent, in the role of a virtual concierge, creates a two-page PDF guide featuring a map, turn-by-turn directions, and photos of nearby points of interest.",
                 "candidate_mcp": [
                     "google_map",
@@ -1032,7 +1032,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Government_Service",
         "domains": [
             {
@@ -1142,7 +1142,7 @@
         ]
     },
     {
-        "category": "Custom_Service",
+        "category": "Customer_Service",
         "subcategory": "Travel",
         "domains": [
             {
@@ -1168,7 +1168,7 @@
             },
             {
                 "name": "Hotel Complaint with Photo Evidence",
-                "description": "A traveler had a disappointing hotel stay and took a photo of the unclean room as evidence. They need to write a formal complaint letter to the hotel's customer service to request a refund. The agent acts as a customer service advocate, drafting a professional letter that incorporates the photographic evidence to support the claim.",
+                "description": "A traveler had a disappointing hotel stay and took a photo of the unclean room as evidence. They need to write a formal complaint letter to the hotel's Customerer service to request a refund. The agent acts as a Customerer service advocate, drafting a professional letter that incorporates the photographic evidence to support the claim.",
                 "candidate_mcp": [
                     "word",
                     "filesystem",
@@ -1245,7 +1245,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "Education",
         "domains": [
             {
@@ -1351,7 +1351,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "E_commerce",
         "domains": [
             {
@@ -1443,7 +1443,7 @@
             },
             {
                 "name": "Updating Product Listings with User-Generated Content",
-                "description": "An e-commerce social media manager finds a customer's public Instagram post featuring a high-quality photo of their product in use. They want to leverage this authentic content. The agent acts as a content manager, tasked with downloading the image, getting it properly cropped and formatted, and adding it to the product's official page in their Notion-based CMS to enhance social proof.",
+                "description": "An e-commerce social media manager finds a Customerer's public Instagram post featuring a high-quality photo of their product in use. They want to leverage this authentic content. The agent acts as a content manager, tasked with downloading the image, getting it properly cropped and formatted, and adding it to the product's official page in their Notion-based CMS to enhance social proof.",
                 "candidate_mcp": [
                     "notion",
                     "Image-Processing-Toolkits",
@@ -1454,7 +1454,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "Social",
         "domains": [
             {
@@ -1554,7 +1554,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "Advertising",
         "domains": [
             {
@@ -1635,8 +1635,8 @@
                 ]
             },
             {
-                "name": "Customer Testimonial Video Ad",
-                "description": "A marketing team has collected several short video testimonials from happy customers. They want to compile these into a single, cohesive 60-second ad, adding the company logo, intro/outro text slides, and some light background music. The agent acts as a video producer, editing the clips together, adding transitions, and branding the final video.",
+                "name": "Customerer Testimonial Video Ad",
+                "description": "A marketing team has collected several short video testimonials from happy Customerers. They want to compile these into a single, cohesive 60-second ad, adding the company logo, intro/outro text slides, and some light background music. The agent acts as a video producer, editing the clips together, adding transitions, and branding the final video.",
                 "candidate_mcp": [
                     "video_audio_editor_toolkits",
                     "filesystem",
@@ -1656,7 +1656,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "Finance",
         "domains": [
             {
@@ -1762,7 +1762,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "Office",
         "domains": [
             {
@@ -1795,7 +1795,7 @@
             },
             {
                 "name": "Generate a Branded Newsletter with AI-Created Imagery",
-                "description": "An HR specialist is creating a monthly internal newsletter using a company-branded Word template. They have the text content but need a custom header image that visually represents the month's theme (e.g., 'Innovation Week'). The agent acts as a content and brand assistant, generating a suitable image from a text prompt and inserting it into the newsletter template.",
+                "description": "An HR specialist is creating a monthly internal newsletter using a company-branded Word template. They have the text content but need a Customer header image that visually represents the month's theme (e.g., 'Innovation Week'). The agent acts as a content and brand assistant, generating a suitable image from a text prompt and inserting it into the newsletter template.",
                 "candidate_mcp": [
                     "word",
                     "Image_Generation_Server",
@@ -1864,7 +1864,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "Decoration",
         "domains": [
             {
@@ -1905,7 +1905,7 @@
                 ]
             },
             {
-                "name": "Custom Holiday E-Card Design",
+                "name": "Customer Holiday E-Card Design",
                 "description": "A user wants to create a digital holiday e-card using a family photo. They want to add a festive border and a 'Happy Holidays' message. The agent acts as a card designer, using the photo, generating a festive border, and composing them into a single, shareable image or slide.",
                 "candidate_mcp": [
                     "Image-Processing-Toolkits",
@@ -1962,7 +1962,7 @@
         ]
     },
     {
-        "category": "Intelligent Creation",
+        "category": "Intelligent_Creation",
         "subcategory": "Game",
         "domains": [
             {
