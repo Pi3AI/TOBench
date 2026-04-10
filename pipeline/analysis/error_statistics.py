@@ -8,6 +8,7 @@ from typing import Dict, Iterable, List, Tuple
 
 MODELS = [
     "qwen35",
+    "qwen36",
     "kimik25",
     "minimax",
     "glm46v",
@@ -55,7 +56,6 @@ CATEGORY_TO_SUBCATEGORIES = {
     },
     "Non-Agent Error": {
         "False Positive on Error Trajectory",
-        "MCP Issue",
         "Agent Base Model Issue",
     },
 }
@@ -223,7 +223,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--outputs_dir",
-        default="./outputs",
+        default="./results",
         help="Directory containing <model>_analysis_output.jsonl",
     )
     parser.add_argument(

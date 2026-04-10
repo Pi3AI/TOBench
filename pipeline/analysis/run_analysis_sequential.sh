@@ -2,11 +2,12 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-ANALYSIS_SCRIPT="${REPO_ROOT}/pipeline/analysis/analysis_log.py"
+ANALYSIS_SCRIPT="${REPO_ROOT}/pipeline/analysis/analyse_failed_logs.py"
 OUTPUTS_DIR="${REPO_ROOT}/outputs"
 
 MODELS=(
-  # qwen35
+  # qwen36
+  qwen36
   # kimik25
   # glm46v
   # minimax
@@ -18,11 +19,11 @@ MODELS=(
   # opus46
   # sonnet46
   # haiku45
-  Qwen3_VL_2B
-  Qwen3_VL_4B
-  Qwen3_VL_8B
-  Qwen3_VL_30B
-  Qwen3_VL_30B_A3B_Thinking
+  # Qwen3_VL_2B
+  # Qwen3_VL_4B
+  # Qwen3_VL_8B
+  # Qwen3_VL_30B
+  # Qwen3_VL_30B_A3B_Thinking
 )
 
 for model in "${MODELS[@]}"; do

@@ -108,7 +108,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze all failed-task logs with LLM")
     parser.add_argument(
         "--input_jsonl",
-        default="/storage/liuzq/TOBench/outputs/kimik25_analysis.jsonl",
+        default="/storage/liuzq/TOBench/results/kimik25_analysis.jsonl",
         help="Path to parsed analysis jsonl file",
     )
     parser.add_argument(
@@ -148,7 +148,7 @@ def main() -> None:
             failed_record["error_analysis"] = [
                 {
                     "error_type": "RuntimeError",
-                    "error_source": "analysis_log.py",
+                    "error_source": "analyse_failed_logs.py",
                     "error_analysis": str(exc),
                 }
             ]

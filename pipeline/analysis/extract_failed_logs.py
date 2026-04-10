@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-分析所有失败任务的日志，提取tool trace并输出为JSONL格式
+Analyze failed-task logs, extract tool traces, and export JSONL records.
 """
+import argparse
 import json
 import os
 import re
 from dataclasses import dataclass
 from typing import List, Optional, Tuple, Any
 
-# 复用 extract_tool_trace.py 中的常量和逻辑
+# Constants reused from extract_tool_trace.py logic.
 LLM_REQ_MARKER = "--- [LLM Request] ---"
 EVAL_STDOUT_MARKER = "== Evaluation STDOUT =="
 EVAL_STDERR_MARKER = "== Evaluation STDERR =="
@@ -153,7 +154,7 @@ def extract_eval_blocks(log_text: str) -> EvalBlocks:
         stdout = normalize_text("\n".join(trim_outer_blank_lines(lines[stdout_idx + 1 : stdout_end])))
 
     if stderr_idx is not None:
-        # 找到 Total Cost: 行，只保留该行之后的内容
+        # Find the "Total Cost:" line and keep only content after it.
         stderr_lines = lines[stderr_idx + 1 :]
         total_cost_idx = None
         for i, ln in enumerate(stderr_lines):
@@ -196,7 +197,7 @@ def to_json_result(turns: List[Turn], eval_blocks: EvalBlocks) -> dict:
 
 
 def parse_failed_tasks(report_path: str) -> List[str]:
-    """从execution_report.txt中解析失败的任务名"""
+    """Parse failed task names from execution_report.txt."""
     failed_tasks = []
     with open(report_path, "r", encoding="utf-8") as f:
         for line in f:
@@ -207,7 +208,7 @@ def parse_failed_tasks(report_path: str) -> List[str]:
 
 
 def process_log_file(log_path: str) -> dict:
-    """处理单个log文件，返回trajectory和evaluation_logs"""
+    """Process one log file and return trajectory plus evaluation logs."""
     with open(log_path, "r", encoding="utf-8", errors="replace") as f:
         log_text = f.read()
 
@@ -217,16 +218,28 @@ def process_log_file(log_path: str) -> dict:
 
 
 def main():
-    base_dir = "/storage/liuzq/TOBench/outputs/Qwen3_VL_30B_A3B_Thinking"
-    out_put_dir = "/storage/liuzq/TOBench/outputs"
-    output_path = os.path.join(out_put_dir, "Qwen3_VL_30B_A3B_Thinking_analysis.jsonl")
+    parser = argparse.ArgumentParser(
+        description="Extract failed-task trajectories from benchmark logs."
+    )
+    parser.add_argument(
+        "--base_dir",
+        default="/storage/liuzq/TOBench/outputs/qwen36",
+        help="Model output root directory, e.g. /storage/liuzq/TOBench/outputs/qwen36",
+    )
+    parser.add_argument(
+        "--output_path",
+        default="/storage/liuzq/TOBench/outputs/qwen36_analysis.jsonl",
+        help="Output JSONL path.",
+    )
+    args = parser.parse_args()
 
-    # 四个文件夹
+    base_dir = args.base_dir
+    output_path = args.output_path
+
+    # Two benchmark categories.
     folders = [
-        "Customer_Service_LIU",
-        "Customer_Service_TAN",
-        "Intelligent_Creation_LIU",
-        "Intelligent_Creation_TAN"
+        "Customer_Service",
+        "Intelligent_Creation",
     ]
 
     results = []
@@ -239,15 +252,13 @@ def main():
             print(f"Warning: {report_path} not found, skipping...")
             continue
 
-        # 解析失败任务
+        # Parse failed tasks.
         failed_tasks = parse_failed_tasks(report_path)
-        # category去掉_LIU/_TAN后缀
-        category = folder.replace("_LIU", "").replace("_TAN", "")
+        category = folder
         print(f"[{folder}] Found {len(failed_tasks)} failed tasks")
 
         for task_name in failed_tasks:
-            # 查找对应的run.log
-            # 任务名格式如 "Education-Art_Homework"，对应文件夹 "Education-Art_Homework"
+            # Locate the corresponding run.log for each failed task.
             task_dir = os.path.join(folder_path, task_name)
             log_path = os.path.join(task_dir, "run.log")
 
@@ -268,7 +279,7 @@ def main():
             except Exception as e:
                 print(f"  Error processing {task_name}: {e}")
 
-    # 写入JSONL
+    # Write JSONL output.
     with open(output_path, "w", encoding="utf-8") as f:
         for result in results:
             f.write(json.dumps(result, ensure_ascii=False) + "\n")
