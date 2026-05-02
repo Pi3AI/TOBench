@@ -108,7 +108,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze all failed-task logs with LLM")
     parser.add_argument(
         "--input_jsonl",
-        default="/storage/liuzq/TOBench/results/kimik25_analysis.jsonl",
+        default="./results/kimik25_analysis.jsonl",
         help="Path to parsed analysis jsonl file",
     )
     parser.add_argument(

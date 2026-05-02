@@ -10,7 +10,7 @@ The log materials for each task are uniformly organized in the following JSON fo
     "task": "Ecommence-Bag_Watermark", 
     "trajectory": {{
         "turn1": {{"tool_name": "", "arguments": "", "tool_result": "👤 User -> Input:\nI'm Alex, I'm a customer who purchased the DIY tote kit from your store.\n\nPlease take the raw photo `plain_tote.jpg` and add a blue watermark reading \"Your Canvas, Your Story\" on the upper section of the bag's body, and name the edited image `watermarked_tote.jpg`. I'm not sure what font size is best, but I'd like the text to span just one line across the top of the tote bag's body, staying within the bag area and roughly filling the width.\n\nNext, search wiki website to get a quick refresher on what tote bag is and what is the etymology of the word \"tote bag\". Please write the answer into a Word document named `tote_bag_info.docx`.", "is_error": "False"}}, 
-        "turn2": {{"tool_name": "list_directory_with_sizes", "arguments": "{{\"path\": \"/storage/liuzq/TOBench/glm46v/Customer_Service_LIU/Ecommence-Bag_Watermark/workspace\"}}", "tool_result": "", "is_error": "False"}},
+        "turn2": {{"tool_name": "list_directory_with_sizes", "arguments": "{{\"path\": \"./glm46v/Customer_Service/Ecommence-Bag_Watermark/workspace\"}}", "tool_result": "", "is_error": "False"}},
         ...
         }}, 
     "evaluation_logs": "..."

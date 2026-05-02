@@ -223,12 +223,12 @@ def main():
     )
     parser.add_argument(
         "--base_dir",
-        default="/storage/liuzq/TOBench/outputs/qwen36",
-        help="Model output root directory, e.g. /storage/liuzq/TOBench/outputs/qwen36",
+        default="./outputs/qwen36",
+        help="Model output root directory",
     )
     parser.add_argument(
         "--output_path",
-        default="/storage/liuzq/TOBench/outputs/qwen36_analysis.jsonl",
+        default="./outputs/qwen36_analysis.jsonl",
         help="Output JSONL path.",
     )
     args = parser.parse_args()
