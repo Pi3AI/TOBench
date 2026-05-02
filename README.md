@@ -1,6 +1,6 @@
-# TOBench
+# TOBench: A Task-Oriented Omni-Modal Agent Benchmark Harness for General Real-World  MCP Tasks
 
-TOBench is a benchmark for multimodal agent tool-calling under Omni-case tasks.
+TOBench is a benchmark for Omni-modal agent tool-calling capacity in general real-world tasks.
 
 ## Testing Environment
 
