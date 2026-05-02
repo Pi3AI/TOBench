@@ -164,12 +164,12 @@ Run a single task:
 
 ```bash
 bash scripts/run/run_test.sh \
-  Customer_Service_LIU/Education-Pandas normal ./outputs \
+  Customer_Service/Education-Pandas normal ./outputs \
   qwen3.5-plus qwen_official 100 scripts/run_config.json
 ```
 
 `run_test.sh` arguments:
-- `Customer_Service_LIU/Education-Pandas`: task path under `tasks/`.
+- `Customer_Service/Education-Pandas`: task path under `tasks/`.
 - `normal`: run mode (`normal` or `quickstart`).
 - `./outputs`: output root directory.
 - `qwen3.5-plus`: model short name.
@@ -232,8 +232,8 @@ Analyze failed tasks and error categories in three steps.
 
 ```bash
 uv run python pipeline/analysis/extract_failed_logs.py \
-  --base_dir /storage/liuzq/TOBench/outputs/qwen36 \
-  --output_path /storage/liuzq/TOBench/results/qwen36_analysis.jsonl
+  --base_dir ./outputs/qwen36 \
+  --output_path ./results/qwen36_analysis.jsonl
 ```
 
 `extract_failed_logs.py` arguments:
