@@ -136,6 +136,11 @@ Key files:
 - `pipeline/distill/prompt.py`: prompt templates for domain generation, task generation, and trajectory generation.
 
 ## Testing and Analysis
+### Download Dataset
+Download the dataset from
+https://huggingface.co/datasets/AI-Safeguard/TOBenchURL
+or by CLI command and unzip it to the `./tasks` path.
+
 ### Set Custom API 
 Before testing any model, configure OpenAI-compatible endpoints and API keys in `configs/global_configs.py`:
 
